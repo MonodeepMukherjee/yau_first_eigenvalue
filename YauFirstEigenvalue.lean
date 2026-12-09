@@ -303,4 +303,8 @@ theorem heuristic_bochner_remainder_1 (n : ℕ) (lam grad_sq hess_tf ric_rem : �
 theorem heuristic_simons_pinching_2 (n : ℕ) (hn : 1 < n) (A_sq lam : ℝ) (hA0 : 0 ≤ A_sq) (hAn : A_sq ≤ (n : ℝ)) (h_simons : (lam - (n : ℝ)) * (lam + A_sq) ≥ 0) (hlam : 0 < lam) : (n : ℝ) ≤ lam :=
   by intros; nlinarith
 
+
+theorem heuristic_simons_pinching_3 (n : ℕ) (hn : 1 < n) (A_sq lam : ℝ) (hA0 : 0 ≤ A_sq) (hAn : A_sq ≤ (n : ℝ)) (h_simons : (lam - (n : ℝ)) * (lam + A_sq) ≥ 0) (hlam : 0 < lam) : (n : ℝ) ≤ lam :=
+  by intros; nlinarith
+
 end YauConjecture
