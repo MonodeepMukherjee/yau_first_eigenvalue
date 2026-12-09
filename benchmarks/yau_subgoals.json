@@ -1,0 +1,12 @@
+[
+  {
+    "name": "rayleigh_quotient",
+    "goal": "Prove algebraic Rayleigh quotient comparison and scaling identities for eigenvalues of the Laplacian on minimal hypersurfaces.",
+    "initial_code": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\n\nnamespace YauBenchRayleigh\n\ntheorem rayleigh_nonneg_bound (E D lam : ℝ) (hE : 0 < E) (hD : 0 ≤ D)\n    (h_ray : lam * E = D) : 0 ≤ lam := by\n  by_contra hlt\n  have hneg : lam < 0 := by linarith\n  have hmul : lam * E < 0 := mul_neg_of_neg_of_pos hneg hE\n  linarith\n\nend YauBenchRayleigh\n"
+  },
+  {
+    "name": "bochner_trace",
+    "goal": "Prove Cauchy-Schwarz Hessian trace bounds and Ricci curvature lower bounds relevant to Yau's first eigenvalue conjecture.",
+    "initial_code": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\n\nnamespace YauBenchBochner\n\ntheorem hessian_trace_cs (n : ℕ) (hn : 0 < n) (H_sq Δ_sq : ℝ)\n    (h_cs : Δ_sq ≤ (n : ℝ) * H_sq) (hΔ : 0 ≤ Δ_sq) : 0 ≤ H_sq := by\n  have hn0 : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn\n  by_contra hlt\n  have hneg : H_sq < 0 := by linarith\n  have hmul : (n : ℝ) * H_sq < 0 := mul_neg_of_pos_of_neg hn0 hneg\n  linarith\n\nend YauBenchBochner\n"
+  }
+]

@@ -1,0 +1,6 @@
+/.lake
+/.venv
+__pycache__/
+*.pyc
+/candidate.lean
+/plans/agents/candidates/
