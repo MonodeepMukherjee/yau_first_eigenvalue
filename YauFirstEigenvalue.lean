@@ -295,4 +295,8 @@ theorem level10_trace_free_bochner_rigidity (n : ℕ) (hn : 1 < n)
   have h_ric_eq : ric_int = ((n : ℝ) - 1) * grad_sq := by linarith [h_ric_diff_zero]
   exact ⟨h_eq_lam, h_tf_zero, h_ric_eq⟩
 
+
+theorem heuristic_bochner_remainder_1 (n : ℕ) (lam grad_sq hess_tf ric_rem : ℝ) (hg : 0 < grad_sq) (h_hess : 0 ≤ hess_tf) (h_ric : 0 ≤ ric_rem) (h_id : lam * grad_sq = (n : ℝ) * grad_sq + 2 * hess_tf + 5 * ric_rem) : (n : ℝ) ≤ lam :=
+  by intros; nlinarith
+
 end YauConjecture
