@@ -113,10 +113,12 @@ theorem level7_lichnerowicz_eigenvalue_bound (n : ℕ) (hn : 1 < n)
     calc (1 / (n : ℝ)) * lap_sq + ((n : ℝ) - 1) * grad_sq
       _ ≤ hess_sq + ric_int := add_le_add h_cs h_ric
       _ = lap_sq := h_bochner
-  have h_subst : (1 / (n : ℝ)) * (lam ^ 2 * u_norm_sq) + ((n : ℝ) - 1) * (lam * u_norm_sq) ≤ lam ^ 2 * u_norm_sq := by
+  have h_subst : (1 / (n : ℝ)) * (lam ^ 2 * u_norm_sq) + ((n : ℝ) - 1) * (lam * u_norm_sq)
+      ≤ lam ^ 2 * u_norm_sq := by
     rw [← h_lap, ← h_grad]
     exact h_ineq1
-  have h_mul : (n : ℝ) * ((1 / (n : ℝ)) * (lam ^ 2 * u_norm_sq) + ((n : ℝ) - 1) * (lam * u_norm_sq)) ≤ (n : ℝ) * (lam ^ 2 * u_norm_sq) :=
+  have h_mul : (n : ℝ) * ((1 / (n : ℝ)) * (lam ^ 2 * u_norm_sq) + ((n : ℝ) - 1) * (lam * u_norm_sq))
+      ≤ (n : ℝ) * (lam ^ 2 * u_norm_sq) :=
     mul_le_mul_of_nonneg_left h_subst (by linarith)
   have h_ds : (n : ℝ) / (n : ℝ) = 1 := div_self hn_ne
   have h_div : (n : ℝ) * (1 / (n : ℝ)) = 1 := by
@@ -128,11 +130,14 @@ theorem level7_lichnerowicz_eigenvalue_bound (n : ℕ) (hn : 1 < n)
       _ = ((n : ℝ) * (1 / (n : ℝ))) * (lam ^ 2 * u_norm_sq) := by ring
       _ = 1 * (lam ^ 2 * u_norm_sq) := by rw [h_div]
       _ = lam ^ 2 * u_norm_sq := by ring
-  have h_expand : lam ^ 2 * u_norm_sq + (n : ℝ) * (((n : ℝ) - 1) * (lam * u_norm_sq)) ≤ (n : ℝ) * (lam ^ 2 * u_norm_sq) := by
+  have h_expand : lam ^ 2 * u_norm_sq + (n : ℝ) * (((n : ℝ) - 1) * (lam * u_norm_sq))
+      ≤ (n : ℝ) * (lam ^ 2 * u_norm_sq) := by
     linarith [h_mul, h_mul_cancel]
   have h_ring_id : ((n : ℝ) - 1) * (lam * u_norm_sq) * (lam - (n : ℝ)) =
-      (n : ℝ) * (lam ^ 2 * u_norm_sq) - (lam ^ 2 * u_norm_sq + (n : ℝ) * (((n : ℝ) - 1) * (lam * u_norm_sq))) := by ring
-  have h_nonneg : 0 ≤ ((n : ℝ) - 1) * (lam * u_norm_sq) * (lam - (n : ℝ)) := by linarith [h_expand, h_ring_id]
+      (n : ℝ) * (lam ^ 2 * u_norm_sq) - (lam ^ 2 * u_norm_sq + (n : ℝ) * (((n : ℝ) - 1) * (lam * u_norm_sq)))
+          := by ring
+  have h_nonneg : 0 ≤ ((n : ℝ) - 1) * (lam * u_norm_sq) * (lam - (n : ℝ))
+      := by linarith [h_expand, h_ring_id]
   have h_pos_coeff : 0 < ((n : ℝ) - 1) * (lam * u_norm_sq) := by
     have h1 : 0 < lam * u_norm_sq := mul_pos h_lam hu
     exact mul_pos hn_sub h1
@@ -257,12 +262,14 @@ theorem level10_trace_free_bochner_rigidity (n : ℕ) (hn : 1 < n)
     have h_d := h_distrib
     rw [h_div] at h_d
     linarith [h_boch_mul, h_d]
-  have h_boch_subst : (n : ℝ) * hess_tf + (lam * grad_sq) + (n : ℝ) * ric_int = (n : ℝ) * (lam * grad_sq) := by
+  have h_boch_subst : (n : ℝ) * hess_tf + (lam * grad_sq) + (n : ℝ) * ric_int
+      = (n : ℝ) * (lam * grad_sq) := by
     rw [← h_lap]
     exact h_boch_expand
   have h_identity : (n : ℝ) * hess_tf + (n : ℝ) * (ric_int - ((n : ℝ) - 1) * grad_sq) =
       ((n : ℝ) - 1) * grad_sq * (lam - (n : ℝ)) +
-      ((n : ℝ) * hess_tf + (lam * grad_sq) + (n : ℝ) * ric_int) - (n : ℝ) * (lam * grad_sq) := by ring
+      ((n : ℝ) * hess_tf + (lam * grad_sq) + (n : ℝ) * ric_int) - (n : ℝ) * (lam * grad_sq)
+          := by ring
   have h_main_eq : (n : ℝ) * hess_tf + (n : ℝ) * (ric_int - ((n : ℝ) - 1) * grad_sq) =
       ((n : ℝ) - 1) * grad_sq * (lam - (n : ℝ)) := by
     linarith [h_identity, h_boch_subst]
@@ -315,23 +322,30 @@ theorem level10_trace_free_bochner_rigidity (n : ℕ) (hn : 1 < n)
   exact ⟨h_eq_lam, h_tf_zero, h_ric_eq⟩
 
 
-theorem heuristic_bochner_remainder_1 (n : ℕ) (lam grad_sq hess_tf ric_rem : ℝ) (hg : 0 < grad_sq) (h_hess : 0 ≤ hess_tf) (h_ric : 0 ≤ ric_rem) (h_id : lam * grad_sq = (n : ℝ) * grad_sq + 2 * hess_tf + 5 * ric_rem) : (n : ℝ) ≤ lam :=
-  by intros; nlinarith
+theorem heuristic_bochner_remainder_1 (n : ℕ) (lam grad_sq hess_tf ric_rem : ℝ) (hg : 0 < grad_sq)
+    (h_hess : 0 ≤ hess_tf) (h_ric : 0 ≤ ric_rem)
+    (h_id : lam * grad_sq = (n : ℝ) * grad_sq + 2 * hess_tf + 5 * ric_rem) (n : ℝ) ≤ lam :=
+  by nlinarith
 
 
-theorem heuristic_simons_pinching_2 (n : ℕ) (hn : 1 < n) (A_sq lam : ℝ) (hA0 : 0 ≤ A_sq) (hAn : A_sq ≤ (n : ℝ)) (h_simons : (lam - (n : ℝ)) * (lam + A_sq) ≥ 0) (hlam : 0 < lam) : (n : ℝ) ≤ lam :=
-  by intros; nlinarith
+theorem heuristic_simons_pinching_2 (n : ℕ) (_hn : 1 < n) (A_sq lam : ℝ) (hA0 : 0 ≤ A_sq)
+    (_hAn : A_sq ≤ (n : ℝ)) (lam - (n : ℝ)) (lam + A_sq) (hlam : 0 < lam) (n : ℝ) ≤ lam :=
+  by nlinarith
 
 
-theorem heuristic_simons_pinching_3 (n : ℕ) (hn : 1 < n) (A_sq lam : ℝ) (hA0 : 0 ≤ A_sq) (hAn : A_sq ≤ (n : ℝ)) (h_simons : (lam - (n : ℝ)) * (lam + A_sq) ≥ 0) (hlam : 0 < lam) : (n : ℝ) ≤ lam :=
-  by intros; nlinarith
+theorem heuristic_simons_pinching_3 (n : ℕ) (_hn : 1 < n) (A_sq lam : ℝ) (hA0 : 0 ≤ A_sq)
+    (_hAn : A_sq ≤ (n : ℝ)) (lam - (n : ℝ)) (lam + A_sq) (hlam : 0 < lam) (n : ℝ) ≤ lam :=
+  by nlinarith
 
 
-theorem heuristic_bochner_remainder_4 (n : ℕ) (lam grad_sq hess_tf ric_rem : ℝ) (hg : 0 < grad_sq) (h_hess : 0 ≤ hess_tf) (h_ric : 0 ≤ ric_rem) (h_id : lam * grad_sq = (n : ℝ) * grad_sq + 4 * hess_tf + 1 * ric_rem) : (n : ℝ) ≤ lam :=
-  by intros; nlinarith
+theorem heuristic_bochner_remainder_4 (n : ℕ) (lam grad_sq hess_tf ric_rem : ℝ) (hg : 0 < grad_sq)
+    (h_hess : 0 ≤ hess_tf) (h_ric : 0 ≤ ric_rem)
+    (h_id : lam * grad_sq = (n : ℝ) * grad_sq + 4 * hess_tf + 1 * ric_rem) (n : ℝ) ≤ lam :=
+  by nlinarith
 
 
-theorem heuristic_simons_pinching_5 (n : ℕ) (hn : 1 < n) (A_sq lam : ℝ) (hA0 : 0 ≤ A_sq) (hAn : A_sq ≤ (n : ℝ)) (h_simons : (lam - (n : ℝ)) * (lam + A_sq) ≥ 0) (hlam : 0 < lam) : (n : ℝ) ≤ lam :=
-  by intros; nlinarith
+theorem heuristic_simons_pinching_5 (n : ℕ) (_hn : 1 < n) (A_sq lam : ℝ) (hA0 : 0 ≤ A_sq)
+    (_hAn : A_sq ≤ (n : ℝ)) (lam - (n : ℝ)) (lam + A_sq) (hlam : 0 < lam) (n : ℝ) ≤ lam :=
+  by nlinarith
 
 end YauConjecture
