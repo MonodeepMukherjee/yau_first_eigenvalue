@@ -16,6 +16,7 @@ the analytic and geometric inputs (Reilly's formula, Bochner, Frankel separation
 
 | Result | Module | What is formal |
 |---|---|---|
+| **Yau's conjecture for Clifford hypersurfaces** $S^k\times S^{n-k}$: $\lambda_1 = n$ | `CliffordSpectrum` | Exact minimization over the full product spectrum (`IsLeast`); only the classical sphere-spectrum formula is taken as the model |
 | $\lambda_1 \le n$ via coordinate functions | `Inequalities/CoordinateIntegral` | Measure-theoretic: Mathlib integrals over a finite measure space; pointwise identities $\sum x_i^2 = 1$, $\sum \lvert\nabla x_i\rvert^2 = n$ and per-coordinate Rayleigh inequalities assumed |
 | Choi–Wang $\lambda_1 \ge n/2$ | `ChoiWang` | Frankel component selection and Rayleigh step; integrated Reilly inequality assumed |
 | Pointwise Reilly–Bochner estimate | `ChoiWang/ReillyBochner` | Real-number algebra from Bochner identity + Cauchy–Schwarz |

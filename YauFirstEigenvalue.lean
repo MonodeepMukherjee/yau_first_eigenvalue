@@ -1,3 +1,4 @@
+import YauFirstEigenvalue.CliffordSpectrum
 import YauFirstEigenvalue.ChoiWang
 import YauFirstEigenvalue.Inequalities.SpectralSandwich
 import Mathlib.Basic.Real.Basic
