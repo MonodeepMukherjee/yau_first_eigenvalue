@@ -1,0 +1,27 @@
+[
+  {
+    "name": "simons_ricci_contraction",
+    "goal": "Simons algebraic gap, step 1: with δ the Kronecker delta and R the Gauss tensor of a hypersurface of the unit sphere, R i j k l = δ i k δ j l - δ i l δ j k + h i k h j l - h i l h j k, prove the Ricci contraction ∑ k, R m k j k = (n-1) δ m j + (∑ i, h i i) h m j - ∑ k, h m k h k j over Fin n. Then prove the full Simons curvature term ∑ i j k m, h i j (h i m R m k j k + h m k R m i j k) = n|A|² - H² + H tr A³ - |A|⁴ for symmetric h. Reference proof: YauFirstEigenvalue/Submanifold/SimonsTensor.lean.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchSimons\n\nopen Finset\n\ndef δ {n : ℕ} (i j : Fin n) : ℝ := if i = j then 1 else 0\n\n/-- Seed: the trace of the identity is n. -/\ntheorem sum_delta_self (n : ℕ) : ∑ i : Fin n, δ i i = n := by\n  simp [δ]\n\nend YauBenchSimons\n"
+  },
+  {
+    "name": "simons_gap_ae",
+    "goal": "Measure-theoretic Simons gap: on a measure space, if 0 ≤ g, 0 ≤ a ≤ n pointwise, both g and (n - a) a are integrable, and ∫ g + ∫ (n - a) a = 0, prove g = 0 and (n - a) a = 0 almost everywhere. Reference: Inequalities/SimonsIdentity.lean, simons_gap_ae.",
+    "initial_code": "import Mathlib.Tactic\nimport Mathlib.MeasureTheory.Integral.Bochner.Basic\n\nnamespace YauBenchSimonsAE\n\n/-- Seed: the pointwise term (n - a) a is nonnegative on 0 ≤ a ≤ n. -/\ntheorem gap_term_nonneg (n a : ℝ) (h0 : 0 ≤ a) (hn : a ≤ n) : 0 ≤ (n - a) * a :=\n  mul_nonneg (by linarith) h0\n\nend YauBenchSimonsAE\n"
+  },
+  {
+    "name": "jacobi_operator_identities",
+    "goal": "Jacobi operator L = Δ + |A|² + n on a minimal hypersurface of S^{n+1}. From the Gauss–Weingarten relations de k j = h k j ν - δ k j x, dnu i = -∑ k h i k e k and their derivatives (FrameJet in Submanifold/JacobiOperator.lean), prove Δ⟨x,a⟩ = H⟨ν,a⟩ - n⟨x,a⟩ and, using Codazzi, Δ⟨ν,a⟩ = -⟨∇H,aᵀ⟩ - |A|²⟨ν,a⟩ + H⟨x,a⟩. Conclude L x_a = |A|² x_a and L ν_a = n ν_a when H = 0. Note: L x_a = 2n x_a is false in general.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchJacobi\n\n/-- Seed: if Δx = -n x then (Δ + |A|² + n) x = |A|² x. -/\ntheorem jacobi_coord_scalar (n A2 x lapx : ℝ) (h : lapx = -n * x) :\n    lapx + (A2 + n) * x = A2 * x := by\n  rw [h]; ring\n\nend YauBenchJacobi\n"
+  },
+  {
+    "name": "area_monotonicity",
+    "goal": "Allard monotonicity, ODE step: if M is differentiable on (0,∞) with k M(r) ≤ r M'(r), prove r ↦ M(r)/r^k is monotone on (0,∞). Then prove that a function monotone on (0,∞) has limit at 0⁺ at most its limit at ∞, and deduce |Sⁿ| ≤ |Σ| for the cone over a minimal Σ ⊂ S^{n+1}. Reference: GMT/VarifoldMonotonicity.lean.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchMonotone\n\n/-- Seed: the algebraic identity behind d/dr (M/r^k) ≥ 0. -/\ntheorem ratio_numerator (r M M' : ℝ) (j : ℕ) :\n    M' * (r ^ j * r) - M * (((j + 1 : ℕ) : ℝ) * r ^ j) =\n      r ^ j * (r * M' - ((j + 1 : ℕ) : ℝ) * M) := by\n  ring\n\nend YauBenchMonotone\n"
+  },
+  {
+    "name": "iso_cot_g3_g6",
+    "goal": "Cotangent power sums for g = 3: with c² = 1/3, u = (tc-1)/(t+c), v = (tc+1)/(c-t), prove t + u + v = 3X and t² + u² + v² = 9(1+X²) - 3 for X = (t³-3t)/(3t²-1). For g = 6, prove cot 3(θ+π/6) = -1/cot 3θ as a rational identity in t and d = cot(π/6) with d² = 3. The cleared numerator is d(1+t²)³(d²-3). Reference: Inequalities/Isoparametric.lean, g3_cot_model, triple_shift, g6_cot_model.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchCot36\n\n/-- Seed: the polynomial identity behind the g = 6 shift. -/\ntheorem shift_numerator (t d : ℝ) (hd : d ^ 2 = 3) :\n    ((t * d - 1) ^ 3 - 3 * (t * d - 1) * (t + d) ^ 2) * (t ^ 3 - 3 * t)\n      + (3 * (t * d - 1) ^ 2 - (t + d) ^ 2) * (t + d) * (3 * t ^ 2 - 1) = 0 := by\n  linear_combination (d * (1 + t ^ 2) ^ 3) * hd\n\nend YauBenchCot36\n"
+  }
+]

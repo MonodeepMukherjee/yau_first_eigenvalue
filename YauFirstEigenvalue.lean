@@ -10,6 +10,11 @@ public import YauFirstEigenvalue.Inequalities.ChoeSoretInvariance
 public import YauFirstEigenvalue.Inequalities.FaceReflection
 public import YauFirstEigenvalue.Inequalities.HerschBalancing
 public import YauFirstEigenvalue.Inequalities.TangYanIntegral
+public import YauFirstEigenvalue.Inequalities.JacobiIndexCount
+public import YauFirstEigenvalue.Submanifold.SimonsTensor
+public import YauFirstEigenvalue.Submanifold.JacobiOperator
+public import YauFirstEigenvalue.GMT.VarifoldMonotonicity
+public import YauFirstEigenvalue.Inequalities.ZengAudit
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring

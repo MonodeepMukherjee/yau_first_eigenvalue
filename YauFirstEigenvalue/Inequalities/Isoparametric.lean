@@ -228,6 +228,139 @@ theorem g4_cot_model (m₁ m₂ t : ℝ) (ht : t ≠ 0) (ht1 : t - 1 ≠ 0) (ht2
   · simp only [u, X]; field_simp; ring
   · simp only [u, X]; field_simp; ring
 
+/-! ### `g = 3` and `g = 6`
+
+With `t = cot θ` and `c = cot(π/3)` (`c² = 1/3`), the addition formula gives
+`cot(θ + π/3) = (tc - 1)/(t + c)` and `cot(θ + 2π/3) = (tc + 1)/(c - t)`. The triple-angle
+formula is `cot 3θ = (t³ - 3t)/(3t² - 1)`. For `g = 6` the second family of curvatures is
+`cot(θ + π/6 + kπ/3)`, the `g = 3` family at `w = cot(θ + π/6) = (td - 1)/(t + d)`, `d = cot(π/6)`,
+`d² = 3`. `triple_shift` shows `cot 3(θ + π/6) = -1/cot 3θ`. -/
+
+/-- The two shifted cotangents: sum `8t/(1 - 3t²)`, product `(t² - 3)/(1 - 3t²)`. -/
+theorem g3_pair (t c : ℝ) (hc : c ^ 2 = 1 / 3) (h1 : t + c ≠ 0) (h2 : c - t ≠ 0) :
+    (t * c - 1) / (t + c) + (t * c + 1) / (c - t) = 8 * t / (1 - 3 * t ^ 2) ∧
+    (t * c - 1) / (t + c) * ((t * c + 1) / (c - t)) = (t ^ 2 - 3) / (1 - 3 * t ^ 2) := by
+  have hct : c ^ 2 - t ^ 2 ≠ 0 := by
+    have : c ^ 2 - t ^ 2 = (c - t) * (t + c) := by ring
+    rw [this]; exact mul_ne_zero h2 h1
+  have h3 : 1 - 3 * t ^ 2 ≠ 0 := by
+    intro h; apply hct; linear_combination (1 / 3 : ℝ) * h + hc
+  have hct' : (1 / 3 : ℝ) - t ^ 2 ≠ 0 := by rw [← hc]; exact hct
+  have hs : (t * c - 1) / (t + c) + (t * c + 1) / (c - t) =
+      2 * t * (c ^ 2 + 1) / (c ^ 2 - t ^ 2) := by
+    field_simp; ring
+  have hp : (t * c - 1) / (t + c) * ((t * c + 1) / (c - t)) =
+      (t ^ 2 * c ^ 2 - 1) / (c ^ 2 - t ^ 2) := by
+    field_simp; ring
+  rw [hs, hp, hc]
+  constructor
+  · rw [div_eq_div_iff hct' h3]; ring
+  · rw [div_eq_div_iff hct' h3]; ring
+
+/-- **`g = 3` cotangent model, checked.** The curvatures `cot(θ + kπ/3)`, `k = 0, 1, 2`, each of
+multiplicity `m`, have power sums `m · 3X` and `m (9(1 + X²) - 3)` with `X = cot 3θ`. These are
+`curvSum` and `curvSqSum` for `g = 3`. -/
+theorem g3_cot_model (m t c : ℝ) (hc : c ^ 2 = 1 / 3) (h1 : t + c ≠ 0) (h2 : c - t ≠ 0)
+    (h3 : 3 * t ^ 2 - 1 ≠ 0) :
+    m * (t + (t * c - 1) / (t + c) + (t * c + 1) / (c - t)) =
+      m * 3 * ((t ^ 3 - 3 * t) / (3 * t ^ 2 - 1)) ∧
+    m * (t ^ 2 + ((t * c - 1) / (t + c)) ^ 2 + ((t * c + 1) / (c - t)) ^ 2) =
+      m * ((3 : ℝ) ^ 2 * (1 + ((t ^ 3 - 3 * t) / (3 * t ^ 2 - 1)) ^ 2) - 3) := by
+  obtain ⟨hs, hp⟩ := g3_pair t c hc h1 h2
+  have h3' : 1 - 3 * t ^ 2 ≠ 0 := by intro h; apply h3; linear_combination -h
+  set u := (t * c - 1) / (t + c)
+  set v := (t * c + 1) / (c - t)
+  rw [show 3 * t ^ 2 - 1 = -(1 - 3 * t ^ 2) by ring]
+  set s := 1 - 3 * t ^ 2 with hs_def
+  constructor
+  · rw [show t + u + v = t + (u + v) by ring, hs]
+    field_simp
+    rw [hs_def]
+    ring
+  · rw [show t ^ 2 + u ^ 2 + v ^ 2 = t ^ 2 + ((u + v) ^ 2 - 2 * (u * v)) by ring, hs, hp]
+    field_simp
+    rw [hs_def]
+    ring
+
+/-- **`cot 3(θ + π/6) = -1 / cot 3θ`**, as a rational identity in `t = cot θ` and `d = cot(π/6)`,
+`d² = 3`. The cleared numerator is `d (1 + t²)³ (d² - 3)`. -/
+theorem triple_shift (t d : ℝ) (hd : d ^ 2 = 3) (hb : t + d ≠ 0)
+    (hab : 3 * (t * d - 1) ^ 2 - (t + d) ^ 2 ≠ 0) (hX : t ^ 3 - 3 * t ≠ 0)
+    (_h31 : 3 * t ^ 2 - 1 ≠ 0) :
+    (((t * d - 1) / (t + d)) ^ 3 - 3 * ((t * d - 1) / (t + d))) /
+        (3 * ((t * d - 1) / (t + d)) ^ 2 - 1) =
+      -1 / ((t ^ 3 - 3 * t) / (3 * t ^ 2 - 1)) := by
+  have hpoly : ((t * d - 1) ^ 3 - 3 * (t * d - 1) * (t + d) ^ 2) * (t ^ 3 - 3 * t)
+      + (3 * (t * d - 1) ^ 2 - (t + d) ^ 2) * (t + d) * (3 * t ^ 2 - 1) = 0 := by
+    linear_combination (d * (1 + t ^ 2) ^ 3) * hd
+  set a := t * d - 1 with ha
+  set b := t + d with hb_def
+  have e1 : (a / b) ^ 3 - 3 * (a / b) = (a ^ 3 - 3 * a * b ^ 2) / b ^ 3 := by
+    rw [eq_div_iff (pow_ne_zero 3 hb)]
+    field_simp
+  have e2 : 3 * (a / b) ^ 2 - 1 = (3 * a ^ 2 - b ^ 2) / b ^ 2 := by
+    rw [eq_div_iff (pow_ne_zero 2 hb)]
+    field_simp
+  rw [e1, e2]
+  set A := a ^ 3 - 3 * a * b ^ 2
+  set B := 3 * a ^ 2 - b ^ 2
+  set T := t ^ 3 - 3 * t
+  set S := 3 * t ^ 2 - 1
+  have L : A / b ^ 3 / (B / b ^ 2) = A / (b * B) := by
+    rw [div_div_div_eq, div_eq_div_iff (mul_ne_zero (pow_ne_zero 3 hb) hab)
+      (mul_ne_zero hb hab)]
+    ring
+  have R : -1 / (T / S) = -S / T := by
+    rw [div_div_eq_mul_div]; ring
+  rw [L, R, div_eq_div_iff (mul_ne_zero hb hab) hX]
+  linear_combination hpoly
+
+/-- **`g = 6` cotangent model, checked.** Curvatures `cot(θ + kπ/3)` (multiplicity `m₁`) and
+`cot(θ + π/6 + kπ/3)` (multiplicity `m₂`), `k = 0, 1, 2`. With `X = cot 3θ` and the shift
+identity `hY` (proved in `triple_shift`), the power sums are `3(m₁X - m₂/X)` and
+`m₁(9(1+X²) - 3) + m₂(9(1+1/X²) - 3)`: `curvSum`, `curvSqSum` for `g = 6`, `h = 3`. -/
+theorem g6_cot_model (m₁ m₂ t c w : ℝ) (hc : c ^ 2 = 1 / 3)
+    (h1 : t + c ≠ 0) (h2 : c - t ≠ 0) (h3 : 3 * t ^ 2 - 1 ≠ 0)
+    (h1' : w + c ≠ 0) (h2' : c - w ≠ 0) (h3' : 3 * w ^ 2 - 1 ≠ 0)
+    (hY : (w ^ 3 - 3 * w) / (3 * w ^ 2 - 1) = -1 / ((t ^ 3 - 3 * t) / (3 * t ^ 2 - 1))) :
+    m₁ * (t + (t * c - 1) / (t + c) + (t * c + 1) / (c - t)) +
+        m₂ * (w + (w * c - 1) / (w + c) + (w * c + 1) / (c - w)) =
+      (6 / 2 : ℝ) * (m₁ * ((t ^ 3 - 3 * t) / (3 * t ^ 2 - 1)) -
+        m₂ / ((t ^ 3 - 3 * t) / (3 * t ^ 2 - 1))) ∧
+    m₁ * (t ^ 2 + ((t * c - 1) / (t + c)) ^ 2 + ((t * c + 1) / (c - t)) ^ 2) +
+        m₂ * (w ^ 2 + ((w * c - 1) / (w + c)) ^ 2 + ((w * c + 1) / (c - w)) ^ 2) =
+      m₁ * ((3 : ℝ) ^ 2 * (1 + ((t ^ 3 - 3 * t) / (3 * t ^ 2 - 1)) ^ 2) - 3) +
+        m₂ * ((3 : ℝ) ^ 2 * (1 + 1 / ((t ^ 3 - 3 * t) / (3 * t ^ 2 - 1)) ^ 2) - 3) := by
+  obtain ⟨a1, a2⟩ := g3_cot_model m₁ t c hc h1 h2 h3
+  obtain ⟨b1, b2⟩ := g3_cot_model m₂ w c hc h1' h2' h3'
+  rw [a1, b1, a2, b2, hY]
+  constructor
+  · ring
+  · simp only [div_pow, neg_one_sq]
+
+/-- `g = 6` with the shift identity discharged: `c = d/3`, `w = (td - 1)/(t + d)`, `d² = 3`. -/
+theorem g6_cot_model_explicit (m₁ m₂ t d : ℝ) (hd : d ^ 2 = 3)
+    (h1 : t + d / 3 ≠ 0) (h2 : d / 3 - t ≠ 0) (h3 : 3 * t ^ 2 - 1 ≠ 0) (hX : t ^ 3 - 3 * t ≠ 0)
+    (hb : t + d ≠ 0) (hab : 3 * (t * d - 1) ^ 2 - (t + d) ^ 2 ≠ 0)
+    (h1' : (t * d - 1) / (t + d) + d / 3 ≠ 0) (h2' : d / 3 - (t * d - 1) / (t + d) ≠ 0) :
+    let c := d / 3
+    let w := (t * d - 1) / (t + d)
+    let X := (t ^ 3 - 3 * t) / (3 * t ^ 2 - 1)
+    m₁ * (t + (t * c - 1) / (t + c) + (t * c + 1) / (c - t)) +
+        m₂ * (w + (w * c - 1) / (w + c) + (w * c + 1) / (c - w)) =
+      (6 / 2 : ℝ) * (m₁ * X - m₂ / X) ∧
+    m₁ * (t ^ 2 + ((t * c - 1) / (t + c)) ^ 2 + ((t * c + 1) / (c - t)) ^ 2) +
+        m₂ * (w ^ 2 + ((w * c - 1) / (w + c)) ^ 2 + ((w * c + 1) / (c - w)) ^ 2) =
+      m₁ * ((3 : ℝ) ^ 2 * (1 + X ^ 2) - 3) + m₂ * ((3 : ℝ) ^ 2 * (1 + 1 / X ^ 2) - 3) := by
+  intro c w X
+  have hc : c ^ 2 = 1 / 3 := by simp only [c]; rw [div_pow, hd]; norm_num
+  have h3' : 3 * w ^ 2 - 1 ≠ 0 := by
+    simp only [w]
+    rw [show 3 * ((t * d - 1) / (t + d)) ^ 2 - 1 =
+        (3 * (t * d - 1) ^ 2 - (t + d) ^ 2) / (t + d) ^ 2 by field_simp]
+    exact div_ne_zero hab (pow_ne_zero _ hb)
+  exact g6_cot_model m₁ m₂ t c w hc h1 h2 h3 h1' h2' h3' (triple_shift t d hd hb hab hX h3)
+
 /-! ## (b) Cartan–Münzner algebra -/
 
 /-- The Cartan–Münzner constant `c = g² (m₂ - m₁) / 2` in `ΔF = c r^{g-2}`. -/

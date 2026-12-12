@@ -264,7 +264,23 @@ Consequences:
    NULLITY, so they do not interfere with this count.
 
 **Next steps**
-- Lean: `Inequalities/JacobiIndexCount.lean`. A finite-dim lemma: if a quadratic form is negative definite
+- DONE (builds, no sorry): `Inequalities/JacobiIndexCount.lean`. A finite-dim lemma: if a quadratic form is negative definite
   on a subspace V, then index ≥ dim V. Specialise it with the analytic Q(u) ≤ −∫|A|²u² as a hypothesis.
 - Numerics: on the Lawson/KPS meshes, compute the index of the discrete Jacobi operator and check
   index − 5 against the observed N₍<2₎ (= 0). The size of the slack shows how much room route 4 has.
+
+### Finer meshes (n = 16, 24) and h² Richardson extrapolation
+
+| surface | λ₁ n=12/16/24 | λ₅ n=16 | λ₅ n=24 | λ₅ extrap. | m·(λ₅−2) |
+|---|---|---|---|---|---|
+| ξ₁,₁ | 2.016 / 2.007 / 2.003 | 4.020 | 4.007 | 3.997 | 2.00 |
+| ξ₂,₁ | 2.023 / 2.010 / 2.003 | 3.039 | 3.028 | 3.019 | 2.04 |
+| ξ₃,₁ | 2.029 / 2.013 / 2.004 | 2.694 | 2.682 | 2.673 | 2.02 |
+| ξ₄,₁ | 2.031 / 2.019 / 2.006 | 2.524 | 2.513 | 2.505 | 2.02 |
+| ξ₂,₂ | 2.009 / 2.005 / 2.002 | 4.327 | 4.311 | 4.298 | — |
+
+- λ₁ − 2 drops about 4× as h halves (O(h²)) toward 0 from above. That fits λ₁ = 2 exactly.
+- Extrapolated, λ₅(ξ_{m,1}) = 2 + 2/m to within about 2%. The earlier drift in m·δ_m was mesh error.
+- Heat-trace fit at n=16 (dense eigh up to 6000 vertices; skipped at n=24): the fitted area improves slowly
+  (Clifford torus: 17.3 → 18.4 → 19.2 against 19.73), but the fitted χ is still wrong (≈6 against 0).
+  The constant term in Z(t) is not identifiable from a truncated mesh spectrum, so drop this diagnostic.

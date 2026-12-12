@@ -18,7 +18,7 @@ Combines Choi-Wang (λ₁ ≥ n/2), Cheeger (λ₁ ≥ h^2/4), Coordinate Upper 
 and Simons/Tang-Yan gap closure to isolate λ₁ = n.
 -/
 public theorem unified_yau_spectral_sandwich
-    (n : ℕ) (hn : 2 ≤ n)
+    (n : ℕ) (_hn : 2 ≤ n)
     (lambda1 cheeger_h norm_A_sq grad_A_sq : ℝ)
     (h_choi_wang : (n : ℝ) / 2 ≤ lambda1)
     (h_cheeger : cheeger_h ^ 2 ≤ 4 * lambda1)

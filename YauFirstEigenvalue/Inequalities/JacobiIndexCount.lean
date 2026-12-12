@@ -8,6 +8,7 @@ module
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.Data.ENat.Lattice
+public import Mathlib.Basic.Real.Basic
 
 /-!
 # Jacobi index counts small Laplace eigenvalues (Willmore / Marques–Neves bridge)
@@ -53,7 +54,7 @@ theorem negDefOn_jacobi (D M P : LinearMap.BilinForm ℝ E) (V : Submodule ℝ E
   intro u hu hne
   have h1 := hRay u hu
   have h2 := hP u hu hne
-  simp only [LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul]
+  simp only [LinearMap.sub_apply, LinearMap.smul_apply, nsmul_eq_mul, Nat.cast_ofNat]
   linarith
 
 /-- **Index count.** If `V` (Rayleigh ≤ 2, `P > 0` on it) has dimension `5 + N`, then the

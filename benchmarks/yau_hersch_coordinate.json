@@ -2,7 +2,7 @@
   {
     "name": "hersch_mobius_denom",
     "goal": "Hersch balancing: Möbius dilation denominator 1+2s+r is positive when |s| ≤ a, r = a^2, a < 1.",
-    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchHerschDenom\n\ntheorem mobius_denom_pos (a s : ℝ) (ha0 : 0 ≤ a) (ha : a < 1) (hs : |s| ≤ a) :\n    0 < 1 + 2 * s + a ^ 2 := by\n  have := neg_abs_le s\n  nlinarith\n\nend YauBenchHerschDenom\n"
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchHerschDenom\n\ntheorem mobius_denom_pos (a s : ℝ) (ha : a < 1) (hs : |s| ≤ a) :\n    0 < 1 + 2 * s + a ^ 2 := by\n  have := neg_abs_le s\n  nlinarith\n\nend YauBenchHerschDenom\n"
   },
   {
     "name": "hersch_mobius_sphere",
@@ -32,7 +32,7 @@
   {
     "name": "iso_cot_g6_reflection",
     "goal": "Isoparametric g = 6 (Münzner/Abresch): the odd-index curvatures are -1/u of the even ones; the g=3 Möbius image commutes with t ↦ -1/t.",
-    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchCotG6\n\ntheorem cot_g6_reflect (s t : ℝ) (ht : t ≠ 0) (h1 : s * t + 1 ≠ 0) (h2 : t - s ≠ 0) :\n    ((-1 / t) - s) / (s * (-1 / t) + 1) = -1 / ((t - s) / (s * t + 1)) := by\n  have h3 : s * (-1 / t) + 1 = (t - s) / t := by field_simp; ring\n  rw [h3]; field_simp; ring\n\nend YauBenchCotG6\n"
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchCotG6\n\ntheorem cot_g6_reflect (s t : ℝ) (ht : t ≠ 0) (h2 : t - s ≠ 0) :\n    ((-1 / t) - s) / (s * (-1 / t) + 1) = -1 / ((t - s) / (s * t + 1)) := by\n  have h3 : s * (-1 / t) + 1 = (t - s) / t := by field_simp; ring\n  rw [h3]; field_simp; ring\n\nend YauBenchCotG6\n"
   },
   {
     "name": "tangyan_integral_orthogonality",

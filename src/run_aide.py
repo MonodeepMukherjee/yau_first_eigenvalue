@@ -16,6 +16,7 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from verifier import check_lean  # noqa: E402
+from inner_agent import extract_lean_block  # noqa: E402
 
 ROOT_DIR = SRC_DIR.parent
 INNER_PATH = SRC_DIR / "inner_agent.py"
@@ -608,7 +609,10 @@ def _dry_run_llms():
                 "  exact mul_self_nonneg x\n\n"
                 "end YauBenchRayleigh\n"
             )
-        return extract_lean_block(prompt.split("Parent Lean 4 code:", 1)[1])
+        for marker in ("Parent Lean 4 code:", "Existing Lean 4 Code:"):
+            if marker in prompt:
+                return extract_lean_block(prompt.split(marker, 1)[1])
+        return extract_lean_block(prompt)
 
     def mock_outer_llm(_prompt: str, **_kwargs) -> str:
         code = INNER_PATH.read_text().replace("ucb_c: float = 1.4", "ucb_c: float = 1.1")
