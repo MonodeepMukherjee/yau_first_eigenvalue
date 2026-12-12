@@ -8,6 +8,7 @@ Writes PNGs to docs/figures/. Requires numpy and matplotlib.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -468,11 +469,91 @@ def fig_hyperkahler_hopf() -> None:
              "slice y₄ ≈ 0 of S⁴, projected stereographically to R³. Invariance under Sp(1) kills the structure "
              "angles θᵢ = ⟨ν, Iᵢx⟩ (Lean: sp1_invariant_angles_zero).", color=MUTED, fontsize=8.5)
     fig.savefig(OUT / "hyperkahler_hopf_projection.png")
+def fig_frolicher_nijenhuis() -> None:
+    src = ROOT / "numerics" / "output" / "frolicher_nijenhuis.json"
+    if not src.exists():
+        print(f"skip frolicher_nijenhuis_gap.png: run numerics/frolicher_nijenhuis.py first")
+        return
+    data = json.loads(src.read_text())
+    tau = data["tau"]
+    cols = {1: GREEN, 2: ORANGE, 3: BLUE, 4: PURPLE, 5: RED}
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.6))
+
+    ax = axes[0]
+    ms = [r["m"] for r in tau]
+    vals = [r["fn_torsion_L2sq_over_area"] for r in tau]
+    for m, v in zip(ms, vals):
+        if v > 1e-12:
+            ax.bar(m, v, color=cols[m], width=0.62, zorder=3)
+            ax.text(m, v * 1.25, f"{v:.3g}", ha="center", color=INK, fontsize=9)
+    ax.set_yscale("log")
+    ax.set_ylim(1, max(vals) * 8)
+    ax.scatter([1], [1.25], marker="o", s=70, color=GREEN, zorder=4, clip_on=False)
+    ax.text(1, 2.0, "0\n(Clifford,\n∇A = 0)", ha="center", color=GREEN, fontsize=9)
+    ax.set_xticks(ms, [rf"$\tau_{{{m},1}}$" for m in ms])
+    ax.set_ylabel(r"$\|\frac{1}{2}[A,A]_{FN}\|^2_{L^2}\,/\,|\Sigma|$")
+    ax.set_title("(a) FN torsion of the shape operator", loc="left")
+    ax.grid(axis="y", which="major")
+
+    ax = axes[1]
+    for name, rows in data["modes"].items():
+        m = int(name.split("_")[1].split(",")[0])
+        lam = np.array([q["lambda"] for q in rows])
+        val = np.array([q["bracket_L2sq_over_f_L2sq"] for q in rows])
+        val[val < 1e-9] = 0.0
+        ax.scatter(lam, val, s=34, color=cols[m], edgecolor="white", lw=0.6, zorder=3,
+                   label=(r"Clifford $\tau_{1,1}$" if m == 1 else rf"$\tau_{{{m},1}}$ (immersed)"))
+    ax.axvline(2, color=GREEN, lw=1.2, ls="--", zorder=1)
+    ax.axvline(1, color=RED, lw=1.0, ls=":", zorder=1)
+    ax.set_yscale("symlog", linthresh=1)
+    ax.set_ylim(-0.3, None)
+    ax.set_xlabel(r"Laplace eigenvalue $\lambda$ of $f$")
+    ax.set_ylabel(r"$\|[A,H_f]_{FN}\|^2\,/\,\|f\|^2$")
+    ax.set_title(r"(b) mixed bracket $[A,H_f]_{FN}$ on low modes", loc="left")
+    ax.text(2.1, 0.15, "Clifford coordinates:\n$[A,H_f] = 0$", color=GREEN, fontsize=8.5)
+    ax.legend(frameon=False, fontsize=8.5, loc="upper left")
+
+    ax = axes[2]
+    c = np.logspace(-4, 0, 300)
+    for name, rows in data["modes"].items():
+        m = int(name.split("_")[1].split(",")[0])
+        lam1 = rows[0]["lambda"]
+        T = max(q["bracket_L2sq_over_f_L2sq"] for q in rows if abs(q["lambda"] - lam1) < 1e-6)
+        T = 0.0 if T < 1e-9 else T
+        ax.plot(c, np.maximum(2 - c * T, 0), color=cols[m], lw=2, zorder=3,
+                label=rf"$\tau_{{{m},1}}$: $\hat T={T:.3g}$, $\lambda_1={lam1:.3f}$")
+        ax.axhline(lam1, color=cols[m], lw=1, ls=(0, (2, 2)), zorder=2)
+    ax.axhline(1, color=RED, lw=1.2, ls="--")
+    ax.text(1.2e-4, 1.04, r"Choi–Wang $n/2 = 1$ (embedded only)", color=RED, fontsize=8.5)
+    ax.text(1.2e-4, 2.04, r"$n = 2$", color=GREEN, fontsize=8.5)
+    ax.set_xscale("log")
+    ax.set_ylim(0, 2.35)
+    ax.set_xlabel(r"assumed comparison constant $c$ in $D \leq c\,T\,E$")
+    ax.set_ylabel(r"conditional bound $n - c\,\hat T$")
+    ax.set_title(r"(c) conditional closure $\lambda_1 \geq n - c\,\hat T$", loc="left")
+    ax.legend(frameon=False, fontsize=8, loc="lower left")
+
+    fig.suptitle(r"Frölicher–Nijenhuis bracket on $\Omega^1(\Sigma, T\Sigma)$ for minimal "
+                 r"surfaces in $\mathbb{S}^3$ ($n = 2$)", x=0.02, ha="left", weight="bold",
+                 color=INK, fontsize=13)
+    fig.text(0.02, -0.04,
+             "Lawson τ_{m,k}: explicit minimal tori/Klein bottles, spectral discretization; only τ_{1,1} "
+             "(Clifford) is embedded. Checked: H = 0, Codazzi, |½[A,A]|² = |A|²|∇A|² and the "
+             "FN–Hessian identity (Lean: fn_bracket_shape_hessian) to ≤ 1e-9.\n"
+             "Dashed lines in (c): measured λ₁. The improved Reilly inequality and D ≤ cTE are "
+             "hypotheses of fn_gap_closure_conditional, not results; the bound reaches n only "
+             "when T̂ = 0.", color=MUTED, fontsize=8.5)
+    fig.tight_layout()
+    fig.savefig(OUT / "frolicher_nijenhuis_gap.png")
     plt.close(fig)
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    if len(sys.argv) > 1:  # e.g. `make_figures.py frolicher_nijenhuis` draws only that figure
+        for name in sys.argv[1:]:
+            globals()[f"fig_{name}"]()
+        return
     fig_roadmap()
     fig_lawson_lambda1()
     fig_lawson_spectrum()
@@ -482,6 +563,7 @@ def main() -> None:
     fig_heat_and_focal()
     fig_hyperkahler_spectrum()
     fig_hyperkahler_hopf()
+    fig_frolicher_nijenhuis()
     for p in sorted(OUT.glob("*.png")):
         print(p.relative_to(ROOT))
 

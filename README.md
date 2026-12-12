@@ -38,7 +38,7 @@ recheck it with `lake build`.
 
 | | |
 |---|---|
-| **Zero `sorry` / `axiom`** | 23 Lean modules, ~150 theorems, ~3,100 lines, built in CI against a pinned Mathlib |
+| **Zero `sorry` / `axiom`** | 25 Lean modules, ~200 theorems, ~3,800 lines, built in CI against a pinned Mathlib |
 | **Yau's conjecture proved for Clifford hypersurfaces** | $\lambda_1 = n$ on every $S^k\times S^{n-k}$, by exact minimization over the full spectrum |
 | **Both ends of the window** | $\lambda_1 \le n$ (coordinate functions) and $\lambda_1 \ge n/2$ (Choi–Wang) |
 | **Structural results** | Jacobi-index count: any counterexample has Morse index $\ge 6$. Pointwise Simons identity proved from the Codazzi and Gauss equations |
@@ -70,6 +70,7 @@ recheck it with `lake build`.
 | Jacobi index counts small eigenvalues | `Inequalities/JacobiIndexCount` | Morse index as a supremum in $\mathbb{N}_\infty$ over negative-definite subspaces; proved `index ≥ 5 + #{eigenvalues < 2}`, so with Urbano's theorem a counterexample to Yau has index $\ge 6$ (`six_le_index_of_counterexample`). Rayleigh bound and $\int\lvert A\rvert^2u^2>0$ are hypotheses |
 | Simons identity, curvature term | `Submanifold/SimonsTensor` | Fully proved tensor algebra: Ricci contraction of the Gauss equation and the curvature term of Simons' formula for any symmetric $h$, which reduces to $n\lvert A\rvert^2 - \lvert A\rvert^4$ when $h$ is traceless (minimal), in index notation over `Fin n`. **Pointwise Simons identity** $\Delta\lvert A\rvert^2 = 2\lvert\nabla A\rvert^2 + 2(n-\lvert A\rvert^2)\lvert A\rvert^2$ (`SimonsJet.simons_identity`) from Codazzi and the Ricci commutation identity, stated on the 2-jet of $A$ at a point (that a smooth hypersurface yields such jets is not formalized) |
 | Jacobi operator $L=\Delta+\lvert A\rvert^2+n$ | `Submanifold/JacobiOperator` | From the Gauss–Weingarten formulas on the 2-jet at a point: $\Delta x_a = H\nu_a - n x_a$, $\Delta\nu_a = -\langle\nabla H,a^T\rangle-\lvert A\rvert^2\nu_a+Hx_a$ (Codazzi), hence $Lx_a=\lvert A\rvert^2x_a$ and $L\nu_a=n\nu_a$ on minimal $\Sigma$. $Lx_a=2n\,x_a$ holds iff $\lvert A\rvert^2=2n$ (`jacobi_coord_eq_two_n_iff`). Parseval: $\sum_a x_a^2=1$, $\sum_a\lvert\nabla x_a\rvert^2=n$ |
+| Frölicher–Nijenhuis bracket on $\Omega^1(\Sigma,T\Sigma)$ | `Submanifold/FrolicherNijenhuis` | **Proved** on 1-jets in an orthonormal frame: graded symmetry and skew-symmetry, $[\mathrm{Id},K]=0$, $[K,K]=2N_K$ and $N_J=0$ for parallel $J$, the Leibniz rule $[K,\varphi M]=\varphi[K,M]+d\varphi\wedge_K M$. For the shape operator: Codazzi cancellation $\tfrac12[A,A](X,Y)=(\nabla_{AX}A)Y-(\nabla_{AY}A)X$, $[A,A]=0$ when $A=0$ or $\nabla A=0$, the bound $\lvert\tfrac12[A,A]\rvert^2\le4\lvert A\rvert^2\lvert\nabla A\rvert^2=2\lvert A\rvert^2(\Delta\lvert A\rvert^2-2(n-\lvert A\rvert^2)\lvert A\rvert^2)$ via Simons (`fn_simons_coupling`); $[A,H_f]=(\nabla_{AX}H_f)Y-(\nabla_{AY}H_f)X+(\nabla_{H_fX}A)Y-(\nabla_{H_fY}A)X-A(R(X,Y)\nabla f)$ (`fn_bracket_shape_hessian`) and its coordinate case $H_{x_a}=-x_a\mathrm{Id}+\nu_aA$. **Conditional only:** `fn_gap_closure_conditional` gives $\lambda_1\ge\max(n/2,n-cT)$ *assuming* an improved Reilly inequality and a defect–torsion comparison; neither is proved. **Correction:** no trace of $[A,A]$ equals the Simons term (the bracket is linear in $\nabla A$) |
 | Area monotonicity, $\lvert\Sigma\rvert\ge\lvert S^n\rvert$ | `GMT/VarifoldMonotonicity` | Proved: the ODE step $kM\le rM'\Rightarrow M(r)/r^k$ nondecreasing (mean value theorem), density comparison $\Theta(0^+)\le\Theta(\infty)$, the cone density at infinity by squeezing, and $\lvert S^n\rvert\le\lvert\Sigma\rvert$ ($\ge 4\pi$ in $S^3$). Assumed (`StationaryConeData`): the first-variation inequality, density one at $p\in\Sigma$, and the cone-mass sandwich. Varifolds, Michael–Simon, Allard regularity and Almgren–Pitts are **not** formalized |
 | Audit of Zeng, arXiv:2508.06123 (claimed proof of Yau) | `Inequalities/ZengAudit` | Fully proved: the paper's §8.2 step ("$R[u_\beta]\to n$ and $u_\beta\to x_i$, hence $\lambda_1=n$") is false as an inference (`not_zengInference`); what it yields is only $\lambda_1\le n$ (`rayleigh_limit_upper`). Applied to the totally geodesic equator $S^n\subset S^{n+1}$ with a degree-2 harmonic, the same steps would give $\lambda_1=2(n+1)$, but $\lambda_1=n$ (`zeng_argument_overclaims_on_equator`). The conjecture stays open |
 | Levels 1–10, heuristic lemmas | `YauFirstEigenvalue.lean` | Scalar lemmas from the AIDE² and heuristic-prover runs |
@@ -152,6 +153,10 @@ angles. A rotated copy does not.
 
 > The meshes are numerical evidence, not proof: discrete eigenvalues carry discretization error
 > and most Plateau solves are not run to full convergence (`plateau_converged` in the JSONL files).
+
+**Frölicher–Nijenhuis torsion** (`numerics/frolicher_nijenhuis.py`). On Lawson's explicit $\tau_{m,1}$ (only $\tau_{1,1}$, the Clifford torus, is embedded) $\lVert\tfrac12[A,A]\rVert^2$ is exactly $0$ for Clifford and grows with $m$; $[A,H_f]=0$ for the Clifford coordinate eigenfunctions ($\lambda=2$) but not for $\lambda=4$ (value $128$, matching the closed form). Panel (c) only illustrates the hypothetical bound $n-c\hat T$. A mesh estimate on the genus-$m$ Lawson $\xi_{m,1}$ did not converge under refinement and is not shown.
+
+<p align="center"><img src="docs/figures/frolicher_nijenhuis_gap.png" alt="Frölicher–Nijenhuis torsion and conditional gap bound" width="960"></p>
 
 ## Layout
 

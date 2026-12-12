@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.SplitIfs
@@ -85,7 +85,8 @@ theorem T2_eq (h : Fin n → Fin n → ℝ) (hs : ∀ i j, h i j = h j i) :
     simp [δ, mul_ite, hs j i]
   have b : ∑ i, ∑ j, ∑ k, ∑ m, h i j * (h m k * (δ m k * δ i j)) = trace h ^ 2 := by
     unfold trace
-    simp [δ, mul_ite]
+    simp only [δ, mul_ite, mul_one, mul_zero, sum_ite_irrel, sum_ite_eq', mem_univ, ↓reduceIte,
+      sum_const_zero, sum_ite_eq]
     rw [pow_two, Finset.sum_mul_sum]
   have c : ∑ i, ∑ j, ∑ k, ∑ m, h i j * (h m k * (h m j * h i k)) = tr4 h := by
     unfold tr4

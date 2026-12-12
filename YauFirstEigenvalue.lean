@@ -14,6 +14,7 @@ public import YauFirstEigenvalue.Inequalities.JacobiIndexCount
 public import YauFirstEigenvalue.Inequalities.HyperkahlerReduction
 public import YauFirstEigenvalue.Submanifold.SimonsTensor
 public import YauFirstEigenvalue.Submanifold.JacobiOperator
+public import YauFirstEigenvalue.Submanifold.FrolicherNijenhuis
 public import YauFirstEigenvalue.GMT.VarifoldMonotonicity
 public import YauFirstEigenvalue.Inequalities.ZengAudit
 public import Mathlib.Basic.Real.Basic

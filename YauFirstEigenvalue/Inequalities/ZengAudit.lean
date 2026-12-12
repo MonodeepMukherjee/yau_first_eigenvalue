@@ -55,7 +55,7 @@ def ZengInference : Prop :=
 constant sequence at the second. -/
 theorem not_zengInference : ¬ ZengInference := by
   intro h
-  letI : TopologicalSpace (Fin 2) := ⊥
+  let _ : TopologicalSpace (Fin 2) := ⊥
   have hdisc : DiscreteTopology (Fin 2) := ⟨rfl⟩
   let R : Fin 2 → ℝ := ![1, 2]
   have hbdd : BddBelow (Set.range R) := (Set.finite_range R).bddBelow
