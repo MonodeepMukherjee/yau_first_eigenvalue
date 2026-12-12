@@ -1,6 +1,7 @@
 import YauFirstEigenvalue.CliffordSpectrum
 import YauFirstEigenvalue.ChoiWang
 import YauFirstEigenvalue.Inequalities.SpectralSandwich
+import YauFirstEigenvalue.Inequalities.Isoparametric
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

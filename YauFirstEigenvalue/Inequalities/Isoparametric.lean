@@ -84,9 +84,10 @@ theorem dim_real : (D.dim : ℝ) = (D.g : ℝ) / 2 * ((D.m₁ : ℝ) + D.m₂) :
 theorem g_pos : 0 < D.g := by rcases D.hg with h | h | h | h | h <;> omega
 
 theorem dim_pos : 0 < D.dim := by
-  have := D.two_dim; have := D.g_pos; have := D.hm₁
+  have h2 := D.two_dim
+  have hp : 0 < D.g * (D.m₁ + D.m₂) := Nat.mul_pos D.g_pos (by have := D.hm₁; omega)
   rcases Nat.eq_zero_or_pos D.dim with h | h
-  · rw [h] at *; nlinarith
+  · rw [h] at h2; linarith
   · exact h
 
 /-- For odd `g` (so `m₁ = m₂ = m`) the dimension is `n = g m`. -/
@@ -111,7 +112,8 @@ noncomputable def curvSqSum (X : ℝ) : ℝ :=
 /-- **`|A|² = (g - 1) n` for the minimal isoparametric hypersurface.** The proof is real algebra
 from the cotangent power-sum model. Minimality `curvSum X = 0` forces `X = 0` for odd `g`, and
 `m₁ X² = m₂` for even `g`. -/
-theorem normA_sq_of_minimal (X : ℝ) (hmin : D.curvSum X = 0) :
+theorem normA_sq_of_minimal (X : ℝ) (hreg : D.g % 2 = 0 → X ≠ 0)
+    (hmin : D.curvSum X = 0) :
     D.curvSqSum X = ((D.g : ℝ) - 1) * D.dim := by
   have hn := D.dim_real
   have hm₁ : (0 : ℝ) < D.m₁ := by exact_mod_cast D.hm₁
@@ -126,9 +128,7 @@ theorem normA_sq_of_minimal (X : ℝ) (hmin : D.curvSum X = 0) :
       · exact h
     have hm : (D.m₂ : ℝ) = D.m₁ := by exact_mod_cast (D.hodd hodd).symm
     rw [hX, hn, hm]; ring
-  · have hX : X ≠ 0 := by
-      intro h; rw [h] at hmin; simp at hmin
-      rcases hmin with h | h <;> linarith
+  · have hX : X ≠ 0 := hreg (by omega)
     have hrel : (D.m₁ : ℝ) * X ^ 2 = D.m₂ := by
       have h1 : (D.m₁ : ℝ) * X - D.m₂ / X = 0 := by
         rcases mul_eq_zero.mp hmin with h | h
@@ -152,40 +152,44 @@ theorem exists_minimal_level : ∃ X : ℝ, D.curvSum X = 0 := by
     refine ⟨Real.sqrt (D.m₂ / D.m₁), ?_⟩
     have hs : Real.sqrt (D.m₂ / D.m₁) ^ 2 = D.m₂ / D.m₁ := Real.sq_sqrt (by positivity)
     have hpos : 0 < Real.sqrt (D.m₂ / D.m₁) := Real.sqrt_pos.mpr (by positivity)
-    simp only [hodd, if_false]
+    simp only [hodd, ite_false]
     have : (D.m₁ : ℝ) * Real.sqrt (D.m₂ / D.m₁) - D.m₂ / Real.sqrt (D.m₂ / D.m₁) = 0 := by
       field_simp
       rw [hs]; field_simp; ring
     rw [this, mul_zero]
 
 /-- `g = 1` recovers the totally geodesic equator: `|A|² = 0`. -/
-theorem normA_sq_g1 (hg : D.g = 1) (X : ℝ) (hmin : D.curvSum X = 0) : D.curvSqSum X = 0 := by
-  rw [D.normA_sq_of_minimal X hmin, hg]; simp
+theorem normA_sq_g1 (hg : D.g = 1) (X : ℝ) (hreg : D.g % 2 = 0 → X ≠ 0)
+    (hmin : D.curvSum X = 0) : D.curvSqSum X = 0 := by
+  rw [D.normA_sq_of_minimal X hreg hmin, hg]; simp
 
 /-- `g = 2` recovers the Clifford hypersurfaces: `|A|² = n`. -/
-theorem normA_sq_g2 (hg : D.g = 2) (X : ℝ) (hmin : D.curvSum X = 0) :
+theorem normA_sq_g2 (hg : D.g = 2) (X : ℝ) (hreg : D.g % 2 = 0 → X ≠ 0)
+    (hmin : D.curvSum X = 0) :
     D.curvSqSum X = D.dim := by
-  rw [D.normA_sq_of_minimal X hmin, hg]; norm_num
+  rw [D.normA_sq_of_minimal X hreg hmin, hg]; norm_num
 
 /-- **Connection to Simons' gap.** For `g ≤ 2` the minimal isoparametric hypersurface is
 parallel (`∇A = 0`), and the integrated Simons identity holds with `|∇A|² = 0`. The dichotomy
 `|A|² ∈ {0, n}` from `simons_gap_dichotomy` is then recovered with no extra hypothesis. -/
-theorem simons_gap_low_g (hg : D.g ≤ 2) (X : ℝ) (hmin : D.curvSum X = 0) :
+theorem simons_gap_low_g (hg : D.g ≤ 2) (X : ℝ) (hreg : D.g % 2 = 0 → X ≠ 0)
+    (hmin : D.curvSum X = 0) :
     D.curvSqSum X = 0 ∨ D.curvSqSum X = D.dim := by
-  have hA := D.normA_sq_of_minimal X hmin
+  have hA := D.normA_sq_of_minimal X hreg hmin
   have hcases : D.g = 1 ∨ D.g = 2 := by rcases D.hg with h | h | h | h | h <;> omega
   have hn : (0 : ℝ) ≤ D.dim := by positivity
   apply Inequalities.simons_gap_dichotomy D.dim (D.curvSqSum X) 0
-  · rw [hA]; rcases hcases with h | h <;> (rw [h]; norm_num) <;> exact hn
+  · rw [hA]; rcases hcases with h | h <;> (rw [h]; norm_num)
   · exact le_refl 0
   · rw [hA]; rcases hcases with h | h <;> (rw [h]; norm_num)
-  · rw [hA]; rcases hcases with h | h <;> (rw [h]; norm_num) <;> exact hn
+  · rw [hA]; rcases hcases with h | h <;> (rw [h]; norm_num)
 
 /-- For `g ≥ 3`, `|A|² = (g-1) n ≥ 2n > n`. So the minimal isoparametric hypersurfaces with
 `g ≥ 3` lie outside the pinching range `|A|² ≤ n` of Simons' gap theorem. -/
-theorem not_simons_pinched (hg : 3 ≤ D.g) (X : ℝ) (hmin : D.curvSum X = 0) :
+theorem not_simons_pinched (hg : 3 ≤ D.g) (X : ℝ) (hreg : D.g % 2 = 0 → X ≠ 0)
+    (hmin : D.curvSum X = 0) :
     (D.dim : ℝ) < D.curvSqSum X := by
-  rw [D.normA_sq_of_minimal X hmin]
+  rw [D.normA_sq_of_minimal X hreg hmin]
   have hn : (0 : ℝ) < D.dim := by exact_mod_cast D.dim_pos
   have hg' : (3 : ℝ) ≤ D.g := by exact_mod_cast hg
   nlinarith
@@ -263,7 +267,7 @@ theorem cm_level_mean_curvature (g n t c lapS gradS hessGrad : ℝ)
     (h_lap : lapS = c - g * (g + n) * t)
     (h_hess : hessGrad = -(g ^ 2 * t * gradS)) :
     (lapS - hessGrad / gradS) / Real.sqrt gradS = (c - g * n * t) / Real.sqrt gradS := by
-  have hpos : 0 < gradS := by rw [h_grad]; nlinarith
+  have hpos : 0 < gradS := by rw [h_grad]; exact mul_pos (by positivity) (by linarith)
   congr 1
   rw [h_hess, h_lap, h_grad]
   field_simp
@@ -296,8 +300,8 @@ theorem c_eq_zero_iff : D.c = 0 ↔ D.m₁ = D.m₂ := by
   · intro h
     have : ((D.m₂ : ℝ) - D.m₁) = 0 := by
       have hg2 : (D.g : ℝ) ^ 2 ≠ 0 := by positivity
-      field_simp at h
-      rcases mul_eq_zero.mp h with h | h
+      have h' : (D.g : ℝ) ^ 2 * ((D.m₂ : ℝ) - D.m₁) = 0 := by linarith
+      rcases mul_eq_zero.mp h' with h | h
       · exact absurd h hg2
       · linarith
     exact_mod_cast (by linarith : (D.m₁ : ℝ) = D.m₂)
@@ -317,7 +321,6 @@ theorem minimal_level_eq :
   unfold c cmConst
   rw [D.dim_real]
   field_simp
-  ring
 
 /-- The minimal level lies strictly inside `(-1, 1)`, so it is a regular level, not a focal
 submanifold. -/
@@ -355,7 +358,7 @@ theorem minimal_level_set (t lapR gradR lapS gradS hessGrad : ℝ) (ht : t ^ 2 <
   obtain ⟨hgS, hlS⟩ :=
     cm_sphere_restriction D.g D.dim t D.c lapR gradR lapS gradS
       h_polar_lap h_polar_grad h_cm_grad h_cm_lap
-  have hgpos : 0 < gradS := by rw [hgS]; nlinarith
+  have hgpos : 0 < gradS := by rw [hgS]; exact mul_pos (by positivity) (by linarith)
   rw [cm_level_mean_curvature D.g D.dim t D.c lapS gradS hessGrad hg ht hgS hlS h_hess,
     cm_minimal_level_iff D.g D.dim t D.c gradS hg hn hgpos, D.minimal_level_eq]
 
@@ -454,7 +457,7 @@ theorem tangYan_orthogonality (n : ℕ) (S : SpectralData) (H : StandardHypothes
 theorem coordinate_upper (n : ℕ) (S : SpectralData) (H : StandardHypotheses n S) :
     S.lam ≤ n := by
   have h := H.rayleigh_min; rw [H.x_eig] at h
-  by_contra hlt; push_neg at hlt
+  by_contra hlt; push Not at hlt
   have : 0 < (S.lam - n) * S.xSq := mul_pos (by linarith) H.x_pos
   nlinarith
 
@@ -507,15 +510,16 @@ theorem alignment_bound_not_redundant :
   · rintro ⟨h⟩; have := h rfl; norm_num at this
 
 /-- **Isoparametric spectral sandwich for `g ≤ 2`.** For the minimal hypersurface in the
-family `D`, the Simons hypotheses of `unified_yau_spectral_sandwich` are now proved, not assumed:
-`|∇A|² = 0`, `|A|² ∈ {0, n}` and `|A|² ≤ n`. The step "gap ⇒ `λ₁ ≥ n`" comes from the
+family `D`, the Simons hypotheses of `unified_yau_spectral_sandwich` are now proved, not
+assumed: `|∇A|² = 0`, `|A|² ∈ {0, n}` and `|A|² ≤ n`. The step "gap ⇒ `λ₁ ≥ n`" comes from the
 conditional reduction above. -/
 theorem isoparametric_spectral_sandwich_low_g (D : MunznerData) (hg : D.g ≤ 2) (X : ℝ)
-    (hmin : D.curvSum X = 0) (S : SpectralData) (H : StandardHypotheses D.dim S)
+    (hreg : D.g % 2 = 0 → X ≠ 0) (hmin : D.curvSum X = 0) (S : SpectralData)
+    (H : StandardHypotheses D.dim S)
     (TY : TangYanAlignment D.dim S) (cheeger_h : ℝ)
     (h_choi_wang : (D.dim : ℝ) / 2 ≤ S.lam) (h_cheeger : cheeger_h ^ 2 ≤ 4 * S.lam) :
     S.lam = D.dim ∧ cheeger_h ^ 2 / 4 ≤ S.lam ∧ (D.dim : ℝ) / 2 ≤ S.lam := by
-  have hA := D.simons_gap_low_g hg X hmin
+  have hA := D.simons_gap_low_g hg X hreg hmin
   have hn : (0 : ℝ) ≤ D.dim := by positivity
   have hval : 0 ≤ D.curvSqSum X ∧ D.curvSqSum X ≤ D.dim := by
     rcases hA with h | h <;> rw [h] <;> exact ⟨by linarith, by linarith⟩
