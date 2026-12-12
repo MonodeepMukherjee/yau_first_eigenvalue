@@ -186,11 +186,19 @@ def compute_meta_score(
     return round(score, 4)
 
 
-def load_tasks(include_yau: bool = True, max_benchmarks: int | None = None) -> list[dict]:
-    """Load evaluation tasks: held-out Yau subgoal benchmarks + primary YauFirstEigenvalue.lean."""
+def load_tasks(
+    include_yau: bool = True,
+    max_benchmarks: int | None = None,
+    benchmark_path: Path | None = None,
+) -> list[dict]:
+    """Load evaluation tasks: held-out Yau subgoal benchmarks + primary YauFirstEigenvalue.lean.
+
+    `benchmark_path` selects another benchmark JSON file (e.g. `benchmarks/isoparametric.json`).
+    """
     tasks: list[dict] = []
-    if BENCHMARK_PATH.exists():
-        bench = json.loads(BENCHMARK_PATH.read_text())
+    bench_path = benchmark_path or BENCHMARK_PATH
+    if bench_path.exists():
+        bench = json.loads(bench_path.read_text())
         if max_benchmarks is not None:
             bench = bench[:max_benchmarks]
         tasks.extend(bench)
@@ -342,15 +350,76 @@ def maybe_promote_primary_proof(
     return False, float(baseline_res["score"])
 
 
-def save_outer_tree(outer_tree: list[AgentNode]) -> None:
-    """Persist outer-loop lineage summary without bloating disk with duplicate full task traces."""
+def load_prior_outer_tree() -> list[dict]:
+    """Read earlier runs' lineage from `outer_tree.json` so a new run appends to it."""
+    path = AGENTS_DIR / "outer_tree.json"
+    if not path.exists():
+        return []
+    try:
+        data = json.loads(path.read_text())
+    except json.JSONDecodeError:
+        return []
+    return data if isinstance(data, list) else []
+
+
+def save_outer_tree(
+    outer_tree: list[AgentNode],
+    prior: list[dict] | None = None,
+    run_id: str | None = None,
+) -> None:
+    """Persist outer-loop lineage summary without bloating disk with duplicate full task traces.
+
+    Entries from earlier runs (`prior`) are kept; this run's entries are tagged with `run_id`.
+    """
     AGENTS_DIR.mkdir(parents=True, exist_ok=True)
-    serializable = []
+    serializable = list(prior or [])
     for node in outer_tree:
         entry = asdict(node)
         entry.pop("harness_code", None)
+        if run_id is not None:
+            entry["run_id"] = run_id
         serializable.append(entry)
     (AGENTS_DIR / "outer_tree.json").write_text(json.dumps(serializable, indent=2))
+
+
+def persist_benchmark_snapshots(
+    task_results: list[dict],
+    gen_id: int,
+    check_fn: Callable[[str, str | None], dict],
+    tasks: list[dict],
+    prefix: str = "bench",
+) -> list[str]:
+    """Re-verify each benchmark task's improved proof and save it to `plans/verified/`.
+
+    A snapshot is written only if `check_fn` independently accepts the code (valid, no
+    sorry/admit/axiom) and it keeps every theorem of the task's seed file.
+    """
+    saved: list[str] = []
+    seeds = {t["name"]: t["initial_code"] for t in tasks}
+    VERIFIED_DIR.mkdir(parents=True, exist_ok=True)
+    for res in task_results:
+        name = res.get("task_name", "")
+        code = res.get("best_code")
+        if not code or res.get("score_gain", 0) <= 0 or name not in seeds:
+            continue
+        with tempfile.NamedTemporaryFile("w", suffix=".lean", dir=ROOT_DIR, delete=False) as tf:
+            tf.write(code)
+            tmp_lean = Path(tf.name)
+        try:
+            verdict = check_fn(str(tmp_lean), seeds[name])
+        finally:
+            tmp_lean.unlink(missing_ok=True)
+        if verdict.get("valid"):
+            out = VERIFIED_DIR / f"{prefix}_{name}_gen_{gen_id}.lean"
+            out.write_text(code)
+            saved.append(out.name)
+            print(f"  [VERIFIED SNAPSHOT] {name} -> {out.name} (score {verdict.get('score')})")
+    return saved
+
+
+def _gen_file(gen: int, run_id: str | None) -> str:
+    """Harness snapshot filename; tagged runs do not overwrite earlier runs' `gen_k.py`."""
+    return f"{run_id}_gen_{gen}.py" if run_id else f"gen_{gen}.py"
 
 
 def run_aide2(
@@ -363,12 +432,20 @@ def run_aide2(
     check_fn: Callable[[str, str | None], dict] = check_lean,
     inner_llm_fn: Callable[..., str] | None = None,
     outer_llm_fn: Callable[..., str] | None = None,
+    benchmark_path: Path | None = None,
+    run_id: str | None = None,
+    snapshot_prefix: str = "bench",
 ) -> list[AgentNode]:
     """Run the full two-loop AIDE² recursive self-improvement pipeline."""
     AGENTS_DIR.mkdir(parents=True, exist_ok=True)
     VERIFIED_DIR.mkdir(parents=True, exist_ok=True)
+    prior_tree = load_prior_outer_tree() if run_id is not None else None
 
-    tasks = load_tasks(include_yau=include_yau, max_benchmarks=max_benchmarks)
+    def _save(tree: list[AgentNode]) -> None:
+        save_outer_tree(tree, prior=prior_tree, run_id=run_id)
+
+    tasks = load_tasks(include_yau=include_yau, max_benchmarks=max_benchmarks,
+                       benchmark_path=benchmark_path)
     base_harness = INNER_PATH.read_text()
     call_outer = outer_llm_fn or default_outer_llm
 
@@ -383,6 +460,7 @@ def run_aide2(
         inner_llm_fn=inner_llm_fn,
     )
     maybe_promote_primary_proof(gen0_eval["best_primary_code"], gen_id=0, check_fn=check_fn)
+    persist_benchmark_snapshots(gen0_eval["task_results"], 0, check_fn, tasks, snapshot_prefix)
 
     incumbent = AgentNode(
         gen_id=0,
@@ -397,7 +475,7 @@ def run_aide2(
         diagnosis="Initial AIDE85 baseline harness",
         task_summaries=gen0_eval["task_results"],
     )
-    (AGENTS_DIR / "gen_0.py").write_text(base_harness)
+    (AGENTS_DIR / _gen_file(0, run_id)).write_text(base_harness)
     outer_tree: list[AgentNode] = [incumbent]
     print(
         f"Gen 0 | meta_score={incumbent.meta_score} | gain={incumbent.total_score_gain} "
@@ -407,7 +485,8 @@ def run_aide2(
     for gen in range(1, outer_steps + 1):
         print(f"\n=== Outer Loop Iteration {gen}/{outer_steps} (incumbent=Gen {incumbent.gen_id}) ===")
         # Reload tasks if primary YauFirstEigenvalue.lean improved on an earlier generation.
-        tasks = load_tasks(include_yau=include_yau, max_benchmarks=max_benchmarks)
+        tasks = load_tasks(include_yau=include_yau, max_benchmarks=max_benchmarks,
+                           benchmark_path=benchmark_path)
         outer_prompt = build_outer_prompt(incumbent, outer_tree)
         raw_reply = call_outer(outer_prompt, model=outer_model, thinking_level="high")
         diagnosis = extract_diagnosis(raw_reply)
@@ -431,7 +510,7 @@ def run_aide2(
                     rejection_reason=reason,
                 )
             )
-            save_outer_tree(outer_tree)
+            _save(outer_tree)
             continue
 
         try:
@@ -461,11 +540,12 @@ def run_aide2(
                     rejection_reason=f"RuntimeError: {exc}",
                 )
             )
-            save_outer_tree(outer_tree)
+            _save(outer_tree)
             continue
 
         # Any valid proof discovered even in an unaccepted harness can still be safely verified & promoted.
         maybe_promote_primary_proof(cand_eval["best_primary_code"], gen_id=gen, check_fn=check_fn)
+        persist_benchmark_snapshots(cand_eval["task_results"], gen, check_fn, tasks, snapshot_prefix)
 
         accepted = cand_eval["meta_score"] > incumbent.meta_score
         rejection_reason = "" if accepted else (
@@ -490,7 +570,7 @@ def run_aide2(
         if accepted:
             incumbent = node
             INNER_PATH.write_text(cand_code)
-            (AGENTS_DIR / f"gen_{gen}.py").write_text(cand_code)
+            (AGENTS_DIR / _gen_file(gen, run_id)).write_text(cand_code)
             print(
                 f"Gen {gen} ACCEPTED! meta_score={node.meta_score} | gain={node.total_score_gain} "
                 f"| valid_rate={node.valid_rate} | diagnosis={diagnosis}"
@@ -500,7 +580,7 @@ def run_aide2(
                 f"Gen {gen} REJECTED ({rejection_reason}) | valid_rate={node.valid_rate} "
                 f"| diagnosis={diagnosis}"
             )
-        save_outer_tree(outer_tree)
+        _save(outer_tree)
 
     print(
         f"\n=== AIDE² Complete | Final incumbent: Gen {incumbent.gen_id} "
@@ -546,6 +626,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--no-yau", action="store_true", help="Skip primary YauFirstEigenvalue.lean")
     parser.add_argument("--max-benchmarks", type=int, default=None)
     parser.add_argument("--dry-run", action="store_true", help="Run offline with mock LLMs")
+    parser.add_argument("--benchmarks", default=None,
+                        help="Benchmark JSON file (default: benchmarks/yau_subgoals.json)")
+    parser.add_argument("--run-id", default=None,
+                        help="Append this run to outer_tree.json under this tag")
+    parser.add_argument("--snapshot-prefix", default="bench",
+                        help="Filename prefix for verified benchmark snapshots")
     return parser.parse_args()
 
 
@@ -562,6 +648,9 @@ if __name__ == "__main__":
             max_benchmarks=args.max_benchmarks,
             inner_llm_fn=in_llm,
             outer_llm_fn=out_llm,
+            benchmark_path=Path(args.benchmarks) if args.benchmarks else None,
+            run_id=args.run_id,
+            snapshot_prefix=args.snapshot_prefix,
         )
     else:
         ensure_gemini_api_key()
@@ -572,4 +661,7 @@ if __name__ == "__main__":
             outer_model=args.outer_model,
             include_yau=not args.no_yau,
             max_benchmarks=args.max_benchmarks,
+            benchmark_path=Path(args.benchmarks) if args.benchmarks else None,
+            run_id=args.run_id,
+            snapshot_prefix=args.snapshot_prefix,
         )

@@ -160,5 +160,37 @@ class OuterAide2Tests(unittest.TestCase):
                 run_aide.BENCHMARK_PATH = orig_bench
 
 
+class BenchmarkSnapshotTests(unittest.TestCase):
+    def test_snapshots_only_reverified_gains_and_tree_appends(self):
+        def fake_check(filepath: str, baseline: str | None = None) -> dict:
+            text = Path(filepath).read_text()
+            return {"valid": "BAD" not in text, "score": 20.0}
+
+        tasks = [{"name": "good", "initial_code": "s"}, {"name": "bad", "initial_code": "s"},
+                 {"name": "flat", "initial_code": "s"}]
+        results = [
+            {"task_name": "good", "best_code": "theorem t : 1 = 1 := rfl", "score_gain": 10.0},
+            {"task_name": "bad", "best_code": "BAD", "score_gain": 10.0},
+            {"task_name": "flat", "best_code": "theorem t : 1 = 1 := rfl", "score_gain": 0.0},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            orig_verified, orig_agents = run_aide.VERIFIED_DIR, run_aide.AGENTS_DIR
+            try:
+                run_aide.VERIFIED_DIR = Path(tmp) / "verified"
+                run_aide.AGENTS_DIR = Path(tmp) / "agents"
+                saved = run_aide.persist_benchmark_snapshots(results, 3, fake_check, tasks, "iso")
+                self.assertEqual(saved, ["iso_good_gen_3.lean"])
+
+                node = run_aide.AgentNode(0, None, "", 1.0, 0.0, 1.0, 0.0, 0.0, True, "d")
+                run_aide.save_outer_tree([node])
+                prior = run_aide.load_prior_outer_tree()
+                run_aide.save_outer_tree([node], prior=prior, run_id="r2")
+                tree = run_aide.load_prior_outer_tree()
+                self.assertEqual(len(tree), 2)
+                self.assertEqual(tree[1]["run_id"], "r2")
+            finally:
+                run_aide.VERIFIED_DIR, run_aide.AGENTS_DIR = orig_verified, orig_agents
+
+
 if __name__ == "__main__":
     unittest.main()

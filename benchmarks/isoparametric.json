@@ -1,0 +1,17 @@
+[
+  {
+    "name": "iso_normA_sq",
+    "goal": "Isoparametric minimal hypersurfaces: prove |A|^2 = (g-1)n from the cotangent power-sum model. Add the even case g = 2h: if X ≠ 0 and m1*X^2 = m2 then m1*(h^2*(1+X^2)-h) + m2*(h^2*(1+1/X^2)-h) = (2h-1)*(h*(m1+m2)). Also add the special cases g = 1 (|A|^2 = 0) and g = 2 (|A|^2 = n).",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchIsoNormA\n\n/-- Odd g (m₁ = m₂ = m, n = g m): minimality forces X = cot(gθ) = 0, so |A|² = (g-1) n. -/\ntheorem normA_sq_odd (g m : ℝ) :\n    m * (g ^ 2 * (1 + (0 : ℝ) ^ 2) - g) = (g - 1) * (g * m) := by\n  ring\n\nend YauBenchIsoNormA\n"
+  },
+  {
+    "name": "iso_cartan_munzner",
+    "goal": "Cartan–Münzner identities for g in {1,2,3,4,6}: prove c = g^2(m2-m1)/2 = 0 iff m1 = m2 (g > 0); homogeneity (r^(g-1))^2 * g^2 = g^2 * r^(2g-2); sphere restriction |∇_S f|^2 = g^2(1-f^2) and Δ_S f = c - g(g+n)f from the polar identities; the minimal level t = c/(g n) = (m2-m1)/(m1+m2) when 2n = g(m1+m2).",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchCartanMunzner\n\n/-- Cartan–Münzner constant c = g² (m₂ - m₁) / 2 vanishes when m₁ = m₂ (forced for odd g). -/\ntheorem cm_const_zero_of_eq (g m : ℝ) : g ^ 2 * (m - m) / 2 = 0 := by\n  ring\n\nend YauBenchCartanMunzner\n"
+  },
+  {
+    "name": "iso_lambda1_closure",
+    "goal": "Conditional λ1 closure for isoparametric minimal hypersurfaces: from Bochner hess + ric = lam^2 U, Gauss ric = (n-1)*lam*U - Q, the Tang–Yan alignment bound Q ≤ hess - lam^2 U / n (valid when ux = 0), coordinate Rayleigh lam ≤ n, U > 0, lam > 0, n ≥ 2, and the orthogonality lemma, prove lam = n.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchIsoClosure\n\n/-- Orthogonality from Green's symmetry: (Δu, x) = (u, Δx) with Δu = -λu, Δx = -n x gives\n(λ - n) ∫ u x = 0. -/\ntheorem orthogonality (n lam ux : ℝ) (hne : lam ≠ n)\n    (h_green : -lam * ux = -n * ux) : ux = 0 := by\n  have h : (lam - n) * ux = 0 := by linarith\n  rcases mul_eq_zero.mp h with h | h\n  · exact absurd (by linarith) hne\n  · exact h\n\nend YauBenchIsoClosure\n"
+  }
+]
