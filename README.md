@@ -17,6 +17,7 @@ the analytic and geometric inputs (Reilly's formula, Bochner, Frankel separation
 | Result | Module | What is formal |
 |---|---|---|
 | **Yau's conjecture for Clifford hypersurfaces** $S^k\times S^{n-k}$: $\lambda_1 = n$ | `CliffordSpectrum` | Exact minimization over the full product spectrum (`IsLeast`); only the classical sphere-spectrum formula is taken as the model |
+| Isoparametric hypersurfaces ($g\in\{1,2,3,4,6\}$): $2n=g(m_1+m_2)$, $\lvert A\rvert^2=(g-1)n$, Cartan–Münzner algebra, minimal level $t^*=(m_2-m_1)/(m_1+m_2)$ | `Inequalities/Isoparametric` | Proved from the cotangent power-sum model (checked by addition-formula identities for $g=2,4$); polar-coordinate identities are named hypotheses. **$\lambda_1=n$ is a conditional reduction**: the Tang–Yan gradient-alignment bound is assumed, and a witness shows it is not redundant |
 | $\lambda_1 \le n$ via coordinate functions | `Inequalities/CoordinateIntegral` | Measure-theoretic: Mathlib integrals over a finite measure space; pointwise identities $\sum x_i^2 = 1$, $\sum \lvert\nabla x_i\rvert^2 = n$ and per-coordinate Rayleigh inequalities assumed |
 | Choi–Wang $\lambda_1 \ge n/2$ | `ChoiWang` | Frankel component selection and Rayleigh step; integrated Reilly inequality assumed |
 | Pointwise Reilly–Bochner estimate | `ChoiWang/ReillyBochner` | Real-number algebra from Bochner identity + Cauchy–Schwarz |
@@ -36,7 +37,7 @@ src/                     AIDE² two-loop prover (outer planner, inner tactic age
 tests/                   Unit tests for the prover harness
 benchmarks/              Sub-goal benchmark tasks for the harness
 plans/                   Outer-loop search tree and verified proof snapshots
-numerics/                Discrete-mesh λ₁ optimization and Hersch–Yang–Yau sweeps (NumPy/SciPy/PyTorch)
+numerics/                Discrete-mesh λ₁ optimization, Hersch–Yang–Yau sweeps, isoparametric λ₁ = n checks
 ```
 
 ## Build
