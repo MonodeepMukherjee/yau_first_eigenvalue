@@ -43,6 +43,11 @@ Everything builds with no `sorry`, `admit` or `axiom`.
 All figures are generated from the data checked into `benchmarks/` by
 [`numerics/make_figures.py`](numerics/make_figures.py) (`python3 numerics/make_figures.py`).
 
+**What λ₁ = n looks like.** On the Clifford torus (the Lawson surface $\xi_{1,1}$), each ambient
+coordinate of $\mathbb{R}^4$ restricts to an eigenfunction with eigenvalue exactly $n = 2$.
+
+<p align="center"><img src="docs/figures/clifford_torus.png" alt="Clifford torus coloured by first eigenfunctions" width="820"></p>
+
 **Numerical evidence on minimal surfaces in $\mathbb{S}^3$.** Discrete Laplacians on meshes of the
 Lawson surfaces $\xi_{m,k}$ (genus $mk$) and the Karcher–Pinkall–Sterling genus-6 surface. As the
 mesh is refined, $\lambda_1$ settles within about 0.15% of $n = 2$.
@@ -59,6 +64,17 @@ spectrum is $\mu_{j,\ell} = \tfrac{n}{k}\,j(j+k-1) + \tfrac{n}{n-k}\,\ell(\ell+n
 over $(j,\ell)\ne(0,0)$ is exactly $n$, attained at the degree-one modes (orange boxes).
 
 <p align="center"><img src="docs/figures/clifford_spectrum.png" alt="Clifford spectrum and λ₁ = n" width="900"></p>
+
+**Convergence under refinement.** All 52 meshes together: the error $|\lambda_1 - 2|$ shrinks roughly like
+$1/V$ in the number of vertices $V$.
+
+<p align="center"><img src="docs/figures/convergence.png" alt="Discrete λ₁ convergence under mesh refinement" width="900"></p>
+
+**Independent checks.** Heat traces against the Weyl term, $\lambda_1$ read off from heat-flow decay,
+and the focal geometry of $\xi_{m,1}$: each complementary side keeps half-width $\pi/4$ while the
+focal radius shrinks.
+
+<p align="center"><img src="docs/figures/heat_and_focal.png" alt="Heat trace, heat-flow λ₁, and focal width" width="960"></p>
 
 > The meshes are numerical evidence, not proof: discrete eigenvalues carry discretization error
 > and most Plateau solves are not run to full convergence (`plateau_converged` in the JSONL files).
