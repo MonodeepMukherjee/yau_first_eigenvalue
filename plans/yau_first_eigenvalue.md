@@ -163,10 +163,14 @@ along Q₁Q₂, π/2 along the other four edges). Γ = ⟨s₁,…,s₄⟩ ⊂ O
 Coxeter relations sᵢ² = 1, (s₁s₂)^{k+1} = (s₃s₄)^{m+1} = 1, (sᵢsⱼ)² = 1 otherwise. That is
 Γ ≅ I₂(k+1) × I₂(m+1), |Γ| = 4(k+1)(m+1).
 - (L1, combinatorial) For each face F: s_F ∉ Γ_F := ⟨s_G : G ≠ F⟩. Finite form: enumerate Γ as 4×4
-  matrices (or words mod relations), compute the subgroup Γ_F, check s_F ∉ Γ_F. Equivalently, the
-  homomorphism Γ → Z₂ counting parity of s_F-letters is well defined (all relations have even
-  s_F-count). This is decidable by `decide` for each fixed (m,k), and holds uniformly by the parity
-  homomorphism: it needs no case split on parity of m, k.
+  matrices (or words mod relations), compute the subgroup Γ_F, check s_F ∉ Γ_F.
+  CORRECTION (2026-12-12): the parity homomorphism Γ → Z₂ counting s_F-letters is NOT well
+  defined in general: when k is even, (s₁s₂)^{k+1} uses s₁ an odd number of times, and s₁, s₂ are
+  conjugate in I₂(k+1) (same for m and s₃, s₄). L1 still holds for all k, m ≥ 1: the closure of the
+  other three reflections lies in {1, s} × I₂(m+1) (or I₂(k+1) × {1, s}), which misses s_F.
+  L1 is false for k = 0 or m = 0 (two faces give the same reflection).
+  Proved in Lean: YauFirstEigenvalue/Inequalities/FaceReflection.lean,
+  `ChoeSoret.faceRefl_not_mem_closure_others` (hk : 1 ≤ k) (hm : 1 ≤ m).
 - (L2, linear algebra) T is a strict fundamental domain: for g ∈ Γ, g(int T) ∩ int T ≠ ∅ ⇒ g = 1, and
   g fixes a point of face F pointwise-generically only if g ∈ {1, s_F}.
 - (L3, eigenfunction symmetry, analytic) λ₁ < 2 and σ a reflection symmetry of Σ ⇒ φ∘σ = φ.
