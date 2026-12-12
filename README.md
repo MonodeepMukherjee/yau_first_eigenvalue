@@ -1,61 +1,66 @@
 # YauFirstEigenvalue
 
-**A two-loop AIDE² Lean 4 theorem-proving framework formalizing progress toward Yau's first eigenvalue conjecture.**
+Lean 4 / Mathlib formalization work toward **Yau's first eigenvalue conjecture**, together with
+an AI-driven proof-search harness (AIDE²) and numerical experiments.
 
-[![Lean 4](https://shields.io)](https://lean-lang.org)
-[![License](https://shields.io)](LICENSE)
+> **Conjecture (Yau, 1982).** If $\Sigma^n \subset \mathbb{S}^{n+1}$ is a closed embedded minimal
+> hypersurface, then the first nonzero eigenvalue of its Laplacian is $\lambda_1(\Sigma) = n$.
 
-## Overview
+The conjecture is **open**. This repository does not prove it. It formalizes the classical
+reductions around it: the coordinate upper bound $\lambda_1 \le n$, the Choi–Wang lower bound
+$\lambda_1 \ge n/2$, Simons' gap dichotomy, and Cheeger/Hersch–Yang–Yau bounds. In most of these
+the analytic and geometric inputs (Reilly's formula, Bochner, Frankel separation) appear as
+**explicit hypotheses**. The Lean proofs check that the stated conclusions follow from them.
 
-**Yau's First Eigenvalue Conjecture** asks whether the first non-zero eigenvalue λ₁ of the Laplace–Beltrami operator on any closed, embedded minimal hypersurface \(M^n \subset \mathbb{S}^{n+1}\) is equal to its dimension n.
+## Status
 
-This repository implements a **two-loop AIDE² (AI-Driven Exploration & Deduction)** pipeline to automate proof search, lemma decomposition, and formal verification in **Lean 4**.
+| Result | Module | What is formal |
+|---|---|---|
+| $\lambda_1 \le n$ via coordinate functions | `Inequalities/CoordinateIntegral` | Measure-theoretic: Mathlib integrals over a finite measure space; pointwise identities $\sum x_i^2 = 1$, $\sum \lvert\nabla x_i\rvert^2 = n$ and per-coordinate Rayleigh inequalities assumed |
+| Choi–Wang $\lambda_1 \ge n/2$ | `ChoiWang` | Frankel component selection and Rayleigh step; integrated Reilly inequality assumed |
+| Pointwise Reilly–Bochner estimate | `ChoiWang/ReillyBochner` | Real-number algebra from Bochner identity + Cauchy–Schwarz |
+| Simons gap $\lvert A\rvert^2 \in \{0, n\}$ | `Inequalities/SimonsIdentity` | Dichotomy from integrated Simons identity (assumed) |
+| Cheeger, Courant, Hersch–Yang–Yau | `Inequalities/CheegerNodal`, `UpperBounds` | Scalar consequences of the stated inequalities |
+| Spectral sandwich | `Inequalities/SpectralSandwich` | Combines the above; the step "gap closure ⇒ $\lambda_1 \ge n$" is a hypothesis |
+| Levels 1–10, heuristic lemmas | `YauFirstEigenvalue.lean` | Scalar lemmas produced by the AIDE² search |
 
-## Repository Structure
+Everything builds with no `sorry`, `admit` or `axiom`.
+
+## Layout
 
 ```text
-yau_first_eigenvalue/
-├── YauFirstEigenvalue/      # Core Lean 4 formalizations, definitions, and proof modules
-├── YauFirstEigenvalue.lean  # Root library entry point
-├── src/                     # Two-loop AIDE² search orchestration and prover scripts
-├── benchmarks/              # Evaluation suites and lemma proving benchmarks
-├── plans/                   # Proof strategies, blueprints, and decomposition trees
-├── tests/                   # Automated verification and regression tests
-├── lakefile.toml            # Lake build configuration and Mathlib dependencies
-└── lean-toolchain           # Pinned Lean 4 compiler version
+YauFirstEigenvalue/      Lean modules (Choi–Wang, inequalities)
+YauFirstEigenvalue.lean  Root file: levels 1–10 and AIDE² heuristic lemmas
+src/                     AIDE² two-loop prover (outer planner, inner tactic agent, verifier)
+tests/                   Unit tests for the prover harness
+benchmarks/              Sub-goal benchmark tasks for the harness
+plans/                   Outer-loop search tree and verified proof snapshots
+numerics/                Discrete-mesh λ₁ optimization and Hersch–Yang–Yau sweeps (NumPy/SciPy/PyTorch)
 ```
 
-## Getting Started
+## Build
 
-### Prerequisites
+Requires [elan](https://github.com/leanprover/elan); the toolchain is pinned in `lean-toolchain`
+(Lean v4.36.0, Mathlib v4.36.0).
 
-* [Elan](https://github.com) (Lean version manager)
-* Python 3.10+ (for running the AIDE² orchestration loop in `src/`)
+```bash
+lake exe cache get
+lake build
+```
 
-### Installation
+Harness tests (Python 3.10+):
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com
-   cd yau_first_eigenvalue
-   ```
+```bash
+python3 -m unittest tests.test_aide2
+```
 
-2. **Build the Lean 4 project and fetch Mathlib cache:**
-   ```bash
-   lake exe cache get
-   lake build
-   ```
+## AIDE² harness
 
-3. **Run the test suite:**
-   ```bash
-   lake test
-   ```
+- **Outer loop:** proposes and scores revisions of the inner agent's prompting/strategy code,
+  keeping a candidate only when it improves benchmark score (`plans/agents/outer_tree.json`).
+- **Inner loop:** a bandit over tactic-generation strategies that writes Lean, compiles it, and
+  repairs errors until the file checks without `sorry`.
 
-## Architecture: Two-Loop AIDE²
+## License
 
-* **Outer Loop (Strategic Planning):** Decomposes target spectral geometry theorems into intermediate lemmas and maintains dependency graphs under `plans/`.
-* **Inner Loop (Tactic Synthesis):** Iteratively generates, type-checks, and refines Lean 4 proof tactics against the compiler until `sorry`-free verification is achieved.
-
-## Contributing & Citation
-
-Contributions, benchmark additions, and proof optimizations are welcome. Please open an issue or submit a pull request with verified Lean builds (`lake build` passing with zero errors).
+No license has been chosen yet; all rights reserved by the author until one is added.

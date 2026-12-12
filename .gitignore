@@ -4,3 +4,8 @@ __pycache__/
 *.pyc
 /candidate.lean
 /plans/agents/candidates/
+# numerics outputs and run logs
+*.npz
+*.log
+/logs/
+/candidate_heuristic.lean

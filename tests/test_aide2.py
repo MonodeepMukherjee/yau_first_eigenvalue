@@ -31,7 +31,7 @@ class InnerAgentTests(unittest.TestCase):
         bandit = inner_agent.StrategyBandit(list(inner_agent.STRATEGIES.keys()), seed=7)
         seen = set()
         for _ in range(len(inner_agent.STRATEGIES)):
-            arm = bandit.select()
+            arm = bandit.select(prefer_unexplored=True)
             seen.add(arm)
             bandit.update(arm, 1.0 if arm == "tuned_specialist" else 0.0)
         self.assertEqual(seen, set(inner_agent.STRATEGIES.keys()))
@@ -52,7 +52,7 @@ class InnerAgentTests(unittest.TestCase):
             calls["n"] += 1
             if calls["n"] == 1:
                 return "theorem t0 : 1 = 1 := rfl\ntheorem t1 : 2 = 2 := by BAD_TACTIC"
-            if "ACTION: DEBUG" in prompt.upper():
+            if "DEBUG" in prompt.upper():
                 return "theorem t0 : 1 = 1 := rfl\ntheorem t1 (x : Nat) : x + 0 = x := Nat.add_zero x"
             return "theorem t0 : 1 = 1 := rfl\ntheorem t1 (x : Nat) : x + 0 = x := Nat.add_zero x"
 
@@ -111,8 +111,8 @@ class OuterAide2Tests(unittest.TestCase):
                 # Worse/invalid harness (missing check_fn) -> should be rejected
                 return "DIAGNOSIS: Bad attempt\n```python\ndef broken(): pass\n```"
             improved = base_inner.replace(
-                'f"You are a Lean 4 formal theorem prover.\\n"',
-                'f"You are a Lean 4 formal theorem prover. EVOLVED_HINT\\n"',
+                'f"Goal: {goal_description}\\n"',
+                'f"Goal: {goal_description} EVOLVED_HINT\\n"',
             )
             return f"DIAGNOSIS: Inject EVOLVED_HINT tactic guidance\n```python\n{improved}\n```"
 
