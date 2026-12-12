@@ -5,28 +5,45 @@
 ![Mathlib](https://img.shields.io/badge/Mathlib-v4.36.0-blueviolet)
 ![sorry-free](https://img.shields.io/badge/sorry%20%2F%20axiom-0-brightgreen)
 
-Lean 4 / Mathlib formalization work toward **Yau's first eigenvalue conjecture**, together with
-an AI-driven proof-search harness (AIDE²) and numerical experiments.
+**Machine-checked mathematics around an open problem, built with an AI proof-search loop.**
+This repository formalizes, in Lean 4 / Mathlib, the known reductions around **Yau's first
+eigenvalue conjecture**. It uses that formal scaffolding to **audit a recent claimed proof**, and
+ships the AI proof-search harness (AIDE²) and the numerics used to cross-check the results.
 
 > **Conjecture (Yau, 1982).** If $\Sigma^n \subset \mathbb{S}^{n+1}$ is a closed embedded minimal
 > hypersurface, then the first nonzero eigenvalue of its Laplacian is $\lambda_1(\Sigma) = n$.
 
-The conjecture is **open**. This repository does not prove it. It formalizes the classical
-reductions around it: the coordinate upper bound $\lambda_1 \le n$, the Choi–Wang lower bound
-$\lambda_1 \ge n/2$, Simons' gap dichotomy, and Cheeger/Hersch–Yang–Yau bounds. In most of these
-the analytic and geometric inputs (Reilly's formula, Bochner, Frankel separation) appear as
-**explicit hypotheses**. The Lean proofs check that the stated conclusions follow from them.
+The conjecture is **open**, and this repository does not prove it. Every analytic input that is not
+proved (Reilly's formula, Bochner, Frankel separation, the divergence theorem) is stated as an
+**explicit Lean hypothesis**, so you can see exactly what each result depends on.
 
-## Highlights
+## Headline: a formal audit of a claimed proof
+
+[Zeng, arXiv:2508.06123](https://arxiv.org/abs/2508.06123) claims a proof of Yau's conjecture.
+[`Inequalities/ZengAudit.lean`](YauFirstEigenvalue/Inequalities/ZengAudit.lean) isolates the
+decisive step of §8.2 and checks it in Lean, with no `sorry` and no `axiom`:
+
+| Lean theorem | What it shows |
+|---|---|
+| `not_zengInference` | The inference "Rayleigh quotients $R[u_\beta]\to n$ and $u_\beta\to x_i$, hence $\lambda_1 = n$" is **false** as stated: there is an explicit counterexample |
+| `rayleigh_limit_upper` | What the step does yield is only $\lambda_1 \le n$, which was already known |
+| `zeng_argument_overclaims_on_equator` | On the totally geodesic $S^n\subset S^{n+1}$, the same steps applied to a degree-2 harmonic would give $\lambda_1 = 2(n+1)$, while the true value is $n$ |
+
+So the argument proves too much, and the conjecture stays open. This is a small, concrete case of
+formal verification catching a gap in a high-profile informal proof, and anyone can recheck it
+with `lake build`.
+
+## At a glance
 
 | | |
 |---|---|
-| **203** theorems and lemmas | across **25** Lean modules, ~3,800 lines, zero `sorry` / `axiom` |
+| **Zero `sorry` / `axiom`** | 25+ Lean modules, 200+ theorems, ~3,800 lines, CI-built against pinned Mathlib |
 | **Yau's conjecture proved for Clifford hypersurfaces** | $\lambda_1 = n$ on every $S^k\times S^{n-k}$, by exact minimization over the full spectrum |
-| **Both ends of the window** | $\lambda_1 \le n$ (coordinate functions) and $\lambda_1 \ge n/2$ (Choi–Wang) formalized |
-| **New bridges to modern theory** | Jacobi-index count ⇒ any counterexample has Morse index $\ge 6$; Simons curvature term from the Gauss equation |
-| **52 meshes of minimal surfaces in $\mathbb{S}^3$** | discrete $\lambda_1$ within ~0.15% of $n=2$ on Lawson and Karcher–Pinkall–Sterling surfaces |
-| **AIDE² proof-search harness** | two-loop AI prover (outer strategy search + inner tactic bandit) that produced the Level 1–10 lemmas |
+| **Both ends of the window** | $\lambda_1 \le n$ (coordinate functions) and $\lambda_1 \ge n/2$ (Choi–Wang) |
+| **Structural results** | Jacobi-index count: any counterexample has Morse index $\ge 6$. Pointwise Simons identity proved from Codazzi and the Gauss equation |
+| **Honest hypotheses** | Every unproved analytic input is a named hypothesis, never an axiom ([Status](#status)) |
+| **Numerical cross-checks** | 52 meshes of Lawson and Karcher–Pinkall–Sterling surfaces in $\mathbb{S}^3$: discrete $\lambda_1$ within ~0.15% of $n=2$ |
+| **AIDE² proof search** | Two-loop LLM agent (outer loop rewrites the strategy, inner loop is a Lean tactic bandit), with logged search trees and verified proof snapshots ([below](#aide-proof-search)) |
 
 <p align="center">
   <img src="docs/figures/roadmap.png" alt="The window n/2 ≤ λ₁ ≤ n and what is formalized" width="900">
@@ -45,14 +62,16 @@ the analytic and geometric inputs (Reilly's formula, Bochner, Frankel separation
 | Cheeger, Courant, Hersch–Yang–Yau | `Inequalities/CheegerNodal`, `UpperBounds` | Scalar consequences of the stated inequalities; `hersch_yang_yau_from_balanced` derives $\lambda_1\,\mathrm{Area}\le 8\pi\lfloor(\gamma+3)/2\rfloor$ from balanced coordinates via the integral Rayleigh sum (conformal energy bound assumed) |
 | Hersch / Yang–Yau Möbius balancing | `Inequalities/HerschBalancing` | Proved: Möbius dilations preserve the sphere; a center-of-mass map that is continuous on the closed ball and the identity on its boundary has a zero, given Brouwer; Brouwer proved in dimension 1 (IVT). Assumed: Brouwer in dimension $\ge 2$ (not in Mathlib), and continuity and boundary behavior of the center-of-mass map for atomless $\mu$ |
 | Yang–Yau (1980) Thm 2 gap $\lambda_{k+1}-\lambda_k \le m + \frac{\sqrt{\Lambda_k^2+2m^2\Lambda_k(k+1)}+\Lambda_k}{m(k+1)}$; area corollary $\lvert\Sigma\rvert \le 4\pi(g+1)$ under Yau | `Inequalities/YangYauGap` | Final optimisation of the proof fully proved; the PPW trial-function estimates (3.6)–(3.10) and Thm 1 are hypotheses. In $S^3$: $\lambda_5 \le 4+(8+8\sqrt6)/10 \approx 6.76$ |
-| Spectral sandwich | `Inequalities/SpectralSandwich` | Combines the above; the step "gap closure ⇒ $\lambda_1 \ge n$" is a hypothesis |
+| Spectral sandwich | `Inequalities/SpectralSandwich` | Combines the above; the step "gap closure ⇒ $\lambda_1 \ge n$" is a hypothesis. `lambda1_eq_n_of_steklov` / `unified_sandwich_of_steklov` discharge it from the Steklov bridge below (still conditional on the comparison hypothesis) |
+
+| Steklov eigenspaces and DtN bridge (29 theorems) | `Inequalities/SteklovEigenspace` | **Proved:** abstract DtN framework (`SteklovDomainData`): $\sigma_1=\inf R$, Dirichlet principle, $R=\sigma$ on $E_\sigma(\mathcal D)$, and eigenspace alignment (a mean-zero minimizer lies in $E_{\sigma_1}$, by first variation); $\Delta_{S^{n+1}}x_a=-(n+1)x_a$, $\operatorname{Hess}x_a=-x_a g$, $\partial_\nu x_a=\nu_a$; the Reilly–Steklov identity $\int_\Omega(\lvert\operatorname{Hess}\hat u\rvert^2+n\lvert\nabla\hat u\rvert^2)=\int_\Sigma(2\lambda_1u\partial_\nu\hat u-\mathrm{II})$ from Reilly/Green/eigen fields, and the exact criterion $\lambda_1\ge n\iff n\int\lvert\nabla\hat u\rvert^2\le\int\lvert\operatorname{Hess}\hat u\rvert^2+\int\mathrm{II}$. **Assumed:** the Steklov–Hessian comparison $\sigma_1 n\int\lvert\nabla\hat u\rvert^2\le\int\lvert\operatorname{Hess}\hat u\rvert^2+\int\mathrm{II}$; with it, $\sigma_1(\Omega_\pm)\ge1\Rightarrow\lambda_1\ge n$. **Corrections:** the coordinates are not harmonic, so they are not Steklov eigenfunctions (`last_coord_not_steklov`); $\operatorname{Hess}\hat u=-\hat u g$ with $\Delta\hat u=0$ forces $\hat u=0$. Numerically, $\sigma_1(\Omega_\pm)\approx0.627<1$ for the Clifford torus, so the hypothesis $\sigma_1\ge1$ is not necessary for $\lambda_1=n$ |
 | Tang–Yan integral form; unified classification | `Inequalities/TangYanIntegral` | Tang–Yan alignment needed only for $u\perp x$ and $u\perp F$ (formally weaker); $\int F u=0$ is **proved** from $F\vert_\Sigma\equiv t$ and $\int u=0$. `spectral_classification`: $n/2\le\lambda_1\le n$, $\lvert A\rvert^2=(g-1)n$, and $\lvert A\rvert^2\in\{0,n\}\iff g\le 2$; $\lambda_1=n$ is still conditional on the Tang–Yan inequality |
 | Jacobi index counts small eigenvalues | `Inequalities/JacobiIndexCount` | Morse index as a supremum in $\mathbb{N}_\infty$ over negative-definite subspaces; proved `index ≥ 5 + #{eigenvalues < 2}`, so with Urbano's theorem a counterexample to Yau has index $\ge 6$ (`six_le_index_of_counterexample`). Rayleigh bound and $\int\lvert A\rvert^2u^2>0$ are hypotheses |
 | Simons identity, curvature term | `Submanifold/SimonsTensor` | Fully proved tensor algebra: Ricci contraction of the Gauss equation and the curvature term of Simons' formula for any symmetric $h$, which reduces to $n\lvert A\rvert^2 - \lvert A\rvert^4$ when $h$ is traceless (minimal), in index notation over `Fin n`. **Pointwise Simons identity** $\Delta\lvert A\rvert^2 = 2\lvert\nabla A\rvert^2 + 2(n-\lvert A\rvert^2)\lvert A\rvert^2$ (`SimonsJet.simons_identity`) from Codazzi and the Ricci commutation identity, stated on the 2-jet of $A$ at a point (that a smooth hypersurface yields such jets is not formalized) |
 | Jacobi operator $L=\Delta+\lvert A\rvert^2+n$ | `Submanifold/JacobiOperator` | From the Gauss–Weingarten formulas on the 2-jet at a point: $\Delta x_a = H\nu_a - n x_a$, $\Delta\nu_a = -\langle\nabla H,a^T\rangle-\lvert A\rvert^2\nu_a+Hx_a$ (Codazzi), hence $Lx_a=\lvert A\rvert^2x_a$ and $L\nu_a=n\nu_a$ on minimal $\Sigma$. $Lx_a=2n\,x_a$ holds iff $\lvert A\rvert^2=2n$ (`jacobi_coord_eq_two_n_iff`). Parseval: $\sum_a x_a^2=1$, $\sum_a\lvert\nabla x_a\rvert^2=n$ |
 | Area monotonicity, $\lvert\Sigma\rvert\ge\lvert S^n\rvert$ | `GMT/VarifoldMonotonicity` | Proved: the ODE step $kM\le rM'\Rightarrow M(r)/r^k$ nondecreasing (mean value theorem), density comparison $\Theta(0^+)\le\Theta(\infty)$, the cone density at infinity by squeezing, and $\lvert S^n\rvert\le\lvert\Sigma\rvert$ ($\ge 4\pi$ in $S^3$). Assumed (`StationaryConeData`): the first-variation inequality, density one at $p\in\Sigma$, and the cone-mass sandwich. Varifolds, Michael–Simon, Allard regularity and Almgren–Pitts are **not** formalized |
 | Audit of Zeng, arXiv:2508.06123 (claimed proof of Yau) | `Inequalities/ZengAudit` | Fully proved: the paper's §8.2 step ("$R[u_\beta]\to n$ and $u_\beta\to x_i$, hence $\lambda_1=n$") is false as an inference (`not_zengInference`); what it yields is only $\lambda_1\le n$ (`rayleigh_limit_upper`). Run on the embedded minimal equator $S^n\subset S^{n+1}$ with a degree-2 harmonic, the same steps would give $\lambda_1=2(n+1)$, but $\lambda_1=n$ (`zeng_argument_overclaims_on_equator`). The conjecture stays open |
-| Levels 1–10, heuristic lemmas | `YauFirstEigenvalue.lean` | Scalar lemmas produced by the AIDE² search |
+| Levels 1–10, heuristic lemmas | `YauFirstEigenvalue.lean` | Scalar lemmas from the AIDE² and heuristic-prover runs |
 
 Everything builds with no `sorry`, `admit` or `axiom`.
 
@@ -64,6 +83,13 @@ Morse-index lower bound on $\mathrm{span}\{1,x_a,\nu_a,x_ax_b\}$ is exactly $n+3
 with $(k+1)(n-k+1)$ Killing nullity, and exactly $20$ on Cartan $m=1$. Both match the exact index from the spectrum.
 
 ## Visual tour
+
+**Steklov spectra** (`numerics/steklov_spectrum.py`, results in `benchmarks/steklov_checks.jsonl`).
+Each mode of the DtN map is computed in two ways, by ODE shooting and by finite differences, which
+agree to $<3\cdot10^{-5}$. Control: the hemisphere of $S^2$ has $\sigma_k=k$. The equatorial
+hemisphere of $S^{n+1}$ has $\sigma_1 = 4/\pi\approx1.273$ ($n=2$), $3/2$ ($n=3$) and $1.698$ ($n=4$),
+so $\sigma_1 = 1$ holds only for $n=1$. Both Clifford solid tori in $S^3$ have $\sigma_1\approx0.627$,
+even though $\lambda_1(\Sigma)=2=n$.
 
 All figures are generated from the data checked into `benchmarks/` by
 [`numerics/make_figures.py`](numerics/make_figures.py) (`python3 numerics/make_figures.py`).
@@ -138,12 +164,35 @@ Harness tests (Python 3.10+):
 python3 -m unittest tests.test_aide2
 ```
 
-## AIDE² harness
+## AIDE² proof search
 
-- **Outer loop:** proposes and scores revisions of the inner agent's prompting/strategy code,
-  keeping a candidate only when it improves benchmark score (`plans/agents/outer_tree.json`).
-- **Inner loop:** a bandit over tactic-generation strategies that writes Lean, compiles it, and
-  repairs errors until the file checks without `sorry`.
+AIDE² is a two-loop agent for writing Lean proofs:
+
+- **Inner loop** ([`src/inner_agent.py`](src/inner_agent.py)): a bandit over tactic-generation
+  strategies. It drafts Lean, compiles it with [`src/verifier.py`](src/verifier.py), and repairs the
+  errors until the file checks with no `sorry`. The Lean kernel is the only judge.
+- **Outer loop** ([`src/run_aide.py`](src/run_aide.py)): an LLM reads the inner agent's traces,
+  writes a diagnosis, and proposes a rewritten strategy. A new strategy is accepted only if it
+  improves the benchmark meta-score. Every proposal is logged with its diagnosis in
+  [`plans/agents/outer_tree.json`](plans/agents/outer_tree.json).
+
+**Logged runs so far** (small scale, reported as is):
+
+| Run | Tasks | Strategy proposals | Accepted | Best verified-attempt rate |
+|---|---|---|---|---|
+| Baseline (Rayleigh / Yau subgoals) | 2 | 2 | 1 (task score 70 → 100) | 1.00 |
+| Isoparametric (`iso_20261212`) | 3 | 1 | 0 | 0.25 |
+| Hersch / coordinate bounds | 8 | 1 | 0 | 0.125 → 1.00 (rejected on meta-score) |
+
+There are 9 verified proof snapshots in [`plans/verified/`](plans/verified). A zero-token heuristic
+prover ([`src/heuristic_prover.py`](src/heuristic_prover.py)) closed 5 more Bochner/Simons-pinching
+lemmas in about 9 minutes.
+
+**What the outer loop learned.** The rejected proposals are as informative as the accepted one.
+The outer model diagnosed on its own that the inner agent was "chaining `debug` onto 120s-timed-out
+branches" and over-recommending timeout-prone tactics (`nlinarith`, `field_simp`) on geometry goals.
+Hard tasks such as the Cartan–Münzner identities were closed by hand-guided formalization, not
+by the agent. That gap is where the next work on the harness should go.
 
 ## License
 
