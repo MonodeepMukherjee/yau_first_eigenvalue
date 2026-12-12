@@ -2,6 +2,9 @@ import YauFirstEigenvalue.CliffordSpectrum
 import YauFirstEigenvalue.ChoiWang
 import YauFirstEigenvalue.Inequalities.SpectralSandwich
 import YauFirstEigenvalue.Inequalities.Isoparametric
+import YauFirstEigenvalue.Inequalities.YangYauGap
+import YauFirstEigenvalue.Inequalities.HeintzeKarcherFocal
+import YauFirstEigenvalue.Inequalities.ChoeSoretInvariance
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

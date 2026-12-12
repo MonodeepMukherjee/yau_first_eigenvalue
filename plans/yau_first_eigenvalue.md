@@ -1,0 +1,198 @@
+# Yau's first-eigenvalue conjecture: literature check and Lawson-surface numerics (2026-12-12)
+
+Conjecture: closed embedded minimal Σⁿ ⊂ Sⁿ⁺¹ has λ₁ = n (λ₁ ≤ n is free: coordinates).
+
+## Literature status (constants NOT verified from primary sources)
+- Choi–Wang (1983): λ₁ ≥ n/2 via Reilly's formula.
+- Genus 0, 1 in S³ settled: equator (Calabi) and Clifford torus (Brendle's proof of Lawson's conjecture).
+- Choe–Soret (2009): λ₁ = 2 for reflection-invariant surfaces (Lawson, Karcher–Pinkall–Sterling).
+  Key lemma: for a tetrahedral reflection fundamental domain, a λ₁=2 eigenfunction ⟂ coordinates is G-invariant.
+- Saavedra–Castrillón Vásquez (2026 preprint, arXiv:2604.17731) revisit ξ_{m,k} with m,k even, which suggests
+  the Choe–Soret coverage is not complete for every ξ_{m,k}. Read that paper before relying on either claim.
+- Tang–Yan (2013): λ₁ = n for isoparametric hypersurfaces.
+- Duncan–Sire–Spruck (IMRN 2024, arXiv:2308.12235): first explicit improvement of n/2, constant depends on max|A|.
+  Further improvements: Jiménez–Tapia–Zhou; Yu (2026, arXiv:2603.20890 / 2606.10962). All depend on |A|.
+  A uniform (|A|-free) improvement of n/2 is still open → that is the meaningful target of roadmap Step 1.4.
+
+## Numerics (numerics/yau_lawson_lambda1.py, results in benchmarks/yau_lawson_lambda1.jsonl)
+Discrete Plateau piece + Schwarz reflection, P1 FEM. n = mesh points per piece edge.
+
+| surface | genus | area (n=32) | λ₁ n=16 | λ₁ n=32 | mult ≈2 | next eigenvalue (n=32) |
+|---|---|---|---|---|---|---|
+| ξ₁,₁ (Clifford) | 1 | 19.728 (2π²=19.739) | 2.0119 | 2.0026 | 4 | 4.008 |
+| ξ₂,₁ | 2 | 21.896 | 2.0123 | 2.0027 | 4 | 3.028 |
+| ξ₃,₁ | 3 | 22.806 | 2.0118 | 2.0021 | 4 | 2.682 |
+| ξ₄,₁ | 4 | 23.315 | 2.0183 | 2.0012 | 4 | 2.510 |
+| ξ₂,₂ | 4 | 26.951 | 2.0084 | 2.0016 | 4 | 4.310 |
+| ξ₃,₂ | 6 | 29.701 | 2.0022 | 2.0011 | 4 | 3.573 |
+| ξ₃,₃ | 9 | 34.221 | 2.0071 | 2.0015 | 4 | 4.210 |
+
+Findings:
+1. On every surface, λ₁ → 2 from above under refinement, with multiplicity exactly 4 (the coordinate functions).
+   No eigenvalue lies below 2, consistent with Yau's conjecture.
+2. The Choi–Wang bound (1) is off by a factor of exactly 2 here, so the n/2 bound has a lot of slack on these examples.
+3. **The spectral gap above the coordinate eigenspace shrinks along ξ_{m,1}**: 4.01, 3.03, 2.68, 2.51, roughly 2 + c/m.
+   (ξ_{m,1} degenerates to two great spheres.) This family is the near-extremal case: any uniform argument must
+   handle a second eigenvalue approaching n. That makes ξ_{m,1} for large m the natural stress test for Step 1.4.
+   The ξ_{m,k} with both m and k ≥ 2 have large gaps.
+
+Caveats: chordal (flat-triangle) discretisation; vertex merging by rounding to 1e-7 misreported the Euler
+characteristic in 2 runs (ξ₁,₁ at n=32, ξ₃,₂ at n=16), but the spectra are consistent with neighbouring runs.
+Not an independent check of embeddedness.
+
+## Next
+- Extend ξ_{m,1} to m = 5…12 and fit the gap λ₅ − 2 ~ c/m.
+- Run KPS surfaces and Kapouleas doublings (no reflection-group shortcut for some of these).
+- Compute DSS-type bounds with the measured max|A| to quantify their slack against λ₁ = 2.
+
+## ξ_{m,1} sweep, m = 1…12 (benchmarks/yau_lawson_m1_sweep.jsonl, n = 24 and 32)
+
+Gap above the coordinate eigenspace, n=32: δ_m = λ₅ − 2
+
+| m | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| δ_m | 2.008 | 1.028 | 0.682 | 0.510 | 0.409 | 0.342 | 0.294 | 0.258 | 0.231 | 0.208 | 0.190 | 0.176 |
+| m·δ_m | 2.01 | 2.06 | 2.05 | 2.04 | 2.05 | 2.05 | 2.06 | 2.07 | 2.08 | 2.08 | 2.10 | 2.11 |
+
+- Empirically **λ₅(ξ_{m,1}) ≈ 2 + 2/m**, exact at m=1 (Clifford torus: λ = 4). The slow upward drift of m·δ_m
+  tracks mesh error, which grows as the pieces get thinner (the corner angle is π/(m+1)).
+- The limit is consistent with ξ_{m,1} → two great spheres. On S² ⊔ S², the eigenvalue 2 has multiplicity 6
+  (the 4 coordinates plus 2 more), and the next eigenvalue is 6 = ℓ(ℓ+1) for ℓ=2. The computed cluster near 5.9–6.03 matches.
+- λ₁ stays at 2 with multiplicity 4 for every m. At m ≥ 7, n=32 gives λ₁ ∈ [1.9985, 2.0000]: within discretisation
+  error (|λ₁−2| ≤ 0.0015, comparable to the ~0.002 refinement shifts), **not** a counterexample signal.
+- Implication for roadmap Step 1.4: a proof of λ₁ ≥ n/2 + c with c independent of |A| cannot go through
+  a uniform spectral gap above the coordinate eigenspace, because that gap → 0 (like 2/m) inside the Lawson family.
+  Conjecture to test: δ ≥ C/genus for embedded minimal surfaces in S³.
+
+## Solver fix (same day)
+The original L-BFGS area minimiser let interior vertices slide tangentially and collapse onto each other. Rounding-based
+vertex merging then produced wrong Euler characteristics. Replaced with:
+(a) a Pinkall–Polthier-type fixed point K_ff X_f = 2(M X)_f − K_fb X_b (discrete ΔX = −2X) + renormalisation,
+which keeps the mesh regular, and (b) KD-tree merging with tolerance 1e-6. All surfaces now have the correct genus.
+Rerun: benchmarks/yau_lambda1_pp.jsonl (n = 16, 24). The old gap values agree with the new ones to ≈0.01, so the
+ξ_{m,1} conclusions above stand.
+Minimality diagnostic: on a minimal surface the coordinate Rayleigh quotients are exactly 2. For thin ξ_{m,1} pieces
+(m ≥ 4) they split to ≈2.02 / 1.996 (not fully converged after 3000 iterations), which explains λ₁ ≈ 1.986–1.996 there.
+That is a solver artifact, not a counterexample.
+
+## Karcher–Pinkall–Sterling genus 6 (5-cell symmetry)
+Construction used: Plateau solution in a geodesic quadrilateral with all edges π/4 (Schulz–Wiygul arXiv:2507.22531,
+Prop. 5.16 proof) and corner angles π/3, π/2, π/3, π/2. I derived the angles; the paper does not state them:
+20 umbilics = triple points, 3 great circles through each ⇒ 15 circles; the all-π/3 alternative would give 7.5
+circles and generates an infinite group. Gram matrix of corners: off-diagonal C,½,C / C,¾ / C (C = cos π/4), unique
+up to isometry. The reflection group closes up with 60 pieces, mesh genus 6, area ≈ 28.62.
+Area is not cross-checked against a published value.
+
+| n | λ₁ | mult | coord Rayleigh | λ₅ (mult) | area |
+|---|---|---|---|---|---|
+| 12 | 2.0023 | 4 | — | 4.6783 (5) | 28.642 |
+| 16 | 2.0011 | 4 | 2.0014 | 4.6739 (5) | 28.633 |
+| 24 | 2.0005 | 4 | 2.0006 | 4.6717 (5) | 28.624 |
+
+- λ₁ = 2 (Yau holds numerically; Choe–Soret proved it). Multiplicity 5 of λ₅ matches the 5-dim irreps of S₅.
+- **Gap above the coordinate eigenspace ≈ 2.67** (n=24), vs genus-6 Lawson surfaces ξ_{3,2}: 1.57 and ξ_{6,1}: 0.35.
+  At fixed genus the gap varies by ~8×. The large-symmetry KPS surface is far from the extremal regime.
+  Gap × genus: KPS6 ≈ 16, ξ_{m,1} ≈ 2. So ξ_{m,1} remain the extremal family among those tested,
+  consistent with the C/genus conjecture (C ≈ 2).
+
+## Still to do
+- Other KPS surfaces (odd genus 17, 73, 601 and the Platonic family 3, 5, 7, 11, 19, 29). Their generating polygons need
+  the KPS paper figures (Project Euclid returned an empty body; not obtained).
+- Converge thin ξ_{m,1} pieces properly (better initial mesh grading or more iterations) before quoting λ₁ to 1e-3.
+- Clifford torus doublings (gluing constructions, no simple Plateau polygon).
+
+## Münzner focal-distance attack (2026-12-12)
+
+Idea: Tang–Yan prove λ₁ = n for isoparametric hypersurfaces using the Münzner tube structure. The focal sets
+sit at depth π/(2g) on each side, and the focal radius arccot κ equals that depth. For a general embedded
+minimal Σ ⊂ S³, measure the analogues: ρ = arctan(1/κ_max) and the side depths W± (cut-locus depth).
+
+**Lean (PASS, 0 warnings): `YauFirstEigenvalue/Inequalities/HeintzeKarcherFocal.lean`.** The Jacobian
+cos²t − κ²sin²t ≤ cos²t, which is positive before arctan(1/κ). In addition ∫₀^W cos² = hk W = W/2 + sin2W/4, and
+2π² ≤ |Σ|(hk W₊ + hk W₋), with the corollary |Σ| ≥ 4π. The tube covering |Ω±| ≤ |Σ| hk W± is a hypothesis.
+
+Numerics (`numerics/yau_focal_width.py`, `benchmarks/yau_focal_width.jsonl`, n=32):
+- Curvature via log-coordinate quadratic fits. The discrete Plateau grid coalesces interior points, so grid
+  differences are unusable. Validated on the exact Clifford torus: κ = 1.005.
+- ξ₁,₁: κ_max = 1.03, ρ = 0.771, W± = 0.785 (π/4). This matches Münzner (ρ = W = π/4) to within mesh error.
+- Remaining sweep (ξ_{m,1} for m ≤ 8, ξ₂,₂, ξ₃,₂, ξ₃,₃) is in progress. Test whether ρ/W → 0 along ξ_{m,1}
+  (necks force κ_max ~ m) while δ_m ~ 2/m: that would make the focal ratio the obstruction to a uniform gap.
+
+Caveat: this does not bear on λ₁ directly yet. No width-dependent improvement of Choi–Wang (n/2) is proved.
+The candidate is Reilly on Ω± combined with a Hardy inequality with constant depending on W± and ρ.
+
+## Literature check (agent, 2026-12-12)
+
+Sources actually read: arXiv:2604.17731 (full PDF text), Brendle survey arXiv:1307.6938 §5 (Thm 5.5,
+Lemma 5.6, proof), abstracts of arXiv:2308.12235, 2603.20890, 2606.10962. **Not read:** Choe–Soret,
+Indiana Univ. Math. J. 58(1) (2009) 269–282 (no arXiv copy found; journal not fetched). Everything about
+Choe–Soret below is via Brendle's survey and is [UNVERIFIED vs primary source].
+
+### (1) Coverage
+- Brendle Thm 5.5 (attributing to Choe–Soret): for **every** Lawson surface ξ_{m,k} and **every**
+  Karcher–Pinkall–Sterling surface, λ₁ = 2. No parity restriction on m, k is stated.
+- Argument (Brendle's rendering): (a) if λ₁ < 2, a first eigenfunction φ is invariant under each
+  reflection symmetry of Σ (Cor. 5.4: φ − φ∘σ is odd, sign-matched with the coordinate function ⟨x,a⟩
+  that is also a λ=2 eigenfunction, orthogonality forces φ = φ∘σ). (b) Σ is invariant under the group Γ
+  generated by reflections in the 4 faces of a geodesic tetrahedron T (Lemma 5.6 proves the Plateau disk
+  is symmetric under the needed reflections via a stability/least-area cut-and-paste argument).
+  S = Σ ∩ T̄ is a simply connected fundamental patch. (c) Take a nodal arc C ⊂ S with endpoints on ∂S
+  so that one side D avoids a face F of T. Pick x ∈ D, y on the other side, z = σ_F(x). Courant (≤ 2
+  nodal domains) puts two of x, y, z in one nodal domain. Push the joining path back into S by
+  group elements. Cases x~y and y~z contradict C separating. Case x~z: the group word carrying the path
+  must lie in the parabolic subgroup Γ_F := ⟨σ_G : G ≠ F⟩, but it must equal σ_F mod stabilisers.
+  Contradiction. Hence λ₁ ≥ 2.
+
+### (2) Is there a gap (m, k both even)?
+- Saavedra–Castrillón Vásquez (2604.17731) do **not** claim a gap in Choe–Soret. Their intro says
+  Choe–Soret proved λ₁ = 2 "for a large class" of reflection-symmetric surfaces including ξ_{m,k}.
+- Their "m, k even" restriction is internal to *their* method. They use the Schwarz half-turn group
+  G_Γ ≅ (Z_{k+1}×Z_{m+1}) ⋊ Z₂ of order 2(m+1)(k+1) acting on the cell decomposition C_{i,j}.
+  Lemma 5 (trivial stabiliser of C_{1,1}) uses "both moduli 2m+2, 2k+2 even forces ε = 0".
+- Their main Theorem 3 is **conditional**: hypothesis (3) says every nontrivial G-invariant nodal set
+  meeting int Σ_{m,k} has a component satisfying Lemma 7 (embedded arc, splits Σ into U,V, U misses a
+  reflecting edge, U and σ(U) in different nodal domains). Hypothesis (4) of Lemma 7 is essentially the
+  conclusion. They do not verify it (Remark 2). So the paper proves nothing new unconditionally.
+- Conclusion: no gap identified. The parity condition is an artefact of 2604.17731, not a failure in
+  Choe–Soret. Caveat: I could not check the original paper for whether its tetrahedral reflection group
+  is exactly the Coxeter group of the Lawson tetrahedron for all (m,k) [UNVERIFIED].
+
+### (3) Choe–Soret invariance lemma as a finite statement (formalization target)
+Data: Coxeter tetrahedron T = P₁P₂Q₁Q₂ ⊂ S³ (Lawson: dihedral angle π/(k+1) along edge P₁P₂, π/(m+1)
+along Q₁Q₂, π/2 along the other four edges). Γ = ⟨s₁,…,s₄⟩ ⊂ O(4), sᵢ reflection in face Fᵢ, with
+Coxeter relations sᵢ² = 1, (s₁s₂)^{k+1} = (s₃s₄)^{m+1} = 1, (sᵢsⱼ)² = 1 otherwise. That is
+Γ ≅ I₂(k+1) × I₂(m+1), |Γ| = 4(k+1)(m+1).
+- (L1, combinatorial) For each face F: s_F ∉ Γ_F := ⟨s_G : G ≠ F⟩. Finite form: enumerate Γ as 4×4
+  matrices (or words mod relations), compute the subgroup Γ_F, check s_F ∉ Γ_F. Equivalently, the
+  homomorphism Γ → Z₂ counting parity of s_F-letters is well defined (all relations have even
+  s_F-count). This is decidable by `decide` for each fixed (m,k), and holds uniformly by the parity
+  homomorphism: it needs no case split on parity of m, k.
+- (L2, linear algebra) T is a strict fundamental domain: for g ∈ Γ, g(int T) ∩ int T ≠ ∅ ⇒ g = 1, and
+  g fixes a point of face F pointwise-generically only if g ∈ {1, s_F}.
+- (L3, eigenfunction symmetry, analytic) λ₁ < 2 and σ a reflection symmetry of Σ ⇒ φ∘σ = φ.
+  (Already in 2604.17731 Lemma 4 and Brendle Cor. 5.4.)
+- Path-pushing step: a path in Σ \ N(φ) from x ∈ S to s_F(x) ∈ s_F(S) crosses tiles g(S). The sequence of
+  crossed faces gives a word w with w = s_F (L2). If the path never crosses C it never crosses F-copies
+  adjacent to D, so w ∈ Γ_F, contradicting L1.
+
+### Constants (abstracts only; explicit values [UNVERIFIED])
+- Duncan–Sire–Spruck 2308.12235: λ₁ ≥ n/2 + a_n/(Λ⁶ + b_n), Λ ≥ |A|. a_n, b_n "explicit", not in abstract.
+- 2603.20890 is by **Yuhang Zhao** (not Yu): λ₁ ≥ n/2 + G(n, |A|_max, |A|_min), and (1/2 + c)n for
+  constant |A|, c an absolute constant. No value in abstract.
+- Jinhong Yu 2606.10962: "slightly better than Duncan–Sire–Spruck". No constant in abstract.
+
+
+## Yang–Yau (Ann. SNS Pisa 1980, 55–63), read from the primary source (2026-12-12)
+- Thm 1: λ₁·A ≤ 8π(g+1) for any metric on a genus-g orientable surface. Proof: a degree-d ≤ g+1 meromorphic map to S²
+  (Riemann–Roch), Hersch-balanced by a conformal map of S², and the conformal invariance of the Dirichlet energy
+  (∫|∇(x∘π)|² = d·8π/3). `UpperBounds.hersch_yang_yau_genus_bound` already uses the sharper ⌊(g+3)/2⌋ constant.
+- Thm 2 (minimal Mᵐ ⊂ Sᴺ, Λₖ = Σλᵢ): λₖ₊₁ − λₖ ≤ m + (√(Λₖ² + 2m²Λₖ(k+1)) + Λₖ)/(m(k+1)). Trial functions are
+  x_α uᵢ − projections (Payne–Pólya–Weinberger).
+- Both results are UPPER bounds. Neither gives λ₁ ≥ n. What they do give:
+  * Yau ⇒ |Σ| ≤ 4π(g+1); Choi–Wang ⇒ |Σ| ≤ 8π(g+1). All Lawson/KPS meshes satisfy A/(4π(g+1)) ≤ 0.79 (Clifford max).
+  * In S³ (k=4, Λ₄=8): λ₅ ≤ 4 + (8+8√6)/10 ≈ 6.76. Observed values are 2 + 2/m (ξ_{m,1}) and 4.67 (KPS6).
+    This is no lower bound on the gap δ, so it does not decide the δ ≥ C/genus question.
+- Lean (builds, no sorry): `YauFirstEigenvalue/Inequalities/YangYauGap.lean`. It proves `min_le_yangYau`, `gap_le`,
+  `area_le_of_lambda_ge`, `area_le_of_yau` and `gapValue_coord_S3`. The analytic estimates are hypotheses.
+- Untried route: PPW trial functions x_α·u with u a hypothetical eigenfunction for λ < 2. Identity (3.7) evaluates
+  ∑∫u x_α⟨∇x_α,∇u⟩ exactly, which might give a contradiction.
