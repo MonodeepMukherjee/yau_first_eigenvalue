@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Tactic
 
 /-!
@@ -48,5 +49,52 @@ theorem coordinate_upper_bound_integral (μ : Measure X) [IsFiniteMeasure μ]
     rw [measureReal_def]
     exact ENNReal.toReal_pos hvol (measure_ne_top μ _)
   nlinarith
+
+/-! ### Discharging the pointwise identities
+
+At a point `p ∈ Σ`, let `e₁, …, eₙ` be an orthonormal frame of `T_pΣ ⊂ ℝᴺ`. The tangential
+gradient of the coordinate `xᵢ` is the projection of the standard basis vector `Eᵢ`, so
+`|∇xᵢ|² = ∑ₖ ⟨eₖ, Eᵢ⟩² = ∑ₖ (eₖ)ᵢ²`. Summing over `i` gives `∑ₖ |eₖ|² = n` (Parseval).
+Likewise `x(p) ∈ Sᴺ⁻¹` gives `∑ xᵢ² = 1`. Both are proved below. -/
+
+/-- `∑ᵢ vᵢ² = ‖v‖²` in Euclidean space. -/
+theorem sum_sq_eq_norm_sq (v : EuclideanSpace ℝ ι) : ∑ i, v i ^ 2 = ‖v‖ ^ 2 := by
+  rw [EuclideanSpace.norm_eq, Real.sq_sqrt (Finset.sum_nonneg fun i _ => sq_nonneg _)]
+  simp [Real.norm_eq_abs, sq_abs]
+
+/-- **Coordinate gradient sum.** For an orthonormal frame `e` of an `n`-dimensional tangent
+space, `∑ᵢ |∇xᵢ|² = ∑ᵢ ∑ₖ (eₖ)ᵢ² = n`. -/
+theorem coordinate_gradient_sum {n : ℕ} (e : Fin n → EuclideanSpace ℝ ι)
+    (he : Orthonormal ℝ e) : ∑ i, ∑ k, e k i ^ 2 = n := by
+  rw [Finset.sum_comm]
+  have h : ∀ k, ∑ i, e k i ^ 2 = 1 := fun k => by rw [sum_sq_eq_norm_sq, he.1 k, one_pow]
+  simp [h]
+
+/-- **Bochner form.** From `|x|² = 1`, `Δxᵢ = -n xᵢ` and the product rule
+`0 = ½ Δ|x|² = ∑ᵢ (xᵢ Δxᵢ + |∇xᵢ|²)`, the gradient sum is `n`. -/
+theorem coordinate_gradient_sum_bochner (n : ℕ) (x lapx g : ι → ℝ)
+    (hsphere : ∑ i, x i ^ 2 = 1) (heig : ∀ i, lapx i = -(n : ℝ) * x i)
+    (hprod : ∑ i, (x i * lapx i + g i) = 0) : ∑ i, g i = n := by
+  simp only [heig, Finset.sum_add_distrib] at hprod
+  have : ∑ i, x i * (-(n : ℝ) * x i) = -(n : ℝ) * ∑ i, x i ^ 2 := by
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by ring
+  rw [this, hsphere] at hprod
+  linarith
+
+/-- **`λ₁ ≤ n` with the pointwise identities discharged.** `x : Σ → ℝᴺ` lands on the unit
+sphere and `e p` is an orthonormal frame of `T_pΣ`; `|∇xᵢ|²` is `∑ₖ (e p k)ᵢ²`. Only the
+per-coordinate Rayleigh inequality (the variational definition of `λ₁` applied to `xᵢ`) and
+integrability remain as hypotheses. -/
+theorem coordinate_upper_bound_frame (μ : Measure X) [IsFiniteMeasure μ]
+    (hvol : μ Set.univ ≠ 0) (n : ℕ) (x : X → EuclideanSpace ℝ ι)
+    (e : X → Fin n → EuclideanSpace ℝ ι) (lam : ℝ)
+    (hsph : ∀ p, ‖x p‖ = 1) (he : ∀ p, Orthonormal ℝ (e p))
+    (hx : ∀ i, Integrable (fun p => x p i ^ 2) μ)
+    (hg : ∀ i, Integrable (fun p => ∑ k, e p k i ^ 2) μ)
+    (hray : ∀ i, lam * ∫ p, x p i ^ 2 ∂μ ≤ ∫ p, (∑ k, e p k i ^ 2) ∂μ) :
+    lam ≤ n :=
+  coordinate_upper_bound_integral μ hvol n (fun i p => x p i) (fun i p => ∑ k, e p k i ^ 2) lam
+    hx hg hray (fun p => by rw [sum_sq_eq_norm_sq, hsph p, one_pow])
+    (fun p => coordinate_gradient_sum (e p) (he p))
 
 end YauFirstEigenvalue.Inequalities

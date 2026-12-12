@@ -200,3 +200,14 @@ Coxeter relations sᵢ² = 1, (s₁s₂)^{k+1} = (s₃s₄)^{m+1} = 1, (sᵢsⱼ
   `area_le_of_lambda_ge`, `area_le_of_yau` and `gapValue_coord_S3`. The analytic estimates are hypotheses.
 - Untried route: PPW trial functions x_α·u with u a hypothetical eigenfunction for λ < 2. Identity (3.7) evaluates
   ∑∫u x_α⟨∇x_α,∇u⟩ exactly, which might give a contradiction.
+
+## Next literature-to-Lean targets (added 2026-12-12)
+- `UpperBounds` / `CoordinateIntegral`: read Hersch (1970) [3] beside Yang–Yau (1980). Formalizing the
+  Möbius/Brouwer balancing argument (a conformal map of Sⁿ that makes ∫xᵢ = 0) would remove the explicit
+  zero-mean hypothesis on the coordinate test functions in the λ₁ ≤ n bound.
+  Caveat: for a minimal M ⊂ Sⁿ⁺¹ the coordinates already have mean zero (Δxᵢ = n·xᵢ, integrate), so
+  balancing is needed only for non-minimal or conformally changed metrics (the Yang–Yau genus bound).
+  It is not needed for the minimal case.
+- `CheegerNodal` (lower bounds): use Yau (1975) [8], the isoperimetric constant bound on λ₁, to tie the
+  volumes of the two nodal domains of a first eigenfunction to a lower bound on λ₁. Pair it with
+  Choi–Wang (λ₁ ≥ n/2) and compare the two constants on the Lawson/KPS meshes.

@@ -325,5 +325,567 @@
     "diagnosis": "Incumbent reported 0.0 debug recovery rate due to a zero-division fallback when debug attempts were zero, while prompt bloat (8.8k chars on complex tasks), stale bandit stats in LLM context, and vulnerable ```lean4 fence extraction degraded",
     "rejection_reason": "RuntimeError: All Gemini models unavailable: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
     "task_summaries": []
+  },
+  {
+    "gen_id": 0,
+    "parent_id": null,
+    "meta_score": 648.4252,
+    "total_score_gain": 64.9,
+    "valid_rate": 0.25,
+    "debug_recovery_rate": 0.333,
+    "avg_prompt_chars": 2490.8,
+    "accepted": true,
+    "diagnosis": "Initial AIDE85 baseline harness",
+    "rejection_reason": "",
+    "task_summaries": [
+      {
+        "task_name": "iso_normA_sq",
+        "start_score": -5.0,
+        "best_score": 59.9,
+        "score_gain": 64.9,
+        "best_code": "import Mathlib.Data.Real.Basic\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.FieldSimp\n\nnamespace YauBenchIsoNormA\n\n/-- Odd g (m\u2081 = m\u2082 = m, n = g m): minimality forces X = cot(g\u03b8) = 0, so |A|\u00b2 = (g-1) n. -/\ntheorem normA_sq_odd (g m : \u211d) :\n    m * (g ^ 2 * (1 + (0 : \u211d) ^ 2) - g) = (g - 1) * (g * m) := by\n  ring\n\n/-- Even g = 2h (n = h (m\u2081 + m\u2082)): minimality forces m\u2081 X\u00b2 = m\u2082, so |A|\u00b2 = (g-1) n. -/\ntheorem normA_sq_even (h m\u2081 m\u2082 X : \u211d) (hX : X \u2260 0) (hm : m\u2081 * X ^ 2 = m\u2082) :\n    m\u2081 * (h ^ 2 * (1 + X ^ 2) - h) + m\u2082 * (h ^ 2 * (1 + 1 / X ^ 2) - h) =\n      (2 * h - 1) * (h * (m\u2081 + m\u2082)) := by\n  have hX2 : X ^ 2 \u2260 0 := pow_ne_zero 2 hX\n  rw [\u2190 hm]\n  field_simp\n  ring\n\n/-- Special case g = 1 (n = m): |A|\u00b2 = 0. -/\ntheorem normA_sq_g1 (m : \u211d) :\n    m * ((1 : \u211d) ^ 2 * (1 + (0 : \u211d) ^ 2) - 1) = 0 := by\n  ring\n\n/-- Special case g = 2 (h = 1, n = m\u2081 + m\u2082): |A|\u00b2 = n. -/\ntheorem normA_sq_g2 (m\u2081 m\u2082 X : \u211d) (hX : X \u2260 0) (hm : m\u2081 * X ^ 2 = m\u2082) :\n    m\u2081 * X ^ 2 + m\u2082 * (1 / X ^ 2) = m\u2081 + m\u2082 := by\n  have h := normA_sq_even 1 m\u2081 m\u2082 X hX hm\n  calc m\u2081 * X ^ 2 + m\u2082 * (1 / X ^ 2)\n      = m\u2081 * ((1 : \u211d) ^ 2 * (1 + X ^ 2) - 1) + m\u2082 * ((1 : \u211d) ^ 2 * (1 + 1 / X ^ 2) - 1) := by ring\n    _ = (2 * (1 : \u211d) - 1) * (1 * (m\u2081 + m\u2082)) := h\n    _ = m\u2081 + m\u2082 := by ring\n\n/-- Even g = 2h: zero mean curvature (m\u2081 X - m\u2082 / X = 0) implies the balance condition\nm\u2081 X\u00b2 = m\u2082, and hence |A|\u00b2 = (g - 1) n. -/\ntheorem normA_sq_even_of_mean_curvature_zero (h m\u2081 m\u2082 X : \u211d) (hX : X \u2260 0)\n    (hH : m\u2081 * X - m\u2082 / X = 0) :\n    m\u2081 * (h ^ 2 * (1 + X ^ 2) - h) + m\u2082 * (h ^ 2 * (1 + 1 / X ^ 2) - h) =\n      (2 * h - 1) * (h * (m\u2081 + m\u2082)) := by\n  have h1 : m\u2081 * X = m\u2082 / X := sub_eq_zero.mp hH\n  have hm : m\u2081 * X ^ 2 = m\u2082 := by\n    calc m\u2081 * X ^ 2\n        = (m\u2081 * X) * X := by ring\n      _ = (m\u2082 / X) * X := by rw [h1]\n      _ = m\u2082 := div_mul_cancel\u2080 m\u2082 hX\n  exact normA_sq_even h m\u2081 m\u2082 X hX hm\n\n/-- Even g = 2h: exact deviation of |A|\u00b2 from (g - 1) n for any X \u2260 0 in terms of\nthe mean curvature factor (m\u2081 X - m\u2082 / X). -/\ntheorem normA_sq_even_deviation (h m\u2081 m\u2082 X : \u211d) (hX : X \u2260 0) :\n    m\u2081 * (h ^ 2 * (1 + X ^ 2) - h) + m\u2082 * (h ^ 2 * (1 + 1 / X ^ 2) - h) =\n      (2 * h - 1) * (h * (m\u2081 + m\u2082)) + h ^ 2 * (m\u2081 * X - m\u2082 / X) * (X - 1 / X) := by\n  have hX2 : X ^ 2 \u2260 0 := pow_ne_zero 2 hX\n  field_simp\n  ring\n\nend YauBenchIsoNormA",
+        "best_theorems": 6,
+        "valid_rate": 0.75,
+        "debug_attempts": 1,
+        "debug_recoveries": 1,
+        "debug_recovery_rate": 1.0,
+        "avg_prompt_chars": 2751.0,
+        "arm_stats": {
+          "conservative": {
+            "pulls": 2,
+            "mean_reward": 0.85
+          },
+          "aggressive_rewrite": {
+            "pulls": 0,
+            "mean_reward": 0.0
+          },
+          "ensemble": {
+            "pulls": 0,
+            "mean_reward": 0.0
+          },
+          "tuned_specialist": {
+            "pulls": 2,
+            "mean_reward": 2.5
+          },
+          "robust_simple": {
+            "pulls": 0,
+            "mean_reward": 0.0
+          }
+        },
+        "history": [
+          {
+            "step": 1,
+            "stage": "debug",
+            "strategy": "tuned_specialist",
+            "parent_id": 0,
+            "forked": false,
+            "valid": true,
+            "score": 39.9,
+            "theorems": 4,
+            "errors": []
+          },
+          {
+            "step": 2,
+            "stage": "draft",
+            "strategy": "conservative",
+            "parent_id": 1,
+            "forked": false,
+            "valid": true,
+            "score": 49.9,
+            "theorems": 5,
+            "errors": []
+          },
+          {
+            "step": 3,
+            "stage": "improve",
+            "strategy": "tuned_specialist",
+            "parent_id": 2,
+            "forked": false,
+            "valid": true,
+            "score": 59.9,
+            "theorems": 6,
+            "errors": []
+          },
+          {
+            "step": 4,
+            "stage": "improve",
+            "strategy": "conservative",
+            "parent_id": 3,
+            "forked": false,
+            "valid": false,
+            "score": -5.0,
+            "theorems": 0,
+            "errors": [
+              "Lean verification timed out after 120s"
+            ]
+          }
+        ],
+        "trace_summary": "Best node #3: score=59.9, theorems=6\nExisting theorems (MUST keep intact): normA_sq_odd, normA_sq_even, normA_sq_g1, normA_sq_g2, normA_sq_even_of_mean_curvature_zero, normA_sq_even_deviation\nTop strategy arms: tuned_specialist:2.5(2), conservative:0.85(2), aggressive_rewrite:0.0(0)\nRecent steps: #1[debug/tuned_specialist] VALID score=39.9 thms=4 | #2[draft/conservative] VALID score=49.9 thms=5 | #3[improve/tuned_specialist] VALID score=59.9 thms=6 | #4[improve/conservative] FAIL(Lean verification timed out after 120s)\nRecent errors to avoid: Lean verification timed out after 120s"
+      },
+      {
+        "task_name": "iso_cartan_munzner",
+        "start_score": -5.0,
+        "best_score": -5.0,
+        "score_gain": 0.0,
+        "best_code": "import Mathlib.Tactic\n\nnamespace YauBenchCartanMunzner\n\n/-- Cartan\u2013M\u00fcnzner constant c = g\u00b2 (m\u2082 - m\u2081) / 2 vanishes when m\u2081 = m\u2082 (forced for odd g). -/\ntheorem cm_const_zero_of_eq (g m : \u211d) : g ^ 2 * (m - m) / 2 = 0 := by\n  ring\n\nend YauBenchCartanMunzner\n",
+        "best_theorems": 0,
+        "valid_rate": 0.0,
+        "debug_attempts": 3,
+        "debug_recoveries": 0,
+        "debug_recovery_rate": 0.0,
+        "avg_prompt_chars": 2383.0,
+        "arm_stats": {
+          "conservative": {
+            "pulls": 1,
+            "mean_reward": -0.3
+          },
+          "aggressive_rewrite": {
+            "pulls": 1,
+            "mean_reward": -0.3
+          },
+          "ensemble": {
+            "pulls": 1,
+            "mean_reward": -0.3
+          },
+          "tuned_specialist": {
+            "pulls": 1,
+            "mean_reward": -0.3
+          },
+          "robust_simple": {
+            "pulls": 0,
+            "mean_reward": 0.0
+          }
+        },
+        "history": [
+          {
+            "step": 1,
+            "stage": "debug",
+            "strategy": "tuned_specialist",
+            "parent_id": 0,
+            "forked": false,
+            "valid": false,
+            "score": -5.0,
+            "theorems": 0,
+            "errors": [
+              "Lean verification timed out after 120s"
+            ]
+          },
+          {
+            "step": 2,
+            "stage": "debug",
+            "strategy": "conservative",
+            "parent_id": 1,
+            "forked": false,
+            "valid": false,
+            "score": -5.0,
+            "theorems": 0,
+            "errors": [
+              "Lean verification timed out after 120s"
+            ]
+          },
+          {
+            "step": 3,
+            "stage": "improve",
+            "strategy": "aggressive_rewrite",
+            "parent_id": 0,
+            "forked": false,
+            "valid": false,
+            "score": -5.0,
+            "theorems": 0,
+            "errors": [
+              "Lean verification timed out after 120s"
+            ]
+          },
+          {
+            "step": 4,
+            "stage": "debug",
+            "strategy": "ensemble",
+            "parent_id": 3,
+            "forked": false,
+            "valid": false,
+            "score": -5.0,
+            "theorems": 0,
+            "errors": [
+              "Lean verification timed out after 120s"
+            ]
+          }
+        ],
+        "trace_summary": "Best node #0: score=-5.0, theorems=0\nExisting theorems (MUST keep intact): none\nTop strategy arms: robust_simple:0.0(0), conservative:-0.3(1), aggressive_rewrite:-0.3(1)\nRecent steps: #1[debug/tuned_specialist] FAIL(Lean verification timed out after 120s) | #2[debug/conservative] FAIL(Lean verification timed out after 120s) | #3[improve/aggressive_rewrite] FAIL(Lean verification timed out after 120s) | #4[debug/ensemble] FAIL(Lean verification timed out after 120s)\nRecent errors to avoid: Lean verification timed out after 120s"
+      },
+      {
+        "task_name": "iso_lambda1_closure",
+        "start_score": 10.0,
+        "best_score": 10.0,
+        "score_gain": 0.0,
+        "best_code": "import Mathlib.Tactic\n\nnamespace YauBenchIsoClosure\n\n/-- Orthogonality from Green's symmetry: (\u0394u, x) = (u, \u0394x) with \u0394u = -\u03bbu, \u0394x = -n x gives\n(\u03bb - n) \u222b u x = 0. -/\ntheorem orthogonality (n lam ux : \u211d) (hne : lam \u2260 n)\n    (h_green : -lam * ux = -n * ux) : ux = 0 := by\n  have h : (lam - n) * ux = 0 := by linarith\n  rcases mul_eq_zero.mp h with h | h\n  \u00b7 exact absurd (by linarith) hne\n  \u00b7 exact h\n\nend YauBenchIsoClosure\n",
+        "best_theorems": 1,
+        "valid_rate": 0.0,
+        "debug_attempts": 2,
+        "debug_recoveries": 0,
+        "debug_recovery_rate": 0.0,
+        "avg_prompt_chars": 2338.5,
+        "arm_stats": {
+          "conservative": {
+            "pulls": 1,
+            "mean_reward": -0.3
+          },
+          "aggressive_rewrite": {
+            "pulls": 1,
+            "mean_reward": -0.3
+          },
+          "ensemble": {
+            "pulls": 1,
+            "mean_reward": -0.3
+          },
+          "tuned_specialist": {
+            "pulls": 1,
+            "mean_reward": -0.3
+          },
+          "robust_simple": {
+            "pulls": 0,
+            "mean_reward": 0.0
+          }
+        },
+        "history": [
+          {
+            "step": 1,
+            "stage": "draft",
+            "strategy": "tuned_specialist",
+            "parent_id": 0,
+            "forked": false,
+            "valid": false,
+            "score": -5.0,
+            "theorems": 0,
+            "errors": [
+              "Lean verification timed out after 120s"
+            ]
+          },
+          {
+            "step": 2,
+            "stage": "debug",
+            "strategy": "conservative",
+            "parent_id": 1,
+            "forked": false,
+            "valid": false,
+            "score": -5.0,
+            "theorems": 0,
+            "errors": [
+              "Lean verification timed out after 120s"
+            ]
+          },
+          {
+            "step": 3,
+            "stage": "debug",
+            "strategy": "aggressive_rewrite",
+            "parent_id": 2,
+            "forked": false,
+            "valid": false,
+            "score": -5.0,
+            "theorems": 0,
+            "errors": [
+              "Lean verification timed out after 120s"
+            ]
+          },
+          {
+            "step": 4,
+            "stage": "draft",
+            "strategy": "ensemble",
+            "parent_id": 0,
+            "forked": true,
+            "valid": false,
+            "score": -5.0,
+            "theorems": 0,
+            "errors": [
+              "Lean verification timed out after 120s"
+            ]
+          }
+        ],
+        "trace_summary": "Best node #0: score=10.0, theorems=1\nExisting theorems (MUST keep intact): orthogonality\nTop strategy arms: robust_simple:0.0(0), conservative:-0.3(1), aggressive_rewrite:-0.3(1)\nRecent steps: #1[draft/tuned_specialist] FAIL(Lean verification timed out after 120s) | #2[debug/conservative] FAIL(Lean verification timed out after 120s) | #3[debug/aggressive_rewrite] FAIL(Lean verification timed out after 120s) | #4[draft/ensemble] FAIL(Lean verification timed out after 120s)\nRecent errors to avoid: Lean verification timed out after 120s"
+      }
+    ],
+    "run_id": "iso_20261212"
+  },
+  {
+    "gen_id": 1,
+    "parent_id": 0,
+    "meta_score": 447.5479,
+    "total_score_gain": 44.9,
+    "valid_rate": 0.083,
+    "debug_recovery_rate": 0.333,
+    "avg_prompt_chars": 2533.1,
+    "accepted": false,
+    "diagnosis": "Gen-0 wastes steps chaining `debug` onto 120s-timed-out branches, recommends timeout-prone `nlinarith`/`field_simp` tactics (while never pulling `robust_simple`), runs `improve` on invalid roots, and bloats prompts with ~2.5k chars of redun",
+    "rejection_reason": "meta_score 447.5479 <= incumbent 648.4252",
+    "task_summaries": [
+      {
+        "task_name": "iso_normA_sq",
+        "start_score": -5.0,
+        "best_score": 39.9,
+        "score_gain": 44.9,
+        "best_code": "import Mathlib.Data.Real.Basic\nimport Mathlib.Tactic.Ring\n\nnamespace YauBenchIsoNormA\n\n/-- Odd g (m\u2081 = m\u2082 = m, n = g m): minimality forces X = cot(g\u03b8) = 0, so |A|\u00b2 = (g-1) n. -/\ntheorem normA_sq_odd (g m : \u211d) :\n    m * (g ^ 2 * (1 + (0 : \u211d) ^ 2) - g) = (g - 1) * (g * m) := by\n  ring\n\n/-- Even g = 2h (n = h (m\u2081 + m\u2082)): minimality forces m\u2081 X\u00b2 = m\u2082 for X = cot(h\u03b8) \u2260 0,\nso |A|\u00b2 = (2h - 1) n. -/\ntheorem normA_sq_even (h m1 m2 X : \u211d) (hX : X \u2260 0) (hm : m1 * X ^ 2 = m2) :\n    m1 * (h ^ 2 * (1 + X ^ 2) - h) + m2 * (h ^ 2 * (1 + 1 / X ^ 2) - h) =\n      (2 * h - 1) * (h * (m1 + m2)) := by\n  have hX2 : X ^ 2 \u2260 0 := pow_ne_zero 2 hX\n  have h1 : m2 * (h ^ 2 * (1 + 1 / X ^ 2) - h) =\n      m1 * (h ^ 2 * (X ^ 2 + X ^ 2 / X ^ 2) - h * X ^ 2) := by\n    rw [\u2190 hm]\n    ring\n  rw [h1, div_self hX2, \u2190 hm]\n  ring\n\n/-- Special case g = 1 (n = m): |A|\u00b2 = 0. -/\ntheorem normA_sq_g1 (m : \u211d) :\n    m * ((1 : \u211d) ^ 2 * (1 + (0 : \u211d) ^ 2) - 1) = 0 := by\n  have hodd := normA_sq_odd 1 m\n  rw [hodd]\n  ring\n\n/-- Special case g = 2 (h = 1, n = m\u2081 + m\u2082): |A|\u00b2 = n. -/\ntheorem normA_sq_g2 (m1 m2 X : \u211d) (hX : X \u2260 0) (hm : m1 * X ^ 2 = m2) :\n    m1 * ((1 : \u211d) ^ 2 * (1 + X ^ 2) - 1) + m2 * ((1 : \u211d) ^ 2 * (1 + 1 / X ^ 2) - 1) =\n      m1 + m2 := by\n  have heven := normA_sq_even 1 m1 m2 X hX hm\n  rw [heven]\n  ring\n\nend YauBenchIsoNormA",
+        "best_theorems": 4,
+        "valid_rate": 0.25,
+        "debug_attempts": 1,
+        "debug_recoveries": 1,
+        "debug_recovery_rate": 1.0,
+        "avg_prompt_chars": 2101.2,
+        "arm_stats": {
+          "conservative": {
+            "pulls": 1,
+            "mean_reward": -0.8
+          },
+          "aggressive_rewrite": {
+            "pulls": 0,
+            "mean_reward": 0.0
+          },
+          "ensemble": {
+            "pulls": 1,
+            "mean_reward": -0.8
+          },
+          "tuned_specialist": {
+            "pulls": 1,
+            "mean_reward": -0.8
+          },
+          "robust_simple": {
+            "pulls": 1,
+            "mean_reward": 3.0
+          }
+        },
+        "history": [
+          {
+            "step": 1,
+            "stage": "debug",
+            "strategy": "robust_simple",
+            "parent_id": 0,
+            "forked": false,
+            "valid": true,
+            "score": 39.9,
+            "theorems": 4,
+            "errors": []
+          },
+          {
+            "step": 2,
+            "stage": "draft",
+            "strategy": "tuned_specialist",
+            "parent_id": 1,
+            "forked": false,
+            "valid": false,
+            "score": -5.0,
+            "theorems": 0,
+            "errors": [
+              "Lean verification timed out after 120s"
+            ]
+          },
+          {
+            "step": 3,
+            "stage": "draft",
+            "strategy": "ensemble",
+            "parent_id": 1,
+            "forked": true,
+            "valid": false,
+            "score": -5.0,
+            "theorems": 0,
+            "errors": [
+              "Lean verification timed out after 120s"
+            ]
+          },
+          {
+            "step": 4,
+            "stage": "draft",
+            "strategy": "conservative",
+            "parent_id": 1,
+            "forked": true,
+            "valid": false,
+            "score": -5.0,
+            "theorems": 0,
+            "errors": [
+              "Lean verification timed out after 120s"
+            ]
+          }
+        ],
+        "trace_summary": "Best #1: score=39.9, thms=4; Keep: normA_sq_odd, normA_sq_even, normA_sq_g1, normA_sq_g2\nRecent: #2[draft/tuned_specialist] FAIL(Lean verification timed out after 120s) | #3[draft/ensemble] FAIL(Lean verification timed out after 120s) | #4[draft/conservative] FAIL(Lean verification timed out after 120s)\nTop arms: robust_simple:3.0(1), aggressive_rewrite:0.0(0), conservative:-0.8(1)\nAvoid: Lean verification timed out after 120s"
+      },
+      {
+        "task_name": "iso_cartan_munzner",
+        "start_score": -5.0,
+        "best_score": -5.0,
+        "score_gain": 0.0,
+        "best_code": "import Mathlib.Tactic\n\nnamespace YauBenchCartanMunzner\n\n/-- Cartan\u2013M\u00fcnzner constant c = g\u00b2 (m\u2082 - m\u2081) / 2 vanishes when m\u2081 = m\u2082 (forced for odd g). -/\ntheorem cm_const_zero_of_eq (g m : \u211d) : g ^ 2 * (m - m) / 2 = 0 := by\n  ring\n\nend YauBenchCartanMunzner\n",
+        "best_theorems": 0,
+        "valid_rate": 0.0,
+        "debug_attempts": 4,
+        "debug_recoveries": 0,
+        "debug_recovery_rate": 0.0,
+        "avg_prompt_chars": 3175.2,
+        "arm_stats": {
+          "conservative": {
+            "pulls": 2,
+            "mean_reward": -0.55
+          },
+          "aggressive_rewrite": {
+            "pulls": 1,
+            "mean_reward": -0.8
+          },
+          "ensemble": {
+            "pulls": 0,
+            "mean_reward": 0.0
+          },
+          "tuned_specialist": {
+            "pulls": 0,
+            "mean_reward": 0.0
+          },
+          "robust_simple": {
+            "pulls": 1,
+            "mean_reward": -0.8
+          }
+        },
+        "history": [
+          {
+            "step": 1,
+            "stage": "debug",
+            "strategy": "robust_simple",
+            "parent_id": 0,
+            "forked": false,
+            "valid": false,
+            "score": -5.0,
+            "theorems": 0,
+            "errors": [
+              "Lean verification timed out after 120s"
+            ]
+          },
+          {
+            "step": 2,
+            "stage": "debug",
+            "strategy": "conservative",
+            "parent_id": 0,
+            "forked": true,
+            "valid": false,
+            "score": 8.5,
+            "theorems": 9,
+            "errors": [
+              "/var/folders/ll/v9h48zk971vf45ss95qz75lc0000gp/T/aide2_gen_1_1v5yx23a/iso_cartan_munzner/iso_cartan_munzner_candidate.lean:98:43: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+            ]
+          },
+          {
+            "step": 3,
+            "stage": "debug",
+            "strategy": "aggressive_rewrite",
+            "parent_id": 2,
+            "forked": false,
+            "valid": false,
+            "score": -5.0,
+            "theorems": 0,
+            "errors": [
+              "Lean verification timed out after 120s"
+            ]
+          },
+          {
+            "step": 4,
+            "stage": "debug",
+            "strategy": "conservative",
+            "parent_id": 0,
+            "forked": true,
+            "valid": false,
+            "score": -5.0,
+            "theorems": 0,
+            "errors": [
+              "Lean verification timed out after 120s"
+            ]
+          }
+        ],
+        "trace_summary": "Best #0: score=-5.0, thms=0; Keep: none\nRecent: #2[debug/conservative] FAIL(/var/folders/ll/v9h48zk971vf45ss95qz75lc0000gp/T/aide2_gen_1) | #3[debug/aggressive_rewrite] FAIL(Lean verification timed out after 120s) | #4[debug/conservative] FAIL(Lean verification timed out after 120s)\nTop arms: ensemble:0.0(0), tuned_specialist:0.0(0), conservative:-0.55(2)\nAvoid: Lean verification timed out after 120s ; /var/folders/ll/v9h48zk971vf45ss95qz75lc0000gp/T/aide2_gen_1_1v5yx23a/iso_c"
+      },
+      {
+        "task_name": "iso_lambda1_closure",
+        "start_score": -5.0,
+        "best_score": -5.0,
+        "score_gain": 0.0,
+        "best_code": "import Mathlib.Tactic\n\nnamespace YauBenchIsoClosure\n\n/-- Orthogonality from Green's symmetry: (\u0394u, x) = (u, \u0394x) with \u0394u = -\u03bbu, \u0394x = -n x gives\n(\u03bb - n) \u222b u x = 0. -/\ntheorem orthogonality (n lam ux : \u211d) (hne : lam \u2260 n)\n    (h_green : -lam * ux = -n * ux) : ux = 0 := by\n  have h : (lam - n) * ux = 0 := by linarith\n  rcases mul_eq_zero.mp h with h | h\n  \u00b7 exact absurd (by linarith) hne\n  \u00b7 exact h\n\nend YauBenchIsoClosure\n",
+        "best_theorems": 0,
+        "valid_rate": 0.0,
+        "debug_attempts": 4,
+        "debug_recoveries": 0,
+        "debug_recovery_rate": 0.0,
+        "avg_prompt_chars": 2323.0,
+        "arm_stats": {
+          "conservative": {
+            "pulls": 1,
+            "mean_reward": -0.8
+          },
+          "aggressive_rewrite": {
+            "pulls": 2,
+            "mean_reward": -0.55
+          },
+          "ensemble": {
+            "pulls": 0,
+            "mean_reward": 0.0
+          },
+          "tuned_specialist": {
+            "pulls": 0,
+            "mean_reward": 0.0
+          },
+          "robust_simple": {
+            "pulls": 1,
+            "mean_reward": -0.8
+          }
+        },
+        "history": [
+          {
+            "step": 1,
+            "stage": "debug",
+            "strategy": "robust_simple",
+            "parent_id": 0,
+            "forked": false,
+            "valid": false,
+            "score": -5.0,
+            "theorems": 0,
+            "errors": [
+              "Lean verification timed out after 120s"
+            ]
+          },
+          {
+            "step": 2,
+            "stage": "debug",
+            "strategy": "conservative",
+            "parent_id": 0,
+            "forked": true,
+            "valid": false,
+            "score": -5.0,
+            "theorems": 0,
+            "errors": [
+              "Lean verification timed out after 120s"
+            ]
+          },
+          {
+            "step": 3,
+            "stage": "debug",
+            "strategy": "aggressive_rewrite",
+            "parent_id": 0,
+            "forked": true,
+            "valid": false,
+            "score": 1.5,
+            "theorems": 2,
+            "errors": [
+              "/var/folders/ll/v9h48zk971vf45ss95qz75lc0000gp/T/aide2_gen_1_1v5yx23a/iso_lambda1_closure/iso_lambda1_closure_candidate.lean:68:57: error: unsolved goals"
+            ]
+          },
+          {
+            "step": 4,
+            "stage": "debug",
+            "strategy": "aggressive_rewrite",
+            "parent_id": 3,
+            "forked": false,
+            "valid": false,
+            "score": -5.0,
+            "theorems": 0,
+            "errors": [
+              "Lean verification timed out after 120s"
+            ]
+          }
+        ],
+        "trace_summary": "Best #0: score=-5.0, thms=0; Keep: none\nRecent: #2[debug/conservative] FAIL(Lean verification timed out after 120s) | #3[debug/aggressive_rewrite] FAIL(/var/folders/ll/v9h48zk971vf45ss95qz75lc0000gp/T/aide2_gen_1) | #4[debug/aggressive_rewrite] FAIL(Lean verification timed out after 120s)\nTop arms: ensemble:0.0(0), tuned_specialist:0.0(0), aggressive_rewrite:-0.55(2)\nAvoid: Lean verification timed out after 120s ; /var/folders/ll/v9h48zk971vf45ss95qz75lc0000gp/T/aide2_gen_1_1v5yx23a/iso_l"
+      }
+    ],
+    "run_id": "iso_20261212"
   }
 ]

@@ -1,5 +1,10 @@
 # YauFirstEigenvalue
 
+[![Lean CI](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml)
+![Lean](https://img.shields.io/badge/Lean-v4.36.0-blue)
+![Mathlib](https://img.shields.io/badge/Mathlib-v4.36.0-blueviolet)
+![sorry-free](https://img.shields.io/badge/sorry%20%2F%20axiom-0-brightgreen)
+
 Lean 4 / Mathlib formalization work toward **Yau's first eigenvalue conjecture**, together with
 an AI-driven proof-search harness (AIDE²) and numerical experiments.
 
@@ -12,6 +17,10 @@ $\lambda_1 \ge n/2$, Simons' gap dichotomy, and Cheeger/Hersch–Yang–Yau boun
 the analytic and geometric inputs (Reilly's formula, Bochner, Frankel separation) appear as
 **explicit hypotheses**. The Lean proofs check that the stated conclusions follow from them.
 
+<p align="center">
+  <img src="docs/figures/roadmap.png" alt="The window n/2 ≤ λ₁ ≤ n and what is formalized" width="900">
+</p>
+
 ## Status
 
 | Result | Module | What is formal |
@@ -23,10 +32,36 @@ the analytic and geometric inputs (Reilly's formula, Bochner, Frankel separation
 | Pointwise Reilly–Bochner estimate | `ChoiWang/ReillyBochner` | Real-number algebra from Bochner identity + Cauchy–Schwarz |
 | Simons gap $\lvert A\rvert^2 \in \{0, n\}$ | `Inequalities/SimonsIdentity` | Dichotomy from integrated Simons identity (assumed) |
 | Cheeger, Courant, Hersch–Yang–Yau | `Inequalities/CheegerNodal`, `UpperBounds` | Scalar consequences of the stated inequalities |
+| Yang–Yau (1980) Thm 2 gap $\lambda_{k+1}-\lambda_k \le m + \frac{\sqrt{\Lambda_k^2+2m^2\Lambda_k(k+1)}+\Lambda_k}{m(k+1)}$; area corollary $\lvert\Sigma\rvert \le 4\pi(g+1)$ under Yau | `Inequalities/YangYauGap` | Final optimisation of the proof fully proved; the PPW trial-function estimates (3.6)–(3.10) and Thm 1 are hypotheses. In $S^3$: $\lambda_5 \le 4+(8+8\sqrt6)/10 \approx 6.76$ |
 | Spectral sandwich | `Inequalities/SpectralSandwich` | Combines the above; the step "gap closure ⇒ $\lambda_1 \ge n$" is a hypothesis |
 | Levels 1–10, heuristic lemmas | `YauFirstEigenvalue.lean` | Scalar lemmas produced by the AIDE² search |
 
 Everything builds with no `sorry`, `admit` or `axiom`.
+
+## Visual tour
+
+All figures are generated from the data checked into `benchmarks/` by
+[`numerics/make_figures.py`](numerics/make_figures.py) (`python3 numerics/make_figures.py`).
+
+**Numerical evidence on minimal surfaces in $\mathbb{S}^3$.** Discrete Laplacians on meshes of the
+Lawson surfaces $\xi_{m,k}$ (genus $mk$) and the Karcher–Pinkall–Sterling genus-6 surface. As the
+mesh is refined, $\lambda_1$ settles within about 0.15% of $n = 2$.
+
+<p align="center"><img src="docs/figures/lawson_lambda1.png" alt="Discrete λ₁ of Lawson surfaces vs genus" width="760"></p>
+
+**Low spectrum.** No eigenvalue lands in the gap $(0, 2)$; the eigenvalue 2 has multiplicity 4,
+carried by the coordinate functions of $\mathbb{R}^4$.
+
+<p align="center"><img src="docs/figures/lawson_spectrum.png" alt="Low Laplace spectra of Lawson surfaces" width="760"></p>
+
+**Clifford hypersurfaces (proved in Lean).** On $S^k(\sqrt{k/n})\times S^{n-k}(\sqrt{(n-k)/n})$ the
+spectrum is $\mu_{j,\ell} = \tfrac{n}{k}\,j(j+k-1) + \tfrac{n}{n-k}\,\ell(\ell+n-k-1)$; the minimum
+over $(j,\ell)\ne(0,0)$ is exactly $n$, attained at the degree-one modes (orange boxes).
+
+<p align="center"><img src="docs/figures/clifford_spectrum.png" alt="Clifford spectrum and λ₁ = n" width="900"></p>
+
+> The meshes are numerical evidence, not proof: discrete eigenvalues carry discretization error
+> and most Plateau solves are not run to full convergence (`plateau_converged` in the JSONL files).
 
 ## Layout
 
@@ -37,6 +72,7 @@ src/                     AIDE² two-loop prover (outer planner, inner tactic age
 tests/                   Unit tests for the prover harness
 benchmarks/              Sub-goal benchmark tasks for the harness
 plans/                   Outer-loop search tree and verified proof snapshots
+docs/figures/            README figures (regenerate with numerics/make_figures.py)
 numerics/                Discrete-mesh λ₁ optimization, Hersch–Yang–Yau sweeps, isoparametric λ₁ = n checks
 ```
 
