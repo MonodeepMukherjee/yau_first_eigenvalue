@@ -211,3 +211,60 @@ Coxeter relations sᵢ² = 1, (s₁s₂)^{k+1} = (s₃s₄)^{m+1} = 1, (sᵢsⱼ
 - `CheegerNodal` (lower bounds): use Yau (1975) [8], the isoperimetric constant bound on λ₁, to tie the
   volumes of the two nodal domains of a first eigenfunction to a lower bound on λ₁. Pair it with
   Choi–Wang (λ₁ ≥ n/2) and compare the two constants on the Lawson/KPS meshes.
+
+## Heat-equation cross-check (numerics/heat_kernel.py, benchmarks/yau_heat_kernel.jsonl, n=12)
+
+Solved M u' = −K u with backward Euler (dt = 0.01, T = 6) from random data. λ is read off the late-time
+decay rate, first with u ⟂ constants (gives λ₁), then with u ⟂ constants and coordinates (gives λ₅).
+The rates are independent of eigsh.
+
+| surface | heat λ₁ | heat λ₅ | dense λ₅ | gap λ₅−2 |
+|---|---|---|---|---|
+| ξ₁,₁ | 2.016 | 4.048 | 4.047 | 2.05 |
+| ξ₂,₁ | 2.023 | 3.057 | 3.057 | 1.06 |
+| ξ₃,₁ | 2.029 | 2.712 | 2.712 | 0.71 |
+| ξ₄,₁ | 2.031 | 2.541 | 2.541 | 0.54 |
+| ξ₂,₂ | 2.009 | 4.346 | 4.345 | 2.35 |
+
+- The heat flow orthogonal to constants never decays slower than e^{−2t}, so no mode lies below 2.
+  The gap from the PDE matches the eigensolver and the ≈2/m law for ξ_{m,1}.
+- Crank–Nicolson failed here: it does not damp stiff modes, and the fitted rates came out spurious (≈0.03).
+  Use an L-stable scheme.
+- Heat-trace (Minakshisundaram–Pleijel) fit is NOT reliable at this resolution. Fitting t ∈ [0.05, 0.4]
+  gives area ≈ 0.88·A and χ way off: the mesh spectrum does not resolve the small-t regime.
+  To recover A and χ from Z(t), use a finer mesh plus Richardson extrapolation.
+
+## Willmore / Marques–Neves attack (2026-12-12)
+
+**What MN actually give.** Two results usable here, for Σ ⊂ S³ closed, embedded, minimal, and not totally geodesic.
+- (MN-A) |Σ| = W(Σ) ≥ 2π², with equality only for the Clifford torus. This is the area/Willmore lower bound.
+- (MN-I) The Urbano step MN rely on: index(Σ) ≥ 5, with equality only for Clifford.
+
+**Direction problem.** Yau needs a LOWER bound on λ₁. Every area/conformal-volume inequality in the
+Willmore circle points the other way. Li–Yau gives λ₁|Σ| ≤ 2V_c(Σ) = 2|Σ| (minimal ⇒ V_c = |Σ|), which
+is λ₁ ≤ 2 again. Cheeger gets worse as the area grows. So (MN-A) alone cannot prove λ₁ ≥ 2. Do not spend
+time on "area ≥ 2π² ⇒ spectral bound" routes.
+
+**The usable bridge is through the index.** Let Q(u) = ∫|∇u|² − (|A|²+2)u² be the Jacobi form.
+Take V = span{1, eigenfunctions with eigenvalue ≤ 2} (the coordinates x₁..x₄ are among them). Then for u ∈ V,
+  Q(u) ≤ ∫(2−2)u² − ∫|A|²u² = −∫|A|²u² < 0  for u ≠ 0,
+because |A|² vanishes only on a null set (analyticity, non-totally-geodesic). So Q is negative definite on V, and
+  **index(Σ) ≥ dim V ≥ 5 + N₍<2₎,   N₍<2₎ := #{eigenvalues in (0,2)} counted with multiplicity.**
+The 5 here is {1, x₁..x₄}. Urbano's bound is the case N = 0.
+
+Consequences:
+1. Yau holds whenever index(Σ) ≤ 5. With MN-I that is only Clifford, so this adds nothing new on its own.
+2. A Yau counterexample has index ≥ 6. It is not the MN width surface, and it is not produced by any min-max
+   family with ≤ 5 parameters. This is the precise sense in which "Marques–Neves cannot see a counterexample".
+3. A quantitative bound: N₍<2₎ ≤ index − 5. For Lawson ξ_{g,1} (index 2g+3, Kapouleas–Wiygul [UNVERIFIED]) it
+   gives N ≤ 2g − 2. That is weak, but it is finite and explicit.
+4. A real route forward would be a sharper count: show that the 5 + N directions, together with the
+   (index − 5 − N) directions MN's sweepout does not use, are incompatible. Concretely, compare against
+   the Savo-type bound index ≥ c·(g+1) via harmonic 1-forms. The rotations' Killing fields lie in the
+   NULLITY, so they do not interfere with this count.
+
+**Next steps**
+- Lean: `Inequalities/JacobiIndexCount.lean`. A finite-dim lemma: if a quadratic form is negative definite
+  on a subspace V, then index ≥ dim V. Specialise it with the analytic Q(u) ≤ −∫|A|²u² as a hypothesis.
+- Numerics: on the Lawson/KPS meshes, compute the index of the discrete Jacobi operator and check
+  index − 5 against the observed N₍<2₎ (= 0). The size of the slack shows how much room route 4 has.

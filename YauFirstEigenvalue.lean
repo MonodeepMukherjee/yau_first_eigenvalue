@@ -1,14 +1,20 @@
-import YauFirstEigenvalue.CliffordSpectrum
-import YauFirstEigenvalue.ChoiWang
-import YauFirstEigenvalue.Inequalities.SpectralSandwich
-import YauFirstEigenvalue.Inequalities.Isoparametric
-import YauFirstEigenvalue.Inequalities.YangYauGap
-import YauFirstEigenvalue.Inequalities.HeintzeKarcherFocal
-import YauFirstEigenvalue.Inequalities.ChoeSoretInvariance
-import YauFirstEigenvalue.Inequalities.FaceReflection
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import YauFirstEigenvalue.CliffordSpectrum
+public import YauFirstEigenvalue.ChoiWang
+public import YauFirstEigenvalue.Inequalities.SpectralSandwich
+public import YauFirstEigenvalue.Inequalities.Isoparametric
+public import YauFirstEigenvalue.Inequalities.YangYauGap
+public import YauFirstEigenvalue.Inequalities.HeintzeKarcherFocal
+public import YauFirstEigenvalue.Inequalities.ChoeSoretInvariance
+public import YauFirstEigenvalue.Inequalities.FaceReflection
+public import YauFirstEigenvalue.Inequalities.HerschBalancing
+public import YauFirstEigenvalue.Inequalities.TangYanIntegral
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 namespace YauConjecture
 

@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
-public import Mathlib.Topology.Algebra.Order.IntermediateValue
+public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Tactic
 
 /-!
@@ -98,7 +98,7 @@ theorem exists_zero_of_brouwer (hB : BrouwerProperty E) (C : E → E)
     (hC_cont : ContinuousOn C (closedBall 0 1)) (hC_bdry : ∀ a, ‖a‖ = 1 → C a = a) :
     ∃ a ∈ closedBall (0 : E) 1, C a = 0 := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   set f : E → E := fun a => -(‖C a‖⁻¹ • C a)
   have hnz : ∀ a ∈ closedBall (0 : E) 1, ‖C a‖ ≠ 0 := fun a ha => norm_ne_zero_iff.mpr (hcon a ha)
   have hf_cont : ContinuousOn f (closedBall 0 1) :=
@@ -128,7 +128,7 @@ unit sphere of `E`, and let `C a` be the center of mass of `φₐ ∘ Φ` for `�
 analytic step: `C` extends continuously to the closed ball with `C a = a` on the boundary (this
 is where the measure must have no atoms). Then some Möbius dilation balances `Φ`: if the zero
 `a` is interior, `C a = ∫ φₐ ∘ Φ = 0`, and each balanced map still lands on the sphere. -/
-theorem hersch_balancing (hB : BrouwerProperty E) {Σ' : Type*} (Φ : Σ' → E)
+theorem hersch_balancing (hB : BrouwerProperty E) {S : Type*} (Φ : S → E)
     (hΦ : ∀ p, ‖Φ p‖ = 1) (C : E → E)
     (hC_cont : ContinuousOn C (closedBall 0 1)) (hC_bdry : ∀ a, ‖a‖ = 1 → C a = a) :
     ∃ a ∈ closedBall (0 : E) 1, C a = 0 ∧ ‖a‖ < 1 ∧ ∀ p, ‖mobius a (Φ p)‖ = 1 := by
@@ -143,7 +143,7 @@ theorem hersch_balancing (hB : BrouwerProperty E) {Σ' : Type*} (Φ : Σ' → E)
   exact ⟨a, ha, hCa, hlt, fun p => norm_mobius hlt (hΦ p)⟩
 
 /-- **One-dimensional balancing, unconditional on Brouwer.** -/
-theorem hersch_balancing_real {Σ' : Type*} (Φ : Σ' → ℝ) (hΦ : ∀ p, ‖Φ p‖ = 1) (C : ℝ → ℝ)
+theorem hersch_balancing_real {S : Type*} (Φ : S → ℝ) (hΦ : ∀ p, ‖Φ p‖ = 1) (C : ℝ → ℝ)
     (hC_cont : ContinuousOn C (closedBall 0 1)) (hC_bdry : ∀ a, ‖a‖ = 1 → C a = a) :
     ∃ a ∈ closedBall (0 : ℝ) 1, C a = 0 ∧ ‖a‖ < 1 ∧ ∀ p, ‖mobius a (Φ p)‖ = 1 :=
   hersch_balancing brouwerProperty_real Φ hΦ C hC_cont hC_bdry

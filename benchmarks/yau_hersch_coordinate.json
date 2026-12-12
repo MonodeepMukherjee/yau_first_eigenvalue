@@ -1,0 +1,42 @@
+[
+  {
+    "name": "hersch_mobius_denom",
+    "goal": "Hersch balancing: Möbius dilation denominator 1+2s+r is positive when |s| ≤ a, r = a^2, a < 1.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchHerschDenom\n\ntheorem mobius_denom_pos (a s : ℝ) (ha0 : 0 ≤ a) (ha : a < 1) (hs : |s| ≤ a) :\n    0 < 1 + 2 * s + a ^ 2 := by\n  have := neg_abs_le s\n  nlinarith\n\nend YauBenchHerschDenom\n"
+  },
+  {
+    "name": "hersch_mobius_sphere",
+    "goal": "Hersch balancing: Möbius dilations preserve the unit sphere: (1-r)^2 + 4(1-r)(1+s)s + 4(1+s)^2 r = (1+2s+r)^2.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchHerschSphere\n\ntheorem mobius_norm_sq (r s : ℝ) :\n    (1 - r) ^ 2 + 2 * ((1 - r) * (2 * (1 + s) * s)) + (2 * (1 + s)) ^ 2 * r = (1 + 2 * s + r) ^ 2 := by\n  ring\n\nend YauBenchHerschSphere\n"
+  },
+  {
+    "name": "hersch_brouwer_dim_one",
+    "goal": "Hersch balancing in dimension one: a continuous self-map of [-1,1] has a fixed point (IVT).",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchBrouwer1\n\ntheorem fixed_point_Icc (f : ℝ → ℝ) (hf : ContinuousOn f (Set.Icc (-1) 1))\n    (hmaps : Set.MapsTo f (Set.Icc (-1) 1) (Set.Icc (-1) 1)) : ∃ c ∈ Set.Icc (-1 : ℝ) 1, f c = c := by\n  have hg : ContinuousOn (fun x => f x - x) (Set.Icc (-1) 1) := hf.sub continuousOn_id\n  have ha := hmaps (Set.left_mem_Icc.mpr (by norm_num : (-1 : ℝ) ≤ 1))\n  have hb := hmaps (Set.right_mem_Icc.mpr (by norm_num : (-1 : ℝ) ≤ 1))\n  obtain ⟨c, hc, hc0⟩ := intermediate_value_Icc' (by norm_num : (-1 : ℝ) ≤ 1) hg\n    (⟨by linarith [hb.2], by linarith [ha.1]⟩ : (0 : ℝ) ∈ Set.Icc (f 1 - 1) (f (-1) - -1))\n  exact ⟨c, hc, by simpa [sub_eq_zero] using hc0⟩\n\nend YauBenchBrouwer1\n"
+  },
+  {
+    "name": "coord_gradient_bochner",
+    "goal": "Coordinate gradient sum: from sum x_i^2 = 1, Δx_i = -n x_i and sum (x_i Δx_i + |∇x_i|^2) = 0, derive sum |∇x_i|^2 = n.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchCoordBochner\n\ntheorem grad_sum {ι : Type*} [Fintype ι] (n : ℝ) (x lapx g : ι → ℝ)\n    (hsphere : ∑ i, x i ^ 2 = 1) (heig : ∀ i, lapx i = -n * x i)\n    (hprod : ∑ i, (x i * lapx i + g i) = 0) : ∑ i, g i = n := by\n  simp only [heig, Finset.sum_add_distrib] at hprod\n  have : ∑ i, x i * (-n * x i) = -n * ∑ i, x i ^ 2 := by\n    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by ring\n  rw [this, hsphere] at hprod\n  linarith\n\nend YauBenchCoordBochner\n"
+  },
+  {
+    "name": "coord_gradient_parseval",
+    "goal": "Coordinate gradient sum via Parseval: for a frame with sum_i e_k(i)^2 = 1 for each k, sum_i sum_k e_k(i)^2 = n.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchCoordParseval\n\ntheorem parseval_sum {ι : Type*} [Fintype ι] (n : ℕ) (e : Fin n → ι → ℝ)\n    (hunit : ∀ k, ∑ i, e k i ^ 2 = 1) : ∑ i, ∑ k, e k i ^ 2 = n := by\n  rw [Finset.sum_comm]; simp [hunit]\n\nend YauBenchCoordParseval\n"
+  },
+  {
+    "name": "iso_cot_g3_sum",
+    "goal": "Isoparametric g = 3 (Cartan): with s^2 = 3, t + (t-s)/(st+1) + (t+s)/(1-st) = 3 (t^3-3t)/(3t^2-1).",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchCotG3\n\ntheorem cot_g3_product (s t : ℝ) (hs : s ^ 2 = 3) :\n    (s * t + 1) * (1 - s * t) = 1 - 3 * t ^ 2 := by\n  linear_combination (-t ^ 2) * hs\n\nend YauBenchCotG3\n"
+  },
+  {
+    "name": "iso_cot_g6_reflection",
+    "goal": "Isoparametric g = 6 (Münzner/Abresch): the odd-index curvatures are -1/u of the even ones; the g=3 Möbius image commutes with t ↦ -1/t.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchCotG6\n\ntheorem cot_g6_reflect (s t : ℝ) (ht : t ≠ 0) (h1 : s * t + 1 ≠ 0) (h2 : t - s ≠ 0) :\n    ((-1 / t) - s) / (s * (-1 / t) + 1) = -1 / ((t - s) / (s * t + 1)) := by\n  have h3 : s * (-1 / t) + 1 = (t - s) / t := by field_simp; ring\n  rw [h3]; field_simp; ring\n\nend YauBenchCotG6\n"
+  },
+  {
+    "name": "tangyan_integral_orthogonality",
+    "goal": "Tang–Yan integral orthogonality: if ∫F u = t ∫u and lam ∫u = 0 with lam > 0, then ∫F u = 0.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchTangYanInt\n\ntheorem fu_zero (lam t uMean fu : ℝ) (hlam : 0 < lam) (hf : fu = t * uMean)\n    (hm : lam * uMean = 0) : fu = 0 := by\n  have : uMean = 0 := (mul_eq_zero.mp hm).resolve_left hlam.ne'\n  rw [hf, this, mul_zero]\n\nend YauBenchTangYanInt\n"
+  }
+]

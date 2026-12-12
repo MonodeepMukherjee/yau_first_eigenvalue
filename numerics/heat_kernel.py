@@ -1,7 +1,7 @@
 """Heat-equation checks on the Lawson surfaces xi_{m,k} (same mesh as yau_lawson_lambda1.py).
 
 Two independent-of-eigsh diagnostics:
- 1. Heat flow  M u' = -K u  (Crank-Nicolson time stepping). For u0 M-orthogonal to constants,
+ 1. Heat flow  M u' = -K u  (backward Euler, L-stable). For u0 M-orthogonal to constants,
     ||u(t)||_M ~ e^{-lambda_1 t}; projecting off the 4 coordinates too gives e^{-lambda_5 t}.
     Fitted decay rates give lambda_1 and the gap lambda_5 - 2 from the PDE directly.
  2. Heat trace Z(t) = sum e^{-lambda t} vs Minakshisundaram-Pleijel  A/(4 pi t) + chi/6 + O(t)
@@ -25,7 +25,7 @@ def m_project(U, B, M):
 def heat_decay(K, M, B, T=6.0, dt=0.01, seed=0):
     rng = np.random.default_rng(seed)
     u = m_project(rng.standard_normal(K.shape[0]), B, M)
-    A = (M + 0.5 * dt * K).tocsc(); R = (M - 0.5 * dt * K).tocsr()
+    A = (M + dt * K).tocsc(); R = M
     lu = spla.splu(A)
     ts, logn = [], []
     for i in range(int(T / dt) + 1):
@@ -36,19 +36,19 @@ def heat_decay(K, M, B, T=6.0, dt=0.01, seed=0):
     ts, logn = np.array(ts), np.array(logn)
     sel = ts > T / 2  # late-time, dominated by the lowest remaining mode
     rate = -np.polyfit(ts[sel], logn[sel], 1)[0]
-    # CN amplification -> exact rate correction: r_cn = -log((1-lam dt/2)/(1+lam dt/2))/dt
-    lam = 2 / dt * np.tanh(rate * dt / 2)
+    # backward-Euler amplification 1/(1+lam dt) -> invert exactly
+    lam = np.expm1(rate * dt) / dt
     return float(lam)
 
 
 def heat_trace(K, M, area, chi):
     lam = eigh(K.toarray(), M.toarray(), eigvals_only=True)
-    ts = np.array([0.002, 0.005, 0.01, 0.02, 0.05])
+    ts = np.linspace(0.05, 0.4, 15)
     Z = np.array([np.exp(-lam * t).sum() for t in ts])
     pred = area / (4 * np.pi * ts) + chi / 6
-    # fit Z ~ a/t + b + c t on small t
-    X = np.vstack([1 / ts, np.ones_like(ts), ts]).T
-    a, b, c = np.linalg.lstsq(X, Z, rcond=None)[0]
+    # fit Z ~ a/t + b + c t + d t^2 where the mesh resolves the spectrum
+    X = np.vstack([1 / ts, np.ones_like(ts), ts, ts**2]).T
+    a, b, c, d = np.linalg.lstsq(X, Z, rcond=None)[0]
     return {"t": ts.tolist(), "Z": Z.tolist(), "MP_pred": pred.tolist(),
             "fit_area": float(4 * np.pi * a), "fit_chi": float(6 * b), "lam_dense_1_6": lam[1:7].tolist()}
 

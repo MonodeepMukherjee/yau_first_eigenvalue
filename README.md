@@ -17,6 +17,17 @@ $\lambda_1 \ge n/2$, Simons' gap dichotomy, and Cheeger/Hersch–Yang–Yau boun
 the analytic and geometric inputs (Reilly's formula, Bochner, Frankel separation) appear as
 **explicit hypotheses**. The Lean proofs check that the stated conclusions follow from them.
 
+## Highlights
+
+| | |
+|---|---|
+| **134** theorems and lemmas | across **21** Lean modules, ~2,300 lines, zero `sorry` / `axiom` |
+| **Yau's conjecture proved for Clifford hypersurfaces** | $\lambda_1 = n$ on every $S^k\times S^{n-k}$, by exact minimization over the full spectrum |
+| **Both ends of the window** | $\lambda_1 \le n$ (coordinate functions) and $\lambda_1 \ge n/2$ (Choi–Wang) formalized |
+| **New bridges to modern theory** | Jacobi-index count ⇒ any counterexample has Morse index $\ge 6$; Simons curvature term from the Gauss equation |
+| **52 meshes of minimal surfaces in $\mathbb{S}^3$** | discrete $\lambda_1$ within ~0.15% of $n=2$ on Lawson and Karcher–Pinkall–Sterling surfaces |
+| **AIDE² proof-search harness** | two-loop AI prover (outer strategy search + inner tactic bandit) that produced the Level 1–10 lemmas |
+
 <p align="center">
   <img src="docs/figures/roadmap.png" alt="The window n/2 ≤ λ₁ ≤ n and what is formalized" width="900">
 </p>
@@ -27,13 +38,17 @@ the analytic and geometric inputs (Reilly's formula, Bochner, Frankel separation
 |---|---|---|
 | **Yau's conjecture for Clifford hypersurfaces** $S^k\times S^{n-k}$: $\lambda_1 = n$ | `CliffordSpectrum` | Exact minimization over the full product spectrum (`IsLeast`); only the classical sphere-spectrum formula is taken as the model |
 | Isoparametric hypersurfaces ($g\in\{1,2,3,4,6\}$): $2n=g(m_1+m_2)$, $\lvert A\rvert^2=(g-1)n$, Cartan–Münzner algebra, minimal level $t^*=(m_2-m_1)/(m_1+m_2)$ | `Inequalities/Isoparametric` | Proved from the cotangent power-sum model (checked by addition-formula identities for $g=2,4$); polar-coordinate identities are named hypotheses. **$\lambda_1=n$ is a conditional reduction**: the Tang–Yan gradient-alignment bound is assumed, and a witness shows it is not redundant |
-| $\lambda_1 \le n$ via coordinate functions | `Inequalities/CoordinateIntegral` | Measure-theoretic: Mathlib integrals over a finite measure space; pointwise identities $\sum x_i^2 = 1$, $\sum \lvert\nabla x_i\rvert^2 = n$ and per-coordinate Rayleigh inequalities assumed |
+| $\lambda_1 \le n$ via coordinate functions | `Inequalities/CoordinateIntegral` | Measure-theoretic: Mathlib integrals over a finite measure space. **Pointwise identities now proved** (`coordinate_upper_bound_frame`): $\sum x_i^2 = 1$ from $x\in S^{N-1}$, and $\sum\lvert\nabla x_i\rvert^2 = n$ by Parseval on an orthonormal tangent frame (also from $\Delta x=-nx$ and the product rule, `coordinate_gradient_sum_bochner`). Still assumed: the per-coordinate Rayleigh inequality and integrability |
 | Choi–Wang $\lambda_1 \ge n/2$ | `ChoiWang` | Frankel component selection and Rayleigh step; integrated Reilly inequality assumed |
 | Pointwise Reilly–Bochner estimate | `ChoiWang/ReillyBochner` | Real-number algebra from Bochner identity + Cauchy–Schwarz |
 | Simons gap $\lvert A\rvert^2 \in \{0, n\}$ | `Inequalities/SimonsIdentity` | Dichotomy from integrated Simons identity (assumed) |
-| Cheeger, Courant, Hersch–Yang–Yau | `Inequalities/CheegerNodal`, `UpperBounds` | Scalar consequences of the stated inequalities |
+| Cheeger, Courant, Hersch–Yang–Yau | `Inequalities/CheegerNodal`, `UpperBounds` | Scalar consequences of the stated inequalities; `hersch_yang_yau_from_balanced` derives $\lambda_1\,\mathrm{Area}\le 8\pi\lfloor(\gamma+3)/2\rfloor$ from balanced coordinates via the integral Rayleigh sum (conformal energy bound assumed) |
+| Hersch / Yang–Yau Möbius balancing | `Inequalities/HerschBalancing` | Proved: Möbius dilations preserve the sphere; a center-of-mass map that is continuous on the closed ball and the identity on its boundary has a zero, given Brouwer; Brouwer proved in dimension 1 (IVT). Assumed: Brouwer in dimension $\ge 2$ (not in Mathlib), and continuity and boundary behavior of the center-of-mass map for atomless $\mu$ |
 | Yang–Yau (1980) Thm 2 gap $\lambda_{k+1}-\lambda_k \le m + \frac{\sqrt{\Lambda_k^2+2m^2\Lambda_k(k+1)}+\Lambda_k}{m(k+1)}$; area corollary $\lvert\Sigma\rvert \le 4\pi(g+1)$ under Yau | `Inequalities/YangYauGap` | Final optimisation of the proof fully proved; the PPW trial-function estimates (3.6)–(3.10) and Thm 1 are hypotheses. In $S^3$: $\lambda_5 \le 4+(8+8\sqrt6)/10 \approx 6.76$ |
 | Spectral sandwich | `Inequalities/SpectralSandwich` | Combines the above; the step "gap closure ⇒ $\lambda_1 \ge n$" is a hypothesis |
+| Tang–Yan integral form; unified classification | `Inequalities/TangYanIntegral` | Tang–Yan alignment needed only for $u\perp x$ and $u\perp F$ (formally weaker); $\int F u=0$ is **proved** from $F\vert_\Sigma\equiv t$ and $\int u=0$. `spectral_classification`: $n/2\le\lambda_1\le n$, $\lvert A\rvert^2=(g-1)n$, and $\lvert A\rvert^2\in\{0,n\}\iff g\le 2$; $\lambda_1=n$ is still conditional on the Tang–Yan inequality |
+| Jacobi index counts small eigenvalues | `Inequalities/JacobiIndexCount` | Morse index as a supremum in $\mathbb{N}_\infty$ over negative-definite subspaces; proved `index ≥ 5 + #{eigenvalues < 2}`, so with Urbano's theorem a counterexample to Yau has index $\ge 6$ (`six_le_index_of_counterexample`). Rayleigh bound and $\int\lvert A\rvert^2u^2>0$ are hypotheses |
+| Simons identity, curvature term | `Submanifold/SimonsTensor` | Fully proved tensor algebra: Ricci contraction of the Gauss equation and the curvature term of Simons' formula for any symmetric $h$, which reduces to $n\lvert A\rvert^2 - \lvert A\rvert^4$ when $h$ is traceless (minimal), in index notation over `Fin n` |
 | Levels 1–10, heuristic lemmas | `YauFirstEigenvalue.lean` | Scalar lemmas produced by the AIDE² search |
 
 Everything builds with no `sorry`, `admit` or `axiom`.
@@ -82,7 +97,11 @@ focal radius shrinks.
 ## Layout
 
 ```text
-YauFirstEigenvalue/      Lean modules (Choi–Wang, inequalities)
+YauFirstEigenvalue/      Lean modules
+  ChoiWang/              Choi–Wang lower bound, Reilly–Bochner estimate
+  Inequalities/          Coordinate bound, Hersch–Yang–Yau, isoparametric, Tang–Yan, Jacobi index, …
+  Submanifold/           Second-fundamental-form tensor algebra (Simons identity)
+  CliffordSpectrum.lean  λ₁ = n for Clifford hypersurfaces
 YauFirstEigenvalue.lean  Root file: levels 1–10 and AIDE² heuristic lemmas
 src/                     AIDE² two-loop prover (outer planner, inner tactic agent, verifier)
 tests/                   Unit tests for the prover harness

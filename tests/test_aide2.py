@@ -192,5 +192,25 @@ class BenchmarkSnapshotTests(unittest.TestCase):
                 run_aide.VERIFIED_DIR, run_aide.AGENTS_DIR = orig_verified, orig_agents
 
 
+class HerschCoordinateBenchmarkTests(unittest.TestCase):
+    PATH = Path(__file__).resolve().parents[1] / "benchmarks" / "yau_hersch_coordinate.json"
+
+    def test_benchmarks_well_formed(self):
+        import json
+        data = json.loads(self.PATH.read_text())
+        self.assertGreaterEqual(len(data), 6)
+        names = [b["name"] for b in data]
+        self.assertEqual(len(names), len(set(names)))
+        for b in data:
+            code = b["initial_code"]
+            self.assertTrue(b["goal"].strip())
+            self.assertIn("import Mathlib", code)
+            self.assertNotIn("sorry", code)
+            self.assertNotIn("admit", code)
+            self.assertNotIn("axiom", code)
+            ns = code.split("namespace ", 1)[1].split()[0]
+            self.assertIn(f"end {ns}", code)
+
+
 if __name__ == "__main__":
     unittest.main()
