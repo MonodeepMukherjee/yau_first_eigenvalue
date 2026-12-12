@@ -21,7 +21,7 @@ the analytic and geometric inputs (Reilly's formula, Bochner, Frankel separation
 
 | | |
 |---|---|
-| **134** theorems and lemmas | across **21** Lean modules, ~2,300 lines, zero `sorry` / `axiom` |
+| **203** theorems and lemmas | across **25** Lean modules, ~3,800 lines, zero `sorry` / `axiom` |
 | **Yau's conjecture proved for Clifford hypersurfaces** | $\lambda_1 = n$ on every $S^k\times S^{n-k}$, by exact minimization over the full spectrum |
 | **Both ends of the window** | $\lambda_1 \le n$ (coordinate functions) and $\lambda_1 \ge n/2$ (Choi–Wang) formalized |
 | **New bridges to modern theory** | Jacobi-index count ⇒ any counterexample has Morse index $\ge 6$; Simons curvature term from the Gauss equation |

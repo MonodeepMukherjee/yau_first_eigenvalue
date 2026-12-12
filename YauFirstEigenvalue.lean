@@ -90,8 +90,10 @@ theorem level6_choi_wang_eigenvalue_bound (n : ℕ)
   linarith
 
 /-- Lichnerowicz Eigenvalue Estimate (1958): For a closed n-dimensional Riemannian manifold
-    with Ric ≥ (n-1)g (such as minimal hypersurfaces in S^{n+1}), the first non-zero 
-    Laplacian eigenvalue satisfies λ₁ ≥ n.
+    with Ric ≥ (n-1)g, the first non-zero Laplacian eigenvalue satisfies λ₁ ≥ n.
+    Note: this does NOT apply directly to minimal hypersurfaces in S^{n+1}, where the
+    Gauss equation gives Ric = (n-1)g - A² ≤ (n-1)g; equality holds only for totally
+    geodesic equators.
     Derived via integrated Bochner identity, Hessian Cauchy-Schwarz trace bound, and Ricci bound. -/
 theorem level7_lichnerowicz_eigenvalue_bound (n : ℕ) (hn : 1 < n)
     (lam u_norm_sq grad_sq lap_sq hess_sq ric_int : ℝ)
@@ -134,7 +136,8 @@ theorem level7_lichnerowicz_eigenvalue_bound (n : ℕ) (hn : 1 < n)
       ≤ (n : ℝ) * (lam ^ 2 * u_norm_sq) := by
     linarith [h_mul, h_mul_cancel]
   have h_ring_id : ((n : ℝ) - 1) * (lam * u_norm_sq) * (lam - (n : ℝ)) =
-      (n : ℝ) * (lam ^ 2 * u_norm_sq) - (lam ^ 2 * u_norm_sq + (n : ℝ) * (((n : ℝ) - 1) * (lam * u_norm_sq)))
+      (n : ℝ) * (lam ^ 2 * u_norm_sq)
+        - (lam ^ 2 * u_norm_sq + (n : ℝ) * (((n : ℝ) - 1) * (lam * u_norm_sq)))
           := by ring
   have h_nonneg : 0 ≤ ((n : ℝ) - 1) * (lam * u_norm_sq) * (lam - (n : ℝ))
       := by linarith [h_expand, h_ring_id]
@@ -322,30 +325,33 @@ theorem level10_trace_free_bochner_rigidity (n : ℕ) (hn : 1 < n)
   exact ⟨h_eq_lam, h_tf_zero, h_ric_eq⟩
 
 
-theorem heuristic_bochner_remainder_1 (n : ℕ) (lam grad_sq hess_tf ric_rem : ℝ) (hg : 0 < grad_sq)
-    (h_hess : 0 ≤ hess_tf) (h_ric : 0 ≤ ric_rem)
-    (h_id : lam * grad_sq = (n : ℝ) * grad_sq + 2 * hess_tf + 5 * ric_rem) (n : ℝ) ≤ lam :=
+theorem heuristic_bochner_remainder_1 (n : ℕ) (lam grad_sq hess_tf ric_rem : ℝ)
+    (hg : 0 < grad_sq) (h_hess : 0 ≤ hess_tf) (h_ric : 0 ≤ ric_rem)
+    (h_id : lam * grad_sq = (n : ℝ) * grad_sq + 2 * hess_tf + 5 * ric_rem) : (n : ℝ) ≤ lam :=
   by nlinarith
 
 
 theorem heuristic_simons_pinching_2 (n : ℕ) (_hn : 1 < n) (A_sq lam : ℝ) (hA0 : 0 ≤ A_sq)
-    (_hAn : A_sq ≤ (n : ℝ)) (lam - (n : ℝ)) (lam + A_sq) (hlam : 0 < lam) (n : ℝ) ≤ lam :=
+    (_hAn : A_sq ≤ (n : ℝ)) (h_simons : (lam - (n : ℝ)) * (lam + A_sq) ≥ 0) (hlam : 0 < lam) :
+    (n : ℝ) ≤ lam :=
   by nlinarith
 
 
 theorem heuristic_simons_pinching_3 (n : ℕ) (_hn : 1 < n) (A_sq lam : ℝ) (hA0 : 0 ≤ A_sq)
-    (_hAn : A_sq ≤ (n : ℝ)) (lam - (n : ℝ)) (lam + A_sq) (hlam : 0 < lam) (n : ℝ) ≤ lam :=
+    (_hAn : A_sq ≤ (n : ℝ)) (h_simons : (lam - (n : ℝ)) * (lam + A_sq) ≥ 0) (hlam : 0 < lam) :
+    (n : ℝ) ≤ lam :=
   by nlinarith
 
 
-theorem heuristic_bochner_remainder_4 (n : ℕ) (lam grad_sq hess_tf ric_rem : ℝ) (hg : 0 < grad_sq)
-    (h_hess : 0 ≤ hess_tf) (h_ric : 0 ≤ ric_rem)
-    (h_id : lam * grad_sq = (n : ℝ) * grad_sq + 4 * hess_tf + 1 * ric_rem) (n : ℝ) ≤ lam :=
+theorem heuristic_bochner_remainder_4 (n : ℕ) (lam grad_sq hess_tf ric_rem : ℝ)
+    (hg : 0 < grad_sq) (h_hess : 0 ≤ hess_tf) (h_ric : 0 ≤ ric_rem)
+    (h_id : lam * grad_sq = (n : ℝ) * grad_sq + 4 * hess_tf + 1 * ric_rem) : (n : ℝ) ≤ lam :=
   by nlinarith
 
 
 theorem heuristic_simons_pinching_5 (n : ℕ) (_hn : 1 < n) (A_sq lam : ℝ) (hA0 : 0 ≤ A_sq)
-    (_hAn : A_sq ≤ (n : ℝ)) (lam - (n : ℝ)) (lam + A_sq) (hlam : 0 < lam) (n : ℝ) ≤ lam :=
+    (_hAn : A_sq ≤ (n : ℝ)) (h_simons : (lam - (n : ℝ)) * (lam + A_sq) ≥ 0) (hlam : 0 < lam) :
+    (n : ℝ) ≤ lam :=
   by nlinarith
 
 end YauConjecture
