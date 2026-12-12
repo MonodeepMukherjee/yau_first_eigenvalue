@@ -212,5 +212,9 @@ class HerschCoordinateBenchmarkTests(unittest.TestCase):
             self.assertIn(f"end {ns}", code)
 
 
+class HyperkahlerBenchmarkTests(HerschCoordinateBenchmarkTests):
+    PATH = Path(__file__).resolve().parents[1] / "benchmarks" / "yau_hyperkahler.json"
+
+
 if __name__ == "__main__":
     unittest.main()

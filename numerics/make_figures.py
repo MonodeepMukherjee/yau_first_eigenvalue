@@ -325,6 +325,8 @@ def fig_heat_and_focal() -> None:
                                                                  "width_ratios": [1.2, 1, 1]})
     fine = {}
     for r in hk:
+        if "t" not in r:  # summary rows without a heat-trace series
+            continue
         if r["surface"] not in fine or r["vertices"] > fine[r["surface"]]["vertices"]:
             fine[r["surface"]] = r
     cols = [BLUE, ORANGE, GREEN, PURPLE, RED]
@@ -370,6 +372,105 @@ def fig_heat_and_focal() -> None:
     plt.close(fig)
 
 
+# --------------------------------------------------------------------------- 8
+def fig_hyperkahler_spectrum() -> None:
+    """Sp(1)-isotypic low spectrum of two quaternionic minimal hypersurfaces in S^7."""
+    rows = [r for r in load_jsonl("hyperkahler_checks.jsonl") if "low_spectrum" in r
+            and r.get("lambda1_eq_n")]
+    spin_col = {"0/2": GREEN, "1/2": BLUE, "2/2": ORANGE, "3/2": PURPLE}
+    labels = {"clifford_S3xS3": r"$S^3(1/\sqrt{2})\times S^3(1/\sqrt{2})$"
+              "\n(g = 2, exact quadrature)",
+              "fkm_g4_21": "FKM g = 4, (m₁,m₂) = (2,1)\n(coarea Monte Carlo)"}
+    fig, ax = plt.subplots(figsize=(9.5, 5))
+    ax.axhspan(0, 6, color=RED, alpha=0.05, lw=0)
+    ax.axhline(6, color=GREEN, lw=2, zorder=1)
+    ax.text(1.62, 6.3, r"$\lambda_1 = n = 6$", color=GREEN, weight="bold")
+    ax.text(1.62, 3, "spectral gap (0, 6):\nno eigenvalues", color=RED, alpha=0.7, fontsize=9)
+    seen = set()
+    for i, r in enumerate(rows):
+        last_y = -10.0
+        for c in r["low_spectrum"]:
+            lam = c["lambda"]
+            if lam > 33:
+                continue
+            x0 = i - 0.32
+            for spin, cnt in sorted(c["spin_counts"].items()):
+                dim = int(spin.split("/")[0]) + 1
+                width = 0.64 * cnt / c["mult"]
+                lab = f"spin {spin.replace('0/2', '0').replace('2/2', '1')}"
+                ax.barh(lam, width, left=x0, height=0.55, color=spin_col.get(spin, MUTED),
+                        label=lab if lab not in seen else None, alpha=0.9)
+                seen.add(lab)
+                if width > 0.12 and c["mult"] >= 4 and abs(lam - round(lam)) < 0.2:
+                    ax.text(x0 + width / 2, lam + 0.45, f"{cnt // dim}×", ha="center",
+                            fontsize=7, color=MUTED)
+                x0 += width
+            if lam - last_y > 1.0:
+                ax.text(i + 0.36, lam, f"{abs(lam):.3f}  (×{c['mult']})", va="center",
+                        fontsize=8, color=INK)
+                last_y = lam
+    ax.set_xticks(range(len(rows)), [labels.get(r["surface"], r["surface"]) for r in rows])
+    ax.set_xlim(-0.6, len(rows) - 0.1)
+    ax.set_ylim(-1, 33)
+    ax.set_ylabel(r"Laplace eigenvalue $\lambda$")
+    ax.grid(axis="x", visible=False)
+    ax.legend(loc="upper left", ncol=4, fontsize=9)
+    ax.set_title(r"Sp(1)-isotypic low spectrum of quaternionic minimal hypersurfaces in "
+                 r"$\mathbb{S}^7$", loc="left")
+    fig.text(0.06, -0.02, "Bar width = share of each Sp(1) spin in the eigenspace (Casimir "
+             "4s(s+1)). λ₁ = 6 is spanned by the 8 coordinates (spin ½); the first invariant "
+             "(spin 0) mode is at λ = 12.", color=MUTED, fontsize=8.5)
+    fig.savefig(OUT / "hyperkahler_spectrum.png")
+    plt.close(fig)
+
+
+def fig_hyperkahler_hopf() -> None:
+    """Quaternionic Hopf projection of the FKM (2,1) minimal hypersurface in S^7."""
+    import sys
+    sys.path.insert(0, str(ROOT / "numerics"))
+    import hyperkahler_spectrum as hk
+
+    def hopf(X):  # (q1, q2) -> (|q1|^2 - |q2|^2, 2 conj(q1) q2), constant on Sp(1)-orbits
+        q1, q2 = X[:, :4], X[:, 4:]
+        c1 = q1 * np.array([1, -1, -1, -1])
+        return np.concatenate([((q1 ** 2).sum(1) - (q2 ** 2).sum(1))[:, None],
+                               2 * hk.qmul(c1, q2)], 1)
+
+    panels = []
+    for E in (hk.L4[0], hk.R4[0]):
+        X, nu, W, _ = hk.fkm_surface(E, -1 / 3, n_target=150000, seed=11)
+        panels.append((X, hk.structure_angles(X, nu)))
+    fig = plt.figure(figsize=(13, 4.8))
+    specs = [(panels[0], "angle", r"$\theta_1^2+\theta_2^2+\theta_3^2$ on a non-invariant copy"),
+             (panels[1], "angle", r"$\theta_1^2+\theta_2^2+\theta_3^2 \equiv 0$ (Sp(1)-invariant)"),
+             (panels[1], "spin", r"spin-$\frac{1}{2}$ energy $x_1^2+x_{I1}^2+x_{J1}^2+x_{K1}^2$")]
+    for i, ((X, th), kind, title) in enumerate(specs):
+        ax = fig.add_subplot(1, 3, i + 1, projection="3d")
+        Y = hopf(X)                                   # in S^4 subset R^5
+        sl = np.abs(Y[:, 4]) < 0.04                   # equatorial S^3 slice
+        Z = Y[sl, :4] / np.linalg.norm(Y[sl, :4], axis=1, keepdims=True)
+        P = Z[:, :3] / (1.0001 - Z[:, 3:4])           # stereographic S^3 -> R^3
+        keep = np.linalg.norm(P, axis=1) < 2.5
+        if kind == "angle":
+            col, cmap, lim = th[sl], "magma", (0, 1)
+        else:  # |q1|^2: sum of squares of the spin-1/2 multiplet of x_1 (Sp(1)-invariant)
+            col, cmap, lim = (X[sl, :4] ** 2).sum(1), "viridis", (0, 1)
+        ax.scatter(*P[keep].T, c=col[keep], s=2.5, cmap=cmap, vmin=lim[0], vmax=lim[1],
+                   alpha=0.85, linewidths=0)
+        ax.set_box_aspect((1, 1, 1))
+        ax.view_init(elev=24, azim=-58)
+        ax.set_axis_off()
+        ax.set_title(title, fontsize=10.5, color=INK)
+    fig.suptitle(r"FKM $g=4$, $(m_1,m_2)=(2,1)$ minimal hypersurface $\Sigma^6\subset"
+                 r"\mathbb{S}^7$ through the quaternionic Hopf map $\mathbb{S}^7\to"
+                 r"\mathbb{S}^4$", x=0.04, ha="left", weight="bold", color=INK, fontsize=13)
+    fig.text(0.04, 0.02, "Points of Σ mapped by (q₁,q₂) ↦ (|q₁|²−|q₂|², 2q̄₁q₂) and "
+             "slice y₄ ≈ 0 of S⁴, projected stereographically to R³. Invariance under Sp(1) kills the structure "
+             "angles θᵢ = ⟨ν, Iᵢx⟩ (Lean: sp1_invariant_angles_zero).", color=MUTED, fontsize=8.5)
+    fig.savefig(OUT / "hyperkahler_hopf_projection.png")
+    plt.close(fig)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     fig_roadmap()
@@ -379,6 +480,8 @@ def main() -> None:
     fig_clifford_torus()
     fig_convergence()
     fig_heat_and_focal()
+    fig_hyperkahler_spectrum()
+    fig_hyperkahler_hopf()
     for p in sorted(OUT.glob("*.png")):
         print(p.relative_to(ROOT))
 

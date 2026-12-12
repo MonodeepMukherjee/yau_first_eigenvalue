@@ -66,6 +66,7 @@ recheck it with `lake build`.
 | Spectral sandwich | `Inequalities/SpectralSandwich` | Combines the above; the step "gap closure ⇒ $\lambda_1 \ge n$" is a hypothesis. `lambda1_eq_n_of_steklov` / `unified_sandwich_of_steklov` discharge it from the Steklov bridge below (still conditional on the comparison hypothesis) |
 | Steklov eigenspaces and DtN bridge (29 theorems) | `Inequalities/SteklovEigenspace` | **Proved:** abstract DtN framework (`SteklovDomainData`): $\sigma_1=\inf R$, Dirichlet principle, $R=\sigma$ on $E_\sigma(\mathcal D)$, and eigenspace alignment (a mean-zero minimizer lies in $E_{\sigma_1}$, by first variation); $\Delta_{S^{n+1}}x_a=-(n+1)x_a$, $\operatorname{Hess}x_a=-x_a g$, $\partial_\nu x_a=\nu_a$; the Reilly–Steklov identity $\int_\Omega(\lvert\operatorname{Hess}\hat u\rvert^2+n\lvert\nabla\hat u\rvert^2)=\int_\Sigma(2\lambda_1u\partial_\nu\hat u-\mathrm{II})$ from Reilly/Green/eigen fields, and the exact criterion $\lambda_1\ge n\iff n\int\lvert\nabla\hat u\rvert^2\le\int\lvert\operatorname{Hess}\hat u\rvert^2+\int\mathrm{II}$. **Assumed:** the Steklov–Hessian comparison $\sigma_1 n\int\lvert\nabla\hat u\rvert^2\le\int\lvert\operatorname{Hess}\hat u\rvert^2+\int\mathrm{II}$; with it, $\sigma_1(\Omega_\pm)\ge1\Rightarrow\lambda_1\ge n$. **Corrections:** the coordinates are not harmonic, so they are not Steklov eigenfunctions (`last_coord_not_steklov`); $\operatorname{Hess}\hat u=-\hat u g$ with $\Delta\hat u=0$ forces $\hat u=0$. Numerically, $\sigma_1(\Omega_\pm)\approx0.627<1$ for the Clifford torus, so the hypothesis $\sigma_1\ge1$ is not necessary for $\lambda_1=n$ |
 | Tang–Yan integral form; unified classification | `Inequalities/TangYanIntegral` | Tang–Yan alignment needed only for $u\perp x$ and $u\perp F$ (formally weaker); $\int F u=0$ is **proved** from $F\vert_\Sigma\equiv t$ and $\int u=0$. `spectral_classification`: $n/2\le\lambda_1\le n$, $\lvert A\rvert^2=(g-1)n$, and $\lvert A\rvert^2\in\{0,n\}\iff g\le 2$; $\lambda_1=n$ is still conditional on the Tang–Yan inequality |
+| Hyperkähler reduction in $S^{4m-1}$ (24 theorems) | `Inequalities/HyperkahlerReduction` | **Proved:** for $I,J,K$ skew with the quaternion relations, $\{x,Ix,Jx,Kx\}$ is orthonormal at $\lvert x\rvert=1$ (`frame_orthonormal`); structure angles $\theta_i=\langle\nu,I_ix\rangle$ satisfy $\langle\nu,x\rangle^2+\sum\theta_i^2\le\lvert\nu\rvert^2$, so $\sum\theta_i^2\le1$; if $\Sigma=\{F=c\}$ with $\nu\parallel\nabla F$ and $F$ is invariant along $t\mapsto\cos t\,x+\sin t\,Tx$, then $\langle\nabla F,Tx\rangle=0$ by the chain rule, so $\theta_1=\theta_2=\theta_3=0$ (`sp1_invariant_angles_zero`); the $g=4$, $(2,2m-3)$ family has $n=4m-2$ and $\lvert A\rvert^2=3n$. Abstract $Sp(1)$-isotypic spectrum: sectorwise gaps give $\lambda_1=n$, and with gapped spin $\ge\frac12$ sectors a counterexample lies in the invariant sector. **Assumed:** the isotypic decomposition and the per-sector gaps. **Correction:** $\langle Ta,\nu\rangle$ is not a Jacobi field; it satisfies $L\psi=n\psi$ (`killing_normal_eigen`); the rotation field $\langle Tx,\nu\rangle$ vanishes when $T$ preserves $\Sigma$ |
 | Jacobi index counts small eigenvalues | `Inequalities/JacobiIndexCount` | Morse index as a supremum in $\mathbb{N}_\infty$ over negative-definite subspaces; proved `index ≥ 5 + #{eigenvalues < 2}`, so with Urbano's theorem a counterexample to Yau has index $\ge 6$ (`six_le_index_of_counterexample`). Rayleigh bound and $\int\lvert A\rvert^2u^2>0$ are hypotheses |
 | Simons identity, curvature term | `Submanifold/SimonsTensor` | Fully proved tensor algebra: Ricci contraction of the Gauss equation and the curvature term of Simons' formula for any symmetric $h$, which reduces to $n\lvert A\rvert^2 - \lvert A\rvert^4$ when $h$ is traceless (minimal), in index notation over `Fin n`. **Pointwise Simons identity** $\Delta\lvert A\rvert^2 = 2\lvert\nabla A\rvert^2 + 2(n-\lvert A\rvert^2)\lvert A\rvert^2$ (`SimonsJet.simons_identity`) from Codazzi and the Ricci commutation identity, stated on the 2-jet of $A$ at a point (that a smooth hypersurface yields such jets is not formalized) |
 | Jacobi operator $L=\Delta+\lvert A\rvert^2+n$ | `Submanifold/JacobiOperator` | From the Gauss–Weingarten formulas on the 2-jet at a point: $\Delta x_a = H\nu_a - n x_a$, $\Delta\nu_a = -\langle\nabla H,a^T\rangle-\lvert A\rvert^2\nu_a+Hx_a$ (Codazzi), hence $Lx_a=\lvert A\rvert^2x_a$ and $L\nu_a=n\nu_a$ on minimal $\Sigma$. $Lx_a=2n\,x_a$ holds iff $\lvert A\rvert^2=2n$ (`jacobi_coord_eq_two_n_iff`). Parseval: $\sum_a x_a^2=1$, $\sum_a\lvert\nabla x_a\rvert^2=n$ |
@@ -88,6 +89,17 @@ agree to $<3\cdot10^{-5}$. Control: the hemisphere of $S^2$ has $\sigma_k=k$. Th
 hemisphere of $S^{n+1}$ has $\sigma_1 = 4/\pi\approx1.273$ ($n=2$), $3/2$ ($n=3$) and $1.698$ ($n=4$),
 so $\sigma_1 = 1$ holds only for $n=1$. Both Clifford solid tori in $S^3$ have $\sigma_1\approx0.627$,
 even though $\lambda_1(\Sigma)=2=n$.
+
+**Hyperkähler reduction in $S^7$** (`numerics/hyperkahler_spectrum.py`, results in
+`benchmarks/hyperkahler_checks.jsonl`). Galerkin on polynomials of degree $\le3$ restricted to two
+$Sp(1)$-invariant minimal hypersurfaces ($n=6$), with the $Sp(1)$ Casimir diagonalized in each
+eigenspace. $S^3(1/\sqrt2)\times S^3(1/\sqrt2)$ (exact quadrature): $\lambda_1=6.000000$, multiplicity 8,
+all spin $\frac12$; the first invariant (spin 0) mode is at $\lambda=12$. FKM $g=4$, $(m_1,m_2)=(2,1)$ at
+the minimal level $F=-1/3$ (coarea Monte Carlo): $\lambda_1\approx5.985$, multiplicity 8, spin $\frac12$;
+first invariant mode $\approx11.9$. The non-minimal level $F=+1/3$ gives $\lambda_1\approx5.04$. Structure
+angles vanish to $10^{-31}$ on both invariant surfaces; a congruent but non-invariant copy has mean
+$\sum\theta_i^2\approx0.33$ and maximum $\le1$, as the Bessel bound requires. Sub-goal tasks for AIDE²
+are in `benchmarks/yau_hyperkahler.json`.
 
 ## Visual tour
 
@@ -126,6 +138,17 @@ and the focal geometry of $\xi_{m,1}$: each complementary side keeps half-width 
 focal radius shrinks.
 
 <p align="center"><img src="docs/figures/heat_and_focal.png" alt="Heat trace, heat-flow λ₁, and focal width" width="960"></p>
+
+**Quaternionic symmetry in $S^7$.** Splitting the low spectrum by $Sp(1)$ spin shows that the
+$\lambda_1=6$ eigenspace consists only of the coordinates (spin $\frac12$). The invariant sector, where
+`counterexample_in_invariant_sector` puts any counterexample, starts at $\lambda=12$.
+
+<p align="center"><img src="docs/figures/hyperkahler_spectrum.png" alt="Sp(1)-isotypic spectrum in S^7" width="860"></p>
+
+Through the quaternionic Hopf map $S^7\to S^4$, the invariant FKM hypersurface has zero structure
+angles. A rotated copy does not.
+
+<p align="center"><img src="docs/figures/hyperkahler_hopf_projection.png" alt="Hopf projection colored by structure angles" width="960"></p>
 
 > The meshes are numerical evidence, not proof: discrete eigenvalues carry discretization error
 > and most Plateau solves are not run to full convergence (`plateau_converged` in the JSONL files).

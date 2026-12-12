@@ -1,0 +1,42 @@
+[
+  {
+    "name": "hk_skew_self_orthogonal",
+    "goal": "Hyperkähler frame: a skew-adjoint map T satisfies <x, Tx> = 0, the tangency of the Killing field Tx to the sphere.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchHKSkewSelf\n\nvariable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n\ntheorem inner_self_skew (T : E → E) (hT : ∀ x y, inner ℝ (T x) y = -inner ℝ x (T y))\n    (x : E) : inner ℝ x (T x) = 0 := by\n  have h := hT x x\n  have hc := real_inner_comm x (T x)\n  linarith\n\nend YauBenchHKSkewSelf\n"
+  },
+  {
+    "name": "hk_complex_structure_isometry",
+    "goal": "Hyperkähler frame: a skew map with T^2 = -1 preserves <x, x>, so |Ix| = |x|.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchHKIsometry\n\nvariable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n\ntheorem inner_apply_apply (T : E → E) (hT : ∀ x y, inner ℝ (T x) y = -inner ℝ x (T y))\n    (hsq : ∀ x, T (T x) = -x) (x : E) : inner ℝ (T x) (T x) = inner ℝ x x := by\n  rw [hT, hsq, inner_neg_right, neg_neg]\n\nend YauBenchHKIsometry\n"
+  },
+  {
+    "name": "hk_IJ_orthogonal",
+    "goal": "Hyperkähler frame: from IJ = K and skew-adjointness of I and K, <Ix, Jx> = 0.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchHKIJ\n\nvariable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n\ntheorem inner_I_J (I J K : E → E) (hI : ∀ x y, inner ℝ (I x) y = -inner ℝ x (I y))\n    (hK : ∀ x y, inner ℝ (K x) y = -inner ℝ x (K y)) (hIJ : ∀ x, I (J x) = K x) (x : E) :\n    inner ℝ (I x) (J x) = 0 := by\n  have h1 := hK x x\n  have hc := real_inner_comm x (K x)\n  rw [hI, hIJ]\n  linarith\n\nend YauBenchHKIJ\n"
+  },
+  {
+    "name": "hk_structure_angle_bessel",
+    "goal": "Structure angles: if <nu,x>^2 + t1^2 + t2^2 + t3^2 <= |nu|^2 = 1 (Bessel for the orthonormal quaternionic frame) and nu is normal to x, then t1^2 + t2^2 + t3^2 <= 1.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchHKBessel\n\ntheorem angles_le_one (r t1 t2 t3 : ℝ) (hB : r ^ 2 + t1 ^ 2 + t2 ^ 2 + t3 ^ 2 ≤ 1)\n    (hr : r = 0) : t1 ^ 2 + t2 ^ 2 + t3 ^ 2 ≤ 1 := by\n  subst hr\n  nlinarith\n\nend YauBenchHKBessel\n"
+  },
+  {
+    "name": "hk_orbit_on_sphere",
+    "goal": "Sp(1) orbit: cos t x + sin t Ix stays on the unit sphere when <x,Ix> = 0 and |Ix| = |x| = 1 (scalar form).",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchHKOrbit\n\ntheorem orbit_norm (t a b c : ℝ) (ha : a = 1) (hb : b = 1) (hc : c = 0) :\n    Real.cos t ^ 2 * a + 2 * Real.cos t * Real.sin t * c + Real.sin t ^ 2 * b = 1 := by\n  subst ha hb hc\n  have := Real.cos_sq_add_sin_sq t\n  linarith\n\nend YauBenchHKOrbit\n"
+  },
+  {
+    "name": "hk_quaternionic_dimension",
+    "goal": "Quaternionic isoparametric family g = 4, (m1, m2) = (2, 2m-3): the hypersurface dimension g(m1+m2)/2 equals 4m - 2, so it lives in S^{4m-1}.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchHKDim\n\ntheorem quaternionic_dim (m : ℕ) (hm : 2 ≤ m) : 4 * (2 + (2 * m - 3)) / 2 = 4 * m - 2 := by\n  omega\n\nend YauBenchHKDim\n"
+  },
+  {
+    "name": "hk_sp1_sector_reduction",
+    "goal": "Sp(1)-invariant eigenvalue reduction: if lam1 lies in a sector, coordinates give n in the spin-1/2 sector, and every sector's positive eigenvalues are >= n, then lam1 = n.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchHKSector\n\ntheorem lambda1_eq_n (n lam1 : ℝ) (eig : ℕ → Set ℝ) (hn : 0 < n) (hpos : 0 < lam1)\n    (hmem : ∃ k, lam1 ∈ eig k) (hmin : ∀ k, ∀ μ ∈ eig k, 0 < μ → lam1 ≤ μ)\n    (hcoord : n ∈ eig 1) (hgap : ∀ k, ∀ μ ∈ eig k, 0 < μ → n ≤ μ) : lam1 = n := by\n  obtain ⟨k, hk⟩ := hmem\n  have h1 := hmin 1 n hcoord hn\n  have h2 := hgap k lam1 hk hpos\n  linarith\n\nend YauBenchHKSector\n"
+  },
+  {
+    "name": "hk_invariant_sector_counterexample",
+    "goal": "A counterexample lam1 < n, with every spin >= 1/2 sector gapped at n, must lie in the Sp(1)-invariant sector 0.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchHKInvariant\n\ntheorem in_invariant_sector (n lam1 : ℝ) (eig : ℕ → Set ℝ) (hpos : 0 < lam1)\n    (hmem : ∃ k, lam1 ∈ eig k) (hhigh : ∀ k, 1 ≤ k → ∀ μ ∈ eig k, 0 < μ → n ≤ μ)\n    (hlt : lam1 < n) : lam1 ∈ eig 0 := by\n  obtain ⟨k, hk⟩ := hmem\n  rcases Nat.eq_zero_or_pos k with h | h\n  · exact h ▸ hk\n  · have := hhigh k h lam1 hk hpos\n    linarith\n\nend YauBenchHKInvariant\n"
+  }
+]
