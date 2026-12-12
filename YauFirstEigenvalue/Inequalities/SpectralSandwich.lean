@@ -3,6 +3,7 @@ module
 public import YauFirstEigenvalue.Inequalities.SimonsIdentity
 public import YauFirstEigenvalue.Inequalities.CheegerNodal
 public import YauFirstEigenvalue.Inequalities.UpperBounds
+public import YauFirstEigenvalue.Inequalities.CoordinateIntegral
 
 /-!
 # Unified Yau Conjecture Spectral Sandwich
