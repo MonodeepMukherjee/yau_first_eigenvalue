@@ -414,4 +414,8 @@ theorem heuristic_hessian_trace_cs_15 (n : ℕ) (hn : 0 < n) (lap_sq hess_sq : �
 theorem heuristic_hessian_trace_cs_16 (n : ℕ) (hn : 0 < n) (lap_sq hess_sq : ℝ) (hcs : lap_sq ≤ (n : ℝ) * hess_sq) : lap_sq / (n : ℝ) ≤ hess_sq :=
   by intros; field_simp; nlinarith
 
+
+theorem heuristic_simons_pinching_17 (n : ℕ) (hn : 1 < n) (A_sq lam : ℝ) (hA0 : 0 ≤ A_sq) (hAn : A_sq ≤ (n : ℝ)) (h_simons : (lam - (n : ℝ)) * (lam + A_sq) ≥ 0) (hlam : 0 < lam) : (n : ℝ) ≤ lam :=
+  by intros; nlinarith
+
 end YauConjecture
