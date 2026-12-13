@@ -23,6 +23,7 @@ public import YauFirstEigenvalue.Inequalities.FraserSchoenCone
 public import YauFirstEigenvalue.Inequalities.MicrolocalSheafSpectrum
 public import YauFirstEigenvalue.Inequalities.PerverseNodalSheaf
 public import YauFirstEigenvalue.Inequalities.CechHemisphereSheaf
+public import YauFirstEigenvalue.Inequalities.GaussMapWillmore
 public import YauFirstEigenvalue.ChoiWang.VerdierBoundaryDuality
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith

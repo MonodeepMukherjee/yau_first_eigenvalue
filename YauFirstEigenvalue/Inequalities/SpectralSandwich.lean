@@ -9,6 +9,7 @@ public import YauFirstEigenvalue.Inequalities.FraserSchoenCone
 public import YauFirstEigenvalue.Inequalities.MicrolocalSheafSpectrum
 public import YauFirstEigenvalue.Inequalities.PerverseNodalSheaf
 public import YauFirstEigenvalue.Inequalities.CechHemisphereSheaf
+public import YauFirstEigenvalue.Inequalities.GaussMapWillmore
 public import YauFirstEigenvalue.ChoiWang.VerdierBoundaryDuality
 public import YauFirstEigenvalue.Inequalities.BakryEmeryGamma2
 
@@ -122,6 +123,35 @@ public theorem four_pillar_sheaf_sandwich {ι : Type*} (n : ℕ) (lambda1 : ℝ)
   · exact le_antisymm h_upper
       (ChoiWang.Verdier.lambda_ge_n_of_verdier_coercive n lambda1 W hessDefect bdry hW hr hd hb)
 
+open MeasureTheory in
+/-- **Gauss map sandwich.** Choi–Wang `λ₁ ≥ n/2` and the balanced Gauss map Rayleigh bound
+`λ₁ ≤ (∫ |A|²)/|Σ|` (`GaussMap.lambda1_le_avg_total_curvature`) bracket `λ₁`; under Simons
+pinching `|A|² ≤ n` the upper end is `n`, and any lower pillar `λ₁ ≥ n` closes it. -/
+public theorem gauss_map_sandwich {X : Type*} [MeasurableSpace X] {ι : Type*} [Fintype ι]
+    (μ : Measure X) [IsFiniteMeasure μ] (hvol : μ Set.univ ≠ 0) (n : ℕ)
+    (nu g : ι → X → ℝ) (Asq : X → ℝ) (lambda1 : ℝ)
+    (hx : ∀ a, Integrable (fun p => nu a p ^ 2) μ) (hg : ∀ a, Integrable (g a) μ)
+    (hA : Integrable Asq μ)
+    (hray : ∀ a, lambda1 * ∫ p, nu a p ^ 2 ∂μ ≤ ∫ p, g a p ∂μ)
+    (hsphere : ∀ p, ∑ a, nu a p ^ 2 = 1) (henergy : ∀ p, ∑ a, g a p = Asq p)
+    (h_choi_wang : (n : ℝ) / 2 ≤ lambda1) (hpinch : ∀ p, Asq p ≤ n)
+    (h_lower : (n : ℝ) ≤ lambda1) :
+    lambda1 = n ∧ (n : ℝ) / 2 ≤ lambda1 ∧ lambda1 ≤ (∫ p, Asq p ∂μ) / μ.real Set.univ := by
+  have hup := GaussMap.lambda1_le_n_of_pinched μ hvol n nu g Asq lambda1 hx hg hA hray
+    hsphere henergy hpinch
+  exact ⟨le_antisymm hup h_lower, h_choi_wang,
+    GaussMap.lambda1_le_avg_total_curvature μ hvol nu g Asq lambda1 hx hg hray hsphere henergy⟩
+
+/-- **Li–Yau sandwich.** Li–Yau with `V_c(n, Σ) = |Σ|` (El Soufi–Ilias) supplies the upper
+bound `λ₁ ≤ n`, so Choi–Wang plus any lower pillar `λ₁ ≥ n` gives `λ₁ = n`. Li–Yau alone
+cannot supply the lower bound (`GaussMap.not_liYau_lower_bound`). -/
+public theorem liYau_sandwich (n : ℕ) (lambda1 area Vc : ℝ) (harea : 0 < area)
+    (hLY : GaussMap.LiYau n lambda1 area Vc) (hVc : Vc = area)
+    (h_choi_wang : (n : ℝ) / 2 ≤ lambda1) (h_lower : (n : ℝ) ≤ lambda1) :
+    lambda1 = n ∧ (n : ℝ) / 2 ≤ lambda1 :=
+  ⟨le_antisymm (GaussMap.lambda1_le_n_of_liYau n lambda1 area Vc harea hLY hVc) h_lower,
+    h_choi_wang⟩
+
 /-- **Bakry–Émery sandwich.** Choi–Wang, the Lichnerowicz bound `λ₁ ≥ n(n-1-κ)/(n-1)` for
 `|A|² ≤ κ` (`BakryEmery.MinimalEigenData.lichnerowicz_minimal`) and the coordinate bound give
 `max(n/2, n(n-1-κ)/(n-1)) ≤ λ₁ ≤ n`; for `κ = 0` (totally geodesic) the window closes. -/
@@ -149,9 +179,5 @@ public theorem obata_sandwich {X : Type*} [MeasurableSpace X] (μ : MeasureTheor
   have h := ((D.obata_saturation_iff μ hn hu).2 ⟨hH, hA⟩).1
   refine ⟨h, ?_⟩
   rw [h]; linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
-
-end YauFirstEigenvalue.Inequalities
-
-namespace YauFirstEigenvalue.Inequalities
 
 end YauFirstEigenvalue.Inequalities
