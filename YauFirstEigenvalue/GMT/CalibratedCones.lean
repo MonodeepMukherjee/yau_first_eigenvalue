@@ -67,7 +67,9 @@ theorem norm_cross_eq_one (X : CrossProduct E) {u v : E} (hu : ‖u‖ = 1) (hv 
   have h := X.norm_sq u v
   rw [hu, hv, huv] at h
   norm_num at h
-  nlinarith [norm_nonneg (X.cross u v)]
+  rcases h with h | h
+  · exact h
+  · linarith [norm_nonneg (X.cross u v)]
 
 /-- `φ₃` vanishes when `w` lies in the plane of `u, v`. -/
 theorem phi3_self (X : CrossProduct E) (u v : E) : phi3 X u v u = 0 ∧ phi3 X u v v = 0 :=
@@ -160,7 +162,10 @@ theorem hardy (n : ℕ) (hn : 2 ≤ n) {f f' : ℝ → ℝ} {a : ℝ} (h : Admis
   have hLi : ∫ r in a..1, L r =
       (∫ r in a..1, r ^ (m + 2) * f' r ^ 2) - c ^ 2 * ∫ r in a..1, r ^ m * f r ^ 2 := by
     simp only [L]
-    rw [integral_sub (by fun_prop) (by fun_prop), intervalIntegral.integral_const_mul]
+    have h1 : Continuous fun r : ℝ => r ^ (m + 2) * f' r ^ 2 := by fun_prop
+    have h2 : Continuous fun r : ℝ => c ^ 2 * (r ^ m * f r ^ 2) := by fun_prop
+    rw [intervalIntegral.integral_sub (h1.intervalIntegrable _ _) (h2.intervalIntegrable _ _),
+      intervalIntegral.integral_const_mul]
   have hga : 0 ≤ g a := by positivity
   have hg1 : g 1 = 0 := by simp [g, h1]
   rw [hLi, hg1] at hnn
@@ -209,7 +214,7 @@ theorem constant_mode_unstable (n : ℕ) {κ : ℝ} (hsharp : HardySharp n)
   linarith [jacobi_lower_of_stable n hsharp h]
 
 /-- `n < ((n-1)/2)² ⇔ n ≥ 6`; equivalently `(n-1)²/4 < n ⇔ n ≤ 5`. -/
-theorem n_lt_hardy_iff (n : ℕ) : hardyConst n < n ↔ n ≤ 5 := by
+theorem n_lt_hardy_iff (n : ℕ) (hn : 1 ≤ n) : hardyConst n < n ↔ n ≤ 5 := by
   unfold hardyConst
   constructor
   · intro h
@@ -222,23 +227,23 @@ theorem n_lt_hardy_iff (n : ℕ) : hardyConst n < n ↔ n ≤ 5 := by
 /-- **Simons gap.** Simons' bound `μ ≤ -n` for non-totally-geodesic minimal `Σⁿ ⊂ Sⁿ⁺¹`
 (hypothesis) is incompatible with radial stability when `n ≤ 5`: no non-flat area-minimizing
 hypercones in `ℝⁿ⁺²`, `n + 2 ≤ 7`. -/
-theorem simons_unstable (n : ℕ) (hn5 : n ≤ 5) {μ : ℝ} (hsharp : HardySharp n)
+theorem simons_unstable (n : ℕ) (hn : 1 ≤ n) (hn5 : n ≤ 5) {μ : ℝ} (hsharp : HardySharp n)
     (hsimons : μ ≤ -n) : ¬ RadiallyStable n μ := fun h => by
   have := jacobi_lower_of_stable n hsharp h
-  have := (n_lt_hardy_iff n).2 hn5
+  have := (n_lt_hardy_iff n hn).2 hn5
   linarith
 
 /-- Stability is compatible with Simons' bound once `n ≥ 6` (`n = 6`: the Simons cone). -/
 theorem hardy_ge_n_of_six_le (n : ℕ) (hn : 6 ≤ n) : (n : ℝ) ≤ hardyConst n := by
   by_contra h
-  have := (n_lt_hardy_iff n).1 (not_le.1 h)
+  have := (n_lt_hardy_iff n (by omega)).1 (not_le.1 h)
   omega
 
 /-- **Index link.** A nonnegative second variation has Morse index `0`. -/
 theorem morseIndex_eq_zero_of_nonneg {V : Type*} [AddCommGroup V] [Module ℝ V]
     (Q : LinearMap.BilinForm ℝ V) (hQ : ∀ x, 0 ≤ Q x x) : JacobiIndex.morseIndex Q = 0 := by
   unfold JacobiIndex.morseIndex
-  refine le_antisymm (iSup₂_le fun W hW => ?_) (zero_le _)
+  refine le_antisymm (iSup₂_le fun W hW => ?_) bot_le
   have : W = ⊥ := (Submodule.eq_bot_iff W).2 fun w hw => by
     by_contra h0
     exact absurd (hQ w) (not_le.2 (hW w hw h0))

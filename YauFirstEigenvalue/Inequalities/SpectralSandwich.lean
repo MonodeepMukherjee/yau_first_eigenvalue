@@ -15,6 +15,8 @@ public import YauFirstEigenvalue.ChoiWang.VerdierBoundaryDuality
 public import YauFirstEigenvalue.Inequalities.BakryEmeryGamma2
 public import YauFirstEigenvalue.Inequalities.CheegerBuserFaberKrahn
 public import YauFirstEigenvalue.Inequalities.DiameterBettiSpectral
+public import YauFirstEigenvalue.GMT.CalibratedCones
+public import YauFirstEigenvalue.GMT.SpecialLagrangianSYZ
 
 /-!
 # Unified Yau Conjecture Spectral Sandwich
@@ -242,5 +244,50 @@ public theorem heat_trace_cheng_yang_sandwich {M n m : ℕ} (hn : 0 < n) (hm : 0
     lam i₀ = n ∧ (n : ℝ) / 2 ≤ lam i₀ ∧ lnext ≤ (1 + 4 / n) * (∑ k, l k) / m :=
   ⟨le_antisymm h_upper (HeatTrace.le_lambda_of_heatSum_le lam ht i₀ c hc hcoord horth hZ),
     h_choi_wang, HeatTrace.cheng_yang_step hm (by exact_mod_cast hn) l hnext hCY⟩
+
+end YauFirstEigenvalue.Inequalities
+
+namespace YauFirstEigenvalue.Inequalities
+
+/-- **Calibrated-cone sandwich.** For a calibrated (hence area-minimizing, `H = 0`) cone
+`C(Σ)`, a nonnegative second variation `Q_{C(Σ)} ≥ 0` gives Morse index `0`; with
+`σ₁(C(Σ)) = steklovOf n λ₁` (`FraserSchoenCone`) and the extremal condition `σ₁ = 1`,
+`λ₁(Σ) = n`; sharp Hardy plus radial stability give the Jacobi bound `μ ≥ -(n-1)²/4`.
+Calibration, minimality and stability enter as hypotheses. -/
+public theorem calibrated_cone_sandwich {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (n : ℕ) (lambda1 sigma1 μ H : ℝ) (Q : LinearMap.BilinForm ℝ V)
+    (_hH : H = 0) (hQ : ∀ x, 0 ≤ Q x x) (hpos : 0 < lambda1)
+    (hsep : sigma1 = FraserSchoen.steklovOf n lambda1) (hext : sigma1 = 1)
+    (hsharp : GMT.Calibrated.HardySharp n) (hst : GMT.Calibrated.RadiallyStable n μ) :
+    lambda1 = n ∧ JacobiIndex.morseIndex Q = 0 ∧ -GMT.Calibrated.hardyConst n ≤ μ := by
+  obtain ⟨h1, h2⟩ :=
+    GMT.Calibrated.calibrated_cone_lambda1 n lambda1 sigma1 μ hpos hsep hext hsharp hst
+  exact ⟨h1, GMT.Calibrated.morseIndex_eq_zero_of_nonneg Q hQ, h2⟩
+
+end YauFirstEigenvalue.Inequalities
+
+namespace YauFirstEigenvalue.Inequalities
+
+/-- **Special Lagrangian SYZ sandwich.** For a Legendrian `Σᵐ ⊂ S²ᵐ⁺¹` fibred over `B` with
+fiber `Tᵐ`, let `λ₁` be the eigenvalue of a Fourier mode `k` splitting as `λ_B + m|k|²`. If the
+base gap `λ_B ≥ m` holds for invariant modes and the coordinate bound gives `λ₁ ≤ m`, then
+`λ₁ = m`; McLean deformations and Killing fields give `dim ker L ≥ b₁ + d`. The splitting,
+the base gap and McLean's isomorphism enter as hypotheses. -/
+public theorem special_lagrangian_syz_sandwich {N H : Type*} [AddCommGroup N] [Module ℝ N]
+    [FiniteDimensional ℝ N] [AddCommGroup H] [Module ℝ H] (m : ℕ) (k : Fin m → ℤ)
+    (lambda1 lamB : ℝ) (hB : 0 ≤ lamB)
+    (hsplit : lambda1 = lamB + GMT.SpecialLagrangian.fiberEigenvalue m k)
+    (hbase : k = 0 → (m : ℝ) ≤ lamB) (h_upper : lambda1 ≤ m)
+    (kerL A B : Submodule ℝ N) (e : A ≃ₗ[ℝ] H) (b1 d : ℕ)
+    (hH : Module.finrank ℝ H = b1) (hBd : Module.finrank ℝ B = d) (hAK : A ≤ kerL)
+    (hBK : B ≤ kerL) (hdisj : A ⊓ B = ⊥) (hTorus : b1 = m) :
+    lambda1 = m ∧ b1 + d ≤ Module.finrank ℝ kerL := by
+  obtain ⟨h0, hk, -⟩ := GMT.SpecialLagrangian.syz_fiber_gap k lambda1 lamB hB hsplit
+  have hlow : (m : ℝ) ≤ lambda1 := by
+    by_cases hk0 : k = 0
+    · rw [h0 hk0]; exact hbase hk0
+    · exact hk hk0
+  exact ⟨le_antisymm h_upper hlow, (GMT.SpecialLagrangian.mclean_nullity (m := m) kerL A B e
+    b1 d hH hBd hAK hBK hdisj hTorus (lamB + m) lamB rfl).1⟩
 
 end YauFirstEigenvalue.Inequalities

@@ -19,6 +19,8 @@ public import YauFirstEigenvalue.Submanifold.SimonsTensor
 public import YauFirstEigenvalue.Submanifold.JacobiOperator
 public import YauFirstEigenvalue.Submanifold.FrolicherNijenhuis
 public import YauFirstEigenvalue.GMT.VarifoldMonotonicity
+public import YauFirstEigenvalue.GMT.SpecialLagrangianSYZ
+public import YauFirstEigenvalue.GMT.CalibratedCones
 public import YauFirstEigenvalue.Inequalities.ZengAudit
 public import YauFirstEigenvalue.Inequalities.FraserSchoenCone
 public import YauFirstEigenvalue.Inequalities.MicrolocalSheafSpectrum
