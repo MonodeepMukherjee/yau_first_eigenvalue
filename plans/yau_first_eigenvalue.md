@@ -476,3 +476,36 @@ matched-asymptotic error control (Kapouleas–Wiygul style), not just this forma
   discretisation, which brackets 3 ln 2 = 2.08 but does not confirm it. Numerics with this mesh family cannot pin it down. Next options:
   (a) log/force Plateau convergence (Newton or more iterations) and recheck the index against KW; (b) compute the O(1/m) correction
   to the cell calculation analytically.
+
+### Hand calculation: is the leading constant exactly 3 ln 2? Next correction (2026-12-13)
+
+**Leading order: an audit of every O(P) source** (P = 2π/(m+1)):
+1. Cell identification. The Q_j are the crossing points of the arcs P_iQ_j, i.e. the line crossings of
+   sin z = sinh x sinh y at z ∈ πℤ. Q-spacing π/(m+1) ↔ Scherk spacing π gives scale s = 1/(m+1) and translation period
+   P = 2π/(m+1) (z → z+π alone is a screw symmetry, not a translation). The wing angle is π/2, since the P_i are spaced π/2 on C1. ✓
+2. Offset. With the 4 ends at the 4th roots of unity in cyclic order, the alternating mode is −α log|(w²−1)/(w²+1)|. Near end 1,
+   c₁ log|w−w₁| + c₃ log 2 + (c₂+c₄) log √2 = c₁ log|w−w₁|, and t = α(log 2 − log|w−w₁|), so U = c₁(t − α ln 2). Here α = s,
+   δ = P ln2 / 2π = ln 2/(m+1). ✓ The wing distance from the spine is √(x²+y²) = x + O(e^{−x/α}). ✓
+3. Hadamard on a hemisphere: λ' = 3 per unit of inward displacement of the Dirichlet line (computed: 2π/(2π/3)). ✓
+4. Other O(P) effects: none. Curvature of S³ and the λU source in the cell enter at O(P²). Page deviation from a great
+   hemisphere decays like e^{−t/α}, so it is supported in an O(P) collar with O(P) amplitude, which gives O(P²) in λ.
+**So formally A = 3 ln 2 exactly.** A value of A ≠ 2.08 would mean the matched expansion fails, not that a constant is missing.
+
+**Next order, partial.** The exact Dirichlet eigenvalue of a spherical cap of radius π/2 − δ (ODE shooting) gives
+λ = 2 + 3δ + c δ² with c = 2.843 (δ = 10⁻³; 2.848 at 3·10⁻³, 2.866 at 10⁻²). Hadamard alone contributes
+B_H = c (ln 2)² = 1.37 to (m+1)(λ−2) = A + B/(m+1).
+
+| m | 3ln2 + B_H/(m+1) | fixed n (extrap.) | n ∝ m (extrap.) |
+|---|---|---|---|
+| 6 | 2.27 | 2.38 | 2.36 |
+| 8 | 2.23 | 2.31 | 2.28 |
+| 10 | 2.20 | 2.25 | 2.35 |
+| 12 | 2.18 | 2.13 | 2.33 |
+
+- Agreement is within the spread between the two mesh families (≤ 0.15). The prediction sits between them at m = 10–12 and
+  just below both at m = 6–8. That is consistent with a further positive B contribution of about 0.5–1.
+- **Not computed:** the O(P²) cell terms, i.e. the S³-curvature correction to the Scherk cell and the inner λU source. Their
+  effect on the offset needs a second-order inner problem on the Scherk quotient (Poisson equation with source ∝ U,
+  solvable with the same log-potential basis). This is the remaining piece of B.
+- **For Yau:** the leading coefficient is a formal identity, not a fit. The proof-relevant fact is δ = α ln 2 > 0, an
+  exact property of the 90° Scherk cell. The rigorous content needed is the error control of the matched expansion.
