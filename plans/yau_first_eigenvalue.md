@@ -439,3 +439,21 @@ for any Scherk-type desingularization along a great circle, the alternating-shee
 (offset constant of the cell) × (period) × 3. That would give λ₁ = 2 for all large-m desingularizations, an
 asymptotic version of Choe–Soret that does not use the reflection group. A rigorous proof needs the
 matched-asymptotic error control (Kapouleas–Wiygul style), not just this formal expansion.
+
+### Large-m check, m = 8, 10, 12 (n = 16, 24, h² extrapolated)
+
+| m | λ−2 n=16 / 24 | extrap. | (m+1)(λ−2) | 3 ln2/(m+1) |
+|---|---|---|---|---|
+| 8 | 0.273 / 0.264 | 0.257 | 2.31 | 0.231 |
+| 10 | 0.222 / 0.212 | 0.205 | 2.25 | 0.189 |
+| 12 | 0.189 / 0.175 | 0.164 | 2.13 | 0.160 |
+
+- Fits of (m+1)(λ−2) = A + B/(m+1): linear on m ≥ 3, 5, 6 gives A = 1.95, 1.94, 1.89. Quadratic fits are unstable
+  (A = 1.9 → 1.2), so not usable. **A ≈ 1.9–1.95 against the predicted 3 ln 2 = 2.08: 6–9% low, and not converging toward it.**
+- **The large-m data are under-resolved.** The n=16 → 24 change grows with m (0.009 at m=8, 0.014 at m=12), so the h²
+  extrapolation is unreliable there. The sector Jacobi index at n=24 is 13, 15, 17 against KW 19, 23, 27. Fixed n per Lawson
+  piece means fewer points per Scherk cell as m grows. The m=12 point (2.13) is the least trustworthy, and it drives A down.
+- **Verdict:** the sign (+) and the 1/(m+1) rate are confirmed. The coefficient 3 ln 2 is neither confirmed nor refuted:
+  the data favour about 1.9–2.0, and the resolution error at large m is the same size as the discrepancy. To settle it: refine
+  near the necks (adaptive or n ∝ m), or compute the O(1/m²) term analytically. A missing piece of the cell
+  computation (e.g. the curvature of the pages near the spine) could also account for ~7%.
