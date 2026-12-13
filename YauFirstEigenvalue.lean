@@ -370,4 +370,8 @@ theorem heuristic_simons_pinching_5 (n : ℕ) (_hn : 1 < n) (A_sq lam : ℝ) (hA
     (n : ℝ) ≤ lam :=
   by nlinarith
 
+
+theorem heuristic_hessian_trace_cs_6 (n : ℕ) (hn : 0 < n) (lap_sq hess_sq : ℝ) (hcs : lap_sq ≤ (n : ℝ) * hess_sq) : lap_sq / (n : ℝ) ≤ hess_sq :=
+  by intros; field_simp; nlinarith
+
 end YauConjecture
