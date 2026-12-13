@@ -376,3 +376,31 @@ That this survives the sector splitting means it is a mesh effect, not an eigens
   expected extra modes is missing: it must have moved away from 2, which still needs explaining.
 - Consequence for Yau: on this family the nearest threat to λ₁ = 2 approaches 2 from **above** at rate 2/m, through a
   sheet mode. A proof has to show that the necks' coupling pushes the relative modes up, never down.
+
+### Limit model test (2026-12-13): the "open book" of 4 hemispheres
+
+The naive two-separate-spheres picture predicts 6 modes at λ = 2 (4 coordinates + 2 extra). We see 5. **Corrected model:**
+as m → ∞ the Q's on C2 are dense, so ξ_{m,1} is a Scherk-type desingularization of two great spheres crossing along
+**C2**. Its limit is a book of 4 hemispherical pages H₁..H₄ (cyclic in arg(x₁+ix₂), spaced π/2) glued along C2. Conditions
+on the spine: continuity, and the 4 normal derivatives summing to 0 (Kirchhoff). Eigenfunctions are either
+(D) a hemisphere Dirichlet eigenfunction on each page with weights c, Σc = 0 (multiplicity 3 × Dirichlet mult.), or
+(N) the same Neumann eigenfunction on every page.
+
+| λ (limit) | (D): hemisphere Dirichlet, ×3 | (N): Neumann | predicted mult. | observed ξ₆,₁, n=24 |
+|---|---|---|---|---|
+| 0 | — | 1 | 1 | 1 |
+| 2 | 1 (height fn) → 3 | 2 | **5** | **5**: 2.0×4, 2.35 |
+| 6 | 2 → 6 | 3 | **9** | **9**: 5.76×2, 5.96×4, 6.47, 6.87×2 |
+| 12 | 3 → 9 | 4 | 13 | ≥ 8 found below 12 (list incomplete above 12) |
+
+- The 2 + 2/m mode is the (D) mode with alternating weights c = (1, −1, 1, −1): the height function over C2 with sign
+  flipping page to page. This predicts both earlier observations. It vanishes on C2 = {r₁ = 0}, so its mass sits in
+  {r₁ > r₂} (observed 77%). It is π-periodic and π/2-antiperiodic in arg(x₁+ix₂), so only frequencies ≡ 2 mod 4 appear (observed).
+  The c = (1, 0, −1, 0) and (0, 1, 0, −1) weights are exactly x₃, x₄; the 2 (N) modes are x₁, x₂.
+- **Status: the limit spectrum (multiplicities at 0, 2, 6) is confirmed.** Not explained yet: the sign and rate of the
+  splitting. The alternating mode goes UP by 2/m, while the coordinates stay at exactly 2.
+- **Next (where Yau lives on this family):** a matched-asymptotics / Scherk-cell computation of the first-order shift of
+  the alternating mode. On each Scherk cell (period π/(m+1)) the alternating mode is odd across the cell's "wings". Expect
+  δλ = (Dirichlet-to-Neumann defect of a Scherk cell) × (spine length 2π) / (page area), ∝ 1/m. A positive sign
+  there is exactly the statement "neck coupling pushes relative modes up". Proving it in general = a
+  desingularization-stable version of Yau.
