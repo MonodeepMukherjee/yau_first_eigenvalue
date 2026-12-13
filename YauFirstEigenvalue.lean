@@ -402,4 +402,8 @@ theorem heuristic_bochner_remainder_12 (n : ℕ) (lam grad_sq hess_tf ric_rem : 
 theorem heuristic_bochner_remainder_13 (n : ℕ) (lam grad_sq hess_tf ric_rem : ℝ) (hg : 0 < grad_sq) (h_hess : 0 ≤ hess_tf) (h_ric : 0 ≤ ric_rem) (h_id : lam * grad_sq = (n : ℝ) * grad_sq + 3 * hess_tf + 1 * ric_rem) : (n : ℝ) ≤ lam :=
   by intros; nlinarith
 
+
+theorem heuristic_hessian_trace_cs_14 (n : ℕ) (hn : 0 < n) (lap_sq hess_sq : ℝ) (hcs : lap_sq ≤ (n : ℝ) * hess_sq) : lap_sq / (n : ℝ) ≤ hess_sq :=
+  by intros; field_simp; nlinarith
+
 end YauConjecture
