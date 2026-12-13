@@ -38,7 +38,7 @@ recheck it with `lake build`.
 
 | | |
 |---|---|
-| **Zero `sorry` / `axiom`** | 32 Lean modules, ~330 theorems, ~5,400 lines, built in CI against a pinned Mathlib |
+| **Zero `sorry` / `axiom`** | 30 Lean modules, ~280 theorems, ~5,000 lines, built in CI against a pinned Mathlib |
 | **Yau's conjecture proved for Clifford hypersurfaces** | $\lambda_1 = n$ on every $S^k\times S^{n-k}$, by exact minimization over the full spectrum |
 | **Both ends of the window** | $\lambda_1 \le n$ (coordinate functions) and $\lambda_1 \ge n/2$ (Choi–Wang) |
 | **Structural results** | Jacobi-index count: any counterexample has Morse index $\ge 6$. Pointwise Simons identity proved from the Codazzi and Gauss equations |
