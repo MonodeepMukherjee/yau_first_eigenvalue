@@ -312,3 +312,30 @@ Consequences:
   gain 0.0. The mock only echoes code, so this checks the harness, not proof search. The verifier
   rejected a harness-reported gain of 15 on `hersch_mobius_sphere`. A real solve-rate number needs a
   live-model run.
+
+## Symmetry-sector spectral gap (2026-12-13, `numerics/yau_sector_gap.py`, n=12)
+
+Find commuting involutive isometries g of the mesh (signed permutations × rotations of the C1, C2 planes) and
+generate (Z2)^r with them. Restrict Δ and the Jacobi form L to each character sector. The sector J-index totals reproduce
+Kapouleas–Wiygul on ξ₁,₁ (5) and ξ₂,₁ (7). They undercount by the same pair as before on ξ₃,₁ and ξ₄,₁ (7, 9 vs 9, 11).
+That this survives the sector splitting means it is a mesh effect, not an eigensolver artefact.
+
+| surface | r | min over sectors of λ ≠ 2, minus 2 | m·gap |
+|---|---|---|---|
+| ξ₁,₁ | 4 | 2.040 | 2.04 |
+| ξ₂,₁ | 3 | 1.054 | 2.11 |
+| ξ₃,₁ | 4 | 0.710 | 2.13 |
+| ξ₄,₁ | 3 | 0.540 | 2.16 |
+| ξ₅,₁ | 4 | 0.435 | 2.18 |
+| ξ₂,₂ | 3 | 2.344 | — |
+| ξ₃,₂ | 3 | 1.607 | — |
+
+- **Answer to option 1: the gap is not uniform.** gap ≈ 2/m along ξ_{m,1}, the same 2/m as λ₅ − 2 found earlier.
+  The low mode sits in a sector with no coordinate functions; for even m it is the fully-even sector.
+- So a Yau proof cannot run on "every non-coordinate sector has λ ≥ 2 + c" with c independent of the genus.
+  It has to be a non-strict argument at λ = 2 (as in Choe–Soret's nodal argument), or c must depend on
+  the focal ratio (ρ/W ~ 1/m, also matching 2/m). **Lead:** test gap·W/ρ ≈ const. Measured: ξ_{m,1}
+  gap/(ρ/W) = 2.08, 2.01, 2.06, 2.13, 2.23 for m = 1..5. Roughly 2, but drifting up with m, so the focal ratio roughly
+  predicts the gap. Conjecture to examine: λ_{next} − 2 ≳ 2ρ/W for embedded minimal Σ ⊂ S³.
+- Caveats: n=12 only. The ξ₃,₂ sector bookkeeping flagged a λ ≈ 2.016 in the even sector without coordinate
+  overlap (the projection test may miss rotated coordinates). Not Richardson-extrapolated.
