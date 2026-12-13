@@ -12,6 +12,7 @@ public import YauFirstEigenvalue.Inequalities.HeintzeKarcherFocal
 public import YauFirstEigenvalue.Inequalities.ChoeSoretInvariance
 public import YauFirstEigenvalue.Inequalities.FaceReflection
 public import YauFirstEigenvalue.Inequalities.HerschBalancing
+public import YauFirstEigenvalue.GMT.CalabiYauStenzelConifold
 public import YauFirstEigenvalue.Inequalities.TangYanIntegral
 public import YauFirstEigenvalue.Inequalities.JacobiIndexCount
 public import YauFirstEigenvalue.Inequalities.HyperkahlerReduction

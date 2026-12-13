@@ -621,6 +621,95 @@ def fig_frolicher_nijenhuis() -> None:
     plt.close(fig)
 
 
+def fig_calabi_yau_stenzel() -> None:
+    rows = load_jsonl("calabi_yau_stenzel_checks.jsonl")
+    sys.path.insert(0, str(ROOT / "numerics"))
+    from calabi_yau_stenzel_spectrum import solve_stenzel
+
+    cols = {1: GREEN, 2: ORANGE, 3: BLUE, 4: PURPLE}
+    fig, axes = plt.subplots(2, 2, figsize=(13, 9.6))
+
+    ax = axes[0, 0]
+    sols = {m: solve_stenzel(m) for m in range(1, 5)}
+    for m, s in sols.items():
+        g, r = s["grid"][::25], s["cone_ratio"][::25]
+        ax.plot(g, r, color=cols[m], lw=2, label=f"m = {m}  (T*S$^{{{m + 1}}}$)")
+    ax.axhline(1, color=MUTED, ls="--", lw=1)
+    ax.set_xlim(0, 12)
+    ax.set_ylim(0, 1.08)
+    ax.set_xlabel(r"$\tau$   ($\cosh\tau = |z|^2/\varepsilon^2$)")
+    ax.set_ylabel(r"$F'(\tau)^{m+1} \,/\, \frac{c\,e^{m\tau}}{m\,2^m}$")
+    ax.set_title("(a) Stenzel profile → Ricci-flat cone")
+    ax.legend(frameon=False, loc="lower right")
+
+    ax = axes[0, 1]
+    for m, s in sols.items():
+        dev = np.abs(s["ratios"] / np.median(s["ratios"]) - 1)
+        ax.semilogy(s["taus"], np.maximum(dev, 1e-17), ".", ms=3, color=cols[m],
+                    label=f"m = {m}")
+    ax.axhline(1e-8, color=RED, ls=":", lw=1)
+    ax.text(0.3, 1.6e-8, "tolerance 1e-8", color=RED, fontsize=9)
+    ax.set_ylim(1e-17, 1e-6)
+    ax.set_xlabel(r"$\tau$")
+    ax.set_ylabel(r"$|\det(i\partial\bar\partial K) / |\Omega|^2 \,/\, \mathrm{median} - 1|$")
+    ax.set_title("(b) Monge–Ampère ratio is constant (DOP853)")
+    ax.legend(frameon=False, ncol=4, loc="upper right")
+
+    ax = axes[1, 0]
+    spec = {r["m"]: r for r in rows if r["check"] == "quadric_link_spectrum"}
+    qcol = {0: GREEN, 1: BLUE, 2: ORANGE, 3: PURPLE}
+    seen = set()
+    for m, r in spec.items():
+        for c in r["low_spectrum"][1:9]:
+            q = int(round(c["abs_q"]))
+            if abs(c["abs_q"] - q) > 0.05:
+                continue
+            lab = f"|q| = {q}" if q not in seen else None
+            seen.add(q)
+            ax.scatter(m + 0.12 * (q - 1.5), c["lambda"], s=18 + 4 * c["mult"],
+                       color=qcol.get(q, MUTED), alpha=0.85, zorder=3, label=lab)
+        ax.plot([m - 0.32, m + 0.32], [2 * m + 1] * 2, color=INK, lw=2)
+        ax.plot([m - 0.32, m + 0.32], [4 * m] * 2, color=GREEN, lw=1.2, ls="--")
+        ax.text(m + 0.34, 2 * m + 1, f"n={2 * m + 1}", va="center", fontsize=8.5, color=INK)
+    ax.set_xticks([1, 2, 3])
+    ax.set_xlim(0.5, 3.75)
+    ax.set_xlabel("m   (Σ$^{2m+1}$ ⊂ S$^{2m+3}$)")
+    ax.set_ylabel(r"eigenvalue of $\Delta_\Sigma$ (marker area ∝ multiplicity)")
+    ax.set_title("(c) Link spectrum by Reeb charge: λ₁ = n, basic ≥ 4m")
+    ax.legend(frameon=False, loc="upper left", fontsize=9)
+
+    ax = axes[1, 1]
+    geo = [r for r in rows if r["check"] == "quadric_link_geometry"]
+    ms = np.array([r["m"] for r in geo])
+    ax.bar(ms - 0.2, [r["normA_sq_mean"] for r in geo], 0.38, color=BLUE, zorder=3,
+           label=r"computed $|A|^2$ (= 4m)")
+    ax.bar(ms + 0.2, [r["normA_sq_claimed_3n"] for r in geo], 0.38, color=GRID, zorder=3,
+           edgecolor=RED, hatch="//", label=r"hypersurface formula $3n$ (does not apply)")
+    for r in geo:
+        ax.text(r["m"] - 0.2, r["normA_sq_mean"] + 0.4, f"{r['normA_sq_mean']:.0f}",
+                ha="center", fontsize=9, color=INK)
+        ax.text(r["m"] + 0.2, r["normA_sq_claimed_3n"] + 0.4, f"{r['normA_sq_claimed_3n']}",
+                ha="center", fontsize=9, color=RED)
+        ax.text(r["m"], -3.2, f"Ric: {r['eta_einstein'][0]}, {r['eta_einstein'][1]}",
+                ha="center", fontsize=8.5, color=MUTED)
+    ax.set_xticks([1, 2, 3])
+    ax.set_ylim(-4.5, 25)
+    ax.axhline(0, color=MUTED, lw=0.8)
+    ax.set_xlabel("m")
+    ax.set_ylabel(r"$|A|^2$")
+    ax.set_title(r"(d) Second fundamental form; $\eta$-Einstein, not Einstein")
+    ax.legend(frameon=False, loc="upper left", fontsize=9)
+
+    fig.text(0.01, -0.02,
+             "Stenzel ODE ((F')^{m+1})' = c sinh^m τ, DOP853 rtol 1e-13 / atol 1e-15, 50,000 "
+             "grid points. Link spectrum: exact Δ_Σ matrix on degree ≤ 4 polynomials from "
+             "250,000 Haar samples (Lean: GMT/CalabiYauStenzelConifold).", color=MUTED,
+             fontsize=8.5)
+    fig.tight_layout()
+    fig.savefig(OUT / "calabi_yau_stenzel_spectrum.png")
+    plt.close(fig)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     if len(sys.argv) > 1:  # e.g. `make_figures.py frolicher_nijenhuis` draws only that figure
@@ -638,6 +727,7 @@ def main() -> None:
     fig_hyperkahler_hopf()
     fig_frolicher_nijenhuis()
     fig_sheaf_four_pillars()
+    fig_calabi_yau_stenzel()
     for p in sorted(OUT.glob("*.png")):
         print(p.relative_to(ROOT))
 
