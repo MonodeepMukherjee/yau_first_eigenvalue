@@ -359,3 +359,20 @@ That this survives the sector splitting means it is a mesh effect, not an eigens
   are still short (KW 11, 15): the near-zero pairs resolve slowly with n.
 - Next: identify the 2 + 2/m mode (which sector and what shape: a neck mode?), and check whether a
   catenoidal-neck model reproduces the 2/m rate.
+
+### The 2 + 2/m mode (2026-12-13, `numerics/yau_gap_mode.py`, n=16; multiplicities from sector runs, n=24)
+
+- **Simple and isolated:** across all sectors, m(λ−2) = 2.05, 2.05, 2.05, 2.07, 2.09 for m = 2..6 has multiplicity 1.
+  The next eigenvalues above 2 have m(λ−2) ≈ 4m, i.e. λ ≈ 6. So the low spectrum is 0, 2 (×4, coordinates), 2 + 2/m (×1), then ≈ 6.
+  For m = 1 it merges into the 4-fold λ = 4 of the Clifford torus.
+- **Sector:** fully invariant for even m; for odd m it is odd under exactly one generator.
+- **Not a neck mode:** the share of its L² mass in the top-10% |A|² region is 0.04–0.07%. It lives on the sheets,
+  ~77% of the mass in {r₁ > r₂} (the side of C1 = {x₃ = x₄ = 0}). Its Fourier content in arg(x₁+ix₂) sits only at
+  frequencies ≡ 2 mod 4 (2, 6, 10, with weights ≈ 0.36–0.47, 0.30–0.33, 0.22–0.31). So a catenoidal-neck model is the wrong
+  model for the 2/m rate; drop that next step.
+- Interpretation (hypothesis, untested): as m → ∞, ξ_{m,1} converges as varifolds to two great spheres. Each sphere
+  carries its own 3-dimensional λ = 2 space. The 4 global coordinates use up 4 of those 6, and the 2 + 2/m mode is a surviving
+  "relative" combination, split from 2 at rate 1/m by the m+1 necks coupling the sheets. One of the two
+  expected extra modes is missing: it must have moved away from 2, which still needs explaining.
+- Consequence for Yau: on this family the nearest threat to λ₁ = 2 approaches 2 from **above** at rate 2/m, through a
+  sheet mode. A proof has to show that the necks' coupling pushes the relative modes up, never down.
