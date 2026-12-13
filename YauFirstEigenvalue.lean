@@ -430,4 +430,8 @@ theorem heuristic_hessian_trace_cs_19 (n : ℕ) (hn : 0 < n) (lap_sq hess_sq : �
 theorem heuristic_hessian_trace_cs_20 (n : ℕ) (hn : 0 < n) (lap_sq hess_sq : ℝ) (hcs : lap_sq ≤ (n : ℝ) * hess_sq) : lap_sq / (n : ℝ) ≤ hess_sq :=
   by intros; field_simp; nlinarith
 
+
+theorem heuristic_hessian_trace_cs_21 (n : ℕ) (hn : 0 < n) (lap_sq hess_sq : ℝ) (hcs : lap_sq ≤ (n : ℝ) * hess_sq) : lap_sq / (n : ℝ) ≤ hess_sq :=
+  by intros; field_simp; nlinarith
+
 end YauConjecture
