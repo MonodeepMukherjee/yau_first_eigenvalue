@@ -7,6 +7,7 @@ public import YauFirstEigenvalue.Inequalities.BakryEmeryGamma2
 public import YauFirstEigenvalue.Inequalities.SteklovEigenspace
 public import YauFirstEigenvalue.Inequalities.Isoparametric
 public import YauFirstEigenvalue.Inequalities.YangYauGap
+public import YauFirstEigenvalue.Inequalities.SpectralHeatTrace
 public import YauFirstEigenvalue.Inequalities.HeintzeKarcherFocal
 public import YauFirstEigenvalue.Inequalities.ChoeSoretInvariance
 public import YauFirstEigenvalue.Inequalities.FaceReflection
@@ -24,6 +25,8 @@ public import YauFirstEigenvalue.Inequalities.MicrolocalSheafSpectrum
 public import YauFirstEigenvalue.Inequalities.PerverseNodalSheaf
 public import YauFirstEigenvalue.Inequalities.CechHemisphereSheaf
 public import YauFirstEigenvalue.Inequalities.GaussMapWillmore
+public import YauFirstEigenvalue.Inequalities.CheegerBuserFaberKrahn
+public import YauFirstEigenvalue.Inequalities.DiameterBettiSpectral
 public import YauFirstEigenvalue.ChoiWang.VerdierBoundaryDuality
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith

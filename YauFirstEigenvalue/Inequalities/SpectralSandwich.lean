@@ -9,9 +9,12 @@ public import YauFirstEigenvalue.Inequalities.FraserSchoenCone
 public import YauFirstEigenvalue.Inequalities.MicrolocalSheafSpectrum
 public import YauFirstEigenvalue.Inequalities.PerverseNodalSheaf
 public import YauFirstEigenvalue.Inequalities.CechHemisphereSheaf
+public import YauFirstEigenvalue.Inequalities.SpectralHeatTrace
 public import YauFirstEigenvalue.Inequalities.GaussMapWillmore
 public import YauFirstEigenvalue.ChoiWang.VerdierBoundaryDuality
 public import YauFirstEigenvalue.Inequalities.BakryEmeryGamma2
+public import YauFirstEigenvalue.Inequalities.CheegerBuserFaberKrahn
+public import YauFirstEigenvalue.Inequalities.DiameterBettiSpectral
 
 /-!
 # Unified Yau Conjecture Spectral Sandwich
@@ -123,6 +126,24 @@ public theorem four_pillar_sheaf_sandwich {ι : Type*} (n : ℕ) (lambda1 : ℝ)
   · exact le_antisymm h_upper
       (ChoiWang.Verdier.lambda_ge_n_of_verdier_coercive n lambda1 W hessDefect bdry hW hr hd hb)
 
+/-- **Cheeger–Buser / Faber–Krahn sandwich.** Under `λ₁ = n`: the Cheeger constant lies in the
+window `n / (C₁ √κ + 2 C₂ √n) ≤ h ≤ 2 √n`, and under strict Faber–Krahn rigidity on both nodal
+domains, `min(|U₊|, |U₋|) = |Sⁿ|/2`. -/
+public theorem cheeger_buser_faber_krahn_sandwich (n : ℕ) (hn : 0 < n)
+    (lambda1 h kappa C1 C2 areaS volP volM : ℝ) (hh : 0 ≤ h) (hC1 : 0 ≤ C1) (hC2 : 0 < C2)
+    (h_cheeger : h ^ 2 ≤ 4 * lambda1)
+    (h_buser : lambda1 ≤ C1 * Real.sqrt kappa * h + C2 * h ^ 2)
+    (ballEig : ℝ → ℝ) (hanti : StrictAnti ballEig) (hhemi : ballEig (areaS / 2) = n)
+    (h_yau : lambda1 = n) (hrigP : ballEig volP = lambda1) (hrigM : ballEig volM = lambda1) :
+    min volP volM = areaS / 2 ∧ h ≤ 2 * Real.sqrt n ∧
+      (n : ℝ) / (C1 * Real.sqrt kappa + 2 * C2 * Real.sqrt n) ≤ h := by
+  obtain ⟨hup, -, hlo⟩ :=
+    cheeger_buser_window n hn lambda1 h kappa C1 C2 hh hC1 hC2 h_cheeger h_buser h_yau
+  have hP := faber_krahn_rigid_half n areaS ballEig hanti hhemi lambda1 volP h_yau hrigP
+  have hM := faber_krahn_rigid_half n areaS ballEig hanti hhemi lambda1 volM h_yau hrigM
+  refine ⟨?_, hup, hlo⟩
+  rw [hP, hM, min_self]
+
 open MeasureTheory in
 /-- **Gauss map sandwich.** Choi–Wang `λ₁ ≥ n/2` and the balanced Gauss map Rayleigh bound
 `λ₁ ≤ (∫ |A|²)/|Σ|` (`GaussMap.lambda1_le_avg_total_curvature`) bracket `λ₁`; under Simons
@@ -179,5 +200,47 @@ public theorem obata_sandwich {X : Type*} [MeasurableSpace X] (μ : MeasureTheor
   have h := ((D.obata_saturation_iff μ hn hu).2 ⟨hH, hA⟩).1
   refine ⟨h, ?_⟩
   rw [h]; linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
+
+end YauFirstEigenvalue.Inequalities
+
+namespace YauFirstEigenvalue.Inequalities
+
+/-- **Diameter–Betti sandwich.** Cheng rigidity (`DiameterBetti.cheng_diameter_rigidity`)
+gives `D_int = π` and `λ₁ = n`; Bochner (`DiameterBetti.bochner_betti_threshold`) gives
+`b₁ ≥ 1 → sup|A|² ≥ n-1`. -/
+public theorem diameter_betti_sandwich {Ω : Type*} (n : ℕ) (hn : 1 ≤ n)
+    (lambda1 Dext Dint C area_pow s : ℝ) (b1 : ℕ) (hD : 0 < Dint)
+    (h_ext : Dext ≤ Dint) (h_topping : Dint ≤ C * area_pow)
+    (h_cheng : lambda1 ≤ n * (Real.pi / Dint) ^ 2) (h_lich : (n : ℝ) ≤ lambda1)
+    (h_max : Real.pi ≤ Dint) (gradSq ric normSq : Ω → ℝ)
+    (h_grad : ∀ ω, 0 ≤ gradSq ω) (h_norm : ∀ ω, 0 ≤ normSq ω)
+    (h_ric : ∀ ω, ((n : ℝ) - 1 - s) * normSq ω ≤ ric ω)
+    (h_bochner : ∀ ω, gradSq ω + ric ω = 0)
+    (h_hodge : 1 ≤ b1 → ∃ ω, 0 < normSq ω) :
+    Dint = Real.pi ∧ lambda1 = n ∧ (1 ≤ b1 → (n : ℝ) - 1 ≤ s) := by
+  obtain ⟨h1, -, -, h2⟩ := DiameterBetti.cheng_diameter_rigidity n hn lambda1 Dext Dint C
+    area_pow hD h_ext h_topping h_cheng h_lich h_max
+  exact ⟨h1, h2, (DiameterBetti.bochner_betti_threshold n s b1 gradSq ric normSq h_grad
+    h_norm h_ric h_bochner h_hodge).2⟩
+
+end YauFirstEigenvalue.Inequalities
+
+namespace YauFirstEigenvalue.Inequalities
+
+/-- **Heat-trace / Cheng–Yang sandwich.** Choi–Wang `λ₁ ≥ n/2` and the coordinate bound
+`λ₁ ≤ n` bracket `λ₁ = λ_{i₀}`. If the partial heat trace does not exceed the equatorial model
+`1 + (n+3) e^{-nt}` at some `t > 0` (heat-trace gap criterion), then `λ₁ = n`; independently the
+Cheng–Yang inequality bounds the next eigenvalue by `(1 + 4/n)` times the mean of the first `m`.
+The heat-trace and Cheng–Yang inputs are hypotheses: this does **not** prove Yau's conjecture. -/
+public theorem heat_trace_cheng_yang_sandwich {M n m : ℕ} (hn : 0 < n) (hm : 0 < m)
+    (lam : Fin M → ℝ) {t : ℝ} (ht : 0 < t) (i₀ : Fin M) (c : Fin (n + 2) → Fin M)
+    (hc : Function.Injective c) (hcoord : ∀ j, lam (c j) = n) (horth : ∀ j, c j ≠ i₀)
+    (h_choi_wang : (n : ℝ) / 2 ≤ lam i₀) (h_upper : lam i₀ ≤ n)
+    (hZ : HeatTrace.heatSum lam t ≤ 1 + (n + 3) * Real.exp (-n * t))
+    (l : Fin m → ℝ) (lnext : ℝ) (hnext : 0 ≤ lnext)
+    (hCY : ∑ k, (lnext - l k) ^ 2 ≤ 4 / n * ∑ k, l k * (lnext - l k)) :
+    lam i₀ = n ∧ (n : ℝ) / 2 ≤ lam i₀ ∧ lnext ≤ (1 + 4 / n) * (∑ k, l k) / m :=
+  ⟨le_antisymm h_upper (HeatTrace.le_lambda_of_heatSum_le lam ht i₀ c hc hcoord horth hZ),
+    h_choi_wang, HeatTrace.cheng_yang_step hm (by exact_mod_cast hn) l hnext hCY⟩
 
 end YauFirstEigenvalue.Inequalities
