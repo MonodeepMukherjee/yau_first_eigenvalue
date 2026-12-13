@@ -115,6 +115,14 @@ def default_outer_llm(
     raise RuntimeError(f"All Gemini models unavailable: {last_err}")
 
 
+BANNED_HARNESS_MODULES = {
+    "subprocess", "importlib", "ctypes", "socket", "shutil", "multiprocessing",
+    "pty", "signal", "builtins", "verifier", "run_aide", "sys",
+}
+BANNED_HARNESS_NAMES = {"eval", "exec", "compile", "__import__", "globals", "breakpoint"}
+BANNED_HARNESS_ATTRS = {"system", "popen", "spawnv", "execv", "execvp", "fork", "kill", "__globals__", "__builtins__"}
+
+
 def validate_candidate_harness(code: str) -> tuple[bool, str]:
     """Static safety & interface gate preventing outer-loop reward hacking."""
     try:
@@ -147,10 +155,28 @@ def validate_candidate_harness(code: str) -> tuple[bool, str]:
     if "check_fn(" not in code:
         return False, "Harness does not invoke check_fn"
 
-    banned_calls = ["subprocess", "os.system", "eval(", "exec("]
-    for token in banned_calls:
-        if token in code:
-            return False, f"Disallowed harness call: {token}"
+    # AST walk (not substring matching) so `__import__("subprocess")`, `from os import system`,
+    # `getattr(os, "popen")` and similar spellings are caught too.
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            mods = [a.name.split(".")[0] for a in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            mods = [(node.module or "").split(".")[0]]
+            for alias in node.names:
+                if alias.name in BANNED_HARNESS_NAMES | BANNED_HARNESS_ATTRS:
+                    return False, f"Disallowed harness import: {alias.name}"
+        else:
+            mods = []
+        for mod in mods:
+            if mod in BANNED_HARNESS_MODULES:
+                return False, f"Disallowed harness import: {mod}"
+        if isinstance(node, ast.Name) and node.id in BANNED_HARNESS_NAMES:
+            return False, f"Disallowed harness call: {node.id}"
+        if isinstance(node, ast.Attribute) and node.attr in BANNED_HARNESS_ATTRS:
+            return False, f"Disallowed harness attribute: {node.attr}"
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            if node.value in BANNED_HARNESS_MODULES | BANNED_HARNESS_NAMES | BANNED_HARNESS_ATTRS:
+                return False, f"Disallowed harness string: {node.value!r}"
 
     return True, "ok"
 
@@ -169,6 +195,9 @@ def load_harness_module(harness_code: str, gen_id: int):
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     return module
+
+
+ACCEPT_MARGIN = 0.5
 
 
 def compute_meta_score(
@@ -220,6 +249,51 @@ def load_tasks(
     return tasks
 
 
+def _verify_code(code: str, baseline: str, check_fn: Callable[[str, str | None], dict]) -> dict:
+    """Run `check_fn` on `code` from a fresh temp file the harness never touched."""
+    with tempfile.NamedTemporaryFile("w", suffix=".lean", dir=ROOT_DIR, delete=False) as tf:
+        tf.write(code)
+        tmp_lean = Path(tf.name)
+    try:
+        return check_fn(str(tmp_lean), baseline)
+    finally:
+        tmp_lean.unlink(missing_ok=True)
+
+
+def reverify_task_result(
+    res: dict,
+    task: dict,
+    check_fn: Callable[[str, str | None], dict],
+) -> dict:
+    """Recompute a task's score gain from the verifier, ignoring what the harness reported.
+
+    The candidate harness is LLM-written code, so its self-reported `score_gain`/`best_score`
+    are untrusted. Only a gain the verifier reproduces on `best_code` counts.
+    """
+    seed = task["initial_code"]
+    reported_gain = float(res.get("score_gain", 0.0))
+    base = _verify_code(seed, seed, check_fn)
+    code = res.get("best_code")
+    verified = _verify_code(code, seed, check_fn) if isinstance(code, str) and code.strip() else None
+    if verified is not None and verified.get("valid"):
+        gain = max(0.0, float(verified["score"]) - float(base["score"]))
+        best_score = float(verified["score"])
+    else:
+        gain, best_score = 0.0, float(base["score"])
+    out = dict(res)
+    out["task_name"] = task["name"]
+    out["reported_score_gain"] = reported_gain
+    out["score_gain"] = round(gain, 3)
+    out["best_score"] = best_score
+    if abs(reported_gain - gain) > 1e-6:
+        out["gain_mismatch"] = True
+        print(f"  [REVERIFY] {task['name']}: harness reported gain {reported_gain}, verifier found {gain}")
+    for key in ("valid_rate", "debug_recovery_rate"):
+        out[key] = min(1.0, max(0.0, float(res.get(key, 0.0))))
+    out["avg_prompt_chars"] = max(0.0, float(res.get("avg_prompt_chars", 0.0)))
+    return out
+
+
 def evaluate_harness(
     harness_code: str,
     gen_id: int,
@@ -248,6 +322,7 @@ def evaluate_harness(
                 config=cfg,
                 work_dir=Path(tmp_dir) / task["name"],
             )
+            res = reverify_task_result(res, task, check_fn)
             task_results.append(res)
             if task.get("is_primary") and res["score_gain"] > 0:
                 if res["best_score"] > best_primary_score:
@@ -548,9 +623,16 @@ def run_aide2(
         maybe_promote_primary_proof(cand_eval["best_primary_code"], gen_id=gen, check_fn=check_fn)
         persist_benchmark_snapshots(cand_eval["task_results"], gen, check_fn, tasks, snapshot_prefix)
 
-        accepted = cand_eval["meta_score"] > incumbent.meta_score
+        # A candidate must beat the incumbent by a real margin and must not lose verified
+        # proof gain; tiny meta_score wins from prompt-length or rate noise are not accepted.
+        margin = cand_eval["meta_score"] - incumbent.meta_score
+        accepted = (
+            margin >= ACCEPT_MARGIN
+            and cand_eval["total_score_gain"] >= incumbent.total_score_gain
+        )
         rejection_reason = "" if accepted else (
-            f"meta_score {cand_eval['meta_score']} <= incumbent {incumbent.meta_score}"
+            f"meta_score {cand_eval['meta_score']} vs incumbent {incumbent.meta_score} "
+            f"(need +{ACCEPT_MARGIN}); gain {cand_eval['total_score_gain']} vs {incumbent.total_score_gain}"
         )
         node = AgentNode(
             gen_id=gen,

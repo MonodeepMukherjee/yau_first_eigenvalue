@@ -284,3 +284,15 @@ Consequences:
 - Heat-trace fit at n=16 (dense eigh up to 6000 vertices; skipped at n=24): the fitted area improves slowly
   (Clifford torus: 17.3 → 18.4 → 19.2 against 19.73), but the fitted χ is still wrong (≈6 against 0).
   The constant term in Z(t) is not identifiable from a truncated mesh spectrum, so drop this diagnostic.
+
+## 2026-12-13: Hersch / coordinate benchmarks, offline AIDE² run
+
+- `benchmarks/yau_hersch_coordinate.json`: 8 sub-goals (Möbius denominator and sphere identity,
+  1-D Brouwer via IVT, coordinate gradient sum via Bochner and via Parseval, g=3 product identity,
+  g=6 reflection, Tang–Yan ∫F u = 0). All initial codes compile.
+- Fixed the `--dry-run` path in `src/run_aide.py` (missing `extract_lean_block` import, prompt marker).
+- Run `hersch_coord_20261213` (mock LLMs, 1 outer × 1 inner, log `plans/agents/hersch_coord_run.log`):
+  Gen 0 valid_rate 0.0, meta −1.31. Gen 1 (UCB c 1.4 → 1.1) ACCEPTED: valid_rate 0.875, meta 3.35.
+  gain 0.0. The mock only echoes code, so this checks the harness, not proof search. The verifier
+  rejected a harness-reported gain of 15 on `hersch_mobius_sphere`. A real solve-rate number needs a
+  live-model run.

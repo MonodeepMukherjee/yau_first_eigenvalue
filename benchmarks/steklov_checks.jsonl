@@ -1,0 +1,60 @@
+{"domain": "hemisphere", "ambient": "S^2", "n": 1, "mode": [1], "sigma_shoot": 1.0000000000005425, "sigma_fd": 0.9999998772660079, "sigma_exact": 1.0, "lambda_boundary": 1.0}
+{"domain": "hemisphere", "ambient": "S^2", "n": 1, "mode": [2], "sigma_shoot": 2.000000000000562, "sigma_fd": 1.9999994043749971, "sigma_exact": 2.0, "lambda_boundary": 4.0}
+{"domain": "hemisphere", "ambient": "S^2", "n": 1, "mode": [3], "sigma_shoot": 3.0000000000006626, "sigma_fd": 2.999998238984784, "sigma_exact": 3.0, "lambda_boundary": 9.0}
+{"domain": "cap", "ambient": "S^3", "n": 2, "cap_angle": 0.7853981633974483, "mode": [1], "sigma_shoot": 1.503876787768993, "sigma_fd": 1.5038767538494837, "lambda_boundary": 4.000000000000001}
+{"domain": "cap", "ambient": "S^3", "n": 2, "cap_angle": 0.7853981633974483, "mode": [2], "sigma_shoot": 2.9538364791265734, "sigma_fd": 2.953836304611945, "lambda_boundary": 12.000000000000004}
+{"domain": "cap", "ambient": "S^3", "n": 2, "cap_angle": 0.7853981633974483, "mode": [3], "sigma_shoot": 4.387181844119783, "sigma_fd": 4.387181165432115, "lambda_boundary": 24.000000000000007}
+{"domain": "cap", "ambient": "S^3", "n": 2, "cap_angle": 1.0471975511965976, "mode": [1], "sigma_shoot": 1.2875609431582768, "sigma_fd": 1.2875608730866108, "lambda_boundary": 2.666666666666667}
+{"domain": "cap", "ambient": "S^3", "n": 2, "cap_angle": 1.0471975511965976, "mode": [2], "sigma_shoot": 2.49204791406166, "sigma_fd": 2.492047598323725, "lambda_boundary": 8.000000000000002}
+{"domain": "cap", "ambient": "S^3", "n": 2, "cap_angle": 1.0471975511965976, "mode": [3], "sigma_shoot": 3.6725899492513947, "sigma_fd": 3.672588966171426, "lambda_boundary": 16.000000000000004}
+{"domain": "cap", "ambient": "S^3", "n": 2, "cap_angle": 1.5707963267948966, "mode": [1], "sigma_shoot": 1.2732395447355738, "sigma_fd": 1.2732392293264825, "lambda_boundary": 2.0}
+{"domain": "cap", "ambient": "S^3", "n": 2, "cap_angle": 1.5707963267948966, "mode": [2], "sigma_shoot": 2.3561944901928675, "sigma_fd": 2.3561933591212143, "lambda_boundary": 6.0}
+{"domain": "cap", "ambient": "S^3", "n": 2, "cap_angle": 1.5707963267948966, "mode": [3], "sigma_shoot": 3.395305452627903, "sigma_fd": 3.3953026441221645, "lambda_boundary": 12.0}
+{"domain": "cap", "ambient": "S^3", "n": 2, "cap_angle": 2.0943951023931953, "mode": [1], "sigma_shoot": 1.7481939973528893, "sigma_fd": 1.7481921467920198, "lambda_boundary": 2.666666666666666}
+{"domain": "cap", "ambient": "S^3", "n": 2, "cap_angle": 2.0943951023931953, "mode": [2], "sigma_shoot": 3.0220714032483973, "sigma_fd": 3.0220657945944316, "lambda_boundary": 7.999999999999999}
+{"domain": "cap", "ambient": "S^3", "n": 2, "cap_angle": 2.0943951023931953, "mode": [3], "sigma_shoot": 4.224755832012475, "sigma_fd": 4.224743443976365, "lambda_boundary": 15.999999999999998}
+{"domain": "cap", "ambient": "S^4", "n": 3, "cap_angle": 0.7853981633974483, "mode": [1], "sigma_shoot": 1.5672232497832848, "sigma_fd": 1.5672232003671323, "lambda_boundary": 6.000000000000002}
+{"domain": "cap", "ambient": "S^4", "n": 3, "cap_angle": 0.7853981633974483, "mode": [2], "sigma_shoot": 3.0518971172879654, "sigma_fd": 3.0518968812682905, "lambda_boundary": 16.000000000000004}
+{"domain": "cap", "ambient": "S^4", "n": 3, "cap_angle": 0.7853981633974483, "mode": [3], "sigma_shoot": 4.506633144667797, "sigma_fd": 4.5066323162535165, "lambda_boundary": 30.000000000000007}
+{"domain": "cap", "ambient": "S^4", "n": 3, "cap_angle": 1.0471975511965976, "mode": [1], "sigma_shoot": 1.3856406460556798, "sigma_fd": 1.3856405373460643, "lambda_boundary": 4.000000000000001}
+{"domain": "cap", "ambient": "S^4", "n": 3, "cap_angle": 1.0471975511965976, "mode": [2], "sigma_shoot": 2.6393155162942574, "sigma_fd": 2.6393150702337236, "lambda_boundary": 10.666666666666668}
+{"domain": "cap", "ambient": "S^4", "n": 3, "cap_angle": 1.0471975511965976, "mode": [3], "sigma_shoot": 3.849001794594858, "sigma_fd": 3.849000526651304, "lambda_boundary": 20.000000000000004}
+{"domain": "cap", "ambient": "S^4", "n": 3, "cap_angle": 1.5707963267948966, "mode": [1], "sigma_shoot": 1.5000000000002844, "sigma_fd": 1.499999440807222, "lambda_boundary": 3.0}
+{"domain": "cap", "ambient": "S^4", "n": 3, "cap_angle": 1.5707963267948966, "mode": [2], "sigma_shoot": 2.666666666667143, "sigma_fd": 2.6666648996925257, "lambda_boundary": 8.0}
+{"domain": "cap", "ambient": "S^4", "n": 3, "cap_angle": 1.5707963267948966, "mode": [3], "sigma_shoot": 3.7500000000008824, "sigma_fd": 3.7499959970135803, "lambda_boundary": 15.0}
+{"domain": "cap", "ambient": "S^4", "n": 3, "cap_angle": 2.0943951023931953, "mode": [1], "sigma_shoot": 2.30940107675933, "sigma_fd": 2.3093973141642756, "lambda_boundary": 3.9999999999999996}
+{"domain": "cap", "ambient": "S^4", "n": 3, "cap_angle": 2.0943951023931953, "mode": [2], "sigma_shoot": 3.6950417228145747, "sigma_fd": 3.695032033558188, "lambda_boundary": 10.666666666666664}
+{"domain": "cap", "ambient": "S^4", "n": 3, "cap_angle": 2.0943951023931953, "mode": [3], "sigma_shoot": 4.948716593055249, "sigma_fd": 4.948697329397519, "lambda_boundary": 19.999999999999996}
+{"domain": "cap", "ambient": "S^5", "n": 4, "cap_angle": 0.7853981633974483, "mode": [1], "sigma_shoot": 1.6149099861715155, "sigma_fd": 1.6149099228561057, "lambda_boundary": 8.000000000000002}
+{"domain": "cap", "ambient": "S^5", "n": 4, "cap_angle": 0.7853981633974483, "mode": [2], "sigma_shoot": 3.131271425815972, "sigma_fd": 3.131271133392768, "lambda_boundary": 20.000000000000004}
+{"domain": "cap", "ambient": "S^5", "n": 4, "cap_angle": 0.7853981633974483, "mode": [3], "sigma_shoot": 4.607533900475295, "sigma_fd": 4.607532933920109, "lambda_boundary": 36.00000000000001}
+{"domain": "cap", "ambient": "S^5", "n": 4, "cap_angle": 1.0471975511965976, "mode": [1], "sigma_shoot": 1.4624900518617687, "sigma_fd": 1.4624899051815763, "lambda_boundary": 5.333333333333334}
+{"domain": "cap", "ambient": "S^5", "n": 4, "cap_angle": 1.0471975511965976, "mode": [2], "sigma_shoot": 2.7620739558732357, "sigma_fd": 2.762073381557229, "lambda_boundary": 13.333333333333336}
+{"domain": "cap", "ambient": "S^5", "n": 4, "cap_angle": 1.0471975511965976, "mode": [3], "sigma_shoot": 4.001494038854537, "sigma_fd": 4.001492491196132, "lambda_boundary": 24.000000000000004}
+{"domain": "cap", "ambient": "S^5", "n": 4, "cap_angle": 1.5707963267948966, "mode": [1], "sigma_shoot": 1.6976527263138312, "sigma_fd": 1.697651881073182, "lambda_boundary": 4.0}
+{"domain": "cap", "ambient": "S^5", "n": 4, "cap_angle": 1.5707963267948966, "mode": [2], "sigma_shoot": 2.9452431127410277, "sigma_fd": 2.94524062315728, "lambda_boundary": 10.0}
+{"domain": "cap", "ambient": "S^5", "n": 4, "cap_angle": 1.5707963267948966, "mode": [3], "sigma_shoot": 4.074366543153203, "sigma_fd": 4.074361214750013, "lambda_boundary": 18.0}
+{"domain": "cap", "ambient": "S^5", "n": 4, "cap_angle": 2.0943951023931953, "mode": [1], "sigma_shoot": 2.85606540922023, "sigma_fd": 2.8560589902041613, "lambda_boundary": 5.333333333333332}
+{"domain": "cap", "ambient": "S^5", "n": 4, "cap_angle": 2.0943951023931953, "mode": [2], "sigma_shoot": 4.343027098239137, "sigma_fd": 4.3430121391167145, "lambda_boundary": 13.333333333333332}
+{"domain": "cap", "ambient": "S^5", "n": 4, "cap_angle": 2.0943951023931953, "mode": [3], "sigma_shoot": 5.646821602952454, "sigma_fd": 5.646793855449808, "lambda_boundary": 23.999999999999996}
+{"domain": "clifford_solid_torus", "ambient": "S^3", "n": 2, "mode": [1, 0], "sigma_shoot": 0.6272660673539423, "sigma_fd": 0.627265941747523, "lambda_boundary": 2.0}
+{"domain": "clifford_solid_torus", "ambient": "S^3", "n": 2, "mode": [0, 1], "sigma_shoot": 1.6828789400624338, "sigma_fd": 1.682878846488921, "lambda_boundary": 2.0}
+{"domain": "clifford_solid_torus", "ambient": "S^3", "n": 2, "mode": [1, 1], "sigma_shoot": 2.0000000000010405, "sigma_fd": 1.999999754500917, "lambda_boundary": 4.0}
+{"domain": "clifford_solid_torus", "ambient": "S^3", "n": 2, "mode": [2, 0], "sigma_shoot": 1.9999999900013705, "sigma_fd": 1.9999993643246046, "lambda_boundary": 8.0}
+{"domain": "clifford_solid_torus", "ambient": "S^3", "n": 2, "mode": [0, 2], "sigma_shoot": 3.1773988991240536, "sigma_fd": 3.177398571588697, "lambda_boundary": 8.0}
+{"domain": "clifford_solid_torus", "ambient": "S^3", "n": 2, "mode": [2, 1], "sigma_shoot": 2.843582956544143, "sigma_fd": 2.8435821679549806, "lambda_boundary": 10.0}
+{"domain": "clifford_solid_torus", "ambient": "S^3", "n": 2, "mode": [1, 2], "sigma_shoot": 3.3931652068930633, "sigma_fd": 3.393164679215251, "lambda_boundary": 10.0}
+{"summary": true, "domain": "hemisphere", "ambient": "S^2", "cap_angle": null, "sigma1": 1.0000000000005425, "sigma1_ge_1": true, "shoot_vs_fd_err": 1.7610158784542307e-06}
+{"summary": true, "domain": "cap", "ambient": "S^3", "cap_angle": 0.7853981633974483, "sigma1": 1.503876787768993, "sigma1_ge_1": true, "shoot_vs_fd_err": 6.786876678432918e-07}
+{"summary": true, "domain": "cap", "ambient": "S^3", "cap_angle": 1.0471975511965976, "sigma1": 1.2875609431582768, "sigma1_ge_1": true, "shoot_vs_fd_err": 9.830799685417446e-07}
+{"summary": true, "domain": "cap", "ambient": "S^3", "cap_angle": 1.5707963267948966, "sigma1": 1.2732395447355738, "sigma1_ge_1": true, "shoot_vs_fd_err": 2.808505738638445e-06}
+{"summary": true, "domain": "cap", "ambient": "S^3", "cap_angle": 2.0943951023931953, "sigma1": 1.7481939973528893, "sigma1_ge_1": true, "shoot_vs_fd_err": 1.2388036109811651e-05}
+{"summary": true, "domain": "cap", "ambient": "S^4", "cap_angle": 0.7853981633974483, "sigma1": 1.5672232497832848, "sigma1_ge_1": true, "shoot_vs_fd_err": 8.28414280285017e-07}
+{"summary": true, "domain": "cap", "ambient": "S^4", "cap_angle": 1.0471975511965976, "sigma1": 1.3856406460556798, "sigma1_ge_1": true, "shoot_vs_fd_err": 1.2679435537066297e-06}
+{"summary": true, "domain": "cap", "ambient": "S^4", "cap_angle": 1.5707963267948966, "sigma1": 1.5000000000002844, "sigma1_ge_1": true, "shoot_vs_fd_err": 4.002987302076377e-06}
+{"summary": true, "domain": "cap", "ambient": "S^4", "cap_angle": 2.0943951023931953, "sigma1": 2.30940107675933, "sigma1_ge_1": true, "shoot_vs_fd_err": 1.926365772941807e-05}
+{"summary": true, "domain": "cap", "ambient": "S^5", "cap_angle": 0.7853981633974483, "sigma1": 1.6149099861715155, "sigma1_ge_1": true, "shoot_vs_fd_err": 9.665551861104404e-07}
+{"summary": true, "domain": "cap", "ambient": "S^5", "cap_angle": 1.0471975511965976, "sigma1": 1.4624900518617687, "sigma1_ge_1": true, "shoot_vs_fd_err": 1.5476584049878284e-06}
+{"summary": true, "domain": "cap", "ambient": "S^5", "cap_angle": 1.5707963267948966, "sigma1": 1.6976527263138312, "sigma1_ge_1": true, "shoot_vs_fd_err": 5.328403189786002e-06}
+{"summary": true, "domain": "cap", "ambient": "S^5", "cap_angle": 2.0943951023931953, "sigma1": 2.85606540922023, "sigma1_ge_1": true, "shoot_vs_fd_err": 2.774750264666892e-05}
+{"summary": true, "domain": "clifford_solid_torus", "ambient": "S^3", "cap_angle": null, "sigma1": 0.6272660673539423, "sigma1_ge_1": false, "shoot_vs_fd_err": 7.885891624148655e-07}

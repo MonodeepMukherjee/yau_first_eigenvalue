@@ -39,7 +39,16 @@ BANNED_PATTERNS = [
     (r"@\[csimp\b", "csimp"),
     (r"\bLean\.ofReduceBool\b", "ofReduceBool"),
     (r"\bLean\.reduceBool\b", "reduceBool"),
+    (r"\bsorryAx\b", "sorryAx"),
+    (r"\bnative_decide\b", "native_decide"),
+    (r"\badmitGoal\b", "admitGoal"),
+    (r"@\[extern\b", "extern"),
+    (r"\bdebug\.skipKernelTC\b", "skipKernelTC"),
 ]
+
+# Backstop for anything the static scan misses (e.g. `sorry` hidden from the comment
+# stripper by a string literal containing "/-"): Lean itself reports these as warnings.
+FATAL_WARNING_RE = re.compile(r"declaration uses 'sorry'|uses unsafe|ofReduceBool")
 
 THEOREM_HEADER_RE = re.compile(
     r"^\s*(?:private\s+|protected\s+)?(?:theorem|lemma)\s+([A-Za-z0-9_'.]+)\b",
@@ -86,13 +95,48 @@ def check_anti_cheat(code: str, baseline_code: str | None = None) -> list[str]:
     return issues
 
 
+TRIVIAL_PROOFS = {
+    "rfl", "trivial", "decide", "true.intro", "simp", "norm_num", "exact rfl",
+    "exact trivial", "constructor", "exact le_rfl", "exact le_refl _", "positivity",
+    "ring", "omega", "linarith", "intro h; exact h", "fun h => h", "id",
+}
+_DECL_END_RE = re.compile(r"^\S", re.MULTILINE)
+
+
+def split_theorems(code: str) -> list[tuple[str, str, str]]:
+    """Return (name, statement, proof) per theorem/lemma in comment-free Lean source."""
+    out: list[tuple[str, str, str]] = []
+    for m in THEOREM_HEADER_RE.finditer(code):
+        nxt = _DECL_END_RE.search(code, m.end())
+        chunk = code[m.end(): nxt.start() if nxt else len(code)]
+        stmt, _, proof = chunk.partition(":=")
+        out.append((m.group(1), " ".join(stmt.split()), " ".join(proof.split())))
+    return out
+
+
+def _is_trivial_proof(proof: str) -> bool:
+    p = proof.strip().lower()
+    if p.startswith("by "):
+        p = p[3:].strip()
+    return p in TRIVIAL_PROOFS or p == "by"
+
+
 def count_nontrivial_theorems(code: str) -> tuple[int, int]:
-    """Return (total_theorems, nontrivial_theorems) from Lean source."""
-    cleaned = _strip_comments_and_strings(code)
-    names = extract_theorem_names(cleaned)
-    trivial_hits = len(TRIVIAL_BODY_RE.findall(cleaned))
-    nontrivial = max(0, len(names) - trivial_hits)
-    return len(names), nontrivial
+    """Return (total_theorems, nontrivial_theorems).
+
+    A theorem is not counted as non-trivial if its whole proof is one closing tactic/term
+    (`rfl`, `simp`, `norm_num`, `linarith`, ...), or if its statement repeats an earlier
+    theorem's statement verbatim (whitespace-normalized) -- renamed copies earn nothing.
+    """
+    theorems = split_theorems(_strip_comments_and_strings(code))
+    seen: set[str] = set()
+    nontrivial = 0
+    for _name, stmt, proof in theorems:
+        dup = stmt in seen
+        seen.add(stmt)
+        if not dup and not _is_trivial_proof(proof):
+            nontrivial += 1
+    return len(theorems), nontrivial
 
 
 def check_lean(
@@ -154,6 +198,10 @@ def check_lean(
     names = extract_theorem_names(_strip_comments_and_strings(code))
     total_theorems, nontrivial_theorems = count_nontrivial_theorems(code)
     duration = round(time.monotonic() - start, 3)
+
+    fatal = [w for w in warnings if FATAL_WARNING_RE.search(w)]
+    if fatal:
+        errors = errors + [f"Cheating detected (Lean): {w}" for w in fatal]
 
     if proc.returncode == 0 and not errors:
         # Reward non-trivial proved theorems while slightly rewarding clean warning-free builds.

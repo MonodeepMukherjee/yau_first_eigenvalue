@@ -469,6 +469,79 @@ def fig_hyperkahler_hopf() -> None:
              "slice y₄ ≈ 0 of S⁴, projected stereographically to R³. Invariance under Sp(1) kills the structure "
              "angles θᵢ = ⟨ν, Iᵢx⟩ (Lean: sp1_invariant_angles_zero).", color=MUTED, fontsize=8.5)
     fig.savefig(OUT / "hyperkahler_hopf_projection.png")
+    plt.close(fig)
+
+
+# --------------------------------------------------------------------------- sheaf
+def fig_sheaf_four_pillars() -> None:
+    """2x2 summary of numerics/sheaf_four_pillars.py (run that script first)."""
+    src = ROOT / "numerics" / "output" / "sheaf_four_pillars.json"
+    if not src.exists():
+        print(f"skip sheaf_four_pillars: {src.relative_to(ROOT)} missing")
+        return
+    rows = json.loads(src.read_text())
+    cols = [BLUE, ORANGE, PURPLE, GREEN]
+    names = [r["surface"].replace("xi_", r"$\xi_{") + ("}$" if "xi" in r["surface"] else "")
+             for r in rows]
+    fig, axs = plt.subplots(2, 2, figsize=(12, 8.6))
+
+    ax = axs[0, 0]
+    for r, c, nm in zip(rows, cols, names):
+        e = r["symbol_energy"]
+        ax.plot(range(len(e)), e, "o-", color=c, ms=4, label=nm)
+    ax.axhline(2, color=GREEN, lw=1.5, ls="--")
+    ax.set_xlabel("mode index $k$")
+    ax.set_ylabel(r"$\langle|\xi|^2\rangle = \int|\nabla u_k|^2/\int u_k^2$")
+    ax.set_title(r"1  Microlocal symbol energy  ($n=2$)")
+    ax.legend()
+
+    ax = axs[0, 1]
+    x = np.arange(len(rows))
+    ax.bar(x - 0.2, [r["gamma_reg_edges"] for r in rows], 0.4, color=BLUE,
+           label=r"$\Gamma_{reg}$ (sign-changing edges)")
+    ax.bar(x + 0.2, [r["gamma_sing_vertices"] for r in rows], 0.4, color=RED,
+           label=r"$\Gamma_{sing}$ (near-critical nodal vertices)")
+    for i, r in enumerate(rows):
+        ax.text(i, r["gamma_reg_edges"] + 4, f"{r['nodal_domains']} domains",
+                ha="center", color=INK, fontsize=10)
+    ax.set_xticks(x, names)
+    ax.set_title(r"2  Perverse nodal strata of $u_1$")
+    ax.legend(loc="lower right")
+
+    ax = axs[1, 0]
+    for i, (r, c) in enumerate(zip(rows, cols)):
+        ranks = [h["rank"] for h in r["hemispheres"]]
+        ax.plot(np.arange(8) + 0.08 * (i - 1), ranks, "o", color=c, ms=7, label=names[i])
+    ax.axhline(4, color=GREEN, lw=1.5, ls="--")
+    ax.set_xticks(range(8), [f"$H_{h['a'] + 1}^{'+' if h['sign'] > 0 else '-'}$"
+                             for h in rows[0]["hemispheres"]])
+    ax.set_ylim(0, 5)
+    ax.set_ylabel(r"rank of $\iota^*$ on $\Sigma\cap H_a^\pm$")
+    ax.set_title(r"3  Čech hemisphere restriction rank ($n+2=4$)")
+    ax.legend(loc="lower right")
+
+    ax = axs[1, 1]
+    w = 0.25
+    for i, (r, c) in enumerate(zip(rows, cols)):
+        sv = np.array(r["flux_singular_values"]) / r["area"]
+        ax.bar(np.arange(4) + (i - 1) * w, sv, w, color=c, label=names[i])
+    ax.set_xticks(range(4), [f"$s_{j + 1}$" for j in range(4)])
+    ax.set_ylabel(r"singular values of $\int_\Sigma x_i\,\nu_j$ / area")
+    ax.set_title("4  Verdier boundary flux pairing")
+    txt = "\n".join(f"{nm}: Hessian defect / energy = "
+                    f"{sum(r['hessian_defect']) / sum(r['coord_energy']):.2f}"
+                    for nm, r in zip(names, rows))
+    ax.text(0.98, 0.97, txt, transform=ax.transAxes, ha="right", va="top", fontsize=9,
+            color=MUTED)
+    ax.legend(loc="center right")
+
+    fig.suptitle("Four-pillar sheaf framework: numerical cross-checks on minimal surfaces "
+                 "in $S^3$", fontsize=14, weight="bold", color=INK)
+    fig.tight_layout()
+    fig.savefig(OUT / "sheaf_four_pillars.png")
+    plt.close(fig)
+
+
 def fig_frolicher_nijenhuis() -> None:
     src = ROOT / "numerics" / "output" / "frolicher_nijenhuis.json"
     if not src.exists():
@@ -564,6 +637,7 @@ def main() -> None:
     fig_hyperkahler_spectrum()
     fig_hyperkahler_hopf()
     fig_frolicher_nijenhuis()
+    fig_sheaf_four_pillars()
     for p in sorted(OUT.glob("*.png")):
         print(p.relative_to(ROOT))
 

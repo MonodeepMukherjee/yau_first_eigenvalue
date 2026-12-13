@@ -19,7 +19,7 @@ class InnerConfig:
     steps: int = 8
     model: str = "gemini-4-hydrogen"
     thinking_level: str = "high"
-    ucb_c: float = 1.4
+    ucb_c: float = 1.1
     softmax_temp: float = 0.7
     fork_patience: int = 3
     max_context_chars: int = 1600
@@ -48,7 +48,7 @@ class SolutionNode:
 class StrategyBandit:
     """UCB1 + softmax multi-armed bandit over AIDE85 proof strategies."""
 
-    def __init__(self, arms: list[str], ucb_c: float = 1.4, temp: float = 0.7, seed: int = 42):
+    def __init__(self, arms: list[str], ucb_c: float = 1.1, temp: float = 0.7, seed: int = 42):
         self.arms = list(arms)
         self.ucb_c = ucb_c
         self.temp = max(0.05, temp)

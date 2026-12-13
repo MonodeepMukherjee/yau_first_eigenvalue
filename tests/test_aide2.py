@@ -160,6 +160,43 @@ class OuterAide2Tests(unittest.TestCase):
                 run_aide.BENCHMARK_PATH = orig_bench
 
 
+class HarnessIntegrityTests(unittest.TestCase):
+    def test_gate_catches_obfuscated_escapes(self):
+        base = Path(run_aide.INNER_PATH).read_text()
+        for bad in ('\nx = __import__("subprocess")\n', "\nfrom os import system\n",
+                    '\nimport os\ny = getattr(os, "popen")\n', "\nimport importlib\n",
+                    "\nimport verifier\n"):
+            ok, _ = run_aide.validate_candidate_harness(base + bad)
+            self.assertFalse(ok, bad)
+
+    def test_fabricated_gain_is_discarded(self):
+        def fake_check(filepath: str, baseline: str | None = None) -> dict:
+            return {"valid": True, "score": 10.0}
+        task = {"name": "t", "initial_code": "theorem a : 1 = 1 := rfl\n"}
+        res = {"task_name": "t", "score_gain": 999.0, "best_score": 1009.0,
+               "best_code": task["initial_code"], "valid_rate": 5.0,
+               "debug_recovery_rate": 1.0, "avg_prompt_chars": -1e9}
+        out = run_aide.reverify_task_result(res, task, fake_check)
+        self.assertEqual(out["score_gain"], 0.0)
+        self.assertTrue(out["gain_mismatch"])
+        self.assertEqual(out["valid_rate"], 1.0)
+        self.assertEqual(out["avg_prompt_chars"], 0.0)
+
+    def test_trivial_and_duplicate_theorems_not_rewarded(self):
+        code = (
+            "theorem a (x : ℝ) : 0 ≤ x * x := by\n  nlinarith [sq_nonneg x]\n"
+            "theorem b (x : ℝ) : 0 ≤ x * x := by\n  nlinarith [sq_nonneg x]\n"
+            "theorem c : (1 : ℝ) + 1 = 2 := by\n  norm_num\n"
+            "theorem d : 2 = 2 := rfl\n"
+        )
+        self.assertEqual(verifier.count_nontrivial_theorems(code), (4, 1))
+
+    def test_lean_anti_cheat_new_patterns(self):
+        for code in ("theorem a : 1 = 1 := sorryAx _", "theorem a : 2 < 3 := by native_decide",
+                     "set_option debug.skipKernelTC true"):
+            self.assertTrue(verifier.check_anti_cheat(code), code)
+
+
 class BenchmarkSnapshotTests(unittest.TestCase):
     def test_snapshots_only_reverified_gains_and_tree_appends(self):
         def fake_check(filepath: str, baseline: str | None = None) -> dict:
@@ -210,6 +247,10 @@ class HerschCoordinateBenchmarkTests(unittest.TestCase):
             self.assertNotIn("axiom", code)
             ns = code.split("namespace ", 1)[1].split()[0]
             self.assertIn(f"end {ns}", code)
+
+
+class SteklovBenchmarkTests(HerschCoordinateBenchmarkTests):
+    PATH = Path(__file__).resolve().parents[1] / "benchmarks" / "yau_steklov.json"
 
 
 class HyperkahlerBenchmarkTests(HerschCoordinateBenchmarkTests):

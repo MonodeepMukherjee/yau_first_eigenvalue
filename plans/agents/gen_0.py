@@ -6,11 +6,11 @@ from pathlib import Path
 from typing import Callable
 
 STRATEGIES: dict[str, str] = {
-    "conservative": "Make a small, safe tactic improvement or add one incremental lemma building directly on existing proved theorems.",
-    "aggressive_rewrite": "Restructure the proof approach with a stronger intermediate helper lemma or algebraic reformulation.",
-    "ensemble": "Combine proof patterns and algebraic identities from multiple existing theorems in the file into a stronger corollary.",
-    "tuned_specialist": "Use Mathlib real-analysis and algebra tactics (nlinarith, positivity, ring, field_simp, mul_nonneg).",
-    "robust_simple": "Decompose complex inequalities into short, elementary `have` steps with explicit types.",
+    "conservative": "Add one small, self-contained helper lemma or corollary at the end of the file using standard tactics (ring, linarith, positivity). Use a unique name.",
+    "aggressive_rewrite": "Add a new key structural lemma or algebraic identity at the end of the file using step-by-step `have` deductions.",
+    "ensemble": "Combine existing proved theorems into a new cumulative target theorem at the end of the file.",
+    "tuned_specialist": "Apply specialized domain tactics (nlinarith, positivity, gcongr, field_simp, ring) to prove a new inequality or identity lemma.",
+    "robust_simple": "Add an elementary lemma using short `have` steps with explicit type signatures to guarantee fast kernel verification.",
 }
 
 
@@ -58,23 +58,28 @@ class StrategyBandit:
         self.total_pulls = 0
 
     def select(self, prefer_unexplored: bool = False) -> str:
-        unpulled = [a for a in self.arms if self.pulls[a] == 0]
-        if unpulled:
-            return unpulled[0] if prefer_unexplored else self.rng.choice(unpulled)
+        if prefer_unexplored:
+            min_pulls = min(self.pulls.values())
+            candidates = [a for a in self.arms if self.pulls[a] == min_pulls]
+            return self.rng.choice(candidates)
 
         scores: dict[str, float] = {}
-        log_n = math.log(max(1, self.total_pulls))
+        log_n = math.log(max(1, self.total_pulls + 1))
         for arm in self.arms:
-            mean = self.rewards[arm] / self.pulls[arm]
-            bonus = self.ucb_c * math.sqrt(log_n / self.pulls[arm])
+            if self.pulls[arm] == 0:
+                mean = 1.0
+                pull_cnt = 1
+            else:
+                mean = self.rewards[arm] / self.pulls[arm]
+                pull_cnt = self.pulls[arm]
+            bonus = self.ucb_c * math.sqrt(log_n / pull_cnt)
             scores[arm] = mean + bonus
-
-        if prefer_unexplored:
-            return max(self.arms, key=lambda a: scores[a])
 
         max_s = max(scores.values())
         weights = [math.exp((scores[a] - max_s) / self.temp) for a in self.arms]
         total_w = sum(weights)
+        if total_w <= 0:
+            return self.rng.choice(self.arms)
         probs = [w / total_w for w in weights]
         return self.rng.choices(self.arms, weights=probs, k=1)[0]
 
@@ -132,14 +137,17 @@ def default_llm_call(prompt: str, model: str = "gemini-4-hydrogen", thinking_lev
 def extract_lean_block(text: str) -> str:
     """Extract Lean code from fenced markdown responses."""
     cleaned = text.strip()
-    for fence in ("```lean", "```"):
-        if fence in cleaned:
-            after = cleaned.split(fence, 1)[1].lstrip("\r\n")
-            if "\n```" in after:
-                return after.rsplit("\n```", 1)[0].strip()
-            if "```" in after:
-                return after.rsplit("```", 1)[0].strip()
-            return after.strip()
+    if "```lean" in cleaned:
+        code = cleaned.split("```lean", 1)[1]
+        if "```" in code:
+            code = code.split("```", 1)[0]
+        return code.strip()
+    if "```" in cleaned:
+        parts = cleaned.split("```")
+        if len(parts) >= 3:
+            return parts[1].strip()
+        code = parts[1] if len(parts) > 1 else cleaned
+        return code.strip()
     return cleaned
 
 
@@ -161,14 +169,14 @@ def compress_context(
     max_chars: int,
 ) -> str:
     """Compress tree search history into a bounded summary (anti-bloat memory)."""
-    recent_lines = [summarize_node(n) for n in nodes[-5:]]
+    recent_lines = [summarize_node(n) for n in nodes[-4:]]
     failed_patterns: list[str] = []
     for n in reversed(nodes):
         if not n.valid and n.errors:
-            msg = n.errors[0].strip()
+            msg = n.errors[0].strip().replace("\n", " ")
             if msg not in failed_patterns:
-                failed_patterns.append(msg[:120])
-        if len(failed_patterns) >= 3:
+                failed_patterns.append(msg[:100])
+        if len(failed_patterns) >= 2:
             break
 
     top_arms = sorted(
@@ -177,13 +185,13 @@ def compress_context(
         reverse=True,
     )[:3]
     arm_str = ", ".join(f"{k}:{v['mean_reward']}({v['pulls']})" for k, v in top_arms)
-    proved_str = ", ".join(best_node.theorem_names[-8:]) or "none"
+    proved_str = ", ".join(best_node.theorem_names[-6:]) or "none"
 
     parts = [
         f"Best node #{best_node.node_id}: score={best_node.score}, theorems={best_node.theorems}",
-        f"Existing theorems (MUST keep all intact): {proved_str}",
+        f"Existing theorems (MUST keep intact): {proved_str}",
         f"Top strategy arms: {arm_str}",
-        "Recent tree steps: " + " | ".join(recent_lines),
+        "Recent steps: " + " | ".join(recent_lines),
     ]
     if failed_patterns:
         parts.append("Recent errors to avoid: " + " ; ".join(failed_patterns))
@@ -201,17 +209,23 @@ def select_action_and_parent(
     config: InnerConfig,
 ) -> tuple[str, SolutionNode, bool]:
     """Choose (stage, parent_node, is_fork) using AIDE85 tree search policy."""
-    step_idx = len(nodes) - 1  # excludes root
-    if step_idx < config.draft_branches:
-        return "draft", best_node, False
-
     last_node = nodes[-1]
+
+    # Priority 1: Immediate debug recovery for failing candidate nodes
     if not last_node.valid and last_node.debug_depth < config.max_debug_depth:
         return "debug", last_node, False
 
+    step_idx = len(nodes) - 1  # excludes root node
+
+    # Priority 2: Initial draft branches from best node
+    if step_idx < config.draft_branches:
+        return "draft", best_node, False
+
+    # Priority 3: Periodic forking when search stagnates
     if stagnant_steps >= config.fork_patience:
         return "draft", best_node, True
 
+    # Priority 4: Exploitation/Improvement on current best node
     return "improve", best_node, False
 
 
@@ -223,35 +237,42 @@ def build_prompt(
     goal_description: str,
 ) -> str:
     """Construct bounded prompt for draft, debug, or improve action."""
-    strategy_desc = STRATEGIES[strategy_key]
+    strategy_desc = STRATEGIES.get(strategy_key, "")
+
     if stage == "debug":
-        err_block = "\n".join(parent_node.errors[:3]) or "Unknown Lean error"
-        action_instruction = (
-            "Repair the failing Lean 4 proof below so it compiles cleanly with ZERO errors. "
-            "Keep all baseline theorems intact and prove the new theorem without sorry/admit/axiom.\n"
-            f"Failing errors:\n{err_block}"
+        err_block = "\n".join(parent_node.errors[:3]) if parent_node.errors else "Unknown compilation failure"
+        action = (
+            f"Fix Lean 4 errors in the code below.\n"
+            f"ERRORS:\n{err_block}\n\n"
+            "REQUIREMENTS:\n"
+            "- Fix syntax/tactic errors so the file compiles with 0 errors.\n"
+            "- Keep all existing proved theorems intact.\n"
+            "- Do NOT use `sorry`, `admit`, `axiom`, `unsafe`, or `opaque`."
         )
     elif stage == "draft":
-        action_instruction = (
-            "Draft a fresh proof extension from the current valid file. "
-            "Keep ALL existing theorems unchanged, and add ONE new non-trivial proved theorem "
-            "advancing the goal without sorry, admit, unsafe, opaque, or axiom."
+        action = (
+            "Extend the Lean 4 code with ONE new proved theorem advancing the goal.\n"
+            "REQUIREMENTS:\n"
+            "- Keep ALL existing theorems unchanged.\n"
+            "- Append ONE new theorem with a unique descriptive name at the end.\n"
+            "- Prove completely using valid tactics (`by ...`) without `sorry`/`admit`."
         )
     else:
-        action_instruction = (
-            "Improve the current best Lean 4 file by keeping ALL existing theorems unchanged "
-            "and adding ONE new proved, mathematically meaningful theorem advancing the goal "
-            "without sorry, admit, unsafe, opaque, or axiom."
+        action = (
+            "Improve the Lean 4 proof by adding ONE new proved mathematical theorem or lemma.\n"
+            "REQUIREMENTS:\n"
+            "- Keep ALL existing theorems intact.\n"
+            "- Append ONE new non-trivial proved theorem at the end with a unique name.\n"
+            "- Prove completely without `sorry`/`admit` using robust tactics (linarith, ring, positivity, gcongr, exact)."
         )
 
     return (
-        f"You are a Lean 4 formal theorem prover.\n"
         f"Goal: {goal_description}\n"
-        f"Action: {stage.upper()} | Strategy ({strategy_key}): {strategy_desc}\n"
-        f"{action_instruction}\n\n"
-        f"Search memory:\n{compressed_ctx}\n\n"
-        f"Return ONLY complete, valid Lean 4 source code.\n\n"
-        f"Parent Lean 4 code:\n```lean\n{parent_node.code}\n```"
+        f"Mode: {stage.upper()} | Strategy [{strategy_key}]: {strategy_desc}\n"
+        f"{action}\n\n"
+        f"Context:\n{compressed_ctx}\n\n"
+        f"Existing Lean 4 Code:\n```lean\n{parent_node.code}\n```\n\n"
+        f"Return ONLY the complete, updated Lean 4 code in ```lean ... ``` block."
     )
 
 
@@ -348,10 +369,10 @@ def run_inner_loop(
             best_node = node
             stagnant_steps = 0
         elif node.valid:
-            reward = 0.25
+            reward = 0.5 if stage == "debug" else 0.25
             stagnant_steps += 1
         else:
-            reward = -0.25
+            reward = -0.3
             stagnant_steps += 1
 
         bandit.update(strategy_key, reward)

@@ -3,6 +3,7 @@ module
 public import YauFirstEigenvalue.CliffordSpectrum
 public import YauFirstEigenvalue.ChoiWang
 public import YauFirstEigenvalue.Inequalities.SpectralSandwich
+public import YauFirstEigenvalue.Inequalities.SteklovEigenspace
 public import YauFirstEigenvalue.Inequalities.Isoparametric
 public import YauFirstEigenvalue.Inequalities.YangYauGap
 public import YauFirstEigenvalue.Inequalities.HeintzeKarcherFocal
@@ -17,6 +18,11 @@ public import YauFirstEigenvalue.Submanifold.JacobiOperator
 public import YauFirstEigenvalue.Submanifold.FrolicherNijenhuis
 public import YauFirstEigenvalue.GMT.VarifoldMonotonicity
 public import YauFirstEigenvalue.Inequalities.ZengAudit
+public import YauFirstEigenvalue.Inequalities.FraserSchoenCone
+public import YauFirstEigenvalue.Inequalities.MicrolocalSheafSpectrum
+public import YauFirstEigenvalue.Inequalities.PerverseNodalSheaf
+public import YauFirstEigenvalue.Inequalities.CechHemisphereSheaf
+public import YauFirstEigenvalue.ChoiWang.VerdierBoundaryDuality
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring

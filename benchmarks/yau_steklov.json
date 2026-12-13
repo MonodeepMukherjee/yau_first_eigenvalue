@@ -1,0 +1,32 @@
+[
+  {
+    "name": "steklov_reilly_identity",
+    "goal": "Derive the Reilly-Steklov identity Hess + n E = 2 lambda E - II from Reilly, Green and the eigen-equation on a minimal boundary.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchSteklovReilly\n\ntheorem reilly_steklov (n lam E hess bII flux lapFlux : ℝ)\n    (hR : hess + n * E = -2 * lapFlux - bII) (hG : flux = E)\n    (hE : lapFlux = -lam * flux) : hess + n * E = 2 * lam * E - bII := by\n  rw [hR, hE, hG]; ring\n\nend YauBenchSteklovReilly\n"
+  },
+  {
+    "name": "steklov_lambda_criterion",
+    "goal": "Prove n <= lambda1 iff n E <= Hess + II given the Reilly-Steklov energy identity and E > 0.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchSteklovCrit\n\ntheorem lambda_ge_n_of_hessian (n lam E hess bII : ℝ) (hE : 0 < E)\n    (hR : hess + n * E = 2 * lam * E - bII) (hc : n * E ≤ hess + bII) : n ≤ lam := by\n  have : n * E ≤ lam * E := by linarith\n  exact le_of_mul_le_mul_right this hE\n\nend YauBenchSteklovCrit\n"
+  },
+  {
+    "name": "steklov_bridge",
+    "goal": "Show sigma1 >= 1 plus the Steklov-Hessian comparison sigma1 n E <= Hess + II yields lambda1 >= n.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchSteklovBridge\n\ntheorem bridge (n lam E hess bII s : ℝ) (hn : 0 ≤ n) (hE : 0 < E) (hs : 1 ≤ s)\n    (hR : hess + n * E = 2 * lam * E - bII) (hc : s * n * E ≤ hess + bII) : n ≤ lam := by\n  have hnE : 0 ≤ n * E := mul_nonneg hn hE.le\n  have h1 : n * E ≤ s * n * E := by nlinarith\n  have : n * E ≤ lam * E := by linarith\n  exact le_of_mul_le_mul_right this hE\n\nend YauBenchSteklovBridge\n"
+  },
+  {
+    "name": "steklov_dirichlet_principle",
+    "goal": "From sigma1 <= E / U with U > 0 deduce the Dirichlet principle sigma1 U <= E.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchSteklovDirichlet\n\ntheorem dirichlet (s E U : ℝ) (hU : 0 < U) (h : s ≤ E / U) : s * U ≤ E := by\n  rwa [le_div_iff₀ hU] at h\n\nend YauBenchSteklovDirichlet\n"
+  },
+  {
+    "name": "steklov_first_variation",
+    "goal": "If 2 t b + t^2 q >= 0 for all real t with q >= 0, then b = 0 (first variation at a Steklov minimizer).",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchSteklovVariation\n\ntheorem first_variation (b q : ℝ) (hq : 0 ≤ q) (h : ∀ t : ℝ, 0 ≤ 2 * t * b + t ^ 2 * q) :\n    b = 0 := by\n  have h1 := h (-b / (q + 1))\n  have hq1 : 0 < q + 1 := by linarith\n  have key : 2 * (-b / (q + 1)) * b + (-b / (q + 1)) ^ 2 * q\n      = -(b ^ 2 * (q + 2)) / (q + 1) ^ 2 := by\n    field_simp; ring\n  rw [key] at h1\n  have h2 : b ^ 2 * (q + 2) ≤ 0 := by\n    rcases div_nonneg_iff.mp h1 with ⟨h, _⟩ | ⟨_, h⟩\n    · linarith\n    · nlinarith [sq_nonneg (q + 1)]\n  nlinarith [sq_nonneg b]\n\nend YauBenchSteklovVariation\n"
+  },
+  {
+    "name": "steklov_harmonic_conformal",
+    "goal": "A harmonic function whose Hessian is -f g in dimension m > 0 vanishes: -(m) f = 0 implies f = 0.",
+    "initial_code": "import Mathlib.Tactic\n\nnamespace YauBenchSteklovConformal\n\ntheorem harmonic_conformal (m f : ℝ) (hm : 0 < m) (h : -m * f = 0) : f = 0 := by\n  rcases mul_eq_zero.mp h with h | h\n  · linarith\n  · exact h\n\nend YauBenchSteklovConformal\n"
+  }
+]
