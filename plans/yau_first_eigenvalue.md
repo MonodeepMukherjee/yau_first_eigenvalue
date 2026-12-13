@@ -339,3 +339,23 @@ That this survives the sector splitting means it is a mesh effect, not an eigens
   predicts the gap. Conjecture to examine: λ_{next} − 2 ≳ 2ρ/W for embedded minimal Σ ⊂ S³.
 - Caveats: n=12 only. The ξ₃,₂ sector bookkeeping flagged a λ ≈ 2.016 in the even sector without coordinate
   overlap (the projection test may miss rotated coordinates). Not Richardson-extrapolated.
+
+### Finer meshes (n = 16, 24; h² Richardson extrapolation), ξ_{m,1}
+
+| m | gap n=12/16/24 | extrap. | m·gap | gap/(ρ/W) |
+|---|---|---|---|---|
+| 1 | 2.040 / 2.015 / 2.006 | 1.998 | 2.00 | 2.03 |
+| 2 | 1.054 / 1.038 / 1.027 | 1.019 | 2.04 | 1.94 |
+| 3 | 0.710 / 0.693 / 0.682 | 0.673 | 2.02 | 1.95 |
+| 4 | 0.540 / 0.523 / 0.513 | 0.506 | 2.02 | 2.00 |
+| 5 | 0.435 / 0.425 / 0.414 | 0.405 | 2.02 | 2.07 |
+| 6 | — / 0.357 / 0.348 | 0.341 | 2.04 | 2.18 |
+
+- **m·gap = 2.02 ± 0.02 is stable.** Numerical conjecture: the smallest eigenvalue of ξ_{m,1} other than 2 is 2 + 2/m + O(1/m²)
+  (exactly 4 on the Clifford torus). That is the clean law.
+- gap/(ρ/W) drifts (1.94 to 2.18). ρ comes from n=32 focal runs that under-resolve the necks for large m, so the
+  focal-ratio form of the conjecture is not confirmed; only "gap ~ ρ/W up to a bounded factor" is supported.
+- Jacobi index at n=24 (sector totals): ξ₃,₁ = 9 and ξ₅,₁ = 11 now match KW 2g+3. ξ₄,₁ = 9 and ξ₆,₁ = 11
+  are still short (KW 11, 15): the near-zero pairs resolve slowly with n.
+- Next: identify the 2 + 2/m mode (which sector and what shape: a neck mode?), and check whether a
+  catenoidal-neck model reproduces the 2/m rate.
