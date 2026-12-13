@@ -418,4 +418,8 @@ theorem heuristic_hessian_trace_cs_16 (n : ℕ) (hn : 0 < n) (lap_sq hess_sq : �
 theorem heuristic_simons_pinching_17 (n : ℕ) (hn : 1 < n) (A_sq lam : ℝ) (hA0 : 0 ≤ A_sq) (hAn : A_sq ≤ (n : ℝ)) (h_simons : (lam - (n : ℝ)) * (lam + A_sq) ≥ 0) (hlam : 0 < lam) : (n : ℝ) ≤ lam :=
   by intros; nlinarith
 
+
+theorem heuristic_bochner_remainder_18 (n : ℕ) (lam grad_sq hess_tf ric_rem : ℝ) (hg : 0 < grad_sq) (h_hess : 0 ≤ hess_tf) (h_ric : 0 ≤ ric_rem) (h_id : lam * grad_sq = (n : ℝ) * grad_sq + 2 * hess_tf + 2 * ric_rem) : (n : ℝ) ≤ lam :=
+  by intros; nlinarith
+
 end YauConjecture
