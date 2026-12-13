@@ -433,8 +433,8 @@ coefficient is consistent within the fit error, but m ≤ 6 cannot pin A to bett
 O(1/m²) term computed.
 
 **What this gives for Yau.** On Scherk desingularizations of two great spheres, the only near-2 relative mode
-is shifted by +3δ/… with δ ∝ log 2 > 0. The positivity comes from the Scherk core's offset constant
-log|w_i − w_j| combinations, a property of the cell, not of the global surface. A general statement would be:
+is shifted by +3δ, with δ = (P/2π) log 2 > 0. The positivity comes from the Scherk core's offset constant
+(log-distance combinations), a property of the cell, not of the global surface. A general statement would be:
 for any Scherk-type desingularization along a great circle, the alternating-sheet modes shift up by
 (offset constant of the cell) × (period) × 3. That would give λ₁ = 2 for all large-m desingularizations, an
 asymptotic version of Choe–Soret that does not use the reflection group. A rigorous proof needs the
