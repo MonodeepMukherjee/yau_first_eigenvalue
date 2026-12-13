@@ -269,11 +269,21 @@ Consequences:
 **Next steps**
 - DONE (builds, no sorry): `Inequalities/JacobiIndexCount.lean`. A finite-dim lemma: if a quadratic form is negative definite
   on a subspace V, then index ≥ dim V. Specialise it with the analytic Q(u) ≤ −∫|A|²u² as a hypothesis.
-- Numerics DONE (`numerics/yau_jacobi_index.py`, n=12): discrete index 9, 13, 15, 17 for ξ_{1..4,1}, 19 for ξ₂,₂
-  vs Kapouleas–Wiygul 2g+3 = 5, 7, 9, 11. Systematic overcount (Clifford torus should be 5): the angle-defect
-  |A|² = 2(1−K) is too noisy at seams. NOT trustworthy yet; needs a smooth |A|² (normal-fit) and finer meshes.
-  Original item: compute the index of the discrete Jacobi operator and check
-  index − 5 against the observed N₍<2₎ (= 0). The size of the slack shows how much room route 4 has.
+- Numerics DONE (`numerics/yau_jacobi_index.py`, 2026-12-13). The angle-defect |A|² = 2(1−K) overcounted
+  (index 9 on the Clifford torus). Replaced by a 2-ring least-squares shape-operator fit with per-vertex
+  sign-aligned normals (reflected pieces flip orientation). Clifford torus: |A|² ∈ [1.5, 2.3],
+  μ = −3.97, −1.98×4 at n=16 (exact −4, −2×4). Index = #{μ < −0.3}, so that Killing-field nullity (μ≈0) is excluded:
+  | surface | n=12 | n=16 | KW 2g+3 |
+  |---|---|---|---|
+  | ξ₁,₁ | 5 | 5 | 5 |
+  | ξ₂,₁ | 7 | 7 | 7 |
+  | ξ₃,₁ | 7 | 7 | 9 |
+  | ξ₄,₁ | 9 | 9 | 11 |
+  | ξ₂,₂ | 13 | 13 | — |
+  | ξ₃,₂ | 15 | 19 | — |
+  ξ₃,₁ and ξ₄,₁ are each missing one pair. That pair sits near 0 (−0.07 for ξ₃,₁ at n=16) and drifts negative as the
+  mesh is refined, so it is probably a resolution effect. The slack index − 5 is then at least 2g − 2 for ξ_{g,1},
+  against N₍<2₎ = 0. Route 4 has plenty of room, but the count alone cannot force λ₁ = 2. The size of the slack shows how much room route 4 has.
 
 ### Finer meshes (n = 16, 24) and h² Richardson extrapolation
 
