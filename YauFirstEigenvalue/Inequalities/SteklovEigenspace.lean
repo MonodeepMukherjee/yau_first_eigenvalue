@@ -167,7 +167,7 @@ theorem energy_add_smul (u v : V) (t : ℝ) :
   have h1 : ⟪S.dtn v, u⟫ = ⟪S.dtn u, v⟫ := by rw [S.dtn_symm, real_inner_comm]
   have h2 : ⟪v, S.dtn u⟫ = ⟪S.dtn u, v⟫ := real_inner_comm _ _
   simp only [S.green, map_add, map_smul, inner_add_left, inner_add_right, real_inner_smul_left,
-    real_inner_smul_right, smul_eq_mul, h1, h2]
+    real_inner_smul_right, h1]
   ring
 
 /-- Elementary lemma: `2tb + t²q ≥ 0` for all `t`, with `q ≥ 0`, forces `b = 0`. -/

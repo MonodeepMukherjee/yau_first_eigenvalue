@@ -102,7 +102,7 @@ theorem inner_orbit (hT : Skew T) (hsq : ∀ x, T (T x) = -x) (x : E) (t : ℝ) 
 
 theorem hasDerivAt_orbit (x : E) : HasDerivAt (orbit T x) (T x) 0 := by
   have h := ((hasDerivAt_cos 0).smul_const x).add ((hasDerivAt_sin 0).smul_const (T x))
-  show HasDerivAt (fun t => cos t • x + sin t • T x) (T x) 0
+  change HasDerivAt (fun t => cos t • x + sin t • T x) (T x) 0
   convert h using 1
   simp
 
