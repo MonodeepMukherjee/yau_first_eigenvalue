@@ -24,7 +24,7 @@ from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
 sys.path.insert(0, "scripts")
-from yau_lawson_lambda1 import assemble, plateau_piece  # noqa: E402
+from yau_lawson_lambda1 import assemble, lawson_corners, plateau_piece  # noqa: E402
 
 
 def geo(chord):
@@ -154,7 +154,7 @@ def main():
     with open(a.out, "a") as fh:
         for s in a.surfaces:
             m, k = map(int, s.split(","))
-            X, T, edges, res = plateau_piece(m, k, a.n, a.iters)
+            X, T, edges, res = plateau_piece(lawson_corners(m, k), a.n, a.iters)
             V, F, npieces = assemble(X, T, edges)
             km, k99, kmed = kappa_max(V, F, a.rfit)
             rho = math.atan(1 / km)
