@@ -115,7 +115,10 @@ Numerics (`numerics/yau_focal_width.py`, `benchmarks/yau_focal_width.jsonl`, n=3
 - Curvature via log-coordinate quadratic fits. The discrete Plateau grid coalesces interior points, so grid
   differences are unusable. Validated on the exact Clifford torus: κ = 1.005.
 - ξ₁,₁: κ_max = 1.03, ρ = 0.771, W± = 0.785 (π/4). This matches Münzner (ρ = W = π/4) to within mesh error.
-- Remaining sweep (ξ_{m,1} for m ≤ 8, ξ₂,₂, ξ₃,₂, ξ₃,₃) is in progress. Test whether ρ/W → 0 along ξ_{m,1}
+- Sweep DONE (2026-12-13, n=32): ξ_{m,1}, m=1..8: κ_max = 1.03, 2.29, 3.61, 4.97, 6.47, 8.11, 9.98, 12.21;
+  ρ/W = 0.98, 0.52, 0.34, 0.25, 0.20, 0.16, 0.13, 0.10 (W ≡ π/4). So ρ/W ~ 1/m → 0, confirming the necks.
+  ξ₂,₂: ρ/W = 0.79 (W=π/6); ξ₃,₂: 0.62 (W=π/6); ξ₃,₃: 0.67 (W=π/8). In all cases W = π/(2(k+1)).
+- Original question: Test whether ρ/W → 0 along ξ_{m,1}
   (necks force κ_max ~ m) while δ_m ~ 2/m: that would make the focal ratio the obstruction to a uniform gap.
 
 Caveat: this does not bear on λ₁ directly yet. No width-dependent improvement of Choi–Wang (n/2) is proved.
@@ -266,7 +269,10 @@ Consequences:
 **Next steps**
 - DONE (builds, no sorry): `Inequalities/JacobiIndexCount.lean`. A finite-dim lemma: if a quadratic form is negative definite
   on a subspace V, then index ≥ dim V. Specialise it with the analytic Q(u) ≤ −∫|A|²u² as a hypothesis.
-- Numerics: on the Lawson/KPS meshes, compute the index of the discrete Jacobi operator and check
+- Numerics DONE (`numerics/yau_jacobi_index.py`, n=12): discrete index 9, 13, 15, 17 for ξ_{1..4,1}, 19 for ξ₂,₂
+  vs Kapouleas–Wiygul 2g+3 = 5, 7, 9, 11. Systematic overcount (Clifford torus should be 5): the angle-defect
+  |A|² = 2(1−K) is too noisy at seams. NOT trustworthy yet; needs a smooth |A|² (normal-fit) and finer meshes.
+  Original item: compute the index of the discrete Jacobi operator and check
   index − 5 against the observed N₍<2₎ (= 0). The size of the slack shows how much room route 4 has.
 
 ### Finer meshes (n = 16, 24) and h² Richardson extrapolation
