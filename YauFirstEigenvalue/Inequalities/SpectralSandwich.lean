@@ -17,6 +17,7 @@ public import YauFirstEigenvalue.Inequalities.CheegerBuserFaberKrahn
 public import YauFirstEigenvalue.Inequalities.DiameterBettiSpectral
 public import YauFirstEigenvalue.GMT.CalibratedCones
 public import YauFirstEigenvalue.GMT.SpecialLagrangianSYZ
+public import YauFirstEigenvalue.Submanifold.TwistorHarmonicMaps
 
 /-!
 # Unified Yau Conjecture Spectral Sandwich
@@ -289,5 +290,45 @@ public theorem special_lagrangian_syz_sandwich {N H : Type*} [AddCommGroup N] [M
     · exact hk hk0
   exact ⟨le_antisymm h_upper hlow, (GMT.SpecialLagrangian.mclean_nullity (m := m) kerL A B e
     b1 d hH hBd hAK hBK hdisj hTorus (lamB + m) lamB rfl).1⟩
+
+end YauFirstEigenvalue.Inequalities
+
+namespace YauFirstEigenvalue.Inequalities
+
+open MeasureTheory Submanifold.Twistor in
+/-- **Twistor superminimal sandwich** for a minimal surface `Σ² ⊂ S⁴` with `λ₁ = 2` pinned by
+`2 ≤ λ₁ ≤ 2`. If the twistor lift `J₋` is horizontal at every point (Eells–Salamon), then
+`Σ` is superminimal and `K + K⊥ = 1` pointwise; Codazzi makes the Gauss lift harmonic
+(Ruh–Vilms); and Bryant's quantization gives `|Σ| = 4πd ≥ 4π`. If in addition the Gauss map
+energy bound `λ₁|Σ| ≤ ∫|A|²` holds, then `χ ≤ 0`, so `Σ` is not a sphere. Gauss–Bonnet, the
+degree identity and the energy bound are hypotheses. -/
+public theorem twistor_superminimal_sandwich {X E : Type*} [MeasurableSpace X]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] (μ : Measure X) [IsFiniteMeasure μ]
+    (T : X → TwistorLiftData E) (C : X → CodazziJet) (lambda1 χ χp d : ℝ)
+    (h_lower : 2 ≤ lambda1) (h_upper : lambda1 ≤ 2)
+    (hhor : ∀ p, (T p).Vm = 0) (hHpar : ∀ p α k, (C p).gradH α k = 0)
+    (hKi : Integrable (fun p => (T p).gaussK) μ) (hKpi : Integrable (fun p => (T p).Kperp) μ)
+    (hGB : ∫ p, (T p).gaussK ∂μ = 2 * Real.pi * χ)
+    (hN : ∫ p, (T p).Kperp ∂μ = 2 * Real.pi * χp) (hdeg : 2 * d = χ + χp) (hd : 1 ≤ d)
+    (h_energy : lambda1 * μ.real Set.univ ≤ ∫ p, (T p).normSqA ∂μ) :
+    lambda1 = 2 ∧ (∀ p, (T p).Superminimal) ∧ (∀ p α k, (C p).tension α k = 0) ∧
+      μ.real Set.univ = 4 * Real.pi * d ∧ 4 * Real.pi ≤ μ.real Set.univ ∧ χ ≤ 0 := by
+  have hsm : ∀ p, (T p).Superminimal := fun p => ((T p).eells_salamon.2).2 (Or.inr (hhor p))
+  have hgr := fun p => (T p).gauss_ricci
+  have hpt : ∀ p, (T p).gaussK + (T p).Kperp = 1 := fun p => ((hgr p).2.2.1 (hhor p)).1
+  obtain ⟨harea, hge, -⟩ := Submanifold.Twistor.bryant_area μ (fun p => (T p).gaussK)
+    (fun p => (T p).Kperp) χ χp d hKi hKpi hpt hGB hN hdeg hd
+  have hA : ∫ p, (T p).normSqA ∂μ = 2 * μ.real Set.univ - 2 * (2 * Real.pi * χ) := by
+    have h1 : ∫ p, (T p).normSqA ∂μ = ∫ p, (2 - 2 * (T p).gaussK) ∂μ :=
+      integral_congr_ae (Filter.Eventually.of_forall fun p => by
+        change (T p).normSqA = 2 - 2 * (T p).gaussK
+        rw [(hgr p).1]; ring)
+    rw [h1, integral_sub (integrable_const 2) (hKi.const_mul 2), integral_const_mul, hGB,
+      integral_const, smul_eq_mul, mul_comm]
+  have hl : lambda1 = 2 := le_antisymm h_upper h_lower
+  refine ⟨hl, hsm, fun p α k => ?_, harea, hge, ?_⟩
+  · rw [((C p).ruh_vilms).1]; exact hHpar p α k
+  · rw [hA, hl] at h_energy
+    nlinarith [Real.pi_pos]
 
 end YauFirstEigenvalue.Inequalities
