@@ -457,3 +457,22 @@ matched-asymptotic error control (Kapouleas–Wiygul style), not just this forma
   the data favour about 1.9–2.0, and the resolution error at large m is the same size as the discrepancy. To settle it: refine
   near the necks (adaptive or n ∝ m), or compute the O(1/m²) term analytically. A missing piece of the cell
   computation (e.g. the curvature of the pages near the spine) could also account for ~7%.
+
+### Refined rerun, n ∝ m (n = 3m, 4m; iters 6000; `benchmarks/yau_sector_gap_refined.jsonl`)
+
+| m | λ−2 n=3m / 4m | extrap. | (m+1)(λ−2) | Jacobi idx (n=4m) vs KW |
+|---|---|---|---|---|
+| 6 | 0.354 / 0.346 | 0.337 | 2.36 | 11 / 15 |
+| 8 | 0.262 / 0.258 | 0.253 | 2.28 | 15 / 19 |
+| 10 | 0.207 / 0.210 | 0.213 | 2.35 | 17 / 23 |
+| 12 | 0.175 / 0.177 | 0.179 | 2.33 | 21 / 27 |
+
+- The earlier m=12 value (0.164 at fixed n) was a resolution artefact. With n ∝ m, (m+1)(λ−2) is flat at ≈ 2.33 for m = 6..12.
+  A linear fit gives A = 2.31, B = 0.2, i.e. **11% above** 3 ln 2 = 2.08 (the fixed-n data were 6–9% below).
+- **Still not converged:** for m = 10 and 12 the gap rises with n, the opposite of m ≤ 8, so the h² extrapolation is not in its
+  asymptotic regime. The Jacobi index is still short of KW by 4–6. A likely cause is an unconverged discrete
+  Plateau solve at large n (6000 iterations for up to 48² points per piece); plateau convergence was not logged in this run.
+- **Verdict:** the sign (+) and the 1/(m+1) scaling are robust across all meshes. The constant lies in about [1.9, 2.35] depending on
+  discretisation, which brackets 3 ln 2 = 2.08 but does not confirm it. Numerics with this mesh family cannot pin it down. Next options:
+  (a) log/force Plateau convergence (Newton or more iterations) and recheck the index against KW; (b) compute the O(1/m) correction
+  to the cell calculation analytically.
