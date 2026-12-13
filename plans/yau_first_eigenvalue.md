@@ -404,3 +404,38 @@ on the spine: continuity, and the 4 normal derivatives summing to 0 (Kirchhoff).
   δλ = (Dirichlet-to-Neumann defect of a Scherk cell) × (spine length 2π) / (page area), ∝ 1/m. A positive sign
   there is exactly the statement "neck coupling pushes relative modes up". Proving it in general = a
   desingularization-stable version of Yau.
+
+### Scherk-cell shift of the alternating mode (2026-12-13, analytic + check against sector data)
+
+**Cell problem.** Near C2 the surface is a Scherk tower sin z = sinh x sinh y, rescaled to period P = 2π/(m+1). Cross points
+are spaced P/2 = π/(m+1), the Q-spacing. Its quotient by the period is the sphere minus the 4 points w ∈ {1, i, −1, −i},
+with Gauss map g = w. Harmonic functions there with linear growth on the wings are Σ aᵢ log|w − wᵢ| (Σ aᵢ = 0).
+The coordinates are x = α log|(w+1)/(w−1)| and y = α log|(w+i)/(w−i)|, with α = P/2π. On a flat wing, x has conjugate z, and
+its period fixes α. The wings are asymptotic to y = 0 and x = 0 exactly (sinh y ~ sin z / sinh x), so the distance to the spine is t = x.
+
+- **The alternating mode** (weights c = (1, −1, 1, −1)) is U = −α log|(w²−1)/(w²+1)|. On the wing at w → 1 it is
+  U = t − α log 2 + o(1). By symmetry the same holds on each page with its sign: **U ≈ cᵢ (t − δ), δ = (P/2π) log 2 > 0.**
+  So the Scherk core moves the effective Dirichlet spine outward by δ on every page.
+- **The coordinates** x₃, x₄ (weights (1, 0, −1, 0), …) are U = −x exactly, so their shift is 0. That matches "they stay at 2".
+- **Hadamard on a page:** h = sin(dist to C2) on a hemisphere, ∫h² = 2π/3, ∫_{C2} (∂ₙh)² = 2π. Shrinking the page by δ gives
+  δλ = 2π·δ/(2π/3) = 3δ. **Prediction: λ − 2 = 3 ln 2 / (m+1) + O((m+1)⁻²), with 3 ln 2 = 2.079. The sign is positive.**
+
+| m | λ−2 (extrap.) | 3 ln2/(m+1) | (m+1)(λ−2) |
+|---|---|---|---|
+| 3 | 0.673 | 0.520 | 2.69 |
+| 4 | 0.506 | 0.416 | 2.53 |
+| 5 | 0.405 | 0.347 | 2.43 |
+| 6 | 0.341 | 0.297 | 2.39 |
+
+Fit (m+1)(λ−2) = A + B/(m+1) on m = 3..6: A = 1.96, B = 2.9, against the predicted A = 3 ln 2 = 2.08 (6% off). The
+second-order term is large, so the earlier "m·gap ≈ 2.02" flatness was partly coincidental. **Status: the leading
+coefficient is consistent within the fit error, but m ≤ 6 cannot pin A to better than ~10%.** Needs m = 8–12, or the
+O(1/m²) term computed.
+
+**What this gives for Yau.** On Scherk desingularizations of two great spheres, the only near-2 relative mode
+is shifted by +3δ/… with δ ∝ log 2 > 0. The positivity comes from the Scherk core's offset constant
+log|w_i − w_j| combinations, a property of the cell, not of the global surface. A general statement would be:
+for any Scherk-type desingularization along a great circle, the alternating-sheet modes shift up by
+(offset constant of the cell) × (period) × 3. That would give λ₁ = 2 for all large-m desingularizations, an
+asymptotic version of Choe–Soret that does not use the reflection group. A rigorous proof needs the
+matched-asymptotic error control (Kapouleas–Wiygul style), not just this formal expansion.
