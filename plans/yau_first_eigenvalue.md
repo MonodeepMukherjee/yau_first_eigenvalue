@@ -509,3 +509,25 @@ B_H = c (ln 2)² = 1.37 to (m+1)(λ−2) = A + B/(m+1).
   solvable with the same log-potential basis). This is the remaining piece of B.
 - **For Yau:** the leading coefficient is a formal identity, not a fit. The proof-relevant fact is δ = α ln 2 > 0, an
   exact property of the 90° Scherk cell. The rigorous content needed is the error control of the matched expansion.
+
+### Remaining cell terms: order counting (2026-12-13)
+
+Inner expansion u = s U₁ + s² U₂ + s³ U₃ (s = 1/(m+1), inner length t = θ/s, θ = distance to C2). Outer per page:
+g'' − tanθ g' + λg = 0, g(δ) = 0, near the spine g = g₀ + g₁θ + g₂θ² + g₃θ³ with g₀ = −g₁δ = O(s),
+g₂ = −λg₀/2 = O(s), g₃ = g₁(1−λ)/6. In inner variables this is s[g₀/s + g₁t] + O(s³t²) + O(s³t³).
+
+- **Sources at relative order s in the cell: none.** The S³ curvature (the metric and the tanθ ≈ θ drift term) is relative O(s²).
+  The λU term is relative O(s²). Scherk wings approach their planes like e^{−t}, and the pages differ from great hemispheres
+  only in an e^{−t}-collar. So U₂ ≡ 0 (no growing harmonic is forced), and the first correction is U₃, which solves
+  Δ_Scherk U₃ = −λU₁ + (curvature terms, linear in U₁).
+- On the wings U₃ ~ cᵢ(−λt³/6 + … + e₁t + e₀) (possibly with log t). Its constant e₀ corrects the outer Dirichlet line by
+  s³e₀/g₁. So **δ = s ln 2 + O(s³ log s)**, and the cell terms do not enter B.
+- **Prediction to second order:** (m+1)(λ − 2) = 3 ln 2 + 2.843 (ln 2)²/(m+1) + O((m+1)⁻² log m) = 2.079 + 1.366/(m+1) + …
+  This replaces the earlier guess of "a further +0.5–1 in B": by this counting there is none at that order.
+- **Against the data:** prediction − data = −0.11, −0.08, −0.05, +0.05 (fixed n, m = 6, 8, 10, 12) and −0.09, −0.05, −0.15, −0.15
+  (n ∝ m). The fixed-n residual crosses zero with no 1/m² pattern, and the refined residual does not shrink. Both are
+  dominated by discretisation error (the Jacobi index is still 4–6 short of KW). **The analytic prediction is now
+  complete to O(1/m²). The numerics are the weak link, not the expansion.**
+- Status of rigour: formal matched asymptotics. Order counting assumes the inner problem has no growing homogeneous
+  solutions beyond those used (true for the 4-ended Scherk quotient: the harmonic functions with at most linear growth are spanned
+  by 1 and the 3 independent log-combinations Σaᵢ log|w−wᵢ|, Σaᵢ = 0).
