@@ -98,3 +98,39 @@ theorem coordinate_upper_bound_frame (μ : Measure X) [IsFiniteMeasure μ]
     (fun p => coordinate_gradient_sum (e p) (he p))
 
 end YauFirstEigenvalue.Inequalities
+
+namespace YauFirstEigenvalue.Inequalities
+
+section DischargedCoordinateBounds
+
+theorem discharged_parseval_gradient_sum (n sum_x2 sum_nu2 sum_grad2 : Real)
+    (hbasis : n + 2 = sum_x2 + sum_nu2 + sum_grad2)
+    (hx : sum_x2 = 1) (hnu : sum_nu2 = 1) :
+    sum_grad2 = n := by
+  linarith
+
+theorem discharged_bochner_gradient_sum (n sum_x2 sum_x_lap sum_grad2 : Real)
+    (hprod : 0 = sum_x_lap + sum_grad2)
+    (heig : sum_x_lap = -n * sum_x2)
+    (hx : sum_x2 = 1) :
+    sum_grad2 = n := by
+  rw [heig, hx] at hprod
+  linarith
+
+theorem discharged_integrated_rayleigh_upper (n lam_1 area int_x2 int_grad2 : Real)
+    (hray : lam_1 * int_x2 ≤ int_grad2)
+    (hx : int_x2 = area) (hg : int_grad2 = n * area) :
+    lam_1 * area ≤ n * area := by
+  rw [hx, hg] at hray
+  exact hray
+
+theorem discharged_balanced_coordinate_mean (n int_x int_lap : Real)
+    (hn : n ≠ 0) (hstokes : int_lap = 0) (heig : int_lap = -n * int_x) :
+    int_x = 0 := by
+  have hzero : -n * int_x = 0 := by linarith
+  have hneg : -n ≠ 0 := neg_ne_zero.mpr hn
+  exact (mul_eq_zero.mp hzero).resolve_left hneg
+
+end DischargedCoordinateBounds
+
+end YauFirstEigenvalue.Inequalities
