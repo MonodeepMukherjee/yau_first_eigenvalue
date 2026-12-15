@@ -1,5 +1,13 @@
 module
 
+public import YauFirstEigenvalue.Inequalities.PerelmanWEntropy
+
+public import YauFirstEigenvalue.GMT.AllardRegularity
+public import YauFirstEigenvalue.GMT.HuiskenMcfEntropy
+public import YauFirstEigenvalue.Submanifold.FriedrichSpinorDirac
+public import YauFirstEigenvalue.Inequalities.CartanMunznerHigherOrder
+public import YauFirstEigenvalue.Inequalities.SosSpectralCertificate
+
 public import YauFirstEigenvalue.CliffordSpectrum
 public import YauFirstEigenvalue.ChoiWang
 public import YauFirstEigenvalue.Inequalities.SpectralSandwich

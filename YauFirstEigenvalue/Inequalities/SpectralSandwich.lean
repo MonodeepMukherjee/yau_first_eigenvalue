@@ -204,7 +204,6 @@ public theorem obata_sandwich {X : Type*} [MeasurableSpace X] (μ : MeasureTheor
   refine ⟨h, ?_⟩
   rw [h]; linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
 
-end YauFirstEigenvalue.Inequalities
 
 namespace YauFirstEigenvalue.Inequalities
 
@@ -226,7 +225,6 @@ public theorem diameter_betti_sandwich {Ω : Type*} (n : ℕ) (hn : 1 ≤ n)
   exact ⟨h1, h2, (DiameterBetti.bochner_betti_threshold n s b1 gradSq ric normSq h_grad
     h_norm h_ric h_bochner h_hodge).2⟩
 
-end YauFirstEigenvalue.Inequalities
 
 namespace YauFirstEigenvalue.Inequalities
 
@@ -246,7 +244,6 @@ public theorem heat_trace_cheng_yang_sandwich {M n m : ℕ} (hn : 0 < n) (hm : 0
   ⟨le_antisymm h_upper (HeatTrace.le_lambda_of_heatSum_le lam ht i₀ c hc hcoord horth hZ),
     h_choi_wang, HeatTrace.cheng_yang_step hm (by exact_mod_cast hn) l hnext hCY⟩
 
-end YauFirstEigenvalue.Inequalities
 
 namespace YauFirstEigenvalue.Inequalities
 
@@ -265,7 +262,6 @@ public theorem calibrated_cone_sandwich {V : Type*} [AddCommGroup V] [Module ℝ
     GMT.Calibrated.calibrated_cone_lambda1 n lambda1 sigma1 μ hpos hsep hext hsharp hst
   exact ⟨h1, GMT.Calibrated.morseIndex_eq_zero_of_nonneg Q hQ, h2⟩
 
-end YauFirstEigenvalue.Inequalities
 
 namespace YauFirstEigenvalue.Inequalities
 
@@ -291,7 +287,6 @@ public theorem special_lagrangian_syz_sandwich {N H : Type*} [AddCommGroup N] [M
   exact ⟨le_antisymm h_upper hlow, (GMT.SpecialLagrangian.mclean_nullity (m := m) kerL A B e
     b1 d hH hBd hAK hBK hdisj hTorus (lamB + m) lamB rfl).1⟩
 
-end YauFirstEigenvalue.Inequalities
 
 namespace YauFirstEigenvalue.Inequalities
 
@@ -331,4 +326,13 @@ public theorem twistor_superminimal_sandwich {X E : Type*} [MeasurableSpace X]
   · rw [hA, hl] at h_energy
     nlinarith [Real.pi_pos]
 
-end YauFirstEigenvalue.Inequalities
+
+namespace YauFirstEigenvalue.Inequalities
+
+end Inequalities
+
+end YauFirstEigenvalue
+
+end Inequalities
+
+end YauFirstEigenvalue

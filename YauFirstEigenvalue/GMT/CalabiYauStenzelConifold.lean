@@ -5,8 +5,9 @@ Authors: Monodeep
 -/
 module
 
-public import YauFirstEigenvalue.GMT.SpecialLagrangianSYZ
 public import YauFirstEigenvalue.Inequalities.Isoparametric
+
+public import YauFirstEigenvalue.GMT.SpecialLagrangianSYZ
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Tactic
@@ -21,7 +22,7 @@ bundle (Reeb orbits) over `Gr₂⁺(ℝ^{m+2}) = SO(m+2)/(SO(m) × SO(2)) = Q^m 
 
 * `stenzel_ode`, `first_integral`: the Monge–Ampère equation reduces to
   `((F')^{m+1})' = c sinh^m τ`, i.e. `(m+1)(F')^m F'' = c sinh^m τ`, with `F'(0) = 0`.
-  `candelas_de_la_ossa` (`m = 1`): `F' = √c (cosh τ - 1)^{1/2}`; `deformed_conifold`
+  `eguchi_hanson` (`m = 1`): `F' = √c (cosh τ - 1)^{1/2}`; `deformed_conifold`
   (`m = 2`): `F' = ((c/4)(sinh 2τ - 2τ))^{1/3}`. Both tend to the cone profile
   (`*_cone`). **Correction:** the variant with an extra `m (F')^{m+1} coth τ` term is not the
   Stenzel equation; the closed forms above do not solve it.
@@ -122,9 +123,9 @@ theorem tendsto_inv_cosh : Tendsto (fun τ => (cosh τ)⁻¹) atTop (𝓝 0) :=
 
 namespace StenzelConifoldData
 
-/-- **Candelas–de la Ossa / Eguchi–Hanson-type profile (`m = 1`, `T*S²`).**
+/-- **Eguchi–Hanson profile (`m = 1`, `T*S²`).**
 `F'² = c (cosh τ - 1)` and `F' = √c (cosh τ - 1)^{1/2}` for `τ ≥ 0`. -/
-theorem candelas_de_la_ossa (S : StenzelConifoldData 1) (τ : ℝ) (hτ : 0 ≤ τ) :
+theorem eguchi_hanson (S : StenzelConifoldData 1) (τ : ℝ) (hτ : 0 ≤ τ) :
     S.dF τ ^ 2 = S.c * (cosh τ - 1) ∧ S.dF τ = √S.c * √(cosh τ - 1) := by
   have h : S.dF τ ^ 2 = S.c * (cosh τ - 1) :=
     S.first_integral (U := fun t => cosh t - 1)
@@ -134,7 +135,7 @@ theorem candelas_de_la_ossa (S : StenzelConifoldData 1) (τ : ℝ) (hτ : 0 ≤ 
 
 /-- **Asymptotic cone (`m = 1`).** `F'² / (c cosh τ) → 1`: since `cosh τ = |z|²/ε²`, the
 potential becomes the cone potential `∝ |z|` at infinity. -/
-theorem candelas_de_la_ossa_cone (S : StenzelConifoldData 1) :
+theorem eguchi_hanson_cone (S : StenzelConifoldData 1) :
     Tendsto (fun τ => S.dF τ ^ 2 / (S.c * cosh τ)) atTop (𝓝 1) := by
   have h : ∀ τ, S.dF τ ^ 2 = S.c * (cosh τ - 1) := fun τ =>
     S.first_integral (U := fun t => cosh t - 1)

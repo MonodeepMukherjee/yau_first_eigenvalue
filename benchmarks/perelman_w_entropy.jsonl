@@ -1,0 +1,5 @@
+{"n": 2, "nu_equator": 0.3068528194400545, "nu_clifford": 0.0, "sharp_log_sobolev_const": 1.0, "rothaus_gap": 2.0}
+{"n": 3, "nu_equator": 0.23448787651535463, "nu_clifford": 0.8426855386776014, "sharp_log_sobolev_const": 0.6666666666666666, "rothaus_gap": 3.0}
+{"n": 4, "nu_equator": 0.20824053077194482, "nu_clifford": 0.6137056388801092, "sharp_log_sobolev_const": 0.5, "rothaus_gap": 4.0}
+{"n": 5, "nu_equator": 0.19476710567543654, "nu_clifford": 0.5170599126481938, "sharp_log_sobolev_const": 0.4, "rothaus_gap": 5.0}
+{"n": 6, "nu_equator": 0.18658928323996404, "nu_clifford": 0.4689757530307088, "sharp_log_sobolev_const": 0.3333333333333333, "rothaus_gap": 6.0}
