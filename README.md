@@ -126,6 +126,8 @@ angles vanish to $10^{-31}$ on both invariant surfaces; a congruent but non-inva
 $\sum\theta_i^2\approx0.33$ and maximum $\le1$, as the Bessel bound requires. Sub-goal tasks for AIDE²
 are in `benchmarks/yau_hyperkahler.json`.
 
+| Kähler–Einstein & Futaki spectral bounds | `Inequalities/KahlerEinsteinFutaki` | Fano Matsushima bound $4(m+1)$, Futaki obstruction vanishing, and Sasaki–Einstein Reeb splitting (zero `sorry`/`axiom`) |
+
 ## Visual tour
 
 All figures are generated from the data checked into `benchmarks/` by
@@ -192,6 +194,10 @@ coordinates is far from zero there, so the Verdier coercivity hypothesis is **no
 **Frölicher–Nijenhuis torsion** (`numerics/frolicher_nijenhuis.py`). On Lawson's explicit $\tau_{m,1}$ (only $\tau_{1,1}$, the Clifford torus, is embedded) $\lVert\tfrac12[A,A]\rVert^2$ is exactly $0$ for Clifford and grows with $m$; $[A,H_f]=0$ for the Clifford coordinate eigenfunctions ($\lambda=2$) but not for $\lambda=4$ (value $128$, matching the closed form). Panel (c) only illustrates the hypothetical bound $n-c\hat T$. A mesh estimate on the genus-$m$ Lawson $\xi_{m,1}$ did not converge under refinement and is not shown.
 
 <p align="center"><img src="docs/figures/frolicher_nijenhuis_gap.png" alt="Frölicher–Nijenhuis torsion and conditional gap bound" width="960"></p>
+
+
+**Kähler–Einstein & Futaki invariant spectral bounds.** Matsushima basic ($q=0$) eigenvalue exclusion above $n=2m+1$ and Futaki invariant vanishing at the Kähler–Einstein locus.
+![Kahler-Einstein Futaki spectral bounds](https://github.com)
 
 ## Layout
 
