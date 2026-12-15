@@ -1,5 +1,7 @@
 module
 
+public import YauFirstEigenvalue.Inequalities.KahlerEinsteinFutaki
+
 public import YauFirstEigenvalue.Inequalities.PerelmanWEntropy
 
 public import YauFirstEigenvalue.GMT.AllardRegularity

@@ -1,0 +1,6 @@
+{"m": 1, "n": 3, "yau_target_n": 3.0, "choi_wang": 1.5, "matsushima_basic_q0": 8.0, "riemannian_lichnerowicz": 8.0}
+{"m": 2, "n": 5, "yau_target_n": 5.0, "choi_wang": 2.5, "matsushima_basic_q0": 12.0, "riemannian_lichnerowicz": 8.0}
+{"m": 3, "n": 7, "yau_target_n": 7.0, "choi_wang": 3.5, "matsushima_basic_q0": 16.0, "riemannian_lichnerowicz": 9.6}
+{"m": 4, "n": 9, "yau_target_n": 9.0, "choi_wang": 4.5, "matsushima_basic_q0": 20.0, "riemannian_lichnerowicz": 11.428571428571427}
+{"m": 5, "n": 11, "yau_target_n": 11.0, "choi_wang": 5.5, "matsushima_basic_q0": 24.0, "riemannian_lichnerowicz": 13.333333333333334}
+{"m": 6, "n": 13, "yau_target_n": 13.0, "choi_wang": 6.5, "matsushima_basic_q0": 28.0, "riemannian_lichnerowicz": 15.272727272727272}
