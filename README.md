@@ -136,6 +136,38 @@ are in `benchmarks/yau_hyperkahler.json`.
 
 ![Brakke λ1 trajectory](visualizations/brakke_lambda1_trajectory.png)
 
+#### General $S^{n+1}$ vs. $S^3$ stratification
+
+[`GMT/BrakkeFlowGeneral.lean`](YauFirstEigenvalue/GMT/BrakkeFlowGeneral.lean) has zero `sorry` and no global `axiom`, and it is imported by `YauFirstEigenvalue.lean`.
+
+| Regime | Lean content | Status |
+|---|---|---|
+| all $n\ge 2$ | `BrakkeFlowN n`: Brakke inequality on every window $[s,t]$. Mass is antitone, and the space-time $\int\lvert H\rvert^2$ is bounded by the mass drop. | proved from the interface |
+| $2\le n\le 6$ | `regime n = .smooth`. `singular_empty_low_dim` shows $\dim_H\Sigma\le n-7<0$, so $\Sigma=\emptyset$, and the White curvature bounds are re-exported. | proved; the dimension bound is a structure field |
+| $n\ge 7$ | `SingularSet`: $\dim_H\Sigma\le n-7\le n-2$, so $\Sigma$ has zero capacity. `rayleigh_invariant`: $R_V(u)=\int\lvert\nabla^V u\rvert^2/\int u^2$ does not change when $\Sigma$ is excised. | proved; capacity is a structure field |
+| $n=2$ ($S^3$) | `MultOneS3Limit` (Ilmanen / Bamler–Kleiner multiplicity one, plus the `no_concentration` interface). `liminf_ge_choiWang` gives $\liminf\lambda_1\ge1$. `liminf_ge_two` gives $\liminf\lambda_1\ge2$ **only under the hypothesis $\lambda_1(M_\infty)\ge2$**, which is Yau's conjecture for the limit and is **open** in general. | conditional |
+
+The solver [`numerics/brakke_s3_flow.py`](numerics/brakke_s3_flow.py) runs an Allen–Cahn phase-field Brakke flow on stereographic $\mathbb R^3$ with the conformal weight $\lambda=2/(1+|y|^2)$. It uses sparse semi-implicit CG and runs on the CPU, taking about 22 min at $96^3$ on an M1. The $\{u=0\}$ level set is extracted by marching tetrahedra and pulled back to $S^3$, and $\lambda_1$ is computed on it with a cotan Laplacian.
+
+Results at $96^3$, $\varepsilon=0.12$, $t\in[0,0.6]$:
+
+| Case | Start $\lambda_1$ | End $\lambda_1$ |
+|---|---|---|
+| Symmetric Clifford perturbation (symmetry class enforced) | 1.918 | 1.961 |
+| Asymmetric Clifford perturbation | 1.944 | 1.948 |
+| Genus-2 Lawson-type level set ($\xi_{2,1}$ proxy) | 1.776 | 1.973 |
+
+The asymmetric case peaks at 1.958 around $t=0.3$ and then turns down. That is consistent with the Clifford torus having Morse index 5.
+
+For the symmetric Clifford case, the mesh area relaxes toward $2\pi^2\approx 19.74$ (19.815 → 19.766). Its diffuse energy goes up at first (18.91 → 19.25 by $t\approx0.1$) and then falls only slightly. That rise is an artifact of the symmetry projection and the initial phase profile. In the other two cases the diffuse energy decreases monotonically.
+
+The genus-2 level set is a proxy, not Lawson's $\xi_{2,1}$ itself, and the flow is not constrained to stay near it.
+
+A dumbbell neckpinch shows the failure mode that `no_concentration` excludes. Before the pinch, the global $\lambda_1$ sits at about 0.5–0.57, near the dumbbell's Cheeger value, and it drops to 0 when the surface splits into two components.
+
+![S³ spectral convergence](visualizations/brakke_s3_spectral_convergence.png)
+![Neckpinch and capacity](visualizations/brakke_singularity_rayleigh.png)
+
 ## Visual tour
 
 All figures are generated from the data checked into `benchmarks/` by

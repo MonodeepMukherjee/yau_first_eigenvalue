@@ -1,0 +1,4 @@
+{"m": 1, "n": 3, "K_Sigma_horiz": 1.0, "oneill_integrability_sq": 1.0, "K_Base": 4.0, "lam_1_base_horiz": 8.0, "yau_target_n": 3.0}
+{"m": 2, "n": 5, "K_Sigma_horiz": 1.0, "oneill_integrability_sq": 1.0, "K_Base": 4.0, "lam_1_base_horiz": 12.0, "yau_target_n": 5.0}
+{"m": 3, "n": 7, "K_Sigma_horiz": 1.0, "oneill_integrability_sq": 1.0, "K_Base": 4.0, "lam_1_base_horiz": 16.0, "yau_target_n": 7.0}
+{"m": 4, "n": 9, "K_Sigma_horiz": 1.0, "oneill_integrability_sq": 1.0, "K_Base": 4.0, "lam_1_base_horiz": 20.0, "yau_target_n": 9.0}
