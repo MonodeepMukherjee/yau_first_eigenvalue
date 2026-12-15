@@ -128,6 +128,14 @@ are in `benchmarks/yau_hyperkahler.json`.
 
 | Kähler–Einstein & Futaki spectral bounds | `Inequalities/KahlerEinsteinFutaki` | Fano Matsushima bound $4(m+1)$, Futaki obstruction vanishing, and Sasaki–Einstein Reeb splitting (zero `sorry`/`axiom`) |
 
+### Brakke flow (weak MCF) and $\lambda_1$
+
+[`GMT/BrakkeFlow.lean`](YauFirstEigenvalue/GMT/BrakkeFlow.lean) gives a scalar skeleton of the Brakke-flow route, with zero `sorry` and no global `axiom`. It covers the time-integrated Brakke inequality and mass monotonicity, and shows that stationary varifolds are static Brakke flows. It also includes Huisken Gaussian-density bounds, a White-regularity interface (low entropy ⇒ curvature bounds) and spectral-gap stability lemmas. The deep GMT inputs are structure fields. The step $\lambda_1(M_\infty)\ge n$ is still an **open hypothesis** (`SpectralTracking.lower_semicontinuous_at_limit`). Nothing here proves Yau's conjecture.
+
+[`numerics/brakke_flow_spectrum.py`](numerics/brakke_flow_spectrum.py) is a sparse semi-implicit cotan MCF solver on $S^3$. It runs a perturbed Clifford torus and a bumpy great sphere back to the minimal surface, and $\lambda_1$ goes from 1.74→1.998 (torus) and from 1.82→2.000 (sphere). Mass decreases monotonically to $2\pi^2$ and $4\pi$. The run takes about 2 minutes on an M1. Figures: [λ₁ trajectory](visualizations/brakke_lambda1_trajectory.png) and [Huisken density vs spectrum](visualizations/huisken_monotonicity_vs_spectrum.png).
+
+![Brakke λ1 trajectory](visualizations/brakke_lambda1_trajectory.png)
+
 ## Visual tour
 
 All figures are generated from the data checked into `benchmarks/` by

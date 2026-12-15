@@ -1,0 +1,18 @@
+{
+  "perturbed Clifford torus": {
+    "lambda1_initial": 1.7398782723955009,
+    "lambda1_final": 1.9978298316774128,
+    "mass_initial": 20.279992908634078,
+    "mass_final": 19.723329389963848,
+    "mass_monotone": true,
+    "willmore_final": 0.00037172724801135703
+  },
+  "bumpy great sphere": {
+    "lambda1_initial": 1.8194473571937488,
+    "lambda1_final": 1.9999981665378477,
+    "mass_initial": 13.77957206181334,
+    "mass_final": 12.550700332828981,
+    "mass_monotone": true,
+    "willmore_final": 0.0008281925031076492
+  }
+}

@@ -42,6 +42,7 @@ public import YauFirstEigenvalue.Inequalities.GaussMapWillmore
 public import YauFirstEigenvalue.Inequalities.CheegerBuserFaberKrahn
 public import YauFirstEigenvalue.Inequalities.DiameterBettiSpectral
 public import YauFirstEigenvalue.ChoiWang.VerdierBoundaryDuality
+public import YauFirstEigenvalue.GMT.BrakkeFlow
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
