@@ -319,3 +319,6 @@ No license has been chosen yet; all rights reserved by the author until one is a
 ## De Giorgi Surgery & Minimal Faber-Krahn
 - Lean: `DeGiorgiGenusSurgery.lean`, `MinimalFaberKrahn.lean` (0 sorries)
 - Plots: `visualizations/degiorgi_genus_surgery.png`, `visualizations/minimal_faber_krahn.png`
+## Ambient Harmonic Extension + De Giorgi Surgery Coupling
+- Lean: `YauFirstEigenvalue/Sobolev/AmbientDeGiorgiCoupling.lean` (`coupled_caseA_ambient_extinction`, `coupled_caseB_ambient_surgery`, 0 sorries)
+- Numerics & Plot: `numerics/ambient_degiorgi_coupling.py` -> `visualizations/ambient_degiorgi_coupling.png`
