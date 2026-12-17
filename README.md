@@ -325,3 +325,6 @@ No license has been chosen yet; all rights reserved by the author until one is a
 ## Third-Order so(4) Casimir–Reilly & Quadratic Harmonic (Y2) Barrier
 - Lean: `YauFirstEigenvalue/Spectral/SO4CasimirReilly.lean` (`so4_casimir_closes_yau_when_flux_controlled`, 0 sorries)
 - Numerics & Plot: `numerics/so4_casimir_barrier.py` -> `visualizations/so4_casimir_y2_barrier.png`
+## Explicit Boundary Flux Truncation on {|d_nu U| > k}
+- Lean: `YauFirstEigenvalue/Spectral/BoundaryFluxTruncation.lean` (`total_boundary_ii_flux_bound`, `boundary_flux_truncation_closes_yau`, 0 sorries)
+- Numerics & Plot: `numerics/boundary_flux_truncation.py` -> `visualizations/boundary_flux_truncation.png`
