@@ -337,3 +337,6 @@ No license has been chosen yet; all rights reserved by the author until one is a
 ## Almgren–Pitts / Marques–Neves Min-Max Sweepout Width Attack
 - Lean: `YauFirstEigenvalue/MinMax/MinMaxSweepoutSpectrum.lean` (`minmax_sweepout_closes_yau`, 0 sorries)
 - Numerics & Plot: `numerics/minmax_sweepout_width.py` -> `visualizations/minmax_sweepout_width.png`
+## Heat Kernel / Minakshisundaram–Pleijel (a0, a1, a2) Spectral Bounds
+- Lean: `YauFirstEigenvalue/HeatKernel/HeatKernelTraceSpectrum.lean` (`heat_trace_closes_yau`, `surface_a1_gauss_bonnet`, 0 sorries)
+- Numerics & Plot: `numerics/heat_kernel_trace.py` -> `visualizations/heat_kernel_trace.png`
