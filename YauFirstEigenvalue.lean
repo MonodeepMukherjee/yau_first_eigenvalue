@@ -1,6 +1,7 @@
 module
 
 public import YauFirstEigenvalue.Submanifold.ONeillSubmersion
+public import YauFirstEigenvalue.Selberg.SelbergGeodesicTrace
 public import YauFirstEigenvalue.HeatKernel.HeatKernelTraceSpectrum
 public import YauFirstEigenvalue.MinMax.MinMaxSweepoutSpectrum
 public import YauFirstEigenvalue.Conformal.HerschCenterOfMass
