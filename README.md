@@ -334,3 +334,6 @@ No license has been chosen yet; all rights reserved by the author until one is a
 ## Hersch–Montiel–Ros Center-of-Mass Fixed-Point Proof
 - Lean: `YauFirstEigenvalue/Conformal/HerschCenterOfMass.lean` (`hersch_center_of_mass_exists`, `hersch_balanced_rayleigh_bound`, 0 sorries)
 - Numerics & Plot: `numerics/hersch_center_of_mass.py` -> `visualizations/hersch_center_of_mass.png`
+## Almgren–Pitts / Marques–Neves Min-Max Sweepout Width Attack
+- Lean: `YauFirstEigenvalue/MinMax/MinMaxSweepoutSpectrum.lean` (`minmax_sweepout_closes_yau`, 0 sorries)
+- Numerics & Plot: `numerics/minmax_sweepout_width.py` -> `visualizations/minmax_sweepout_width.png`
