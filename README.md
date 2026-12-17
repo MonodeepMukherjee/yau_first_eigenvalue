@@ -343,3 +343,6 @@ No license has been chosen yet; all rights reserved by the author until one is a
 ## Selberg / Geodesic Length Spectrum Trace Formula (g >= 2)
 - Lean: `YauFirstEigenvalue/Selberg/SelbergGeodesicTrace.lean` (`selberg_systole_closes_yau`, 0 sorries)
 - Numerics & Plot: `numerics/selberg_geodesic_trace.py` -> `visualizations/selberg_geodesic_trace.png`
+## Ricci Flow / Yamabe Conformal Deformation Spectral Monotonicity
+- Lean: `YauFirstEigenvalue/RicciFlow/RicciYamabeSpectrum.lean` (`perelman_eigenvalue_nondecreasing`, `ricci_yamabe_flow_closes_yau`, 0 sorries)
+- Numerics & Plot: `numerics/ricci_yamabe_flow.py` -> `visualizations/ricci_yamabe_flow.png`
