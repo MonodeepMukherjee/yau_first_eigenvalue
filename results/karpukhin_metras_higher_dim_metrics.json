@@ -1,0 +1,173 @@
+{
+  "dimensions": {
+    "dim_3": {
+      "n": 3,
+      "round_Sn_Lambda1": 21.911616358125325,
+      "round_Sn_Vol": 19.739208802178716,
+      "clifford_balanced": {
+        "p": 1,
+        "q": 2,
+        "Lambda1": 29.21548847750043,
+        "Vol": 30.390500041408295,
+        "ratio_to_Sn": 1.333333333333333
+      },
+      "clifford_unbalanced": {
+        "p": 1,
+        "q": 2,
+        "Lambda1": 29.21548847750043,
+        "Vol": 30.390500041408295,
+        "ratio_to_Sn": 1.333333333333333
+      },
+      "dual_lattice_torus_Lambda1": 74.6095340344054,
+      "cubic_torus_Lambda1": 39.47841760435743
+    },
+    "dim_4": {
+      "n": 4,
+      "round_Sn_Lambda1": 20.520797282589825,
+      "round_Sn_Vol": 26.318945069571622,
+      "clifford_balanced": {
+        "p": 2,
+        "q": 2,
+        "Lambda1": 25.13274122871835,
+        "Vol": 39.47841760435744,
+        "ratio_to_Sn": 1.2247448713915892
+      },
+      "clifford_unbalanced": {
+        "p": 1,
+        "q": 3,
+        "Lambda1": 25.386085928433477,
+        "Vol": 40.27833492286301,
+        "ratio_to_Sn": 1.2370906246401763
+      },
+      "dual_lattice_torus_Lambda1": 55.830913597111035,
+      "cubic_torus_Lambda1": 39.47841760435743
+    },
+    "dim_5": {
+      "n": 5,
+      "round_Sn_Lambda1": 19.74921562667458,
+      "round_Sn_Vol": 31.006276680299816,
+      "clifford_balanced": {
+        "p": 2,
+        "q": 3,
+        "Lambda1": 23.14731347301135,
+        "Vol": 46.113328592909035,
+        "ratio_to_Sn": 1.1720624206334087
+      },
+      "clifford_unbalanced": {
+        "p": 1,
+        "q": 4,
+        "Lambda1": 23.38984433416843,
+        "Vol": 47.33074253572569,
+        "ratio_to_Sn": 1.1843429519588908
+      },
+      "dual_lattice_torus_Lambda1": 59.8380915825403,
+      "cubic_torus_Lambda1": 39.47841760435743
+    },
+    "dim_6": {
+      "n": 6,
+      "round_Sn_Lambda1": 19.259456665473202,
+      "round_Sn_Vol": 33.0733617923198,
+      "clifford_balanced": {
+        "p": 3,
+        "q": 3,
+        "Lambda1": 21.91161635812533,
+        "Vol": 48.70454551700122,
+        "ratio_to_Sn": 1.1377068802468713
+      },
+      "clifford_unbalanced": {
+        "p": 1,
+        "q": 5,
+        "Lambda1": 22.165872582679604,
+        "Vol": 50.41975675428118,
+        "ratio_to_Sn": 1.1509085104366827
+      },
+      "dual_lattice_torus_Lambda1": 54.745611879007605,
+      "cubic_torus_Lambda1": 39.47841760435743
+    },
+    "dim_7": {
+      "n": 7,
+      "round_Sn_Lambda1": 18.921212560785932,
+      "round_Sn_Vol": 32.46969701133414,
+      "clifford_balanced": {
+        "p": 3,
+        "q": 4,
+        "Lambda1": 21.105712787526677,
+        "Vol": 47.59451914130822,
+        "ratio_to_Sn": 1.115452443638211
+      },
+      "clifford_unbalanced": {
+        "p": 1,
+        "q": 6,
+        "Lambda1": 21.339038454809227,
+        "Vol": 49.46167518873317,
+        "ratio_to_Sn": 1.1277838767603203
+      },
+      "dual_lattice_torus_Lambda1": 71.51307410391865,
+      "cubic_torus_Lambda1": 39.47841760435743
+    },
+    "dim_8": {
+      "n": 8,
+      "round_Sn_Lambda1": 18.67368504002638,
+      "round_Sn_Vol": 29.686580124648355,
+      "clifford_balanced": {
+        "p": 4,
+        "q": 4,
+        "Lambda1": 20.520797282589825,
+        "Vol": 43.292929348445526,
+        "ratio_to_Sn": 1.098915250985771
+      },
+      "clifford_unbalanced": {
+        "p": 1,
+        "q": 7,
+        "Lambda1": 20.743178812568374,
+        "Vol": 45.20029783620691,
+        "ratio_to_Sn": 1.1108240697059046
+      },
+      "dual_lattice_torus_Lambda1": 78.95683520871486,
+      "cubic_torus_Lambda1": 39.47841760435743
+    },
+    "dim_9": {
+      "n": 9,
+      "round_Sn_Lambda1": 18.484733866072567,
+      "round_Sn_Vol": 25.50164039877345,
+      "clifford_balanced": {
+        "p": 4,
+        "q": 5,
+        "Lambda1": 20.08849277466094,
+        "Vol": 37.082738343163,
+        "ratio_to_Sn": 1.0867612658211951
+      },
+      "clifford_unbalanced": {
+        "p": 1,
+        "q": 8,
+        "Lambda1": 20.293434426784792,
+        "Vol": 38.815813621303754,
+        "ratio_to_Sn": 1.0978483419786729
+      },
+      "dual_lattice_torus_Lambda1": 82.11510861706346,
+      "cubic_torus_Lambda1": 39.47841760435743
+    },
+    "dim_10": {
+      "n": 10,
+      "round_Sn_Lambda1": 18.33578491052573,
+      "round_Sn_Vol": 20.725142673288897,
+      "clifford_balanced": {
+        "p": 5,
+        "q": 5,
+        "Lambda1": 19.74921562667458,
+        "Vol": 30.043412299228258,
+        "ratio_to_Sn": 1.0770859127681773
+      },
+      "clifford_unbalanced": {
+        "p": 1,
+        "q": 9,
+        "Lambda1": 19.94196068178663,
+        "Vol": 31.53837249523786,
+        "ratio_to_Sn": 1.0875978737260856
+      },
+      "dual_lattice_torus_Lambda1": 86.85251872958635,
+      "cubic_torus_Lambda1": 39.47841760435743
+    }
+  },
+  "runtime_s": 3.1399381160736084
+}
