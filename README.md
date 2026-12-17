@@ -358,3 +358,6 @@ No license has been chosen yet; all rights reserved by the author until one is a
 ## Optimal Transport, Bakry–Émery Ricci & Log-Sobolev Spectral Bounds
 - Lean: `YauFirstEigenvalue/OptimalTransport/WassersteinSpectrum.lean` (`log_sobolev_implies_spectral_gap`, `wasserstein_transport_closes_yau`, 0 sorries)
 - Numerics & Plot: `numerics/wasserstein_optimal_transport.py` -> `visualizations/wasserstein_optimal_transport.png`
+## Arithmetic Tensor Geometry (Quaternion Orders, Hecke–Laplace Tensors & Arakelov Heights)
+- Lean: `YauFirstEigenvalue/Arithmetic/ArithmeticTensorSpectrum.lean` (`hecke_tensor_ramanujan_bound`, `arithmetic_tensor_closes_yau`, 0 sorries)
+- Numerics & Plot: `numerics/arithmetic_tensor_geometry.py` -> `visualizations/arithmetic_tensor_geometry.png`

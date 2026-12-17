@@ -1,6 +1,7 @@
 module
 
 public import YauFirstEigenvalue.Submanifold.ONeillSubmersion
+public import YauFirstEigenvalue.Arithmetic.ArithmeticTensorSpectrum
 public import YauFirstEigenvalue.OptimalTransport.WassersteinSpectrum
 public import YauFirstEigenvalue.Spinor.DiracSpinorSpectrum
 public import YauFirstEigenvalue.Hodge.HodgePeriodJacobian
