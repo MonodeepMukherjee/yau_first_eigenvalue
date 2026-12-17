@@ -1,6 +1,7 @@
 module
 
 public import YauFirstEigenvalue.Submanifold.ONeillSubmersion
+public import YauFirstEigenvalue.Hodge.HodgePeriodJacobian
 public import YauFirstEigenvalue.ComplexGeom.ComplexMongeAmpereSpectrum
 public import YauFirstEigenvalue.Isoperimetric.CheegerIsoperimetricSpectrum
 public import YauFirstEigenvalue.RicciFlow.RicciYamabeSpectrum

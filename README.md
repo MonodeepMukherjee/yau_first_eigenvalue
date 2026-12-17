@@ -352,3 +352,6 @@ No license has been chosen yet; all rights reserved by the author until one is a
 ## Complex Monge–Ampère & Kodaira–Nakano Twistor Gauss Map Attack
 - Lean: `YauFirstEigenvalue/ComplexGeom/ComplexMongeAmpereSpectrum.lean` (`complex_monge_ampere_closes_yau`, 0 sorries)
 - Numerics & Plot: `numerics/complex_monge_ampere.py` -> `visualizations/complex_monge_ampere.png`
+## Hodge Theory, Harmonic 1-Form Period Matrices & Jacobian Torelli
+- Lean: `YauFirstEigenvalue/Hodge/HodgePeriodJacobian.lean` (`hodge_zero_one_form_equality`, `hodge_torelli_closes_yau`, 0 sorries)
+- Numerics & Plot: `numerics/hodge_period_jacobian.py` -> `visualizations/hodge_period_jacobian.png`
