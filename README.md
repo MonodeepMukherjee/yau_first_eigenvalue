@@ -307,3 +307,12 @@ formalized by hand. Closing that gap is the next goal for the harness.
 ## License
 
 No license has been chosen yet; all rights reserved by the author until one is added.
+## Kahler Surgery Attack
+- Lean: `YauFirstEigenvalue/Kahler/KahlerSurgery.lean` (`kahler_surgery_rigidity`, 0 sorries)
+- Numerics & Plot: `numerics/kahler_surgery.py` -> `visualizations/kahler_surgery_summary.png`
+## Complex Sobolev Truncation Attack
+- Lean: `YauFirstEigenvalue/Sobolev/ComplexSobolevTruncation.lean` (radial/angular level-set identities, intrinsic `n-1` Bochner obstruction, and embedded ambient harmonic truncation `embedded_ambient_truncation_yau`, 0 sorries)
+- Numerics & Plot: `numerics/complex_sobolev_truncation.py` -> `visualizations/complex_sobolev_truncation.png`
+## Ambient Harmonic Extension Truncation Attack
+- Lean: `YauFirstEigenvalue/Sobolev/AmbientHarmonicTruncation.lean` (`ambient_reilly_choi_wang` and `ambient_truncation_closes_yau_gap`, 0 sorries)
+- Numerics & Plot: `numerics/ambient_harmonic_truncation.py` -> `visualizations/ambient_harmonic_truncation.png`

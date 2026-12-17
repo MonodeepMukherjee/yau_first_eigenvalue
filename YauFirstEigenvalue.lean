@@ -1,17 +1,17 @@
 module
 
 public import YauFirstEigenvalue.Submanifold.ONeillSubmersion
-
+public import YauFirstEigenvalue.Kahler.KahlerSurgery
+public import YauFirstEigenvalue.Toric.ToricMomentSpectrum
+public import YauFirstEigenvalue.Sobolev.ComplexSobolevTruncation
+public import YauFirstEigenvalue.Sobolev.ImmersedCounterexample
 public import YauFirstEigenvalue.Inequalities.KahlerEinsteinFutaki
-
 public import YauFirstEigenvalue.Inequalities.PerelmanWEntropy
-
 public import YauFirstEigenvalue.GMT.AllardRegularity
 public import YauFirstEigenvalue.GMT.HuiskenMcfEntropy
 public import YauFirstEigenvalue.Submanifold.FriedrichSpinorDirac
 public import YauFirstEigenvalue.Inequalities.CartanMunznerHigherOrder
 public import YauFirstEigenvalue.Inequalities.SosSpectralCertificate
-
 public import YauFirstEigenvalue.CliffordSpectrum
 public import YauFirstEigenvalue.ChoiWang
 public import YauFirstEigenvalue.Inequalities.SpectralSandwich
@@ -49,6 +49,14 @@ public import YauFirstEigenvalue.GMT.BrakkeFlowGeneral
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+public import YauFirstEigenvalue.Sobolev.AmbientHarmonicTruncation
+
+
+
+
+
+
+
 
 @[expose] public section
 
