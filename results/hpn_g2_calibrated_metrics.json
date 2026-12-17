@@ -1,0 +1,61 @@
+{
+  "HPn_spectrum": {
+    "n=1": {
+      "ambient_quaternionic_dim": 1,
+      "real_ambient_dim": 4,
+      "HP1_quaternionic_line_lambda1": 16.0,
+      "CPn_totally_complex_lambda1": 8.0,
+      "RPn_totally_real_lambda1": 4.0,
+      "ambient_HPn_lambda1": 12.0
+    },
+    "n=2": {
+      "ambient_quaternionic_dim": 2,
+      "real_ambient_dim": 8,
+      "HP1_quaternionic_line_lambda1": 16.0,
+      "CPn_totally_complex_lambda1": 12.0,
+      "RPn_totally_real_lambda1": 6.0,
+      "ambient_HPn_lambda1": 16.0
+    },
+    "n=3": {
+      "ambient_quaternionic_dim": 3,
+      "real_ambient_dim": 12,
+      "HP1_quaternionic_line_lambda1": 16.0,
+      "CPn_totally_complex_lambda1": 16.0,
+      "RPn_totally_real_lambda1": 8.0,
+      "ambient_HPn_lambda1": 20.0
+    },
+    "n=4": {
+      "ambient_quaternionic_dim": 4,
+      "real_ambient_dim": 16,
+      "HP1_quaternionic_line_lambda1": 16.0,
+      "CPn_totally_complex_lambda1": 20.0,
+      "RPn_totally_real_lambda1": 10.0,
+      "ambient_HPn_lambda1": 24.0
+    },
+    "n=5": {
+      "ambient_quaternionic_dim": 5,
+      "real_ambient_dim": 20,
+      "HP1_quaternionic_line_lambda1": 16.0,
+      "CPn_totally_complex_lambda1": 24.0,
+      "RPn_totally_real_lambda1": 12.0,
+      "ambient_HPn_lambda1": 28.0
+    },
+    "n=6": {
+      "ambient_quaternionic_dim": 6,
+      "real_ambient_dim": 24,
+      "HP1_quaternionic_line_lambda1": 16.0,
+      "CPn_totally_complex_lambda1": 28.0,
+      "RPn_totally_real_lambda1": 14.0,
+      "ambient_HPn_lambda1": 32.0
+    },
+    "n=8": {
+      "ambient_quaternionic_dim": 8,
+      "real_ambient_dim": 32,
+      "HP1_quaternionic_line_lambda1": 16.0,
+      "CPn_totally_complex_lambda1": 36.0,
+      "RPn_totally_real_lambda1": 18.0,
+      "ambient_HPn_lambda1": 40.0
+    }
+  },
+  "runtime_s": 0.20257997512817383
+}
