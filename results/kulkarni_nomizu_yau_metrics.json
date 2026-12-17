@@ -1,0 +1,192 @@
+{
+  "method": "Kulkarni-Nomizu Curvature Decomposition (R = 1/2 g otimes_KN g + 1/2 A otimes_KN A)",
+  "clifford_family_analysis": {
+    "n=3": {
+      "balanced_clifford": {
+        "p": 1,
+        "q": 2,
+        "n": 3,
+        "norm_A2": 3.0000000000000004,
+        "scalar_curvature_S": 2.999999999999999,
+        "ricci_min": -4.440892098500626e-16,
+        "riemann_norm2": 9.0,
+        "weyl_norm2": 0.0,
+        "ricci_norm2": 4.499999999999999,
+        "lichnerowicz_kn_bound": 0.0,
+        "choi_wang_bound": 1.5,
+        "yau_conjecture_target": 3.0
+      },
+      "unbalanced_clifford": {
+        "p": 1,
+        "q": 2,
+        "n": 3,
+        "norm_A2": 3.0000000000000004,
+        "scalar_curvature_S": 2.999999999999999,
+        "ricci_min": -4.440892098500626e-16,
+        "riemann_norm2": 9.0,
+        "weyl_norm2": 0.0,
+        "ricci_norm2": 4.499999999999999,
+        "lichnerowicz_kn_bound": 0.0,
+        "choi_wang_bound": 1.5,
+        "yau_conjecture_target": 3.0
+      }
+    },
+    "n=4": {
+      "balanced_clifford": {
+        "p": 2,
+        "q": 2,
+        "n": 4,
+        "norm_A2": 4.0,
+        "scalar_curvature_S": 8.0,
+        "ricci_min": 2.0,
+        "riemann_norm2": 32.0,
+        "weyl_norm2": 21.333333333333336,
+        "ricci_norm2": 16.0,
+        "lichnerowicz_kn_bound": 2.6666666666666665,
+        "choi_wang_bound": 2.0,
+        "yau_conjecture_target": 4.0
+      },
+      "unbalanced_clifford": {
+        "p": 1,
+        "q": 3,
+        "n": 4,
+        "norm_A2": 3.9999999999999996,
+        "scalar_curvature_S": 8.000000000000002,
+        "ricci_min": 3.3306690738754696e-16,
+        "riemann_norm2": 21.333333333333332,
+        "weyl_norm2": 5.9164567891575885e-31,
+        "ricci_norm2": 21.333333333333336,
+        "lichnerowicz_kn_bound": 4.440892098500626e-16,
+        "choi_wang_bound": 2.0,
+        "yau_conjecture_target": 4.0
+      }
+    },
+    "n=5": {
+      "balanced_clifford": {
+        "p": 2,
+        "q": 3,
+        "n": 5,
+        "norm_A2": 5.0,
+        "scalar_curvature_S": 14.999999999999996,
+        "ricci_min": 2.5,
+        "riemann_norm2": 58.33333333333333,
+        "weyl_norm2": 34.722222222222214,
+        "ricci_norm2": 45.83333333333332,
+        "lichnerowicz_kn_bound": 3.125,
+        "choi_wang_bound": 2.5,
+        "yau_conjecture_target": 5.0
+      },
+      "unbalanced_clifford": {
+        "p": 1,
+        "q": 4,
+        "n": 5,
+        "norm_A2": 5.0,
+        "scalar_curvature_S": 15.0,
+        "ricci_min": 0.0,
+        "riemann_norm2": 37.5,
+        "weyl_norm2": 0.0,
+        "ricci_norm2": 56.25,
+        "lichnerowicz_kn_bound": 0.0,
+        "choi_wang_bound": 2.5,
+        "yau_conjecture_target": 5.0
+      }
+    },
+    "n=6": {
+      "balanced_clifford": {
+        "p": 3,
+        "q": 3,
+        "n": 6,
+        "norm_A2": 6.0,
+        "scalar_curvature_S": 24.0,
+        "ricci_min": 4.0,
+        "riemann_norm2": 96.0,
+        "weyl_norm2": 57.60000000000001,
+        "ricci_norm2": 96.0,
+        "lichnerowicz_kn_bound": 4.8,
+        "choi_wang_bound": 3.0,
+        "yau_conjecture_target": 6.0
+      },
+      "unbalanced_clifford": {
+        "p": 1,
+        "q": 5,
+        "n": 6,
+        "norm_A2": 6.000000000000001,
+        "scalar_curvature_S": 24.0,
+        "ricci_min": 0.0,
+        "riemann_norm2": 57.6,
+        "weyl_norm2": 0.0,
+        "ricci_norm2": 115.19999999999999,
+        "lichnerowicz_kn_bound": 0.0,
+        "choi_wang_bound": 3.0,
+        "yau_conjecture_target": 6.0
+      }
+    },
+    "n=7": {
+      "balanced_clifford": {
+        "p": 3,
+        "q": 4,
+        "n": 7,
+        "norm_A2": 7.0,
+        "scalar_curvature_S": 35.0,
+        "ricci_min": 4.666666666666666,
+        "riemann_norm2": 138.83333333333331,
+        "weyl_norm2": 80.03333333333333,
+        "ricci_norm2": 175.58333333333331,
+        "lichnerowicz_kn_bound": 5.444444444444444,
+        "choi_wang_bound": 3.5,
+        "yau_conjecture_target": 7.0
+      },
+      "unbalanced_clifford": {
+        "p": 1,
+        "q": 6,
+        "n": 7,
+        "norm_A2": 7.000000000000001,
+        "scalar_curvature_S": 35.000000000000014,
+        "ricci_min": 6.661338147750939e-16,
+        "riemann_norm2": 81.66666666666669,
+        "weyl_norm2": 2.9582283945787943e-31,
+        "ricci_norm2": 204.16666666666677,
+        "lichnerowicz_kn_bound": 7.771561172376096e-16,
+        "choi_wang_bound": 3.5,
+        "yau_conjecture_target": 7.0
+      }
+    },
+    "n=8": {
+      "balanced_clifford": {
+        "p": 4,
+        "q": 4,
+        "n": 8,
+        "norm_A2": 8.0,
+        "scalar_curvature_S": 48.0,
+        "ricci_min": 6.0,
+        "riemann_norm2": 192.0,
+        "weyl_norm2": 109.71428571428572,
+        "ricci_norm2": 288.0,
+        "lichnerowicz_kn_bound": 6.857142857142857,
+        "choi_wang_bound": 4.0,
+        "yau_conjecture_target": 8.0
+      },
+      "unbalanced_clifford": {
+        "p": 1,
+        "q": 7,
+        "n": 8,
+        "norm_A2": 8.000000000000002,
+        "scalar_curvature_S": 47.99999999999999,
+        "ricci_min": 0.0,
+        "riemann_norm2": 109.71428571428571,
+        "weyl_norm2": 4.141519752410312e-30,
+        "ricci_norm2": 329.142857142857,
+        "lichnerowicz_kn_bound": 0.0,
+        "choi_wang_bound": 4.0,
+        "yau_conjecture_target": 8.0
+      }
+    }
+  },
+  "simons_pinch_n4_gap": {
+    "balanced_S2xS2_lichnerowicz_bound": 2.6666666666666665,
+    "unbalanced_S1xS3_lichnerowicz_bound": 4.440892098500626e-16,
+    "balanced_S2xS2_weyl_norm2": 21.333333333333336,
+    "unbalanced_S1xS3_weyl_norm2": 5.9164567891575885e-31,
+    "yau_target_lambda_1": 4.0
+  }
+}
