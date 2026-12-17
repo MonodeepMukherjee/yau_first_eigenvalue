@@ -316,3 +316,6 @@ No license has been chosen yet; all rights reserved by the author until one is a
 ## Ambient Harmonic Extension Truncation Attack
 - Lean: `YauFirstEigenvalue/Sobolev/AmbientHarmonicTruncation.lean` (`ambient_reilly_choi_wang` and `ambient_truncation_closes_yau_gap`, 0 sorries)
 - Numerics & Plot: `numerics/ambient_harmonic_truncation.py` -> `visualizations/ambient_harmonic_truncation.png`
+## De Giorgi Surgery & Minimal Faber-Krahn
+- Lean: `DeGiorgiGenusSurgery.lean`, `MinimalFaberKrahn.lean` (0 sorries)
+- Plots: `visualizations/degiorgi_genus_surgery.png`, `visualizations/minimal_faber_krahn.png`

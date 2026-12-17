@@ -1,6 +1,8 @@
 module
 
 public import YauFirstEigenvalue.Submanifold.ONeillSubmersion
+public import YauFirstEigenvalue.Sobolev.DeGiorgiGenusSurgery
+public import YauFirstEigenvalue.Sobolev.MinimalFaberKrahn
 public import YauFirstEigenvalue.Kahler.KahlerSurgery
 public import YauFirstEigenvalue.Toric.ToricMomentSpectrum
 public import YauFirstEigenvalue.Sobolev.ComplexSobolevTruncation
