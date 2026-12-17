@@ -1,6 +1,7 @@
 module
 
 public import YauFirstEigenvalue.Submanifold.ONeillSubmersion
+public import YauFirstEigenvalue.Conformal.HerschCenterOfMass
 public import YauFirstEigenvalue.Conformal.ConformalVolumeSpectrum
 public import YauFirstEigenvalue.Spectral.BoundaryFluxTruncation
 public import YauFirstEigenvalue.Spectral.SO4CasimirReilly

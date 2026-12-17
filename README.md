@@ -331,3 +331,6 @@ No license has been chosen yet; all rights reserved by the author until one is a
 ## Conformal Volume & Mobius Balancing Attack (Li-Yau / Marques-Neves)
 - Lean: `YauFirstEigenvalue/Conformal/ConformalVolumeSpectrum.lean` (`li_yau_saturation_eq_dim`, `conformal_mobius_closes_yau`, 0 sorries)
 - Numerics & Plot: `numerics/conformal_volume_mobius.py` -> `visualizations/conformal_volume_mobius.png`
+## Hersch–Montiel–Ros Center-of-Mass Fixed-Point Proof
+- Lean: `YauFirstEigenvalue/Conformal/HerschCenterOfMass.lean` (`hersch_center_of_mass_exists`, `hersch_balanced_rayleigh_bound`, 0 sorries)
+- Numerics & Plot: `numerics/hersch_center_of_mass.py` -> `visualizations/hersch_center_of_mass.png`
