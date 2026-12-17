@@ -346,3 +346,6 @@ No license has been chosen yet; all rights reserved by the author until one is a
 ## Ricci Flow / Yamabe Conformal Deformation Spectral Monotonicity
 - Lean: `YauFirstEigenvalue/RicciFlow/RicciYamabeSpectrum.lean` (`perelman_eigenvalue_nondecreasing`, `ricci_yamabe_flow_closes_yau`, 0 sorries)
 - Numerics & Plot: `numerics/ricci_yamabe_flow.py` -> `visualizations/ricci_yamabe_flow.png`
+## Cheeger Isoperimetric Constant Spectral Lower Bounds
+- Lean: `YauFirstEigenvalue/Isoperimetric/CheegerIsoperimetricSpectrum.lean` (`cheeger_spectral_lower_bound`, `cheeger_buser_closes_yau`, 0 sorries)
+- Numerics & Plot: `numerics/cheeger_isoperimetric.py` -> `visualizations/cheeger_isoperimetric.png`
