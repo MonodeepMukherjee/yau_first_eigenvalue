@@ -322,3 +322,6 @@ No license has been chosen yet; all rights reserved by the author until one is a
 ## Ambient Harmonic Extension + De Giorgi Surgery Coupling
 - Lean: `YauFirstEigenvalue/Sobolev/AmbientDeGiorgiCoupling.lean` (`coupled_caseA_ambient_extinction`, `coupled_caseB_ambient_surgery`, 0 sorries)
 - Numerics & Plot: `numerics/ambient_degiorgi_coupling.py` -> `visualizations/ambient_degiorgi_coupling.png`
+## Third-Order so(4) Casimir–Reilly & Quadratic Harmonic (Y2) Barrier
+- Lean: `YauFirstEigenvalue/Spectral/SO4CasimirReilly.lean` (`so4_casimir_closes_yau_when_flux_controlled`, 0 sorries)
+- Numerics & Plot: `numerics/so4_casimir_barrier.py` -> `visualizations/so4_casimir_y2_barrier.png`
