@@ -328,3 +328,6 @@ No license has been chosen yet; all rights reserved by the author until one is a
 ## Explicit Boundary Flux Truncation on {|d_nu U| > k}
 - Lean: `YauFirstEigenvalue/Spectral/BoundaryFluxTruncation.lean` (`total_boundary_ii_flux_bound`, `boundary_flux_truncation_closes_yau`, 0 sorries)
 - Numerics & Plot: `numerics/boundary_flux_truncation.py` -> `visualizations/boundary_flux_truncation.png`
+## Conformal Volume & Mobius Balancing Attack (Li-Yau / Marques-Neves)
+- Lean: `YauFirstEigenvalue/Conformal/ConformalVolumeSpectrum.lean` (`li_yau_saturation_eq_dim`, `conformal_mobius_closes_yau`, 0 sorries)
+- Numerics & Plot: `numerics/conformal_volume_mobius.py` -> `visualizations/conformal_volume_mobius.png`
