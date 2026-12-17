@@ -349,3 +349,6 @@ No license has been chosen yet; all rights reserved by the author until one is a
 ## Cheeger Isoperimetric Constant Spectral Lower Bounds
 - Lean: `YauFirstEigenvalue/Isoperimetric/CheegerIsoperimetricSpectrum.lean` (`cheeger_spectral_lower_bound`, `cheeger_buser_closes_yau`, 0 sorries)
 - Numerics & Plot: `numerics/cheeger_isoperimetric.py` -> `visualizations/cheeger_isoperimetric.png`
+## Complex Monge–Ampère & Kodaira–Nakano Twistor Gauss Map Attack
+- Lean: `YauFirstEigenvalue/ComplexGeom/ComplexMongeAmpereSpectrum.lean` (`complex_monge_ampere_closes_yau`, 0 sorries)
+- Numerics & Plot: `numerics/complex_monge_ampere.py` -> `visualizations/complex_monge_ampere.png`
