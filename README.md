@@ -355,3 +355,6 @@ No license has been chosen yet; all rights reserved by the author until one is a
 ## Hodge Theory, Harmonic 1-Form Period Matrices & Jacobian Torelli
 - Lean: `YauFirstEigenvalue/Hodge/HodgePeriodJacobian.lean` (`hodge_zero_one_form_equality`, `hodge_torelli_closes_yau`, 0 sorries)
 - Numerics & Plot: `numerics/hodge_period_jacobian.py` -> `visualizations/hodge_period_jacobian.png`
+## Optimal Transport, Bakry–Émery Ricci & Log-Sobolev Spectral Bounds
+- Lean: `YauFirstEigenvalue/OptimalTransport/WassersteinSpectrum.lean` (`log_sobolev_implies_spectral_gap`, `wasserstein_transport_closes_yau`, 0 sorries)
+- Numerics & Plot: `numerics/wasserstein_optimal_transport.py` -> `visualizations/wasserstein_optimal_transport.png`

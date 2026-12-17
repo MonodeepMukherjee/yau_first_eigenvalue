@@ -1,6 +1,8 @@
 module
 
 public import YauFirstEigenvalue.Submanifold.ONeillSubmersion
+public import YauFirstEigenvalue.OptimalTransport.WassersteinSpectrum
+public import YauFirstEigenvalue.Spinor.DiracSpinorSpectrum
 public import YauFirstEigenvalue.Hodge.HodgePeriodJacobian
 public import YauFirstEigenvalue.ComplexGeom.ComplexMongeAmpereSpectrum
 public import YauFirstEigenvalue.Isoperimetric.CheegerIsoperimetricSpectrum
