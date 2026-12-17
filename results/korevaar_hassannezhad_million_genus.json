@@ -1,0 +1,86 @@
+{
+  "milestones_g0_to_1e6": {
+    "genus_0": {
+      "genus_g": 0,
+      "yang_yau_ceiling": 25.132741228718345,
+      "korevaar_linear_4pi_g1": 12.566370614359172,
+      "hide_magee_hyperbolic_pi_g": null,
+      "embedded_S3_lawson_2Area": 25.132741228718345,
+      "non_embeddability_ratio_YY_over_S3": 1.0,
+      "mean_area_per_handle": 12.566370614359172
+    },
+    "genus_1": {
+      "genus_g": 1,
+      "yang_yau_ceiling": 50.26548245743669,
+      "korevaar_linear_4pi_g1": 25.132741228718345,
+      "hide_magee_hyperbolic_pi_g": null,
+      "embedded_S3_lawson_2Area": 39.47841760435743,
+      "non_embeddability_ratio_YY_over_S3": 1.2732395447351628,
+      "mean_area_per_handle": 19.739208802178716
+    },
+    "genus_2": {
+      "genus_g": 2,
+      "yang_yau_ceiling": 50.26548245743669,
+      "korevaar_linear_4pi_g1": 37.69911184307752,
+      "hide_magee_hyperbolic_pi_g": 3.141592653589793,
+      "embedded_S3_lawson_2Area": 42.6237238038043,
+      "non_embeddability_ratio_YY_over_S3": 1.1792841631765252,
+      "mean_area_per_handle": 10.655930950951076
+    },
+    "genus_10": {
+      "genus_g": 10,
+      "yang_yau_ceiling": 150.79644737231007,
+      "korevaar_linear_4pi_g1": 138.23007675795088,
+      "hide_magee_hyperbolic_pi_g": 28.274333882308138,
+      "embedded_S3_lawson_2Area": 46.84798409400283,
+      "non_embeddability_ratio_YY_over_S3": 3.21884602483064,
+      "mean_area_per_handle": 2.3423992047001416
+    },
+    "genus_100": {
+      "genus_g": 100,
+      "yang_yau_ceiling": 1281.7698026646356,
+      "korevaar_linear_4pi_g1": 1269.2034320502764,
+      "hide_magee_hyperbolic_pi_g": 311.01767270538954,
+      "embedded_S3_lawson_2Area": 49.184774584601804,
+      "non_embeddability_ratio_YY_over_S3": 26.060296371997953,
+      "mean_area_per_handle": 0.24592387292300902
+    },
+    "genus_1000": {
+      "genus_g": 1000,
+      "yang_yau_ceiling": 12566.370614359172,
+      "korevaar_linear_4pi_g1": 12553.804243744813,
+      "hide_magee_hyperbolic_pi_g": 3132.167875629024,
+      "embedded_S3_lawson_2Area": 49.923390357776334,
+      "non_embeddability_ratio_YY_over_S3": 251.71308527530255,
+      "mean_area_per_handle": 0.025011718616120407
+    },
+    "genus_10000": {
+      "genus_g": 10000,
+      "yang_yau_ceiling": 124180.87441109735,
+      "korevaar_linear_4pi_g1": 124155.74166986863,
+      "hide_magee_hyperbolic_pi_g": 31032.652232159977,
+      "embedded_S3_lawson_2Area": 50.15675184792886,
+      "non_embeddability_ratio_YY_over_S3": 2475.8555894449373,
+      "mean_area_per_handle": 0.0025385540969697774
+    },
+    "genus_100000": {
+      "genus_g": 100000,
+      "yang_yau_ceiling": 1269957.414287138,
+      "korevaar_linear_4pi_g1": 1269932.2815459094,
+      "hide_magee_hyperbolic_pi_g": 317476.7872011701,
+      "embedded_S3_lawson_2Area": 50.23148666926356,
+      "non_embeddability_ratio_YY_over_S3": 25282.09890837692,
+      "mean_area_per_handle": 0.00024853046631734347
+    },
+    "genus_1000000": {
+      "genus_g": 1000000,
+      "yang_yau_ceiling": 12566395.747100402,
+      "korevaar_linear_4pi_g1": 12566383.180729786,
+      "hide_magee_hyperbolic_pi_g": 3141589.5119971395,
+      "embedded_S3_lawson_2Area": 50.25467537870834,
+      "non_embeddability_ratio_YY_over_S3": 250054.26166625824,
+      "mean_area_per_handle": 2.512733768935417e-05
+    }
+  },
+  "runtime_s": 1.8381991386413574
+}
