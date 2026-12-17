@@ -1,0 +1,14 @@
+{
+  "integrable_clifford": {
+    "mean_ipr": 2.3145989597795706,
+    "final_qe_variance": 0.0010317220467590616,
+    "max_lambda": 32.70584052188872
+  },
+  "chaotic_minimal_surface": {
+    "mean_ipr": 2.573085746457741,
+    "final_qe_variance": 0.004274097645938883,
+    "max_lambda": 31.850488574206807,
+    "berry_goe_ipr_target": 3.0
+  },
+  "runtime_s": 0.44062066078186035
+}
