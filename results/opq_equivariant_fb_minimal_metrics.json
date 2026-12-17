@@ -1,0 +1,72 @@
+{
+  "O(1)xO(1)_in_B^3": {
+    "p": 1,
+    "q": 1,
+    "hypersurface_dimension_n": 2,
+    "ambient_ball_dimension": 3,
+    "critical_neck_radius_r0": 0.562914438095281,
+    "boundary_orthogonality_residual": -4.518607710224387e-13,
+    "steklov_mode_k1_1_k2_0": 1.1861962626988651,
+    "steklov_mode_k1_0_k2_1": 0.8059383871094343,
+    "steklov_mode_k1_1_k2_1": 1.664774442543266,
+    "first_steklov_eigenvalue_sigma_1": 0.8059383871094343,
+    "target_fraser_schoen_bound": 1.0,
+    "coordinate_multiplicity": 4
+  },
+  "O(2)xO(1)_in_B^4": {
+    "p": 2,
+    "q": 1,
+    "hypersurface_dimension_n": 3,
+    "ambient_ball_dimension": 4,
+    "critical_neck_radius_r0": 0.5913776208202111,
+    "boundary_orthogonality_residual": 1.3050671654468715e-13,
+    "steklov_mode_k1_1_k2_0": 1.061495517305179,
+    "steklov_mode_k1_0_k2_1": 0.8512730853845017,
+    "steklov_mode_k1_1_k2_1": 1.623380621039093,
+    "first_steklov_eigenvalue_sigma_1": 0.8512730853845017,
+    "target_fraser_schoen_bound": 1.0,
+    "coordinate_multiplicity": 5
+  },
+  "O(2)xO(2)_in_B^5": {
+    "p": 2,
+    "q": 2,
+    "hypersurface_dimension_n": 4,
+    "ambient_ball_dimension": 5,
+    "critical_neck_radius_r0": 0.6069768066846772,
+    "boundary_orthogonality_residual": -2.220446049250313e-16,
+    "steklov_mode_k1_1_k2_0": 1.061024258541497,
+    "steklov_mode_k1_0_k2_1": 0.9242062097104137,
+    "steklov_mode_k1_1_k2_1": 1.7219625310766764,
+    "first_steklov_eigenvalue_sigma_1": 0.9242062097104137,
+    "target_fraser_schoen_bound": 1.0,
+    "coordinate_multiplicity": 6
+  },
+  "O(3)xO(2)_in_B^6": {
+    "p": 3,
+    "q": 2,
+    "hypersurface_dimension_n": 5,
+    "ambient_ball_dimension": 6,
+    "critical_neck_radius_r0": 0.6040445078751417,
+    "boundary_orthogonality_residual": -9.43689570931383e-16,
+    "steklov_mode_k1_1_k2_0": 1.0243080244961635,
+    "steklov_mode_k1_0_k2_1": 0.9519350326586754,
+    "steklov_mode_k1_1_k2_1": 1.7350664893259844,
+    "first_steklov_eigenvalue_sigma_1": 0.9519350326586754,
+    "target_fraser_schoen_bound": 1.0,
+    "coordinate_multiplicity": 7
+  },
+  "O(3)xO(3)_in_B^7": {
+    "p": 3,
+    "q": 3,
+    "hypersurface_dimension_n": 6,
+    "ambient_ball_dimension": 7,
+    "critical_neck_radius_r0": 0.5829305000870963,
+    "boundary_orthogonality_residual": 2.220446049250313e-16,
+    "steklov_mode_k1_1_k2_0": 1.0141472068237143,
+    "steklov_mode_k1_0_k2_1": 0.9812008489823779,
+    "steklov_mode_k1_1_k2_1": 1.7751870461413852,
+    "first_steklov_eigenvalue_sigma_1": 0.9812008489823779,
+    "target_fraser_schoen_bound": 1.0,
+    "coordinate_multiplicity": 8
+  }
+}
