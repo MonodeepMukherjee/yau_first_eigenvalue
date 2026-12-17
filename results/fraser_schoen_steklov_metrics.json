@@ -1,0 +1,13 @@
+{
+  "conjecture": "Fraser-Schoen Free-Boundary Steklov Conjecture (sigma_1 = 1)",
+  "ambient_ball": "B^3 (n=2, Critical Catenoid)",
+  "critical_half_length_T0": 1.1996786402577433,
+  "throat_radius_a": 0.46048508825012663,
+  "sigma_0_odd_at_T0": 0.999999999999992,
+  "sigma_1_even_at_T0": 1.0000000000000033,
+  "first_steklov_eigenvalue_sigma_1": 0.999999999999992,
+  "target_fraser_schoen_bound": 1.0,
+  "relative_error": 7.993605777301127e-15,
+  "multiplicity_of_sigma_1": 3,
+  "morse_index_critical_catenoid": 4
+}
