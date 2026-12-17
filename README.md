@@ -361,3 +361,6 @@ No license has been chosen yet; all rights reserved by the author until one is a
 ## Arithmetic Tensor Geometry (Quaternion Orders, Hecke–Laplace Tensors & Arakelov Heights)
 - Lean: `YauFirstEigenvalue/Arithmetic/ArithmeticTensorSpectrum.lean` (`hecke_tensor_ramanujan_bound`, `arithmetic_tensor_closes_yau`, 0 sorries)
 - Numerics & Plot: `numerics/arithmetic_tensor_geometry.py` -> `visualizations/arithmetic_tensor_geometry.png`
+## Persistent Homology, Morse Theory & Topological Data Analysis (TDA)
+- Lean: `YauFirstEigenvalue/Topology/MorsePersistentHomology.lean` (`courant_total_nodal_domains`, `morse_barcode_closes_yau`, 0 sorries)
+- Numerics & Plot: `numerics/morse_persistent_homology.py` -> `visualizations/morse_persistent_homology.png`

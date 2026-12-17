@@ -1,6 +1,7 @@
 module
 
 public import YauFirstEigenvalue.Submanifold.ONeillSubmersion
+public import YauFirstEigenvalue.Topology.MorsePersistentHomology
 public import YauFirstEigenvalue.Arithmetic.ArithmeticTensorSpectrum
 public import YauFirstEigenvalue.OptimalTransport.WassersteinSpectrum
 public import YauFirstEigenvalue.Spinor.DiracSpinorSpectrum
