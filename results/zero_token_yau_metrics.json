@@ -1,0 +1,10 @@
+{
+  "conjecture": "Yau First Eigenvalue Conjecture (lambda_1 = n)",
+  "ambient_sphere": "S^3 (n=2)",
+  "clifford_angle_rad": 0.7760893258860881,
+  "computed_lambda_1": 1.9634472881865959,
+  "target_yau_bound": 2.0,
+  "relative_error": 0.01827635590670207,
+  "morse_index_at_minimal": 5,
+  "lean_build_checked": true
+}
