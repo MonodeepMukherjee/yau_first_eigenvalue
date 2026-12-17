@@ -1,0 +1,101 @@
+{
+  "genera": {
+    "genus_2": {
+      "genus_g": 2,
+      "euler_characteristic": -2,
+      "minimal_area_S3": 22.559627245778135,
+      "effective_gauss_curvature_K": -0.5570291777188329,
+      "topological_entropy_h": 0.7463438736392447,
+      "geodesic_systole_length": 4.312858909355887,
+      "yau_lambda_1": 2.0,
+      "selberg_spectral_param_r1": 1.8276969635243667,
+      "heat_trace_t05_spectral": 3.6172549786522348,
+      "heat_trace_t05_geometric": 3.2724466664800294
+    },
+    "genus_3": {
+      "genus_g": 3,
+      "euler_characteristic": -4,
+      "minimal_area_S3": 23.389664014468526,
+      "effective_gauss_curvature_K": -1.074523396880416,
+      "topological_entropy_h": 1.0365922037524766,
+      "geodesic_systole_length": 3.7544371682732987,
+      "yau_lambda_1": 2.0,
+      "selberg_spectral_param_r1": 1.2693661105373206,
+      "heat_trace_t05_spectral": 3.6655604762112572,
+      "heat_trace_t05_geometric": 3.1127331577073756
+    },
+    "genus_4": {
+      "genus_g": 4,
+      "euler_characteristic": -6,
+      "minimal_area_S3": 23.814804798431894,
+      "effective_gauss_curvature_K": -1.5830115830115832,
+      "topological_entropy_h": 1.2581778821023613,
+      "geodesic_systole_length": 3.4927089541023433,
+      "yau_lambda_1": 2.0,
+      "selberg_spectral_param_r1": 1.006684972643548,
+      "heat_trace_t05_spectral": 3.6903104363338017,
+      "heat_trace_t05_geometric": 2.912134890180067
+    },
+    "genus_6": {
+      "genus_g": 6,
+      "euler_characteristic": -10,
+      "minimal_area_S3": 24.246915103443847,
+      "effective_gauss_curvature_K": -2.5913338997451145,
+      "topological_entropy_h": 1.6097620630842044,
+      "geodesic_systole_length": 3.1867434526904583,
+      "yau_lambda_1": 2.0,
+      "selberg_spectral_param_r1": 0.7223595217677447,
+      "heat_trace_t05_spectral": 3.7154713796643866,
+      "heat_trace_t05_geometric": 2.5071735709062652
+    },
+    "genus_8": {
+      "genus_g": 8,
+      "euler_characteristic": -14,
+      "minimal_area_S3": 24.465637603511624,
+      "effective_gauss_curvature_K": -3.595434369055168,
+      "topological_entropy_h": 1.8961630649960377,
+      "geodesic_systole_length": 2.9883646574058087,
+      "yau_lambda_1": 2.0,
+      "selberg_spectral_param_r1": 0.5534085497421318,
+      "heat_trace_t05_spectral": 3.7282090935791863,
+      "heat_trace_t05_geometric": 2.141023588293648
+    },
+    "genus_12": {
+      "genus_g": 12,
+      "euler_characteristic": -22,
+      "minimal_area_S3": 24.686167727546902,
+      "effective_gauss_curvature_K": -5.599495161968868,
+      "topological_entropy_h": 2.366325244333261,
+      "geodesic_systole_length": 2.720569230773816,
+      "yau_lambda_1": 2.0,
+      "selberg_spectral_param_r1": 0.3273760167584214,
+      "heat_trace_t05_spectral": 3.741053343586301,
+      "heat_trace_t05_geometric": 1.5493606480815068
+    },
+    "genus_16": {
+      "genus_g": 16,
+      "euler_characteristic": -30,
+      "minimal_area_S3": 24.797117665726145,
+      "effective_gauss_curvature_K": -7.601510859301227,
+      "topological_entropy_h": 2.757083759935709,
+      "geodesic_systole_length": 2.5363810938758085,
+      "yau_lambda_1": 2.0,
+      "selberg_spectral_param_r1": 0.22360679774997896,
+      "heat_trace_t05_spectral": 3.747515827503401,
+      "heat_trace_t05_geometric": 1.1177240649514941
+    },
+    "genus_24": {
+      "genus_g": 24,
+      "euler_characteristic": -46,
+      "minimal_area_S3": 24.90852797709285,
+      "effective_gauss_curvature_K": -11.603516851580489,
+      "topological_entropy_h": 3.406393525648569,
+      "geodesic_systole_length": 2.2850092150581065,
+      "yau_lambda_1": 2.0,
+      "selberg_spectral_param_r1": 0.22360679774997896,
+      "heat_trace_t05_spectral": 3.754005437649627,
+      "heat_trace_t05_geometric": 0.5820584803328384
+    }
+  },
+  "runtime_s": 0.29558801651000977
+}
