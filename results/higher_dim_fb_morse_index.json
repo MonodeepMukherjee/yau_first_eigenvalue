@@ -1,0 +1,154 @@
+{
+  "n=3_in_B^4": {
+    "critical_neck_ratio_u0": 1.6031205207307926,
+    "conformal_half_length_t0": 1.59685050550551,
+    "morse_index": 5,
+    "expected_smith_stern_zhou_index": 5,
+    "jacobi_nullity": 3,
+    "negative_eigenvalues": [
+      {
+        "k": 0,
+        "parity": "even",
+        "eigenvalue": -9.698560106665752,
+        "multiplicity": 1
+      },
+      {
+        "k": 0,
+        "parity": "odd",
+        "eigenvalue": -3.2363075103499357,
+        "multiplicity": 1
+      },
+      {
+        "k": 1,
+        "parity": "even",
+        "eigenvalue": -5.6786653027568565,
+        "multiplicity": 3
+      }
+    ],
+    "zero_eigenvalues": [
+      {
+        "k": 1,
+        "parity": "odd",
+        "eigenvalue": -1.813176322961069e-08,
+        "multiplicity": 3
+      }
+    ]
+  },
+  "n=4_in_B^5": {
+    "critical_neck_ratio_u0": 1.489372574904198,
+    "conformal_half_length_t0": 1.8644779978446606,
+    "morse_index": 6,
+    "expected_smith_stern_zhou_index": 6,
+    "jacobi_nullity": 4,
+    "negative_eigenvalues": [
+      {
+        "k": 0,
+        "parity": "even",
+        "eigenvalue": -13.438956449305461,
+        "multiplicity": 1
+      },
+      {
+        "k": 0,
+        "parity": "odd",
+        "eigenvalue": -4.286895005595345,
+        "multiplicity": 1
+      },
+      {
+        "k": 1,
+        "parity": "even",
+        "eigenvalue": -8.273032705169202,
+        "multiplicity": 4
+      }
+    ],
+    "zero_eigenvalues": [
+      {
+        "k": 1,
+        "parity": "odd",
+        "eigenvalue": -2.2928351680931065e-08,
+        "multiplicity": 4
+      }
+    ]
+  },
+  "n=5_in_B^6": {
+    "critical_neck_ratio_u0": 1.4160861472885504,
+    "conformal_half_length_t0": 2.0689026604323906,
+    "morse_index": 21,
+    "expected_smith_stern_zhou_index": 7,
+    "jacobi_nullity": 5,
+    "negative_eigenvalues": [
+      {
+        "k": 0,
+        "parity": "even",
+        "eigenvalue": -17.41964691595892,
+        "multiplicity": 1
+      },
+      {
+        "k": 0,
+        "parity": "odd",
+        "eigenvalue": -5.328915710484466,
+        "multiplicity": 1
+      },
+      {
+        "k": 1,
+        "parity": "even",
+        "eigenvalue": -11.130558904614652,
+        "multiplicity": 5
+      },
+      {
+        "k": 2,
+        "parity": "even",
+        "eigenvalue": -1.8495044194250982,
+        "multiplicity": 14
+      }
+    ],
+    "zero_eigenvalues": [
+      {
+        "k": 1,
+        "parity": "odd",
+        "eigenvalue": -2.4230745053558504e-08,
+        "multiplicity": 5
+      }
+    ]
+  },
+  "n=6_in_B^7": {
+    "critical_neck_ratio_u0": 1.3643440308708732,
+    "conformal_half_length_t0": 2.235136732373911,
+    "morse_index": 28,
+    "expected_smith_stern_zhou_index": 8,
+    "jacobi_nullity": 6,
+    "negative_eigenvalues": [
+      {
+        "k": 0,
+        "parity": "even",
+        "eigenvalue": -21.623667057216586,
+        "multiplicity": 1
+      },
+      {
+        "k": 0,
+        "parity": "odd",
+        "eigenvalue": -6.364634350784934,
+        "multiplicity": 1
+      },
+      {
+        "k": 1,
+        "parity": "even",
+        "eigenvalue": -14.227674096520133,
+        "multiplicity": 6
+      },
+      {
+        "k": 2,
+        "parity": "even",
+        "eigenvalue": -3.9967075023679857,
+        "multiplicity": 20
+      }
+    ],
+    "zero_eigenvalues": [
+      {
+        "k": 1,
+        "parity": "odd",
+        "eigenvalue": -2.4333453515749298e-08,
+        "multiplicity": 6
+      }
+    ]
+  }
+}
