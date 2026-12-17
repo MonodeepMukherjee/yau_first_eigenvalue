@@ -1,0 +1,95 @@
+{
+  "benchmarks": {
+    "g0_Hersch_S2": {
+      "Lambda_1": 25.132741228718345,
+      "realized_by": "Round S^2 in R^3"
+    },
+    "g1_Nadirashvili_T2": {
+      "Lambda_1": 45.58575006211245,
+      "realized_by": "Equilateral Torus tau = exp(i*pi/3)"
+    },
+    "g1_Clifford_Torus_S3": {
+      "Lambda_1": 39.47841760435743,
+      "realized_by": "Square Clifford Torus xi_{1,1} in S^3 (max in conformal class)"
+    },
+    "g2_Bolza_Surface": {
+      "Lambda_1": 50.26548245743669,
+      "realized_by": "Bolza Hyperelliptic Surface (degree-2 branched cover of S^2)"
+    },
+    "g3_Karpukhin_Stern": {
+      "Lambda_1": 75.39822368615503,
+      "realized_by": "Degree-3 Harmonic Map / Klein Quartic Conformal Class"
+    }
+  },
+  "genus_table": {
+    "0": {
+      "yang_yau_ceiling": 25.132741228718345,
+      "karpukhin_stern_sup": 25.132741228718345
+    },
+    "1": {
+      "yang_yau_ceiling": 50.26548245743669,
+      "karpukhin_stern_sup": 45.58575006211245
+    },
+    "2": {
+      "yang_yau_ceiling": 50.26548245743669,
+      "karpukhin_stern_sup": 50.26548245743669
+    },
+    "3": {
+      "yang_yau_ceiling": 75.39822368615503,
+      "karpukhin_stern_sup": 75.39822368615503
+    },
+    "4": {
+      "yang_yau_ceiling": 75.39822368615503,
+      "karpukhin_stern_sup": 75.39822368615503
+    },
+    "5": {
+      "yang_yau_ceiling": 100.53096491487338,
+      "karpukhin_stern_sup": 100.53096491487338
+    },
+    "6": {
+      "yang_yau_ceiling": 100.53096491487338,
+      "karpukhin_stern_sup": 100.53096491487338
+    },
+    "7": {
+      "yang_yau_ceiling": 125.66370614359172,
+      "karpukhin_stern_sup": 125.66370614359172
+    },
+    "8": {
+      "yang_yau_ceiling": 125.66370614359172,
+      "karpukhin_stern_sup": 125.66370614359172
+    },
+    "9": {
+      "yang_yau_ceiling": 150.79644737231007,
+      "karpukhin_stern_sup": 150.79644737231007
+    },
+    "10": {
+      "yang_yau_ceiling": 150.79644737231007,
+      "karpukhin_stern_sup": 150.79644737231007
+    },
+    "11": {
+      "yang_yau_ceiling": 175.92918860102841,
+      "karpukhin_stern_sup": 175.92918860102841
+    },
+    "12": {
+      "yang_yau_ceiling": 175.92918860102841,
+      "karpukhin_stern_sup": 175.92918860102841
+    },
+    "13": {
+      "yang_yau_ceiling": 201.06192982974676,
+      "karpukhin_stern_sup": 201.06192982974676
+    },
+    "14": {
+      "yang_yau_ceiling": 201.06192982974676,
+      "karpukhin_stern_sup": 201.06192982974676
+    },
+    "15": {
+      "yang_yau_ceiling": 226.1946710584651,
+      "karpukhin_stern_sup": 226.1946710584651
+    },
+    "16": {
+      "yang_yau_ceiling": 226.1946710584651,
+      "karpukhin_stern_sup": 226.1946710584651
+    }
+  },
+  "runtime_s": 3.0972652435302734
+}
