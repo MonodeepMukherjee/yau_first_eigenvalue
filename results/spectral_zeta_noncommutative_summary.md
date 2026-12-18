@@ -357,3 +357,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 51: s = 9 factorization; delta(9) vs delta(8) on [n/2, n]
 
 - `zetaExcess_nine_factor`, `zetaExcess_nine_eight_window` + `commutator_zeta_nine_eight_window` (HYPOTHETICAL lam in [n/2,n), RANDOM ALGEBRAIC DATA): 9 cases, all hold = True; (9/(8n)) delta(8) <= delta(9) <= (511/(255n)) delta(8), min slacks lower 7.6e-13, upper -3.5e-18; max factorization rel. error 9.1e-15; n*delta(9)/delta(8) observed in [1.1322, 2.0039] vs bounds [1.1250, 2.0039] (upper tight at lam = n/2). Algebra; does not test Yau.
+
+## Iteration 52: s = 10 factorization; delta(10) vs delta(9) on [n/2, n]
+
+- `zetaExcess_ten_factor`, `zetaExcess_ten_nine_window` + `commutator_zeta_ten_nine_window` (HYPOTHETICAL lam in [n/2,n), RANDOM ALGEBRAIC DATA): 9 cases, all hold = True; (10/(9n)) delta(9) <= delta(10) <= (1023/(511n)) delta(9), min slacks lower 8.6e-14, upper -3.5e-18; max factorization rel. error 1.0e-14; n*delta(10)/delta(9) observed in [1.1183, 2.0020] vs bounds [1.1111, 2.0020] (upper tight at lam = n/2). Algebra; does not test Yau.

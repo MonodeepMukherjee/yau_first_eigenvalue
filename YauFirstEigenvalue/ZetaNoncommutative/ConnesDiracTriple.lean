@@ -820,4 +820,19 @@ theorem commutator_zeta_nine_eight_window {n : ℕ} (E : ConnesEigenData n) (hn 
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_nine_eight_window hn' h_half E.h_takahashi
 
+/-! ### Iteration 52: commutator `δ(10)` sandwiched by the commutator `δ(9)` -/
+
+/-- **Conditional** (`n/2 ≤ λ₁` is a hypothesis; `λ₁ ≤ n` is the Takahashi field): with
+`q = ‖[D,u]‖²/‖u‖²`, `(10/(9n)) δ_q(9) ≤ δ_q(10) ≤ (1023/(511n)) δ_q(9)`.
+Algebra; proves nothing about Yau. -/
+theorem commutator_zeta_ten_nine_window {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) :
+    10 / (9 * (n : ℝ)) * zetaExcess (E.commEnergyU / E.massU) n 9
+        ≤ zetaExcess (E.commEnergyU / E.massU) n 10
+      ∧ zetaExcess (E.commEnergyU / E.massU) n 10
+        ≤ 1023 / (511 * (n : ℝ)) * zetaExcess (E.commEnergyU / E.massU) n 9 := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_ten_nine_window hn' h_half E.h_takahashi
+
 end YauFirstEigenvalue.ZetaNoncommutative

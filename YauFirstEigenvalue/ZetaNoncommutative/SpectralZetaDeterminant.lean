@@ -1438,4 +1438,54 @@ theorem zetaExcess_nine_eight_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2
     mul_nonneg hab (mul_nonneg (by linarith) (by positivity))
   constructor <;> nlinarith [hlo, hhi]
 
+/-! ### Iteration 52: `s = 10` factorization and `δ(10)` vs `δ(9)` on the half-window -/
+
+/-- Exact algebra: `δ(10) = (λ₁⁻¹ - n⁻¹) · Σ_{j=0}^{9} λ₁^{-(9-j)} n^{-j}`. -/
+theorem zetaExcess_ten_factor {lam1 n : ℝ} (h1 : 0 < lam1) (hn : 0 < n) :
+    zetaExcess lam1 n 10 = (lam1⁻¹ - n⁻¹) * (lam1⁻¹ ^ 9 + lam1⁻¹ ^ 8 * n⁻¹
+      + lam1⁻¹ ^ 7 * n⁻¹ ^ 2 + lam1⁻¹ ^ 6 * n⁻¹ ^ 3 + lam1⁻¹ ^ 5 * n⁻¹ ^ 4
+      + lam1⁻¹ ^ 4 * n⁻¹ ^ 5 + lam1⁻¹ ^ 3 * n⁻¹ ^ 6 + lam1⁻¹ ^ 2 * n⁻¹ ^ 7
+      + lam1⁻¹ * n⁻¹ ^ 8 + n⁻¹ ^ 9) := by
+  have h1' := h1.ne'
+  have hn' := hn.ne'
+  unfold zetaExcess
+  rw [show (-(10 : ℝ)) = ((-10 : ℤ) : ℝ) by norm_num, Real.rpow_intCast, Real.rpow_intCast]
+  field_simp
+  ring
+
+/-- **Conditional** (`n/2 ≤ λ₁ ≤ n` are hypotheses):
+`(10/(9n)) δ(9) ≤ δ(10) ≤ (1023/(511n)) δ(9)`; upper tight at `λ₁ = n/2`, lower as `λ₁ → n`.
+With `a = λ₁⁻¹, b = n⁻¹`: `9P₁₀ - 10bP₉ = (a-b) Σ_{j<9} (9-j) a^{8-j} b^j` and
+`1023bP₉ - 511P₁₀ = (2b-a) Σ_{j<9} (512-2^j) a^{8-j} b^j`.
+Algebra; proves nothing about Yau. -/
+theorem zetaExcess_ten_nine_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 ≤ lam1)
+    (hle : lam1 ≤ n) :
+    10 / (9 * n) * zetaExcess lam1 n 9 ≤ zetaExcess lam1 n 10
+      ∧ zetaExcess lam1 n 10 ≤ 1023 / (511 * n) * zetaExcess lam1 n 9 := by
+  have h1 : 0 < lam1 := by linarith
+  rw [zetaExcess_ten_factor h1 hn, zetaExcess_nine_factor h1 hn]
+  have hni : 0 < n⁻¹ := inv_pos.mpr hn
+  have ha : n⁻¹ ≤ lam1⁻¹ := inv_anti₀ h1 hle
+  have hb : lam1⁻¹ ≤ 2 * n⁻¹ := by
+    rw [inv_le_comm₀ h1 (by positivity), mul_inv, inv_inv]
+    rw [div_le_iff₀ (by norm_num : (0 : ℝ) < 2)] at h_half
+    field_simp; linarith
+  have e10 : 10 / (9 * n) = 10 / 9 * n⁻¹ := by field_simp
+  have e1023 : 1023 / (511 * n) = 1023 / 511 * n⁻¹ := by field_simp
+  rw [e10, e1023]
+  set a := lam1⁻¹
+  set b := n⁻¹
+  have hb0 : 0 ≤ b := hni.le
+  have ha0 : 0 ≤ a := by linarith
+  have hab : 0 ≤ a - b := by linarith
+  have hlo : 0 ≤ (a - b) * ((a - b) * (9 * a ^ 8 + 8 * a ^ 7 * b + 7 * a ^ 6 * b ^ 2
+      + 6 * a ^ 5 * b ^ 3 + 5 * a ^ 4 * b ^ 4 + 4 * a ^ 3 * b ^ 5 + 3 * a ^ 2 * b ^ 6
+      + 2 * a * b ^ 7 + b ^ 8)) :=
+    mul_nonneg hab (mul_nonneg hab (by positivity))
+  have hhi : 0 ≤ (a - b) * ((2 * b - a) * (511 * a ^ 8 + 510 * a ^ 7 * b
+      + 508 * a ^ 6 * b ^ 2 + 504 * a ^ 5 * b ^ 3 + 496 * a ^ 4 * b ^ 4
+      + 480 * a ^ 3 * b ^ 5 + 448 * a ^ 2 * b ^ 6 + 384 * a * b ^ 7 + 256 * b ^ 8)) :=
+    mul_nonneg hab (mul_nonneg (by linarith) (by positivity))
+  constructor <;> nlinarith [hlo, hhi]
+
 end YauFirstEigenvalue.ZetaNoncommutative
