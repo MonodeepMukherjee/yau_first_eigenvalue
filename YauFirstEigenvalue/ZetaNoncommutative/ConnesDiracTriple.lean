@@ -5,6 +5,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+public import YauFirstEigenvalue.ZetaNoncommutative.SpectralZetaDeterminant
 
 @[expose] public section
 
@@ -262,5 +263,19 @@ per-multiplicity `log det'` shift `log (n/λ₁)` of `SpectralZetaDeterminant`. 
 theorem commutator_logdet_ratio {n : ℕ} (E : ConnesEigenData n) :
     (n : ℝ) * E.massU / E.commEnergyU = (n : ℝ) / E.lam1 := by
   rw [E.h_comm_rayleigh, mul_div_mul_right _ _ E.h_mass.ne']
+
+/-! ### Iteration 14: commutator `log det'` shift on `[n/2, n]` -/
+
+/-- **Conditional** (`n/2 ≤ λ₁` is a hypothesis; `λ₁ ≤ n` is Takahashi):
+`0 ≤ log (n‖u‖²/‖[D,u]‖²) ≤ 2 (n - λ₁)/n`. Uses `logdet_shift_le_two_relative`. -/
+theorem commutator_logdet_window {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) :
+    0 ≤ Real.log ((n : ℝ) * E.massU / E.commEnergyU) ∧
+      Real.log ((n : ℝ) * E.massU / E.commEnergyU) ≤ 2 * ((n : ℝ) - E.lam1) / n := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  have h1 : 0 < E.lam1 := by linarith
+  rw [commutator_logdet_ratio]
+  exact ⟨Real.log_nonneg ((one_le_div h1).2 E.h_takahashi),
+    logdet_shift_le_two_relative hn' h_half E.h_takahashi⟩
 
 end YauFirstEigenvalue.ZetaNoncommutative

@@ -442,6 +442,8 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 12: unconditional `relative_le_logdet_shift` ((n−λ₁)/n ≤ log(n/λ₁)).
   Iteration 13: conditional `logdet_shift_le_two_relative` (assumed n/2 ≤ λ₁ ≤ n gives
   log(n/λ₁) ≤ 2(n−λ₁)/n).
+  Iteration 14: conditional `heatExcess_le_window_linear` (assumed n/2 ≤ λ₁ ≤ n, t ≥ 0 gives
+  e^{−tλ₁} − e^{−tn} ≤ t(n−λ₁)e^{−tn/2}).
 - `ConnesDiracTriple.lean`: `commutator_energy_sum` (Σₐ‖[D,xₐ]‖² = n), `exists_commutator_ge_avg`,
   `dirac_sq_formula`, `dirac_sq_pinched` (|A|² ≤ n ⇒ D² ≥ n(n−2)/4), `clifford_scalar`.
   Iteration 3: `scalar_nonneg_iff` (R ≥ 0 ⇔ |A|² ≤ n(n−1)), `dirac_sq_nonneg_of_secondForm_le`,
@@ -464,6 +466,8 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 12: `dirac_sq_near_pinched` (algebraic: assumed |A|² ≤ n and
   D² ≤ n(n−2)/4 + η give rough energy ≤ η and n − |A|² ≤ 4η).
   Iteration 13: `commutator_logdet_ratio` (n‖u‖²/‖[D,u]‖² = n/λ₁ from the Rayleigh field).
+  Iteration 14: `commutator_logdet_window` (assuming λ₁ ≥ n/2:
+  0 ≤ log(n‖u‖²/‖[D,u]‖²) ≤ 2(n−λ₁)/n).
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
@@ -503,6 +507,9 @@ assumes n‖u‖² ≤ ‖[D,u]‖² for the first eigenfunction. Each assumptio
 - Iteration 8: the heat-excess lemmas and the commutator-quotient window are checked in closed
   form on 396 hypothetical (n, λ₁, t) cases (all satisfied; excess/ceiling = 1 at λ₁ = n/2).
   These test the Lean inequalities, not the conjecture.
+- Iterations 9–14: further closed-form / random-algebraic checks of each new Lean inequality
+  (iteration 14: 9 heat-window cases on an 11×31 (λ₁, t) grid and 9 random commutator-window
+  cases, all satisfied); see the summary file. They do not test the conjecture.
 
 ![Spectral zeta landscape](visuals/spectral_zeta_determinant_landscape_4k.png)
 ![Connes Dirac](visuals/connes_dirac_torsion_minimal_3d_4k.png)

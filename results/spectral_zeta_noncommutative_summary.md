@@ -198,3 +198,8 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 
 - `logdet_shift_le_two_relative` (EXACT, hypothetical lam1 in [n/2,n]): 99 cases, all hold = True; max slack 0.3069 (lam1 = n/2: 1 - log 2).
 - `commutator_logdet_ratio` (RANDOM ALGEBRAIC DATA): 9 cases, all hold = True; max abs err 4.4e-16.
+
+## Iteration 14: linear heat-excess window and commutator log det' window
+
+- `heatExcess_le_window_linear` (EXACT, hypothetical lam1 in [n/2,n], t in [0,3]): 9 cases, all hold = True; min slack 0.00e+00 (0 at t = 0 or lam1 = n).
+- `commutator_logdet_window` (RANDOM ALGEBRAIC DATA): 9 cases, all hold = True; min slack 1.01e-03.

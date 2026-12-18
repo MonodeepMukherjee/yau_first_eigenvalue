@@ -586,6 +586,39 @@ def two_relative_commutator_ratio_checks(samples: int = 40, seed: int = 13):
     return out
 
 
+def window_linear_heat_commutator_checks(seed: int = 14):
+    """Iteration 14: Lean `heatExcess_le_window_linear` (n/2 <= lam1 <= n, t >= 0 =>
+    e^{-t lam1} - e^{-tn} <= t(n-lam1)e^{-tn/2}; EXACT on a HYPOTHETICAL lam1 x t grid)
+    and `commutator_logdet_window` (0 <= log(n|u|^2/|[D,u]|^2) <= 2(n-lam1)/n;
+    RANDOM ALGEBRAIC DATA)."""
+    out = []
+    ts = np.linspace(0.0, 3.0, 31)
+    for n in range(2, 11):
+        worst, ok = np.inf, True
+        for frac in np.linspace(0.5, 1.0, 11):
+            l1 = float(frac * n)
+            he = np.exp(-ts * l1) - np.exp(-ts * n)
+            ub = ts * (n - l1) * np.exp(-ts * n / 2)
+            worst = min(worst, float(np.min(ub - he)))
+            ok = ok and bool(np.all(he <= ub + 1e-12))
+        out.append({"family": "hypothetical_heat_window_linear", "n": n,
+                    "method": "EXACT CLOSED FORM", "grid": "11 lam1 x 31 t",
+                    "min_slack": worst, "holds": ok})
+    rng = np.random.default_rng(seed)
+    for n in range(2, 11):
+        worst, ok = np.inf, True
+        for _ in range(40):
+            l1, m = rng.uniform(n / 2, n), rng.exponential(1.0) + 1e-3
+            ld = float(np.log(n * m / (l1 * m)))
+            hi = 2 * (n - l1) / n
+            worst = min(worst, hi - ld)
+            ok = ok and (-1e-12 <= ld <= hi + 1e-12)
+        out.append({"family": "commutator_logdet_window", "n": n,
+                    "method": "RANDOM ALGEBRAIC DATA", "samples": 40,
+                    "min_slack": float(worst), "holds": bool(ok)})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -606,8 +639,9 @@ def main():
     r11 = relative_logdet_stability_checks()
     r12 = logdet_sandwich_near_pinch_checks()
     r13 = two_relative_commutator_ratio_checks()
+    r14 = window_linear_heat_commutator_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
-            + r12 + r13)
+            + r12 + r13 + r14)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -696,6 +730,12 @@ def main():
         {"id": "ncg-12", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
          "goal": "n|u|^2/|[D,u]|^2 = n/lam1 (commutator form of log det' shift)",
          "status": "done (iteration 13: commutator_logdet_ratio)"},
+        {"id": "zeta-14", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "Heat excess linear in the gap on [n/2,n]: <= t(n-lam1)e^{-tn/2}",
+         "status": "done (iteration 14: heatExcess_le_window_linear)"},
+        {"id": "ncg-14", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "Commutator log det' window 0 <= log(n|u|^2/|[D,u]|^2) <= 2(n-lam1)/n",
+         "status": "done (iteration 14: commutator_logdet_window)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -848,6 +888,15 @@ def main():
     L.append(f"- `commutator_logdet_ratio` (RANDOM ALGEBRAIC DATA): {len(cr)} cases, all hold "
              f"= {all(r['holds'] for r in cr)}; max abs err "
              f"{max(r['max_abs_err'] for r in cr):.1e}.")
+    L.append("\n## Iteration 14: linear heat-excess window and commutator log det' window\n")
+    hw = [r for r in r14 if r["family"] == "hypothetical_heat_window_linear"]
+    cw = [r for r in r14 if r["family"] == "commutator_logdet_window"]
+    L.append(f"- `heatExcess_le_window_linear` (EXACT, hypothetical lam1 in [n/2,n], "
+             f"t in [0,3]): {len(hw)} cases, all hold = {all(r['holds'] for r in hw)}; "
+             f"min slack {min(r['min_slack'] for r in hw):.2e} (0 at t = 0 or lam1 = n).")
+    L.append(f"- `commutator_logdet_window` (RANDOM ALGEBRAIC DATA): {len(cw)} cases, all hold "
+             f"= {all(r['holds'] for r in cw)}; min slack "
+             f"{min(r['min_slack'] for r in cw):.2e}.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

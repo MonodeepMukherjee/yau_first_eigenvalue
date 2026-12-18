@@ -392,4 +392,16 @@ theorem logdet_shift_le_two_relative {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2
   rw [div_le_div_iff₀ h1 hn]
   nlinarith
 
+/-! ### Iteration 14: heat-trace excess linear in the gap on `[n/2, n]` -/
+
+/-- **Conditional** (`n/2 ≤ λ₁` is a hypothesis): for `t ≥ 0`,
+`heatExcess ≤ t (n - λ₁) e^{-tn/2}`, so the heat excess is linear in the gap `n - λ₁`. -/
+theorem heatExcess_le_window_linear {lam1 n t : ℝ} (ht : 0 ≤ t) (h_half : n / 2 ≤ lam1)
+    (h_le : lam1 ≤ n) :
+    heatExcess lam1 n t ≤ t * (n - lam1) * Real.exp (-(t * (n / 2))) := by
+  refine (heatExcess_le_tangent lam1 n t).trans ?_
+  have hc : 0 ≤ t * (n - lam1) := mul_nonneg ht (by linarith)
+  have : -(t * lam1) ≤ -(t * (n / 2)) := by nlinarith
+  exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr this) hc
+
 end YauFirstEigenvalue.ZetaNoncommutative

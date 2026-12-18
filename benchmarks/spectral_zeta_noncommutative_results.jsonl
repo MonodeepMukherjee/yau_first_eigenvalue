@@ -3617,3 +3617,21 @@
 {"family": "commutator_logdet_ratio", "n": 8, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "max_abs_err": 2.220446049250313e-16, "holds": true}
 {"family": "commutator_logdet_ratio", "n": 9, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "max_abs_err": 2.220446049250313e-16, "holds": true}
 {"family": "commutator_logdet_ratio", "n": 10, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "max_abs_err": 2.220446049250313e-16, "holds": true}
+{"family": "hypothetical_heat_window_linear", "n": 2, "method": "EXACT CLOSED FORM", "grid": "11 lam1 x 31 t", "min_slack": 0.0, "holds": true}
+{"family": "hypothetical_heat_window_linear", "n": 3, "method": "EXACT CLOSED FORM", "grid": "11 lam1 x 31 t", "min_slack": 0.0, "holds": true}
+{"family": "hypothetical_heat_window_linear", "n": 4, "method": "EXACT CLOSED FORM", "grid": "11 lam1 x 31 t", "min_slack": 0.0, "holds": true}
+{"family": "hypothetical_heat_window_linear", "n": 5, "method": "EXACT CLOSED FORM", "grid": "11 lam1 x 31 t", "min_slack": 0.0, "holds": true}
+{"family": "hypothetical_heat_window_linear", "n": 6, "method": "EXACT CLOSED FORM", "grid": "11 lam1 x 31 t", "min_slack": 0.0, "holds": true}
+{"family": "hypothetical_heat_window_linear", "n": 7, "method": "EXACT CLOSED FORM", "grid": "11 lam1 x 31 t", "min_slack": 0.0, "holds": true}
+{"family": "hypothetical_heat_window_linear", "n": 8, "method": "EXACT CLOSED FORM", "grid": "11 lam1 x 31 t", "min_slack": 0.0, "holds": true}
+{"family": "hypothetical_heat_window_linear", "n": 9, "method": "EXACT CLOSED FORM", "grid": "11 lam1 x 31 t", "min_slack": 0.0, "holds": true}
+{"family": "hypothetical_heat_window_linear", "n": 10, "method": "EXACT CLOSED FORM", "grid": "11 lam1 x 31 t", "min_slack": 0.0, "holds": true}
+{"family": "commutator_logdet_window", "n": 2, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 0.0010124077592313198, "holds": true}
+{"family": "commutator_logdet_window", "n": 3, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 0.0022075828834311234, "holds": true}
+{"family": "commutator_logdet_window", "n": 4, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 0.007510372445929591, "holds": true}
+{"family": "commutator_logdet_window", "n": 5, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 0.01335536259517028, "holds": true}
+{"family": "commutator_logdet_window", "n": 6, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 0.0013737921925979742, "holds": true}
+{"family": "commutator_logdet_window", "n": 7, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 0.01870117978286126, "holds": true}
+{"family": "commutator_logdet_window", "n": 8, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 0.006595778372424812, "holds": true}
+{"family": "commutator_logdet_window", "n": 9, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 0.016760272140741782, "holds": true}
+{"family": "commutator_logdet_window", "n": 10, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 0.024133375072865015, "holds": true}
