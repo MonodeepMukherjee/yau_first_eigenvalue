@@ -1,0 +1,8 @@
+{
+  "regime": "g = 10..50",
+  "g10_tau_rf": 7.70087,
+  "g50_tau_rf": 12.405349,
+  "g50_asymptotic_envelope": 12.413198,
+  "g50_residual_gap": 0.007849,
+  "lambda1": 2.0
+}

@@ -369,3 +369,8 @@ No license has been chosen yet; all rights reserved by the author until one is a
 
 - Lean: `YauFirstEigenvalue/Frobenius/FrobeniusLawsonRigidity.lean` (`frobenius_foliation_closes_yau`, `lawson_product_factor_balance`, `lawson_genus_g_yau_verified`, 0 sorries, 0 axioms)
 - Numerics & Plots: `frobenius_yau_attack.py`, `five_yau_attacks.py`, `lawson_higher_dim_sweep.py`, `lawson_lanczos_n6_12_sweep.py`, `lawson_genus_g_fem_sweep.py` -> `visuals/`
+
+## Frontier Spectral Reductions & Reidemeister–Franz Torsion (g = 0..50)
+
+- Lean: `YauFirstEigenvalue/Frontier/ConformalBootstrapSDP.lean`, `BarHijaziSpincDirac.lean`, `FukayaFloerSpectral.lean`, `ComplexAlgebraicTopology.lean`, `TopologicalSpectralAttacks.lean`, `ReidemeisterFranzTorsion.lean` (0 sorries, 0 axioms)
+- Numerics & Plots: `visuals/conformal_bootstrap_sdp_4k.png`, `visuals/bar_hijazi_spinc_dirac_4k.png`, `visuals/complex_algebraic_topology_4k.png`, `visuals/fukaya_floer_spectral_4k.png`, `visuals/topological_attacks_4k.png`, `visuals/reidemeister_franz_torsion_g0_9_4k.png`, `visuals/reidemeister_franz_torsion_g10_50_4k.png`
