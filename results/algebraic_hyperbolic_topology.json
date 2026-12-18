@@ -1,0 +1,13 @@
+{
+  "module": "YauFirstEigenvalue/Frontier/AlgebraicHyperbolicTopology.lean",
+  "pillars": [
+    "Fuchsian Uniformization & Teichmuller Character Variety",
+    "Patterson-Sullivan Limit Set Dimension & Sullivan-Elstrodt Formula",
+    "Margulis Thick-Thin Collar Decomposition",
+    "Gromov Bounded Cohomology & Simplicial Volume"
+  ],
+  "maximal_fuchsian_delta": 1.0,
+  "conformal_pullback_lambda1_n2": 2.0,
+  "teichmuller_minimal_fenchel_nielsen_length": 1.528,
+  "g15_simplicial_volume": 56.0
+}
