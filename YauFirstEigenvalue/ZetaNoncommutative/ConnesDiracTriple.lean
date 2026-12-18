@@ -125,4 +125,35 @@ theorem isoparametric_scalar {n : ℕ} (L : LichnerowiczGaussData n) (g : ℝ)
   have hR : L.scalar = (n : ℝ) * (n - g) := by rw [L.h_gauss, h]; ring
   exact ⟨hR, hR ▸ dirac_sq_ge_scalar L⟩
 
+/-! ### Iteration 4: commutator deficit and the dual averaging bound -/
+
+/-- Some coordinate carries commutator energy at most the average `n/(n+2)`. -/
+theorem exists_commutator_le_avg {n : ℕ} (P : ConnesDiracPoint n) :
+    ∃ a, P.commSq a ≤ (n : ℝ) / (n + 2) := by
+  by_contra h
+  simp only [not_exists, not_le] at h
+  have hs := Finset.sum_lt_sum_of_nonempty (s := Finset.univ) (g := P.commSq)
+    ⟨0, Finset.mem_univ _⟩ (fun a _ => h a)
+  rw [commutator_energy_sum] at hs
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hs
+  have h2 : ((n + 2 : ℕ) : ℝ) * ((n : ℝ) / (n + 2)) = n := by
+    push_cast; field_simp
+  linarith
+
+/-- Exact commutator deficit: `n‖u‖² - ‖[D,u]‖² = (n - λ₁)‖u‖² ≥ 0` (Takahashi field). -/
+theorem commutator_deficit_eq {n : ℕ} (E : ConnesEigenData n) :
+    (n : ℝ) * E.massU - E.commEnergyU = ((n : ℝ) - E.lam1) * E.massU ∧
+      0 ≤ (n : ℝ) * E.massU - E.commEnergyU := by
+  refine ⟨by rw [E.h_comm_rayleigh]; ring, ?_⟩
+  rw [E.h_comm_rayleigh]
+  nlinarith [E.h_takahashi, E.h_mass]
+
+/-- The deficit vanishes iff `λ₁ = n`. -/
+theorem commutator_deficit_zero_iff {n : ℕ} (E : ConnesEigenData n) :
+    E.commEnergyU = (n : ℝ) * E.massU ↔ E.lam1 = n := by
+  rw [E.h_comm_rayleigh]
+  constructor
+  · intro h; exact mul_right_cancel₀ E.h_mass.ne' h
+  · intro h; rw [h]
+
 end YauFirstEigenvalue.ZetaNoncommutative

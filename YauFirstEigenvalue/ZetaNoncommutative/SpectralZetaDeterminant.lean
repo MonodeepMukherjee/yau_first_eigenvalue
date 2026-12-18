@@ -196,4 +196,52 @@ theorem zetaTrunc_strict_anti {N : ℕ} (lam mu : Fin N → ℝ) (hpos : ∀ k, 
     (fun k _ => Real.rpow_le_rpow_of_nonpos (hpos k) (hle k) (by linarith))
     ⟨j, Finset.mem_univ _, Real.rpow_lt_rpow_of_neg (hpos j) hj (by linarith)⟩
 
+/-! ### Iteration 4: two-sided excess/determinant sandwich -/
+
+/-- Second factorisation `δ(s) = n^{-s} ((n/λ₁)^s - 1)`. -/
+theorem zetaExcess_factor_n {lam1 n : ℝ} (h1 : 0 < lam1) (hn : 0 < n) (s : ℝ) :
+    zetaExcess lam1 n s = n ^ (-s) * ((n / lam1) ^ s - 1) := by
+  unfold zetaExcess
+  rw [Real.div_rpow hn.le h1.le, mul_sub, mul_one, Real.rpow_neg h1.le, Real.rpow_neg hn.le]
+  have ha : 0 < lam1 ^ s := Real.rpow_pos_of_pos h1 s
+  have hb : 0 < n ^ s := Real.rpow_pos_of_pos hn s
+  field_simp
+
+/-- **Lower half of the sandwich** (unconditional): `s · log (n/λ₁) · n^{-s} ≤ δ(s)`.
+Together with `zetaExcess_le_logdet_shift` this pins `δ(s)` between the `log det'` shift
+weighted by `n^{-s}` and by `λ₁^{-s}`. -/
+theorem logdet_shift_le_zetaExcess {lam1 n s : ℝ} (h1 : 0 < lam1) (hn : 0 < n) :
+    s * Real.log (n / lam1) * n ^ (-s) ≤ zetaExcess lam1 n s := by
+  rw [zetaExcess_factor_n h1 hn s]
+  have hq : 0 < n / lam1 := div_pos hn h1
+  have hexp : (n / lam1) ^ s = Real.exp (s * Real.log (n / lam1)) := by
+    rw [Real.rpow_def_of_pos hq]; ring_nf
+  have key : s * Real.log (n / lam1) ≤ (n / lam1) ^ s - 1 := by
+    rw [hexp]; linarith [Real.add_one_le_exp (s * Real.log (n / lam1))]
+  have hp : 0 ≤ n ^ (-s) := (Real.rpow_pos_of_pos hn _).le
+  nlinarith
+
+/-- **Conditional**: an upper bound `δ(s) ≤ ε` on the zeta excess (an analytic hypothesis)
+forces `s · log (n/λ₁) ≤ ε · n^s`, i.e. quantitative closeness of `λ₁` to `n`. -/
+theorem logdet_shift_le_of_excess_le {lam1 n s ε : ℝ} (h1 : 0 < lam1) (hn : 0 < n)
+    (hε : zetaExcess lam1 n s ≤ ε) : s * Real.log (n / lam1) ≤ ε * n ^ s := by
+  have h := (logdet_shift_le_zetaExcess (s := s) h1 hn).trans hε
+  have hb : 0 < n ^ s := Real.rpow_pos_of_pos hn s
+  rw [Real.rpow_neg hn.le] at h
+  have : s * Real.log (n / lam1) * (n ^ s)⁻¹ * n ^ s ≤ ε * n ^ s :=
+    mul_le_mul_of_nonneg_right h hb.le
+  rwa [mul_assoc, inv_mul_cancel₀ hb.ne', mul_one] at this
+
+/-- Tangent bound (unconditional, `s ≥ 0`): `s · (1 - λ₁/n) · n^{-s} ≤ δ(s)`, i.e.
+`δ(s) ≥ s n^{-s-1} (n - λ₁)`, linear in the eigenvalue gap. -/
+theorem zetaExcess_ge_tangent {lam1 n s : ℝ} (h1 : 0 < lam1) (hn : 0 < n) (hs : 0 ≤ s) :
+    s * (1 - lam1 / n) * n ^ (-s) ≤ zetaExcess lam1 n s := by
+  have hlog : 1 - lam1 / n ≤ Real.log (n / lam1) := by
+    have := Real.one_sub_inv_le_log_of_pos (div_pos hn h1)
+    rwa [inv_div] at this
+  have hp : 0 ≤ n ^ (-s) := (Real.rpow_pos_of_pos hn _).le
+  have : s * (1 - lam1 / n) * n ^ (-s) ≤ s * Real.log (n / lam1) * n ^ (-s) :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hlog hs) hp
+  exact this.trans (logdet_shift_le_zetaExcess h1 hn)
+
 end YauFirstEigenvalue.ZetaNoncommutative

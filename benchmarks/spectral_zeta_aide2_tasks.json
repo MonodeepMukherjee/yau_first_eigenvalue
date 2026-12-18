@@ -15,7 +15,7 @@
     "id": "zeta-3",
     "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
     "goal": "Tangent bound delta(s) >= s n^{-s-1} (n - lam1) from convexity of x^{-s}",
-    "status": "open"
+    "status": "done (iteration 4: zetaExcess_ge_tangent)"
   },
   {
     "id": "ncg-1",
@@ -34,5 +34,17 @@
     "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
     "goal": "Excess-determinant bound delta(s) <= s log(n/lam1) lam1^{-s}",
     "status": "done (iteration 3: zetaExcess_le_logdet_shift)"
+  },
+  {
+    "id": "zeta-5",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "Lower bound delta(s) >= s log(n/lam1) n^{-s}; conditional excess control",
+    "status": "done (iteration 4: logdet_shift_le_zetaExcess, logdet_shift_le_of_excess_le)"
+  },
+  {
+    "id": "ncg-3",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "Commutator deficit n m - ||[D,u]||^2 = (n - lam1) m, zero iff lam1 = n",
+    "status": "done (iteration 4: commutator_deficit_eq, commutator_deficit_zero_iff)"
   }
 ]

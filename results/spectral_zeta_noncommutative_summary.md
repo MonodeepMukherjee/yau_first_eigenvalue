@@ -1,4 +1,4 @@
-# Spectral zeta / Connes Dirac numerics (iteration 3)
+# Spectral zeta / Connes Dirac numerics (iteration 4)
 
 Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.
 
@@ -129,3 +129,15 @@ Lean `zetaExcess_le_logdet_shift`: delta(s) <= s log(n/lam1) lam1^{-s}. lam1 ran
 | 3.0 | 99 | True | 0.9269 | 0.4208 |
 
 Ratio -> 1 as lam1 -> n (first-order tightness).
+
+## Iteration 4: two-sided sandwich (EXACT, hypothetical lam1)
+
+Lean chain: s(1-lam1/n)n^{-s} <= s log(n/lam1) n^{-s} <= delta(s) <= s log(n/lam1) lam1^{-s}. Width ratio upper/lower = (n/lam1)^s.
+
+| s | #cases | all hold | max width ratio (lam1=n/2) |
+|---|---|---|---|
+| 0.5 | 99 | True | 1.4142 |
+| 1.0 | 99 | True | 2.0000 |
+| 1.5 | 99 | True | 2.8284 |
+| 2.0 | 99 | True | 4.0000 |
+| 3.0 | 99 | True | 8.0000 |

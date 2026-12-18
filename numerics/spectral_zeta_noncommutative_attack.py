@@ -331,6 +331,30 @@ def excess_logdet_checks():
     return out
 
 
+def sandwich_checks():
+    """Iteration 4: test the two-sided Lean sandwich
+    s(1-lam1/n) n^{-s} <= s log(n/lam1) n^{-s} <= delta(s) <= s log(n/lam1) lam1^{-s}
+    (zetaExcess_ge_tangent, logdet_shift_le_zetaExcess, zetaExcess_le_logdet_shift) and the
+    commutator deficit (n - lam1) on HYPOTHETICAL lam1 in [n/2, n]. Exact closed forms."""
+    out = []
+    for n in range(2, 11):
+        for frac in np.linspace(0.5, 1.0, 11):
+            l1 = float(frac * n)
+            for s in S_VALUES:
+                d = l1 ** (-s) - n ** (-s)
+                tan = s * (1 - l1 / n) * n ** (-s)
+                lo = s * math.log(n / l1) * n ** (-s)
+                hi = s * math.log(n / l1) * l1 ** (-s)
+                out.append({"family": "hypothetical_sandwich", "n": n, "lambda1": l1,
+                            "s": s, "method": "EXACT CLOSED FORM", "tangent": tan,
+                            "lower": lo, "delta": d, "upper": hi,
+                            "comm_deficit_per_mass": n - l1,
+                            "holds": tan <= lo + 1e-15 and lo <= d + 1e-15
+                            and d <= hi + 1e-15,
+                            "width_ratio": hi / lo if lo > 0 else None})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -341,7 +365,8 @@ def main():
     cm = cartan_munzner_records()
     fin = finite_logdet_checks()
     exl = excess_logdet_checks()
-    recs = cliff + lawson + cm + fin + exl
+    sw = sandwich_checks()
+    recs = cliff + lawson + cm + fin + exl + sw
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -357,7 +382,7 @@ def main():
          "status": "done (iteration 2: neg_zetaTrunc_deriv_zero, logdet_yau_rigidity)"},
         {"id": "zeta-3", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
          "goal": "Tangent bound delta(s) >= s n^{-s-1} (n - lam1) from convexity of x^{-s}",
-         "status": "open"},
+         "status": "done (iteration 4: zetaExcess_ge_tangent)"},
         {"id": "ncg-1", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
          "goal": "Integrated commutator energy sum_a ||[D,x_a]||^2 = n Vol from pointwise data",
          "status": "open"},
@@ -367,11 +392,18 @@ def main():
         {"id": "zeta-4", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
          "goal": "Excess-determinant bound delta(s) <= s log(n/lam1) lam1^{-s}",
          "status": "done (iteration 3: zetaExcess_le_logdet_shift)"},
+        {"id": "zeta-5", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "Lower bound delta(s) >= s log(n/lam1) n^{-s}; conditional excess control",
+         "status": "done (iteration 4: logdet_shift_le_zetaExcess, "
+                   "logdet_shift_le_of_excess_le)"},
+        {"id": "ncg-3", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "Commutator deficit n m - ||[D,u]||^2 = (n - lam1) m, zero iff lam1 = n",
+         "status": "done (iteration 4: commutator_deficit_eq, commutator_deficit_zero_iff)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
     L = []
-    L.append("# Spectral zeta / Connes Dirac numerics (iteration 3)\n")
+    L.append("# Spectral zeta / Connes Dirac numerics (iteration 4)\n")
     L.append("Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.\n")
     L.append("## Validation: n=2 Clifford torus (exact vs smooth-cutoff fit)\n")
     L.append("| quantity | exact | smooth fit |\n|---|---|---|")
@@ -427,6 +459,15 @@ def main():
         L.append(f"| {s_} | {len(rs)} | {all(r['holds'] for r in rs)} | "
                  f"{max(rat):.4f} | {min(rat):.4f} |")
     L.append("\nRatio -> 1 as lam1 -> n (first-order tightness).")
+    L.append("\n## Iteration 4: two-sided sandwich (EXACT, hypothetical lam1)\n")
+    L.append("Lean chain: s(1-lam1/n)n^{-s} <= s log(n/lam1) n^{-s} <= delta(s) <= "
+             "s log(n/lam1) lam1^{-s}. Width ratio upper/lower = (n/lam1)^s.\n")
+    L.append("| s | #cases | all hold | max width ratio (lam1=n/2) |")
+    L.append("|---|---|---|---|")
+    for s_ in S_VALUES:
+        rs = [r for r in sw if r["s"] == s_]
+        wr = [r["width_ratio"] for r in rs if r["width_ratio"] is not None]
+        L.append(f"| {s_} | {len(rs)} | {all(r['holds'] for r in rs)} | {max(wr):.4f} |")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 
