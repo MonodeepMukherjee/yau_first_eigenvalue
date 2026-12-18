@@ -747,4 +747,42 @@ theorem zetaExcess_two_logdet_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2
       _ ≤ 3 / n * (2 / n * Real.log (n / lam1)) := mul_le_mul_of_nonneg_left hd2 h3n
       _ = 6 / n ^ 2 * Real.log (n / lam1) := by field_simp; ring
 
+/-! ### Iteration 35: `s = 3` excess factors through `s = 1` and its half-window sandwich -/
+
+/-- Exact identity: `λ₁⁻³ - n⁻³ = (λ₁⁻¹ - n⁻¹)(λ₁⁻² + λ₁⁻¹n⁻¹ + n⁻²)` for `λ₁, n > 0`. -/
+theorem zetaExcess_three_factor {lam1 n : ℝ} (h1 : 0 < lam1) (hn : 0 < n) :
+    zetaExcess lam1 n 3
+      = zetaExcess lam1 n 1 * (lam1⁻¹ ^ 2 + lam1⁻¹ * n⁻¹ + n⁻¹ ^ 2) := by
+  rw [zetaExcess_one h1 hn]
+  unfold zetaExcess
+  rw [show (-(3 : ℝ)) = ((-3 : ℤ) : ℝ) by norm_num, Real.rpow_intCast, Real.rpow_intCast]
+  field_simp
+  ring
+
+/-- **Conditional** (`n/2 ≤ λ₁ ≤ n` are hypotheses):
+`(3/n²) δ(1) ≤ δ(3) ≤ (7/n²) δ(1)`. Algebra; proves nothing about Yau. -/
+theorem zetaExcess_three_one_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 ≤ lam1)
+    (hle : lam1 ≤ n) :
+    3 / n ^ 2 * zetaExcess lam1 n 1 ≤ zetaExcess lam1 n 3
+      ∧ zetaExcess lam1 n 3 ≤ 7 / n ^ 2 * zetaExcess lam1 n 1 := by
+  have h1 : 0 < lam1 := by linarith
+  have hd : 0 ≤ zetaExcess lam1 n 1 := by
+    rw [zetaExcess_one h1 hn]; exact div_nonneg (by linarith) (by positivity)
+  rw [zetaExcess_three_factor h1 hn]
+  have hni : 0 < n⁻¹ := inv_pos.mpr hn
+  have ha : n⁻¹ ≤ lam1⁻¹ := inv_anti₀ h1 hle
+  have hb : lam1⁻¹ ≤ 2 * n⁻¹ := by
+    rw [inv_le_comm₀ h1 (by positivity), mul_inv, inv_inv]
+    rw [div_le_iff₀ (by norm_num : (0 : ℝ) < 2)] at h_half
+    field_simp; linarith
+  have hsq : 3 / n ^ 2 = 3 * n⁻¹ ^ 2 := by field_simp
+  have hsq7 : 7 / n ^ 2 = 7 * n⁻¹ ^ 2 := by field_simp
+  have hlo : 3 / n ^ 2 ≤ lam1⁻¹ ^ 2 + lam1⁻¹ * n⁻¹ + n⁻¹ ^ 2 := by
+    rw [hsq]; nlinarith
+  have hhi : lam1⁻¹ ^ 2 + lam1⁻¹ * n⁻¹ + n⁻¹ ^ 2 ≤ 7 / n ^ 2 := by
+    rw [hsq7]; nlinarith
+  constructor
+  · rw [mul_comm]; exact mul_le_mul_of_nonneg_left hlo hd
+  · rw [mul_comm (7 / n ^ 2)]; exact mul_le_mul_of_nonneg_left hhi hd
+
 end YauFirstEigenvalue.ZetaNoncommutative

@@ -564,4 +564,19 @@ theorem commutator_zeta_two_logdet_window {n : ℕ} (E : ConnesEigenData n) (hn 
   rw [commutator_rayleigh_quotient, commutator_logdet_ratio]
   exact zetaExcess_two_logdet_window hn' h_half E.h_takahashi
 
+/-! ### Iteration 35: commutator `δ(3)` sandwiched by the commutator `δ(1)` -/
+
+/-- **Conditional** (`n/2 ≤ λ₁` is a hypothesis; `λ₁ ≤ n` is the Takahashi field): with
+`q = ‖[D,u]‖²/‖u‖²`, `(3/n²) δ_q(1) ≤ δ_q(3) ≤ (7/n²) δ_q(1)`.
+Algebra; proves nothing about Yau. -/
+theorem commutator_zeta_three_one_window {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) :
+    3 / (n : ℝ) ^ 2 * zetaExcess (E.commEnergyU / E.massU) n 1
+        ≤ zetaExcess (E.commEnergyU / E.massU) n 3
+      ∧ zetaExcess (E.commEnergyU / E.massU) n 3
+        ≤ 7 / (n : ℝ) ^ 2 * zetaExcess (E.commEnergyU / E.massU) n 1 := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_three_one_window hn' h_half E.h_takahashi
+
 end YauFirstEigenvalue.ZetaNoncommutative
