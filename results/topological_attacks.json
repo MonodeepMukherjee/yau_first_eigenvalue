@@ -1,0 +1,12 @@
+{
+  "module": "YauFirstEigenvalue/Frontier/TopologicalSpectralAttacks.lean",
+  "theorems": [
+    "lusternik_schnirelmann_closes_yau",
+    "novikov_circle_harmonic_closes_yau",
+    "ray_singer_torsion_closes_yau",
+    "borsuk_ulam_index_closes_yau",
+    "tangent_cone_splitting_closes_yau"
+  ],
+  "cheeger_muller_torsion_min_n2": 2.000011,
+  "tangent_cone_gh_zero_limit_n2": 2.0
+}
