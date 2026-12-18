@@ -337,3 +337,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 46: s = 6 excess comparable to s = 2 excess on [n/2, n]
 
 - `zetaExcess_six_two_window` + `commutator_zeta_six_two_window` (HYPOTHETICAL lam in [n/2,n), RANDOM ALGEBRAIC DATA): 9 cases, all hold = True; (3/n^4) delta(2) <= delta(6) <= (21/n^4) delta(2), min slacks lower 2.0e-09, upper -1.4e-20; n^4*delta(6)/delta(2) observed in [3.0771, 21.0000] vs bounds [3, 21] (upper tight at lam = n/2, lower approached as lam -> n). Algebra; does not test Yau.
+
+## Iteration 47: s = 6 excess comparable to s = 3 excess on [n/2, n]
+
+- `zetaExcess_six_three_window` + `commutator_zeta_six_three_window` (HYPOTHETICAL lam in [n/2,n), RANDOM ALGEBRAIC DATA): 9 cases, all hold = True; (2/n^3) delta(3) <= delta(6) <= (9/n^3) delta(3), min slacks lower 1.5e-09, upper -2.7e-20; n^3*delta(6)/delta(3) observed in [2.0385, 9.0000] vs bounds [2, 9] (upper tight at lam = n/2, lower approached as lam -> n). Algebra; does not test Yau.
