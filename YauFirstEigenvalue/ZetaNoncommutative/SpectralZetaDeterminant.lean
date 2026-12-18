@@ -1,0 +1,126 @@
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
+
+/-!
+# Spectral zeta function and zeta-regularised determinant (conditional)
+
+For a closed minimal hypersurface `Σⁿ ⊂ Sⁿ⁺¹` with nonzero Laplace eigenvalues
+`0 < λ₁ ≤ λ₂ ≤ …`, `ζ(s) = Σ λₖ^{-s}` and `log det' Δ = -ζ'(0)`.
+Takahashi/coordinate functions give `λ₁ ≤ n`. This module proves only elementary facts:
+
+* `zeta_excess_pos`: the excess `δ(s) = λ₁^{-s} - n^{-s}` is positive when `λ₁ < n`, `s > 0`;
+* `logdet_shift_pos`: the log-determinant shift `log (n / λ₁)` is positive when `λ₁ < n`;
+* `zeta_of_mellin_heat`: from the Mellin-heat identity `Γ(s) ζ(s) = ∫ t^{s-1} (Z(t) - 1) dt`
+  (a **hypothesis**, not proved here) one solves for `ζ(s)`;
+* `zeta_determinant_yau_rigidity`: if the *assumed* comparison `ζ(s) ≤ ζ_model(s)` holds,
+  where the model replaces the `λ₁`-block by `n` and keeps the same tail, then `λ₁ = n`.
+
+The comparison hypothesis is not known to hold; it is equivalent in strength to the
+conjecture. Nothing here proves Yau's conjecture.
+-/
+
+namespace YauFirstEigenvalue.ZetaNoncommutative
+
+open Real
+
+/-- Truncated spectral zeta function on finitely many eigenvalues. -/
+noncomputable def zetaTrunc {N : ℕ} (lam : Fin N → ℝ) (s : ℝ) : ℝ :=
+  ∑ k, lam k ^ (-s)
+
+/-- Each term of a truncated zeta sum with positive eigenvalues is positive. -/
+theorem zetaTrunc_pos {N : ℕ} (lam : Fin N → ℝ) (hN : 0 < N)
+    (hpos : ∀ k, 0 < lam k) (s : ℝ) : 0 < zetaTrunc lam s := by
+  unfold zetaTrunc
+  have hne : (Finset.univ : Finset (Fin N)).Nonempty := ⟨⟨0, hN⟩, Finset.mem_univ _⟩
+  exact Finset.sum_pos (fun k _ => Real.rpow_pos_of_pos (hpos k) _) hne
+
+/-- Truncated zeta is antitone in the eigenvalues for `s ≥ 0`. -/
+theorem zetaTrunc_anti {N : ℕ} (lam mu : Fin N → ℝ) (hpos : ∀ k, 0 < lam k)
+    (hle : ∀ k, lam k ≤ mu k) {s : ℝ} (hs : 0 ≤ s) :
+    zetaTrunc mu s ≤ zetaTrunc lam s := by
+  unfold zetaTrunc
+  exact Finset.sum_le_sum fun k _ =>
+    Real.rpow_le_rpow_of_nonpos (hpos k) (hle k) (by linarith)
+
+/-- Zeta excess `δ(s) = λ₁^{-s} - n^{-s}`. -/
+noncomputable def zetaExcess (lam1 n s : ℝ) : ℝ := lam1 ^ (-s) - n ^ (-s)
+
+theorem zeta_excess_pos {lam1 n s : ℝ} (h1 : 0 < lam1) (hlt : lam1 < n) (hs : 0 < s) :
+    0 < zetaExcess lam1 n s := by
+  unfold zetaExcess
+  have := Real.rpow_lt_rpow_of_neg h1 hlt (by linarith : -s < 0)
+  linarith
+
+theorem zeta_excess_eq_zero_of_eq {n s : ℝ} : zetaExcess n n s = 0 := by
+  simp [zetaExcess]
+
+/-- Nonpositive excess at some `s > 0` forces `λ₁ ≥ n`. -/
+theorem le_of_zeta_excess_nonpos {lam1 n s : ℝ} (h1 : 0 < lam1) (hn : 0 < n) (hs : 0 < s)
+    (h : zetaExcess lam1 n s ≤ 0) : n ≤ lam1 := by
+  unfold zetaExcess at h
+  exact (Real.rpow_le_rpow_iff_of_neg h1 hn (by linarith : -s < 0)).1 (by linarith)
+
+/-- Log-determinant shift: replacing `n` by `λ₁` in the spectrum shifts `log det'`
+by `-log (n/λ₁)` per unit multiplicity. -/
+theorem logdet_shift_eq {lam1 n : ℝ} (h1 : 0 < lam1) (hn : 0 < n) :
+    Real.log (n / lam1) = Real.log n - Real.log lam1 :=
+  Real.log_div hn.ne' h1.ne'
+
+theorem logdet_shift_pos {lam1 n : ℝ} (h1 : 0 < lam1) (hlt : lam1 < n) :
+    0 < Real.log (n / lam1) :=
+  Real.log_pos ((one_lt_div h1).2 hlt)
+
+/-- Mellin-heat identity solved for `ζ(s)`; the identity itself is a hypothesis. -/
+theorem zeta_of_mellin_heat {s zeta heatMellin : ℝ} (hs : 0 < s)
+    (h_mellin : Real.Gamma s * zeta = heatMellin) :
+    zeta = heatMellin / Real.Gamma s := by
+  have hG := Real.Gamma_pos_of_pos hs
+  rw [← h_mellin]; field_simp
+
+/-- Data for the conditional zeta-determinant rigidity argument. All analytic input
+is in the fields `h_split`, `h_model` (shared tail) and the hypothesis `h_cmp`. -/
+structure ZetaDeterminantData where
+  n : ℝ
+  lam1 : ℝ
+  mult : ℝ
+  s : ℝ
+  zeta : ℝ
+  zetaModel : ℝ
+  tail : ℝ
+  hn : 0 < n
+  h1 : 0 < lam1
+  hmult : 0 < mult
+  hs : 0 < s
+  h_takahashi : lam1 ≤ n
+  h_split : zeta = mult * lam1 ^ (-s) + tail
+  h_model : zetaModel = mult * n ^ (-s) + tail
+
+/-- Excess of zeta over its model is `mult · δ(s)`. -/
+theorem zeta_minus_model (D : ZetaDeterminantData) :
+    D.zeta - D.zetaModel = D.mult * zetaExcess D.lam1 D.n D.s := by
+  rw [D.h_split, D.h_model, zetaExcess]; ring
+
+/-- If `λ₁ < n` the spectral zeta strictly exceeds the model. -/
+theorem zeta_gt_model_of_gap (D : ZetaDeterminantData) (hlt : D.lam1 < D.n) :
+    D.zetaModel < D.zeta := by
+  have := zeta_minus_model D
+  have := mul_pos D.hmult (zeta_excess_pos D.h1 hlt D.hs)
+  linarith
+
+/-- **Conditional** rigidity: under the *assumed* bound `ζ(s) ≤ ζ_model(s)`, `λ₁ = n`. -/
+theorem zeta_determinant_yau_rigidity (D : ZetaDeterminantData)
+    (h_cmp : D.zeta ≤ D.zetaModel) : D.lam1 = D.n := by
+  have hm := zeta_minus_model D
+  have hδ : zetaExcess D.lam1 D.n D.s ≤ 0 := by
+    by_contra h
+    push Not at h
+    have := mul_pos D.hmult h
+    linarith
+  exact le_antisymm D.h_takahashi (le_of_zeta_excess_nonpos D.h1 D.hn D.hs hδ)
+
+end YauFirstEigenvalue.ZetaNoncommutative

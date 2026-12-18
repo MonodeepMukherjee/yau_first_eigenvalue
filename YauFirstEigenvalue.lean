@@ -18,6 +18,8 @@ public import YauFirstEigenvalue.Spectral.BoundaryFluxTruncation
 public import YauFirstEigenvalue.Spectral.SO4CasimirReilly
 public import YauFirstEigenvalue.Sobolev.AmbientDeGiorgiCoupling
 public import YauFirstEigenvalue.Sobolev.DeGiorgiGenusSurgery
+public import YauFirstEigenvalue.ZetaNoncommutative.SpectralZetaDeterminant
+public import YauFirstEigenvalue.ZetaNoncommutative.ConnesDiracTriple
 public import YauFirstEigenvalue.Sobolev.MinimalFaberKrahn
 public import YauFirstEigenvalue.Kahler.KahlerSurgery
 public import YauFirstEigenvalue.Toric.ToricMomentSpectrum

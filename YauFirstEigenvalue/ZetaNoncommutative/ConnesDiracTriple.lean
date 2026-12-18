@@ -1,0 +1,107 @@
+module
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
+/-!
+# Algebraic Connes spectral triple on a minimal hypersurface (conditional)
+
+Data `(C^∞(Σ), L²(S), D)` for `Σⁿ ⊂ Sⁿ⁺¹` minimal, with ambient coordinates `x_a`,
+`a = 0,…,n+1`. Facts encoded as structure fields (not proved here):
+
+* Clifford commutator `[D, x_a] = c(∇ᵀ x_a)` so `‖[D,x_a]‖² = |∇ᵀ x_a|²` (`h_comm`);
+* `Σ_a |∇ᵀ x_a|² = n` pointwise (`h_tangent_sum`, trace of the tangential projection);
+* Lichnerowicz `D² = ∇*∇ + R/4` and Gauss `R = n(n-1) - |A|²` (minimal case).
+
+Proved: commutator energy sums to `n`; Lichnerowicz-Gauss Dirac lower bound; under the
+pinching hypothesis `|A|² ≤ n` (Simons range) the bound `μ² ≥ n(n-2)/4`.
+`connes_commutator_closes_yau_gap` assumes an explicit commutator lower bound
+`n · ‖u‖² ≤ ‖[D,u]‖²` for the first eigenfunction; that hypothesis is equivalent to
+`λ₁ ≥ n`, so nothing here proves Yau's conjecture. Distinct from the spin^c
+Bär-Hijazi module (`Frontier/BarHijaziSpincDirac.lean`): no spin^c twist is used.
+-/
+
+namespace YauFirstEigenvalue.ZetaNoncommutative
+
+/-- Pointwise algebraic spectral-triple data at one point of `Σⁿ ⊂ Sⁿ⁺¹`. -/
+structure ConnesDiracPoint (n : ℕ) where
+  gradTSq : Fin (n + 2) → ℝ
+  commSq : Fin (n + 2) → ℝ
+  h_comm : ∀ a, commSq a = gradTSq a
+  h_tangent_sum : ∑ a, gradTSq a = (n : ℝ)
+
+theorem commutator_energy_sum {n : ℕ} (P : ConnesDiracPoint n) :
+    ∑ a, P.commSq a = (n : ℝ) := by
+  rw [Finset.sum_congr rfl fun a _ => P.h_comm a]; exact P.h_tangent_sum
+
+/-- Some coordinate carries commutator energy at least the average `n/(n+2)`. -/
+theorem exists_commutator_ge_avg {n : ℕ} (P : ConnesDiracPoint n) :
+    ∃ a, (n : ℝ) / (n + 2) ≤ P.commSq a := by
+  by_contra h
+  simp only [not_exists, not_le] at h
+  have hs := Finset.sum_lt_sum_of_nonempty (s := Finset.univ) (f := P.commSq)
+    ⟨0, Finset.mem_univ _⟩ (fun a _ => h a)
+  rw [commutator_energy_sum] at hs
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hs
+  have h2 : ((n + 2 : ℕ) : ℝ) * ((n : ℝ) / (n + 2)) = n := by
+    push_cast; field_simp
+  linarith
+
+/-- Lichnerowicz–Gauss data for the Dirac operator on a minimal hypersurface. -/
+structure LichnerowiczGaussData (n : ℕ) where
+  secondFormSq : ℝ
+  scalar : ℝ
+  diracSq : ℝ
+  roughEnergy : ℝ
+  h_gauss : scalar = (n : ℝ) * (n - 1) - secondFormSq
+  h_lichnerowicz : diracSq = roughEnergy + scalar / 4
+  h_rough_nonneg : 0 ≤ roughEnergy
+
+theorem dirac_sq_formula {n : ℕ} (L : LichnerowiczGaussData n) :
+    L.diracSq = L.roughEnergy + ((n : ℝ) * (n - 1) - L.secondFormSq) / 4 := by
+  rw [L.h_lichnerowicz, L.h_gauss]
+
+theorem dirac_sq_ge_scalar {n : ℕ} (L : LichnerowiczGaussData n) :
+    L.scalar / 4 ≤ L.diracSq := by
+  linarith [L.h_lichnerowicz, L.h_rough_nonneg]
+
+/-- Under the pinching hypothesis `|A|² ≤ n`, `D² ≥ n(n-2)/4`. -/
+theorem dirac_sq_pinched {n : ℕ} (L : LichnerowiczGaussData n)
+    (h_pinch : L.secondFormSq ≤ n) : (n : ℝ) * (n - 2) / 4 ≤ L.diracSq := by
+  have := dirac_sq_ge_scalar L
+  rw [L.h_gauss] at this
+  nlinarith
+
+/-- Clifford-type hypersurfaces (`|A|² = n`) have scalar curvature `n(n-2)`. -/
+theorem clifford_scalar {n : ℕ} (L : LichnerowiczGaussData n) (h : L.secondFormSq = n) :
+    L.scalar = (n : ℝ) * (n - 2) := by
+  rw [L.h_gauss, h]; ring
+
+/-- Commutator data for a first eigenfunction `u`: `‖[D,u]‖² = λ₁ ‖u‖²` and
+Takahashi's `λ₁ ≤ n` are fields. -/
+structure ConnesEigenData (n : ℕ) where
+  lam1 : ℝ
+  massU : ℝ
+  commEnergyU : ℝ
+  h_mass : 0 < massU
+  h_comm_rayleigh : commEnergyU = lam1 * massU
+  h_takahashi : lam1 ≤ n
+
+/-- **Conditional**: an assumed commutator lower bound closes the gap. -/
+theorem connes_commutator_closes_yau_gap {n : ℕ} (E : ConnesEigenData n)
+    (h_comm_lower : (n : ℝ) * E.massU ≤ E.commEnergyU) : E.lam1 = n := by
+  rw [E.h_comm_rayleigh] at h_comm_lower
+  have : (n : ℝ) ≤ E.lam1 := le_of_mul_le_mul_right h_comm_lower E.h_mass
+  linarith [E.h_takahashi]
+
+/-- Conversely, any gap `λ₁ < n` violates the commutator lower bound. -/
+theorem gap_violates_commutator_bound {n : ℕ} (E : ConnesEigenData n) (hlt : E.lam1 < n) :
+    E.commEnergyU < (n : ℝ) * E.massU := by
+  rw [E.h_comm_rayleigh]; exact mul_lt_mul_of_pos_right hlt E.h_mass
+
+end YauFirstEigenvalue.ZetaNoncommutative

@@ -410,3 +410,35 @@ R_micro = 2 to 4·10⁻¹⁶ for every mode, so it carries no spectral informati
 isoparametric cases were not computed. This does not prove Yau's conjecture.
 
 ![Microlocal covariance](visuals/microlocal_phase_space_scarring_4k.png)
+
+## Spectral zeta determinants & Connes Dirac triple (conditional)
+
+Yau's conjecture remains **open**; nothing in this section proves it.
+
+**Proved in Lean** (`YauFirstEigenvalue/ZetaNoncommutative/`, no `sorry`/`axiom`/`admit`):
+- `SpectralZetaDeterminant.lean`: `zetaTrunc_pos`, `zetaTrunc_anti` (truncated ζ is antitone in
+  the eigenvalues for s ≥ 0), `zeta_excess_pos` (δ(s) = λ₁^{-s} − n^{-s} > 0 if λ₁ < n, s > 0),
+  `logdet_shift_pos` (log(n/λ₁) > 0), `zeta_gt_model_of_gap`.
+- `ConnesDiracTriple.lean`: `commutator_energy_sum` (Σₐ‖[D,xₐ]‖² = n), `exists_commutator_ge_avg`,
+  `dirac_sq_formula`, `dirac_sq_pinched` (|A|² ≤ n ⇒ D² ≥ n(n−2)/4), `clifford_scalar`.
+
+**Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
+the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
+(structure fields); Takahashi's λ₁ ≤ n (field). The two gap-closing theorems are conditional:
+`zeta_determinant_yau_rigidity` assumes ζ(s) ≤ ζ_model(s), and `connes_commutator_closes_yau_gap`
+assumes n‖u‖² ≤ ‖[D,u]‖² for the first eigenfunction. Each assumption is equivalent to λ₁ ≥ n
+(see `zeta_gt_model_of_gap`, `gap_violates_commutator_bound`), so these reductions are circular.
+
+**Numerics** (`numerics/spectral_zeta_noncommutative_attack.py`; summary in
+`results/spectral_zeta_noncommutative_summary.md`):
+- Clifford S^k×S^{n−k}, n = 2..10: λ₁ = n exactly. ζ(s) and log det′ come from a smooth-cutoff fit
+  (approximate). For n = 2 it matches the exact ζ = 2^{-s}·4ζ_R(s)β(s) to 10⁻⁷
+  (ζ(0) = −1, log det′ = 1.927919). Odd n gives ζ(0) ≈ −1 as theory predicts. Thin-S¹ cases
+  (e.g. n = 9, k = 1) are flagged UNRELIABLE.
+- Lawson ξ_{g,1}, g = 1..15: ζ(0) = χ/6 − 1 is exact; log det′ is a crude model (FEM λ₁ cluster from
+  earlier unconverged meshes plus a Weyl tail; g ≥ 13 uses an extrapolated area).
+- Cartan–Münzner g = 3, 4, 6: λ₁ = n is quoted from the literature (Muto; Tang–Yan) and only
+  |A|² = (g−1)n is used; full spectra were not computed.
+
+![Spectral zeta landscape](visuals/spectral_zeta_determinant_landscape_4k.png)
+![Connes Dirac](visuals/connes_dirac_torsion_minimal_3d_4k.png)

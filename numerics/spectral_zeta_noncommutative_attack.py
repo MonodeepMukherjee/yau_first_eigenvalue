@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""Spectral zeta / log det' / Connes commutator numerics for minimal hypersurfaces in S^{n+1}.
+
+Companion to YauFirstEigenvalue/ZetaNoncommutative/*.lean.  Nothing here proves Yau's
+conjecture; every record carries a `method` and `quality` tag:
+
+* EXACT        closed form (n=2 Clifford torus: zeta = 2^{-s} * 4 zeta_R(s) beta(s);
+               surface anomaly zeta(0) = chi/6 - 1).
+* SMOOTH-CUTOFF FIT  Clifford tori: exact spectrum, Gaussian-smoothed partial sums at many
+               cutoffs Lambda, constant term of the large-Lambda expansion fitted by least
+               squares.  APPROXIMATE; validated against EXACT for n=2 and zeta(0) = -1 for odd n.
+               At s = n/2 - j poles the finite part (and residue) is reported.
+* CUTOFF+WEYL  Lawson: the 4-fold lambda_1 cluster plus a leading Weyl continuum above it.
+               A crude MODEL (genus enters only via area and lambda_1).
+* FEM+CUTOFF+WEYL Lawson xi_{g,1}: lowest 4 FEM eigenvalues (lambda_1 cluster) from earlier
+               (unconverged) mesh runs in benchmarks/, Weyl tail beyond.  MODEL quality only.
+* EXTRAPOLATED Lawson g = 13..15: no FEM data; area extrapolated, lambda_1 = 2 (Choe-Soret)
+               with assumed multiplicity 4, Weyl beyond.  MODEL quality only.
+* LAMBDA1_ONLY Cartan-Munzner minimal isoparametric (g = 3, 4, 6): full spectra not available
+               in closed form; only lambda_1 = n (Muto; Tang-Yan) and |A|^2 = (g-1) n are used.
+"""
+from __future__ import annotations
+
+import json
+import math
+from multiprocessing import Pool
+from pathlib import Path
+
+import mpmath as mp
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+BENCH = ROOT / "benchmarks"
+RESULTS = ROOT / "results"
+S_VALUES = [0.5, 1.0, 1.5, 2.0, 3.0]
+WORKERS = 4
+
+
+def sphere_vol(k: int) -> float:
+    return 2 * math.pi ** ((k + 1) / 2) / math.gamma((k + 1) / 2)
+
+
+def sphere_levels(k: int, r: float, lam_max: float):
+    """(eigenvalue, multiplicity) of S^k(r) up to lam_max (includes the 0-mode)."""
+    out, i = [], 0
+    while True:
+        lam = i * (i + k - 1) / r**2
+        if lam > lam_max:
+            return out
+        mult = 1 if i == 0 else math.comb(i + k, k) - math.comb(i + k - 2, k)
+        out.append((lam, mult))
+        i += 1
+
+
+def clifford_spectrum(n: int, k: int, lam_max: float):
+    r1, r2 = math.sqrt(k / n), math.sqrt((n - k) / n)
+    A, B = sphere_levels(k, r1, lam_max), sphere_levels(n - k, r2, lam_max)
+    lam, mult = [], []
+    for la, ma in A:
+        for lb, mb in B:
+            if la + lb > lam_max:
+                break
+            lam.append(la + lb)
+            mult.append(ma * mb)
+    lam, mult = np.array(lam), np.array(mult, dtype=float)
+    keep = lam > 1e-12
+    vol = sphere_vol(k) * r1**k * sphere_vol(n - k) * r2 ** (n - k)
+    return lam[keep], mult[keep], vol
+
+
+def weyl_terms(n: int, heat: list[float]):
+    """(B_j, a_j): spectral density sum_j B_j lam^{a_j - 1}, a_j = n/2 - j."""
+    out = []
+    for j, aj_heat in enumerate(heat):
+        a = n / 2 - j
+        if a <= 0 and float(a).is_integer():
+            continue
+        out.append(((4 * math.pi) ** (-n / 2) * aj_heat / math.gamma(a), a))
+    return out
+
+
+def zeta_cutoff(lam, mult, n, heat, s, cut):
+    """Return (value, is_finite_part)."""
+    sel = lam <= cut
+    val = float(np.sum(mult[sel] * lam[sel] ** (-s)))
+    pole = False
+    for B, a in weyl_terms(n, heat):
+        if abs(s - a) < 1e-12:
+            val += -B * math.log(cut)
+            pole = True
+        else:
+            val += B * cut ** (a - s) / (s - a)
+    return val, pole
+
+
+def logdet_cutoff(lam, mult, n, heat, cut):
+    sel = lam <= cut
+    val = float(np.sum(mult[sel] * np.log(lam[sel])))
+    for B, a in weyl_terms(n, heat):
+        val -= B * cut**a * (math.log(cut) / a - 1 / a**2)
+    return val
+
+
+def zeta0_cutoff(lam, mult, n, heat, cut):
+    return zeta_cutoff(lam, mult, n, heat, 0.0, cut)[0]
+
+
+GAMMA_E = 0.5772156649015329
+SMOOTH_P = 2  # phi(x) = exp(-x^P); Mellin transform (1/P) Gamma(w/P)
+
+
+def fit_exponents(n, s, emin=-2.6):
+    """Exponents a_j - s of the large-Lambda expansion (a_j = n/2 - j, residue-free a_j skipped)."""
+    out = []
+    for j in range(n + 8):
+        a = n / 2 - j
+        if a - s < emin:
+            break
+        if a <= 0 and float(a).is_integer():
+            continue
+        out.append(a - s)
+    return out
+
+
+def smooth_zeta_fit(lam, mult, n, s, L0, span=6.0, npts=60):
+    """SMOOTH-CUTOFF FIT.  S(Lambda) = sum m lam^{-s} exp(-(lam/Lambda)^P) has the expansion
+    zeta(s) + sum_j c_j Lambda^{a_j - s} (+ R log Lambda at a pole) + O(Lambda^-2.6); the constant
+    is extracted by least squares.  Returns (zeta or finite part, residue, dzeta(s) estimate)."""
+    Ls = np.geomspace(L0, L0 * span, npts)
+    x = Ls / L0
+    y, yd = [], []
+    for L in Ls:
+        w = mult * np.exp(-((lam / L) ** SMOOTH_P)) * lam ** (-s)
+        y.append(w.sum())
+        yd.append(-(w * np.log(lam)).sum())
+    y, yd = np.array(y), np.array(yd)
+    E = fit_exponents(n, s)
+    pole = any(abs(e) < 1e-12 for e in E)
+    E = [e for e in E if abs(e) > 1e-12]
+    cols = [np.ones_like(x)] + [x**e for e in E] + ([np.log(x)] if pole else [])
+    A = np.array(cols).T
+    c, *_ = np.linalg.lstsq(A, y, rcond=None)
+    R = float(c[-1]) if pole else 0.0
+    val = float(c[0] + R * GAMMA_E / SMOOTH_P - R * math.log(L0)) if pole else float(c[0])
+    dval = None
+    if not pole:  # d/ds: log-terms are fixed by the coefficients just fitted
+        yd2 = yd + sum(c[i + 1] * x**e * np.log(x) for i, e in enumerate(E))
+        cd, *_ = np.linalg.lstsq(A, yd2, rcond=None)
+        dval = float(cd[0])
+    return val, R, dval
+
+
+def clifford_case(args):
+    n, k = args
+    vol = clifford_spectrum(n, k, 1.0)[2]
+    runs = {}
+    for N0 in (3e3, 1e4, 3e4):
+        L0 = (N0 * math.gamma(n / 2 + 1) * (4 * math.pi) ** (n / 2) / vol) ** (2 / n)
+        lam, mult, _ = clifford_spectrum(n, k, 36 * L0)
+        runs[N0] = {s: smooth_zeta_fit(lam, mult, n, s, L0) for s in [0.0] + S_VALUES}
+    best = runs[1e4]
+    zeta = {}
+    for s in S_VALUES:
+        v, R, _ = best[s]
+        spread = float(np.ptp([runs[N][s][0] for N in runs]))
+        zeta[str(s)] = {"value": v, "fit_spread": spread, "finite_part_at_pole": R != 0.0,
+                        "residue": R}
+    z0 = best[0.0][0]
+    ld = -best[0.0][2]
+    z0_sp = float(np.ptp([runs[N][0.0][0] for N in runs]))
+    ld_sp = float(np.ptp([runs[N][0.0][2] for N in runs]))
+    heat = [vol, n * (n - 2) * vol / 6]  # a0, a1 with R = n(n-1) - |A|^2, |A|^2 = n
+    lam, mult, _ = clifford_spectrum(n, k, 40 * n * n)
+    lam1 = float(lam.min())
+    m1 = float(mult[np.isclose(lam, lam1)].sum())
+    comm = [k / (k + 1)] * (k + 1) + [(n - k) / (n - k + 1)] * (n - k + 1)
+    low = np.unique(np.round(lam[lam < 6 * n], 10))[:12]
+    rec = {
+        "family": "clifford", "n": n, "k": k, "method": "SMOOTH-CUTOFF FIT", "quality": "approx",
+        "volume": vol, "lambda1": lam1, "lambda1_mult": m1, "lambda1_eq_n": abs(lam1 - n) < 1e-9,
+        "second_form_sq": n, "scalar_curvature": n * (n - 2),
+        "dirac_sq_lower_R_over_4": n * (n - 2) / 4,
+        "zeta": zeta, "log_det_prime": ld, "log_det_prime_fit_spread": ld_sp,
+        "zeta0": z0, "zeta0_fit_spread": z0_sp,
+        "fit_reliable": bool(ld_sp < 1e-2 and z0_sp < 1e-2),
+        "zeta0_expected_odd_n": -1.0 if n % 2 else None,
+        "zeta_excess_vs_n": {str(s): 0.0 for s in S_VALUES},
+        "log_det_shift_log_n_over_lambda1": math.log(n / lam1),
+        "commutator_L2_avg_per_coord": comm, "commutator_sum": float(sum(comm)),
+        "commutator_sup_norm_per_coord": 1.0,
+        "low_spectrum": [float(x) for x in low],
+        "commutator_energy_ratio_low": [float(x) for x in low],  # ||[D,f]||^2/||f||^2 = lam
+        "heat_remainder": heat_remainder(lam, mult, n, heat),
+    }
+    if n == 2:
+        rec["exact_check"] = clifford_torus_exact()
+    return rec
+
+
+def heat_remainder(lam, mult, n, heat):
+    out = []
+    for t in np.geomspace(0.02, 2.0, 12):
+        Z = 1 + float(np.sum(mult * np.exp(-lam * t)))
+        asym = (4 * math.pi * t) ** (-n / 2) * (heat[0] + heat[1] * t)
+        out.append({"t": float(t), "Z": Z, "two_term": asym, "remainder": Z - asym})
+    return out
+
+
+def clifford_torus_exact():
+    """Square flat torus 2(i^2+j^2): zeta(s) = 2^{-s} * 4 zeta_R(s) * beta(s). EXACT."""
+    mp.mp.dps = 30
+
+    def z(s):
+        return mp.power(2, -s) * 4 * mp.zeta(s) * mp.dirichlet(s, [0, 1, 0, -1])
+
+    vals = {}
+    for s in S_VALUES:
+        if s == 1.0:  # pole: finite part via symmetric limit
+            e = mp.mpf("1e-10")
+            vals[str(s)] = float((z(1 + e) + z(1 - e)) / 2)
+        else:
+            vals[str(s)] = float(z(s))
+    return {"method": "EXACT", "zeta": vals, "zeta0": float(z(0)),
+            "log_det_prime": float(-mp.diff(z, 0))}
+
+
+def lawson_records():
+    by_g = {}
+    for fname in ["yau_lawson_lambda1.jsonl", "yau_lawson_m1_sweep.jsonl",
+                  "lawson_g2_g3_refinement.jsonl"]:
+        p = BENCH / fname
+        if not p.exists():
+            continue
+        for line in p.read_text().splitlines():
+            d = json.loads(line)
+            if d.get("k") == 1 and d.get("genus_mesh") == d.get("m"):
+                by_g[d["m"]] = d  # last (most refined) record wins
+    gs = sorted(by_g)
+    garr = np.array([g for g in gs if g >= 4], float)
+    aarr = np.array([by_g[g]["area"] for g in garr.astype(int)])
+    c = float(np.mean((8 * math.pi - aarr) * garr))  # model A(g) = 8 pi - c/g
+    out = []
+    for g in range(1, 16):
+        chi = 2 - 2 * g
+        if g in by_g:
+            d = by_g[g]
+            area, low = d["area"], np.array(sorted(d["lambda"])[1:5])  # lambda_1 cluster
+            method = "FEM+CUTOFF+WEYL"
+        else:
+            area = 8 * math.pi - c / g
+            low = np.array([2.0] * 4)
+            method = "EXTRAPOLATED"
+        heat = [area, 2 * math.pi * chi / 3]  # a1 = (1/6) int R = (1/3) int K = 2 pi chi / 3
+        lam = low
+        mult = np.ones_like(lam)
+        cut = float(lam.max())  # same model for every genus: 4 low modes + Weyl continuum
+        ld = logdet_cutoff(lam, mult, 2, heat, cut)
+        zeta = {}
+        for s in S_VALUES:
+            v, pole = zeta_cutoff(lam, mult, 2, heat, s, cut)
+            zeta[str(s)] = {"value": v, "finite_part_at_pole": pole}
+        lam1 = float(lam.min())
+        out.append({
+            "family": "lawson_xi_g1", "n": 2, "genus": g, "method": method, "quality": "model",
+            "area": area, "lambda1": lam1, "zeta": zeta, "log_det_prime": ld,
+            "zeta0_exact_anomaly": chi / 6 - 1,
+            "fem_converged": bool(by_g.get(g, {}).get("plateau_converged", False)),
+            "zeta_excess_vs_n": {str(s): lam1 ** (-s) - 2 ** (-s) for s in S_VALUES},
+            "log_det_shift_log_n_over_lambda1": math.log(2 / lam1),
+            "commutator_sum": 2.0,
+        })
+    return out, c
+
+
+def cartan_munzner_records():
+    cases = [(3, 1, 1), (3, 2, 2), (3, 4, 4), (3, 8, 8), (4, 1, 2), (4, 2, 1), (4, 1, 3),
+             (4, 2, 2), (6, 1, 1), (6, 2, 2)]
+    out = []
+    for g, m1, m2 in cases:
+        n = g * (m1 + m2) // 2
+        A2 = (g - 1) * n
+        out.append({
+            "family": "cartan_munzner", "g": g, "m1": m1, "m2": m2, "n": n,
+            "method": "LAMBDA1_ONLY", "quality": "theorem_input",
+            "lambda1": float(n), "lambda1_source": "Muto 1988; Tang-Yan 2013 (g=4,6)",
+            "second_form_sq": A2, "scalar_curvature": n * (n - 1) - A2,
+            "dirac_sq_lower_R_over_4": (n * (n - 1) - A2) / 4,
+            "zeta_excess_vs_n": {str(s): 0.0 for s in S_VALUES},
+            "log_det_shift_log_n_over_lambda1": 0.0, "commutator_sum": float(n),
+            "zeta": None, "note": "full spectrum not available in closed form",
+        })
+    return out
+
+
+def main():
+    BENCH.mkdir(exist_ok=True)
+    RESULTS.mkdir(exist_ok=True)
+    jobs = [(n, k) for n in range(2, 11) for k in range(1, n // 2 + 1)]
+    with Pool(WORKERS) as pool:
+        cliff = pool.map(clifford_case, jobs)
+    lawson, c_area = lawson_records()
+    cm = cartan_munzner_records()
+    recs = cliff + lawson + cm
+    with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
+        for r in recs:
+            f.write(json.dumps(r) + "\n")
+
+    t2 = next(r for r in cliff if r["n"] == 2)
+    ex = t2["exact_check"]
+    tasks = [
+        {"id": "zeta-1", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "Prove zetaTrunc strictly decreasing in lam1 when s > 0", "status": "open"},
+        {"id": "zeta-2", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "Finite-spectrum log det' as sum of logs; shift lemma for one eigenvalue",
+         "status": "open"},
+        {"id": "ncg-1", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "Integrated commutator energy sum_a ||[D,x_a]||^2 = n Vol from pointwise data",
+         "status": "open"},
+        {"id": "ncg-2", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "Isoparametric specialisation |A|^2=(g-1)n => R = n(n-g)", "status": "open"},
+    ]
+    (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
+
+    L = []
+    L.append("# Spectral zeta / Connes Dirac numerics (iteration 1)\n")
+    L.append("Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.\n")
+    L.append("## Validation: n=2 Clifford torus (exact vs smooth-cutoff fit)\n")
+    L.append("| quantity | exact | smooth fit |\n|---|---|---|")
+    L.append(f"| zeta(0) | {ex['zeta0']:.6f} | {t2['zeta0']:.6f} |")
+    L.append(f"| log det' | {ex['log_det_prime']:.6f} | {t2['log_det_prime']:.6f} |")
+    for s in ["2.0", "3.0"]:
+        L.append(f"| zeta({s}) | {ex['zeta'][s]:.6f} | {t2['zeta'][s]['value']:.6f} |")
+    L.append("\n## Clifford S^k x S^{n-k} (SMOOTH-CUTOFF FIT, approximate)\n")
+    L.append("| n | k | lambda1 | mult | zeta(0) | zeta(3) | log det' (spread) | sum comm |")
+    L.append("|---|---|---|---|---|---|---|---|")
+    for r in cliff:
+        L.append(f"| {r['n']} | {r['k']} | {r['lambda1']:.4f} | {r['lambda1_mult']:.0f} | "
+                 f"{r['zeta0']:.4f} | {r['zeta']['3.0']['value']:.5f} | "
+                 f"{r['log_det_prime']:.4f} ({r['log_det_prime_fit_spread']:.1e})"
+                 f"{'' if r['fit_reliable'] else ' UNRELIABLE'} | "
+                 f"{r['commutator_sum']:.1f} |")
+    L.append("\nSpread = max-min over three cutoff scales; UNRELIABLE if > 1e-2 (thin S^1 "
+             "factors at large n). Odd-n check: zeta(0) should be exactly -1.")
+    L.append("\nAll Clifford lambda1 = n exactly, so the zeta excess delta(s) = 0.\n")
+    L.append("## Lawson xi_{g,1} (MODEL; FEM unconverged; g>=13 extrapolated)\n")
+    L.append(f"Area model A(g) = 8 pi - c/g with c = {c_area:.3f}.\n")
+    L.append("| g | method | lambda1 | zeta(0)=chi/6-1 (exact) | log det' (model) |")
+    L.append("|---|---|---|---|---|")
+    for r in lawson:
+        L.append(f"| {r['genus']} | {r['method']} | {r['lambda1']:.4f} | "
+                 f"{r['zeta0_exact_anomaly']:.4f} | {r['log_det_prime']:.3f} |")
+    L.append("\nFEM deviations of lambda1 from 2 are discretisation error; "
+             "Choe-Soret prove lambda1 = 2.\n")
+    L.append("## Cartan-Munzner (lambda1 = n by theorem; spectra unavailable)\n")
+    L.append("| g | (m1,m2) | n | |A|^2 | R | R/4 (Dirac^2 lower bound) |")
+    L.append("|---|---|---|---|---|---|")
+    for r in cm:
+        L.append(f"| {r['g']} | ({r['m1']},{r['m2']}) | {r['n']} | {r['second_form_sq']} | "
+                 f"{r['scalar_curvature']} | {r['dirac_sq_lower_R_over_4']:.2f} |")
+    (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L[:8]))
+
+
+if __name__ == "__main__":
+    main()

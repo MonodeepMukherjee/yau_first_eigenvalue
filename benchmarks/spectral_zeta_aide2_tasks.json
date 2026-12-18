@@ -1,0 +1,26 @@
+[
+  {
+    "id": "zeta-1",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "Prove zetaTrunc strictly decreasing in lam1 when s > 0",
+    "status": "open"
+  },
+  {
+    "id": "zeta-2",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "Finite-spectrum log det' as sum of logs; shift lemma for one eigenvalue",
+    "status": "open"
+  },
+  {
+    "id": "ncg-1",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "Integrated commutator energy sum_a ||[D,x_a]||^2 = n Vol from pointwise data",
+    "status": "open"
+  },
+  {
+    "id": "ncg-2",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "Isoparametric specialisation |A|^2=(g-1)n => R = n(n-g)",
+    "status": "open"
+  }
+]
