@@ -9,6 +9,12 @@
     "id": "zeta-2",
     "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
     "goal": "Finite-spectrum log det' as sum of logs; shift lemma for one eigenvalue",
+    "status": "done (iteration 2: neg_zetaTrunc_deriv_zero, logdet_yau_rigidity)"
+  },
+  {
+    "id": "zeta-3",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "Tangent bound delta(s) >= s n^{-s-1} (n - lam1) from convexity of x^{-s}",
     "status": "open"
   },
   {

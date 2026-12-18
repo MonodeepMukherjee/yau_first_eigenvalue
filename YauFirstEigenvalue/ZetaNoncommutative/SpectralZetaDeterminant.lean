@@ -123,4 +123,42 @@ theorem zeta_determinant_yau_rigidity (D : ZetaDeterminantData)
     linarith
   exact le_antisymm D.h_takahashi (le_of_zeta_excess_nonpos D.h1 D.hn D.hs hδ)
 
+/-! ### Iteration 2: derivative of the truncated zeta and `log det'` -/
+
+/-- Truncated log-determinant `Σ log λₖ`. -/
+noncomputable def logdetTrunc {N : ℕ} (lam : Fin N → ℝ) : ℝ :=
+  ∑ k, Real.log (lam k)
+
+/-- `d/ds Σ λₖ^{-s} = -Σ log λₖ · λₖ^{-s}` for positive eigenvalues. -/
+theorem hasDerivAt_zetaTrunc {N : ℕ} (lam : Fin N → ℝ) (hpos : ∀ k, 0 < lam k) (s : ℝ) :
+    HasDerivAt (zetaTrunc lam) (-∑ k, Real.log (lam k) * lam k ^ (-s)) s := by
+  have hfun : zetaTrunc lam = fun t => ∑ k, lam k ^ (-t) := rfl
+  rw [hfun, ← Finset.sum_neg_distrib]
+  refine HasDerivAt.fun_sum fun k _ => ?_
+  have h := ((Real.hasStrictDerivAt_const_rpow (hpos k) (-s)).hasDerivAt).comp s
+    (hasDerivAt_neg s)
+  convert h using 1 <;> first | rfl | ring
+
+/-- For a finite spectrum, `-ζ'(0) = Σ log λₖ = log det'` (no regularisation needed). -/
+theorem neg_zetaTrunc_deriv_zero {N : ℕ} (lam : Fin N → ℝ) (hpos : ∀ k, 0 < lam k) :
+    -deriv (zetaTrunc lam) 0 = logdetTrunc lam := by
+  rw [(hasDerivAt_zetaTrunc lam hpos 0).deriv]
+  simp [logdetTrunc]
+
+/-- Truncated `log det'` is monotone in the eigenvalues. -/
+theorem logdetTrunc_mono {N : ℕ} (lam mu : Fin N → ℝ) (hpos : ∀ k, 0 < lam k)
+    (hle : ∀ k, lam k ≤ mu k) : logdetTrunc lam ≤ logdetTrunc mu :=
+  Finset.sum_le_sum fun k _ => Real.log_le_log (hpos k) (hle k)
+
+/-- **Conditional** `log det'` rigidity: if the model `log det'` (λ₁-block replaced by `n`,
+same tail) is *assumed* to be at most the actual one, then `λ₁ = n`. -/
+theorem logdet_yau_rigidity {n lam1 mult tail ld ldModel : ℝ} (h1 : 0 < lam1)
+    (hmult : 0 < mult) (h_tak : lam1 ≤ n)
+    (h_split : ld = mult * Real.log lam1 + tail)
+    (h_model : ldModel = mult * Real.log n + tail) (h_cmp : ldModel ≤ ld) : lam1 = n := by
+  refine le_antisymm h_tak (not_lt.1 fun hlt => ?_)
+  have hsh := logdet_shift_pos h1 hlt
+  rw [logdet_shift_eq h1 (h1.trans hlt)] at hsh
+  nlinarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

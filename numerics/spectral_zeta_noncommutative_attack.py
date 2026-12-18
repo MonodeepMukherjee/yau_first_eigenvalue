@@ -292,6 +292,27 @@ def cartan_munzner_records():
     return out
 
 
+def finite_logdet_checks(lam_max: float = 60.0, h: float = 1e-5):
+    """Iteration 2: check the Lean identity -zeta_N'(0) = sum log lambda_k
+    (neg_zetaTrunc_deriv_zero) on TRUNCATED Clifford spectra (exact finite sums,
+    not the regularised determinant), and the log det' shift log(n/lambda1)."""
+    out = []
+    for n in range(2, 11):
+        for k in range(1, n // 2 + 1):
+            lam, mult, _ = clifford_spectrum(n, k, lam_max)
+            z = lambda t: float(np.sum(mult * lam ** (-t)))
+            fd = -(z(h) - z(-h)) / (2 * h)
+            exact = float(np.sum(mult * np.log(lam)))
+            l1 = float(lam.min())
+            out.append({"family": "clifford_truncated", "n": n, "k": k,
+                        "method": "EXACT FINITE SUM (truncated at lam_max)",
+                        "lam_max": lam_max, "N_eigs": float(mult.sum()),
+                        "neg_zeta_prime0_fd": fd, "sum_log_lambda": exact,
+                        "rel_err": abs(fd - exact) / abs(exact),
+                        "logdet_shift_log_n_over_lam1": math.log(n / l1)})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -300,7 +321,8 @@ def main():
         cliff = pool.map(clifford_case, jobs)
     lawson, c_area = lawson_records()
     cm = cartan_munzner_records()
-    recs = cliff + lawson + cm
+    fin = finite_logdet_checks()
+    recs = cliff + lawson + cm + fin
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -312,6 +334,9 @@ def main():
          "goal": "Prove zetaTrunc strictly decreasing in lam1 when s > 0", "status": "open"},
         {"id": "zeta-2", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
          "goal": "Finite-spectrum log det' as sum of logs; shift lemma for one eigenvalue",
+         "status": "done (iteration 2: neg_zetaTrunc_deriv_zero, logdet_yau_rigidity)"},
+        {"id": "zeta-3", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "Tangent bound delta(s) >= s n^{-s-1} (n - lam1) from convexity of x^{-s}",
          "status": "open"},
         {"id": "ncg-1", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
          "goal": "Integrated commutator energy sum_a ||[D,x_a]||^2 = n Vol from pointwise data",
@@ -322,7 +347,7 @@ def main():
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
     L = []
-    L.append("# Spectral zeta / Connes Dirac numerics (iteration 1)\n")
+    L.append("# Spectral zeta / Connes Dirac numerics (iteration 2)\n")
     L.append("Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.\n")
     L.append("## Validation: n=2 Clifford torus (exact vs smooth-cutoff fit)\n")
     L.append("| quantity | exact | smooth fit |\n|---|---|---|")
@@ -357,6 +382,15 @@ def main():
     for r in cm:
         L.append(f"| {r['g']} | ({r['m1']},{r['m2']}) | {r['n']} | {r['second_form_sq']} | "
                  f"{r['scalar_curvature']} | {r['dirac_sq_lower_R_over_4']:.2f} |")
+    L.append("\n## Iteration 2: finite-spectrum -zeta'(0) = sum log lambda (EXACT sums)\n")
+    L.append("Truncated Clifford spectra (lam <= 60); central difference vs Lean identity "
+             "`neg_zetaTrunc_deriv_zero`. These are truncated sums, NOT regularised log det'.\n")
+    L.append("| n | k | #eigs | -zeta_N'(0) (FD) | sum log lam | rel err | log(n/lam1) |")
+    L.append("|---|---|---|---|---|---|---|")
+    for r in fin:
+        L.append(f"| {r['n']} | {r['k']} | {r['N_eigs']:.0f} | {r['neg_zeta_prime0_fd']:.6e} | "
+                 f"{r['sum_log_lambda']:.6e} | {r['rel_err']:.1e} | "
+                 f"{r['logdet_shift_log_n_over_lam1']:.1e} |")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

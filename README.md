@@ -418,14 +418,17 @@ Yau's conjecture remains **open**; nothing in this section proves it.
 **Proved in Lean** (`YauFirstEigenvalue/ZetaNoncommutative/`, no `sorry`/`axiom`/`admit`):
 - `SpectralZetaDeterminant.lean`: `zetaTrunc_pos`, `zetaTrunc_anti` (truncated ζ is antitone in
   the eigenvalues for s ≥ 0), `zeta_excess_pos` (δ(s) = λ₁^{-s} − n^{-s} > 0 if λ₁ < n, s > 0),
-  `logdet_shift_pos` (log(n/λ₁) > 0), `zeta_gt_model_of_gap`.
+  `logdet_shift_pos` (log(n/λ₁) > 0), `zeta_gt_model_of_gap`. Iteration 2:
+  `hasDerivAt_zetaTrunc` (d/ds Σλₖ^{-s} = −Σ log λₖ·λₖ^{-s}), `neg_zetaTrunc_deriv_zero`
+  (−ζ_N′(0) = Σ log λₖ for a finite spectrum; no regularisation), `logdetTrunc_mono`.
 - `ConnesDiracTriple.lean`: `commutator_energy_sum` (Σₐ‖[D,xₐ]‖² = n), `exists_commutator_ge_avg`,
   `dirac_sq_formula`, `dirac_sq_pinched` (|A|² ≤ n ⇒ D² ≥ n(n−2)/4), `clifford_scalar`.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
 (structure fields); Takahashi's λ₁ ≤ n (field). The two gap-closing theorems are conditional:
-`zeta_determinant_yau_rigidity` assumes ζ(s) ≤ ζ_model(s), and `connes_commutator_closes_yau_gap`
+`zeta_determinant_yau_rigidity` assumes ζ(s) ≤ ζ_model(s), `logdet_yau_rigidity` assumes
+log det′_model ≤ log det′, and `connes_commutator_closes_yau_gap`
 assumes n‖u‖² ≤ ‖[D,u]‖² for the first eigenfunction. Each assumption is equivalent to λ₁ ≥ n
 (see `zeta_gt_model_of_gap`, `gap_violates_commutator_bound`), so these reductions are circular.
 
@@ -439,6 +442,9 @@ assumes n‖u‖² ≤ ‖[D,u]‖² for the first eigenfunction. Each assumptio
   earlier unconverged meshes plus a Weyl tail; g ≥ 13 uses an extrapolated area).
 - Cartan–Münzner g = 3, 4, 6: λ₁ = n is quoted from the literature (Muto; Tang–Yan) and only
   |A|² = (g−1)n is used; full spectra were not computed.
+- Iteration 2: on truncated Clifford spectra (λ ≤ 60, exact finite sums) a central difference of
+  ζ_N at 0 matches Σ log λₖ to rel. err ≤ 3·10⁻¹⁰, checking `neg_zetaTrunc_deriv_zero`. These are
+  truncated sums, not the regularised log det′.
 
 ![Spectral zeta landscape](visuals/spectral_zeta_determinant_landscape_4k.png)
 ![Connes Dirac](visuals/connes_dirac_torsion_minimal_3d_4k.png)
