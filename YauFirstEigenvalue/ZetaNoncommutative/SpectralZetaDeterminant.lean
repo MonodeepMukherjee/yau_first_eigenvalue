@@ -443,4 +443,21 @@ theorem logdet_shift_window_le_heatExcess {lam1 n t : ℝ} (hn : 0 < n) (ht : 0 
     _ ≤ t * (n - lam1) * Real.exp (-(t * n)) :=
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hg ht) he
 
+/-! ### Iteration 17: monotonicity of the heat-trace excess in `λ₁` -/
+
+/-- For `t ≥ 0` the heat excess is antitone in `λ₁`: `λ ≤ μ ⇒ heatExcess μ ≤ heatExcess λ`.
+Elementary; any lower bound on `λ₁` (an analytic input) transfers to an upper bound here. -/
+theorem heatExcess_anti_lam1 {lam mu n t : ℝ} (ht : 0 ≤ t) (hle : lam ≤ mu) :
+    heatExcess mu n t ≤ heatExcess lam n t := by
+  unfold heatExcess
+  have : -(t * mu) ≤ -(t * lam) := by nlinarith
+  linarith [Real.exp_le_exp.mpr this]
+
+/-- Strict version: for `t > 0`, `λ < μ ⇒ heatExcess μ < heatExcess λ`. -/
+theorem heatExcess_strict_anti_lam1 {lam mu n t : ℝ} (ht : 0 < t) (hlt : lam < mu) :
+    heatExcess mu n t < heatExcess lam n t := by
+  unfold heatExcess
+  have : -(t * mu) < -(t * lam) := by nlinarith
+  linarith [Real.exp_lt_exp.mpr this]
+
 end YauFirstEigenvalue.ZetaNoncommutative

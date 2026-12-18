@@ -694,6 +694,47 @@ def logdet_heat_lower_checks(seed: int = 16):
     return out
 
 
+def heat_anti_lam1_checks(seed: int = 17):
+    """Iteration 17: Lean `heatExcess_anti_lam1` / `heatExcess_strict_anti_lam1` (EXACT on a
+    HYPOTHETICAL lam <= mu x t grid) and `commutator_heat_le_of_comm_lower` /
+    `commutator_heat_lt_of_comm_lower` (assumed c|u|^2 <= |[D,u]|^2; RANDOM ALGEBRAIC DATA)."""
+    out = []
+    ts = np.linspace(0.0, 3.0, 31)
+    grid = np.linspace(0.0, 1.0, 11)
+    for n in range(2, 11):
+        worst, ok, strict_ok = np.inf, True, True
+        for a in grid:
+            for b in grid:
+                lam, mu = float(a * n), float(b * n)
+                if lam > mu:
+                    continue
+                he_l = np.exp(-ts * lam) - np.exp(-ts * n)
+                he_m = np.exp(-ts * mu) - np.exp(-ts * n)
+                worst = min(worst, float(np.min(he_l - he_m)))
+                ok = ok and bool(np.all(he_m <= he_l + 1e-12))
+                if lam < mu:
+                    strict_ok = strict_ok and bool(np.all((he_m < he_l)[ts > 0]))
+        out.append({"family": "hypothetical_heat_anti_lam1", "n": n,
+                    "method": "EXACT CLOSED FORM", "grid": "66 (lam<=mu) x 31 t",
+                    "min_slack": worst, "holds": ok, "strict_holds": strict_ok})
+    rng = np.random.default_rng(seed)
+    for n in range(2, 11):
+        worst, ok = np.inf, True
+        for _ in range(40):
+            l1, m, t = rng.uniform(0.1, n), rng.exponential(1.0) + 1e-3, rng.uniform(0, 3)
+            comm = l1 * m
+            c = rng.uniform(0.0, comm / m)
+            q = comm / m
+            he_q = np.exp(-t * q) - np.exp(-t * n)
+            he_c = np.exp(-t * c) - np.exp(-t * n)
+            worst = min(worst, float(he_c - he_q))
+            ok = ok and bool(he_q <= he_c + 1e-12)
+        out.append({"family": "commutator_heat_le_of_comm_lower", "n": n,
+                    "method": "RANDOM ALGEBRAIC DATA", "samples": 40,
+                    "min_slack": float(worst), "holds": bool(ok)})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -717,8 +758,9 @@ def main():
     r14 = window_linear_heat_commutator_checks()
     r15 = logdet_heat_commutator_heat_checks()
     r16 = logdet_heat_lower_checks()
+    r17 = heat_anti_lam1_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
-            + r12 + r13 + r14 + r15 + r16)
+            + r12 + r13 + r14 + r15 + r16 + r17)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -825,11 +867,17 @@ def main():
         {"id": "ncg-16", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
          "goal": "t (n/2) log(n|u|^2/|[D,u]|^2) e^{-tn} <= heatExcess(q)",
          "status": "done (iteration 16: commutator_heat_logdet_lower)"},
+        {"id": "zeta-18", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "t >= 0, lam <= mu => heatExcess mu <= heatExcess lam (strict for t > 0)",
+         "status": "done (iteration 17: heatExcess_anti_lam1, heatExcess_strict_anti_lam1)"},
+        {"id": "ncg-17", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "assumed c|u|^2 <= |[D,u]|^2 => heatExcess(q) <= heatExcess(c)",
+         "status": "done (iteration 17: commutator_heat_le_of_comm_lower, _lt_)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
     L = []
-    L.append("# Spectral zeta / Connes Dirac numerics (iteration 16)\n")
+    L.append("# Spectral zeta / Connes Dirac numerics (iteration 17)\n")
     L.append("Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.\n")
     L.append("## Validation: n=2 Clifford torus (exact vs smooth-cutoff fit)\n")
     L.append("| quantity | exact | smooth fit |\n|---|---|---|")
@@ -1006,6 +1054,16 @@ def main():
     L.append(f"- `commutator_heat_logdet_lower` (RANDOM ALGEBRAIC DATA, t in [0,3]): {len(ch)} "
              f"cases, all hold = {all(r['holds'] for r in ch)}; min slack "
              f"{min(r['min_slack'] for r in ch):.2e}.")
+    L.append("\n## Iteration 17: heat excess antitone in lam1; commutator transfer\n")
+    ha = [r for r in r17 if r["family"] == "hypothetical_heat_anti_lam1"]
+    ca = [r for r in r17 if r["family"] == "commutator_heat_le_of_comm_lower"]
+    L.append(f"- `heatExcess_anti_lam1` (EXACT, hypothetical lam <= mu in [0,n], t in [0,3]): "
+             f"{len(ha)} cases, all hold = {all(r['holds'] for r in ha)}, strict for t > 0 = "
+             f"{all(r['strict_holds'] for r in ha)}; min slack "
+             f"{min(r['min_slack'] for r in ha):.2e} (0 at t = 0 or lam = mu).")
+    L.append(f"- `commutator_heat_le_of_comm_lower` (RANDOM ALGEBRAIC DATA, assumed c <= q): "
+             f"{len(ca)} cases, all hold = {all(r['holds'] for r in ca)}; min slack "
+             f"{min(r['min_slack'] for r in ca):.2e}.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

@@ -448,6 +448,8 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   gives e^{−tλ₁} − e^{−tn} ≤ t·n·log(n/λ₁)·e^{−tn/2}: heat excess bounded by the log det' shift).
   Iteration 16: conditional `logdet_shift_window_le_heatExcess` (same hypotheses give the
   matching lower bound t·(n/2)·log(n/λ₁)·e^{−tn} ≤ e^{−tλ₁} − e^{−tn}).
+  Iteration 17: `heatExcess_anti_lam1` / `heatExcess_strict_anti_lam1` (unconditional: for
+  t ≥ 0, λ ≤ μ ⇒ heat excess at μ ≤ heat excess at λ; strict for t > 0, λ < μ).
 - `ConnesDiracTriple.lean`: `commutator_energy_sum` (Σₐ‖[D,xₐ]‖² = n), `exists_commutator_ge_avg`,
   `dirac_sq_formula`, `dirac_sq_pinched` (|A|² ≤ n ⇒ D² ≥ n(n−2)/4), `clifford_scalar`.
   Iteration 3: `scalar_nonneg_iff` (R ≥ 0 ⇔ |A|² ≤ n(n−1)), `dirac_sq_nonneg_of_secondForm_le`,
@@ -476,6 +478,8 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   0 ≤ e^{−tq} − e^{−tn} ≤ t(n‖u‖²−‖[D,u]‖²)/‖u‖²·e^{−tn/2}).
   Iteration 16: `commutator_heat_logdet_lower` (assuming λ₁ ≥ n/2, n > 0, t ≥ 0:
   t·(n/2)·log(n/q)·e^{−tn} ≤ e^{−tq} − e^{−tn}).
+  Iteration 17: `commutator_heat_le_of_comm_lower` / `_lt_` (assuming c‖u‖² ≤ ‖[D,u]‖², a
+  hypothesis: heatExcess(q) ≤ heatExcess(c); with c = n the right side is 0).
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
@@ -515,8 +519,8 @@ assumes n‖u‖² ≤ ‖[D,u]‖² for the first eigenfunction. Each assumptio
 - Iteration 8: the heat-excess lemmas and the commutator-quotient window are checked in closed
   form on 396 hypothetical (n, λ₁, t) cases (all satisfied; excess/ceiling = 1 at λ₁ = n/2).
   These test the Lean inequalities, not the conjecture.
-- Iterations 9–16: further closed-form / random-algebraic checks of each new Lean inequality
-  (iteration 16: 9 heat-lower-bound cases on an 11×31 (λ₁, t) grid and 9 random commutator
+- Iterations 9–17: further closed-form / random-algebraic checks of each new Lean inequality
+  (iteration 17: 9 monotonicity cases on a (λ ≤ μ)×31 t grid and 9 random commutator-transfer
   cases, all satisfied); see the summary file. They do not test the conjecture.
 
 ![Spectral zeta landscape](visuals/spectral_zeta_determinant_landscape_4k.png)

@@ -304,4 +304,22 @@ theorem commutator_heat_logdet_lower {n : ℕ} (E : ConnesEigenData n) (hn : 0 <
   rw [commutator_rayleigh_quotient]
   exact logdet_shift_window_le_heatExcess (by exact_mod_cast hn) ht h_half E.h_takahashi
 
+/-! ### Iteration 17: assumed commutator lower bounds transfer to the heat side -/
+
+/-- **Conditional** (`c‖u‖² ≤ ‖[D,u]‖²` is a hypothesis, `t ≥ 0`): with `q = ‖[D,u]‖²/‖u‖²`,
+`heatExcess q n t ≤ heatExcess c n t`. With `c = n` the right side is `0`. -/
+theorem commutator_heat_le_of_comm_lower {n : ℕ} (E : ConnesEigenData n) {c t : ℝ}
+    (ht : 0 ≤ t) (h_lower : c * E.massU ≤ E.commEnergyU) :
+    heatExcess (E.commEnergyU / E.massU) n t ≤ heatExcess c n t := by
+  apply heatExcess_anti_lam1 ht
+  rw [le_div_iff₀ E.h_mass]; exact h_lower
+
+/-- **Conditional**: an assumed strict commutator bound `c‖u‖² < ‖[D,u]‖²` gives strict
+heat-excess decrease for `t > 0`. -/
+theorem commutator_heat_lt_of_comm_lower {n : ℕ} (E : ConnesEigenData n) {c t : ℝ}
+    (ht : 0 < t) (h_lower : c * E.massU < E.commEnergyU) :
+    heatExcess (E.commEnergyU / E.massU) n t < heatExcess c n t := by
+  apply heatExcess_strict_anti_lam1 ht
+  rw [lt_div_iff₀ E.h_mass]; exact h_lower
+
 end YauFirstEigenvalue.ZetaNoncommutative
