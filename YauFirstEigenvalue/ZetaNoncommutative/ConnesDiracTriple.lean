@@ -488,4 +488,17 @@ theorem commutator_zeta_one_deficit {n : ℕ} (E : ConnesEigenData n) (hn : 0 < 
   rw [commutator_rayleigh_quotient, zetaExcess_one h1 hn', E.h_comm_rayleigh]
   field_simp
 
+/-! ### Iteration 30: `s = 2` commutator zeta excess -/
+
+/-- For `λ₁ > 0`, with `q = ‖[D,u]‖²/‖u‖²`:
+`δ(2) = δ(1) · (‖u‖²/‖[D,u]‖² + n⁻¹)`. Pure algebra; proves nothing about Yau. -/
+theorem commutator_zeta_two_factor {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n)
+    (h1 : 0 < E.lam1) :
+    zetaExcess (E.commEnergyU / E.massU) n 2
+      = zetaExcess (E.commEnergyU / E.massU) n 1
+          * (E.massU / E.commEnergyU + (n : ℝ)⁻¹) := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  have hq : 0 < E.commEnergyU / E.massU := by rw [commutator_rayleigh_quotient]; exact h1
+  rw [zetaExcess_two_factor hq hn', inv_div]
+
 end YauFirstEigenvalue.ZetaNoncommutative

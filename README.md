@@ -523,6 +523,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 29: `zetaExcess_one` and `commutator_zeta_one_deficit` (proved algebra, λ₁ > 0):
   λ₁⁻¹ − n⁻¹ = (n‖u‖² − ‖[D,u]‖²)/(n‖[D,u]‖²). Restates the gap; does not close it. Numerics:
   closed-form vs float check on a hypothetical λ grid, n = 2..10 (max rel. err 3.7e-16).
+  Iteration 30: `zetaExcess_two_factor` and `commutator_zeta_two_factor` (proved algebra,
+  λ₁ > 0): λ₁⁻² − n⁻² = (λ₁⁻¹ − n⁻¹)(‖u‖²/‖[D,u]‖² + n⁻¹). Restates the gap; does not close
+  it. Numerics: closed-form vs float check, hypothetical λ grid, n = 2..10 (max rel. err 3.8e-16).
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

@@ -1010,6 +1010,29 @@ def zeta_one_deficit_checks(seed: int = 29):
     return out
 
 
+def zeta_two_factor_checks(seed: int = 30):
+    """Iteration 30: Lean `zetaExcess_two_factor` and `commutator_zeta_two_factor`
+    (lam^-2 - n^-2 = (lam^-1 - n^-1)(|u|^2/|[D,u]|^2 + 1/n)). EXACT CLOSED FORM vs float on a
+    HYPOTHETICAL lam grid in (0, n] with RANDOM ALGEBRAIC mass data. Not a Yau test."""
+    out = []
+    rng = np.random.default_rng(seed)
+    for n in range(2, 11):
+        max_err, ok = 0.0, True
+        for lam in np.linspace(0.05 * n, n, 40):
+            mass = rng.uniform(0.1, 5.0)
+            comm = lam * mass
+            q = comm / mass
+            lhs = q ** (-2.0) - float(n) ** (-2.0)
+            rhs = (q ** (-1.0) - 1.0 / n) * (mass / comm + 1.0 / n)
+            err = abs(lhs - rhs) / max(1.0, abs(lhs))
+            max_err = max(max_err, err)
+            ok = ok and err < 1e-12
+        out.append({"family": "commutator_zeta_two_factor", "n": n,
+                    "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)",
+                    "max_rel_err": float(max_err), "holds": bool(ok)})
+    return out
+
+
 def heat_anti_lam1_checks(seed: int = 17):
     """Iteration 17: Lean `heatExcess_anti_lam1` / `heatExcess_strict_anti_lam1` (EXACT on a
     HYPOTHETICAL lam <= mu x t grid) and `commutator_heat_le_of_comm_lower` /
@@ -1086,9 +1109,10 @@ def main():
     r27 = zeta_window_strict_checks()
     r28 = half_window_strict_heat_logdet_checks()
     r29 = zeta_one_deficit_checks()
+    r30 = zeta_two_factor_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
-            + r25 + r26 + r27 + r28 + r29)
+            + r25 + r26 + r27 + r28 + r29 + r30)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -1253,6 +1277,9 @@ def main():
         {"id": "ncg-29", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
          "goal": "lam1 > 0 => zetaExcess(q, n, 1) = (n|u|^2 - |[D,u]|^2)/(n |[D,u]|^2)",
          "status": "done (iteration 29: zetaExcess_one, commutator_zeta_one_deficit)"},
+        {"id": "ncg-30", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "lam1 > 0 => zetaExcess(q,n,2) = zetaExcess(q,n,1) * (|u|^2/|[D,u]|^2 + 1/n)",
+         "status": "done (iteration 30: zetaExcess_two_factor, commutator_zeta_two_factor)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -1531,6 +1558,11 @@ def main():
              f"{all(r['holds'] for r in r29)}, max rel err "
              f"{max(r['max_rel_err'] for r in r29):.1e}; lam = n gives zero excess. "
              f"Algebra; does not test Yau.")
+    L.append("\n## Iteration 30: s = 2 zeta excess factors through s = 1\n")
+    L.append(f"- `zetaExcess_two_factor` + `commutator_zeta_two_factor` (HYPOTHETICAL lam in "
+             f"(0,n], RANDOM ALGEBRAIC DATA): {len(r30)} cases, all hold = "
+             f"{all(r['holds'] for r in r30)}, max rel err "
+             f"{max(r['max_rel_err'] for r in r30):.1e}. Algebra; does not test Yau.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

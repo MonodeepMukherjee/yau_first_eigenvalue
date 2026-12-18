@@ -269,3 +269,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 29: s = 1 zeta excess as a commutator deficit
 
 - `zetaExcess_one` + `commutator_zeta_one_deficit` (HYPOTHETICAL lam in (0,n], RANDOM ALGEBRAIC DATA): 9 cases, all hold = True, max rel err 3.7e-16; lam = n gives zero excess. Algebra; does not test Yau.
+
+## Iteration 30: s = 2 zeta excess factors through s = 1
+
+- `zetaExcess_two_factor` + `commutator_zeta_two_factor` (HYPOTHETICAL lam in (0,n], RANDOM ALGEBRAIC DATA): 9 cases, all hold = True, max rel err 3.8e-16. Algebra; does not test Yau.

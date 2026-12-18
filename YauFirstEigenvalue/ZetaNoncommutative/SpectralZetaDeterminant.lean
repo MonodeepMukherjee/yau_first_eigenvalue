@@ -645,4 +645,15 @@ theorem zetaExcess_one {lam1 n : ℝ} (h1 : 0 < lam1) (hn : 0 < n) :
   rw [Real.rpow_neg_one, Real.rpow_neg_one]
   field_simp
 
+/-! ### Iteration 30: `s = 2` zeta excess factors through `s = 1` -/
+
+/-- Exact identity: `λ₁⁻² - n⁻² = (λ₁⁻¹ - n⁻¹)(λ₁⁻¹ + n⁻¹)` for `λ₁, n > 0`. -/
+theorem zetaExcess_two_factor {lam1 n : ℝ} (h1 : 0 < lam1) (hn : 0 < n) :
+    zetaExcess lam1 n 2 = zetaExcess lam1 n 1 * (lam1⁻¹ + n⁻¹) := by
+  rw [zetaExcess_one h1 hn]
+  unfold zetaExcess
+  rw [show (-(2 : ℝ)) = ((-2 : ℤ) : ℝ) by norm_num, Real.rpow_intCast, Real.rpow_intCast]
+  field_simp
+  ring
+
 end YauFirstEigenvalue.ZetaNoncommutative

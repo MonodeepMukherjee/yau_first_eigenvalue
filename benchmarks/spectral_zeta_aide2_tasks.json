@@ -298,5 +298,11 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "lam1 > 0 => zetaExcess(q, n, 1) = (n|u|^2 - |[D,u]|^2)/(n |[D,u]|^2)",
     "status": "done (iteration 29: zetaExcess_one, commutator_zeta_one_deficit)"
+  },
+  {
+    "id": "ncg-30",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "lam1 > 0 => zetaExcess(q,n,2) = zetaExcess(q,n,1) * (|u|^2/|[D,u]|^2 + 1/n)",
+    "status": "done (iteration 30: zetaExcess_two_factor, commutator_zeta_two_factor)"
   }
 ]
