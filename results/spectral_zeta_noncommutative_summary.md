@@ -1,4 +1,4 @@
-# Spectral zeta / Connes Dirac numerics (iteration 11)
+# Spectral zeta / Connes Dirac numerics (iteration 12)
 
 Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.
 
@@ -188,3 +188,8 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 
 - `logdet_shift_le_relative` (EXACT, hypothetical lam1 in [n/2,n]): 99 cases, all hold = True; max slack 0.3069 (at lam1 = n/2: 1 - log 2).
 - `dirac_sq_pinched_stable` (RANDOM ALGEBRAIC DATA, eps in {0,0.5,2}): 27 cases, all hold = True; min gap 7.509e-02.
+
+## Iteration 12: log det' sandwich and near-pinched Dirac
+
+- `relative_le_logdet_shift` with `logdet_shift_le_relative` (EXACT, hypothetical lam1 in [n/2,n]): 99 cases, all hold = True; max lower slack 0.1931 (lam1 = n/2: log 2 - 1/2).
+- `dirac_sq_near_pinched` (RANDOM ALGEBRAIC DATA, tightest eta): 9 cases, all hold = True; min slack 3.150e-03.

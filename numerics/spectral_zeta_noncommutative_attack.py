@@ -534,6 +534,34 @@ def relative_logdet_stability_checks(samples: int = 40, seed: int = 11):
     return out
 
 
+def logdet_sandwich_near_pinch_checks(samples: int = 40, seed: int = 12):
+    """Iteration 12: Lean `relative_le_logdet_shift` ((n-lam1)/n <= log(n/lam1); EXACT on a
+    HYPOTHETICAL lam1 grid in [n/2, n]) and `dirac_sq_near_pinched` (|A|^2 <= n and
+    D^2 <= n(n-2)/4 + eta => rough <= eta, n - |A|^2 <= 4 eta; RANDOM ALGEBRAIC DATA)."""
+    out = []
+    for n in range(2, 11):
+        for frac in np.linspace(0.5, 1.0, 11):
+            l1 = float(frac * n)
+            ld, lo, hi = float(np.log(n / l1)), (n - l1) / n, (n - l1) / l1
+            out.append({"family": "hypothetical_logdet_sandwich", "n": n, "lambda1": l1,
+                        "method": "EXACT CLOSED FORM", "logdet_shift": ld, "lower": lo,
+                        "upper": hi, "lower_slack": ld - lo,
+                        "holds": bool(lo <= ld + 1e-12 and ld <= hi + 1e-12)})
+    rng = np.random.default_rng(seed)
+    for n in range(2, 11):
+        ok, worst = True, np.inf
+        for _ in range(samples):
+            a2, rough = rng.uniform(0, n), rng.exponential(1.0)
+            d2 = rough + (n * (n - 1) - a2) / 4
+            eta = d2 - n * (n - 2) / 4  # tightest admissible eta
+            slack = min(eta - rough, 4 * eta - (n - a2))
+            worst = min(worst, slack)
+            ok = ok and slack >= -1e-12
+        out.append({"family": "dirac_near_pinched", "n": n, "method": "RANDOM ALGEBRAIC DATA",
+                    "samples": samples, "min_slack": float(worst), "holds": bool(ok)})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -552,7 +580,9 @@ def main():
     h9 = heat_tangent_checks()
     r10 = logdet_recovery_pinch_checks()
     r11 = relative_logdet_stability_checks()
-    recs = cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
+    r12 = logdet_sandwich_near_pinch_checks()
+    recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
+            + r12)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -629,11 +659,17 @@ def main():
         {"id": "ncg-10", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
          "goal": "|A|^2 <= n + eps => D^2 >= n(n-2)/4 - eps/4",
          "status": "done (iteration 11: dirac_sq_pinched_stable)"},
+        {"id": "zeta-13", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "(n - lam1)/n <= log(n/lam1) unconditionally (sandwich lower half)",
+         "status": "done (iteration 12: relative_le_logdet_shift)"},
+        {"id": "ncg-11", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "|A|^2 <= n, D^2 <= n(n-2)/4 + eta => rough <= eta, n - |A|^2 <= 4 eta",
+         "status": "done (iteration 12: dirac_sq_near_pinched)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
     L = []
-    L.append("# Spectral zeta / Connes Dirac numerics (iteration 11)\n")
+    L.append("# Spectral zeta / Connes Dirac numerics (iteration 12)\n")
     L.append("Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.\n")
     L.append("## Validation: n=2 Clifford torus (exact vs smooth-cutoff fit)\n")
     L.append("| quantity | exact | smooth fit |\n|---|---|---|")
@@ -762,6 +798,16 @@ def main():
     L.append(f"- `dirac_sq_pinched_stable` (RANDOM ALGEBRAIC DATA, eps in {{0,0.5,2}}): "
              f"{len(ps)} cases, all hold = {all(r['holds'] for r in ps)}; min gap "
              f"{min(r['min_gap'] for r in ps):.3e}.")
+    L.append("\n## Iteration 12: log det' sandwich and near-pinched Dirac\n")
+    sl = [r for r in r12 if r["family"] == "hypothetical_logdet_sandwich"]
+    npd = [r for r in r12 if r["family"] == "dirac_near_pinched"]
+    L.append(f"- `relative_le_logdet_shift` with `logdet_shift_le_relative` (EXACT, hypothetical "
+             f"lam1 in [n/2,n]): {len(sl)} cases, all hold = {all(r['holds'] for r in sl)}; "
+             f"max lower slack {max(r['lower_slack'] for r in sl):.4f} (lam1 = n/2: "
+             f"log 2 - 1/2).")
+    L.append(f"- `dirac_sq_near_pinched` (RANDOM ALGEBRAIC DATA, tightest eta): {len(npd)} "
+             f"cases, all hold = {all(r['holds'] for r in npd)}; min slack "
+             f"{min(r['min_slack'] for r in npd):.3e}.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

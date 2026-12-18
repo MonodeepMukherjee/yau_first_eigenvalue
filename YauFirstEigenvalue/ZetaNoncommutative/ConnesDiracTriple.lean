@@ -244,4 +244,15 @@ theorem dirac_sq_pinched_stable {n : ℕ} (L : LichnerowiczGaussData n) {ε : �
   have hr := L.h_rough_nonneg
   nlinarith
 
+/-! ### Iteration 12: quantitative near-equality in the pinched Lichnerowicz bound -/
+
+/-- If `|A|² ≤ n` and `D² ≤ n(n-2)/4 + η` (hypotheses), then the rough energy is `≤ η` and
+`n - |A|² ≤ 4η`. Algebraic; `η = 0` recovers `dirac_sq_pinched_eq`. -/
+theorem dirac_sq_near_pinched {n : ℕ} (L : LichnerowiczGaussData n) {η : ℝ}
+    (h_pinch : L.secondFormSq ≤ n) (h_near : L.diracSq ≤ (n : ℝ) * (n - 2) / 4 + η) :
+    L.roughEnergy ≤ η ∧ (n : ℝ) - L.secondFormSq ≤ 4 * η := by
+  have hD := dirac_sq_formula L
+  have hr := L.h_rough_nonneg
+  constructor <;> nlinarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

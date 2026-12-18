@@ -130,5 +130,17 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "|A|^2 <= n + eps => D^2 >= n(n-2)/4 - eps/4",
     "status": "done (iteration 11: dirac_sq_pinched_stable)"
+  },
+  {
+    "id": "zeta-13",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "(n - lam1)/n <= log(n/lam1) unconditionally (sandwich lower half)",
+    "status": "done (iteration 12: relative_le_logdet_shift)"
+  },
+  {
+    "id": "ncg-11",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "|A|^2 <= n, D^2 <= n(n-2)/4 + eta => rough <= eta, n - |A|^2 <= 4 eta",
+    "status": "done (iteration 12: dirac_sq_near_pinched)"
   }
 ]
