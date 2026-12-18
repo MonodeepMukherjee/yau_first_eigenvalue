@@ -583,4 +583,18 @@ theorem zetaExcess_inj_lam1 {lam mu n s : ℝ} (hl : 0 < lam) (hm : 0 < mu) (hs 
     · exact absurd h (zetaExcess_strict_anti_lam1 (n := n) hm hs hgt).ne
   · intro h; rw [h]
 
+/-! ### Iteration 25: vanishing of the excesses characterises `λ₁ = n` -/
+
+/-- For `t > 0`: `heatExcess λ n t = 0 ↔ λ = n`. Unconditional algebra; deciding the
+vanishing for a minimal hypersurface is exactly the open gap. -/
+theorem heatExcess_eq_zero_iff {lam n t : ℝ} (ht : 0 < t) :
+    heatExcess lam n t = 0 ↔ lam = n := by
+  rw [← heatExcess_self n t]; exact heatExcess_inj_lam1 ht
+
+/-- For `s > 0` and `λ, n > 0`: `zetaExcess λ n s = 0 ↔ λ = n`. Unconditional algebra. -/
+theorem zetaExcess_eq_zero_iff {lam n s : ℝ} (hl : 0 < lam) (hn : 0 < n) (hs : 0 < s) :
+    zetaExcess lam n s = 0 ↔ lam = n := by
+  rw [← (zeta_excess_eq_zero_of_eq : zetaExcess n n s = 0)]
+  exact zetaExcess_inj_lam1 hl hn hs
+
 end YauFirstEigenvalue.ZetaNoncommutative

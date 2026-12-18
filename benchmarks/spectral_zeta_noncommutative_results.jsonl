@@ -3796,3 +3796,37 @@
 {"family": "hypothetical_logdet_mono_n", "n": 7, "n_prime": 8, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n]", "min_increase": 0.13353139262452252, "holds": true}
 {"family": "hypothetical_logdet_mono_n", "n": 8, "n_prime": 9, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n]", "min_increase": 0.11778303565638337, "holds": true}
 {"family": "hypothetical_logdet_mono_n", "n": 9, "n_prime": 10, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n]", "min_increase": 0.10536051565782623, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 2, "k": 1, "method": "EXACT SPECTRUM", "lambda1": 1.9999999999999996, "max_abs_excess": 1.1102230246251565e-16, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 3, "k": 1, "method": "EXACT SPECTRUM", "lambda1": 3.0, "max_abs_excess": 0.0, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 4, "k": 1, "method": "EXACT SPECTRUM", "lambda1": 4.0, "max_abs_excess": 0.0, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 4, "k": 2, "method": "EXACT SPECTRUM", "lambda1": 3.999999999999999, "max_abs_excess": 5.551115123125783e-17, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 5, "k": 1, "method": "EXACT SPECTRUM", "lambda1": 5.0, "max_abs_excess": 0.0, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 5, "k": 2, "method": "EXACT SPECTRUM", "lambda1": 4.999999999999999, "max_abs_excess": 5.551115123125783e-17, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 6, "k": 1, "method": "EXACT SPECTRUM", "lambda1": 6.0, "max_abs_excess": 0.0, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 6, "k": 2, "method": "EXACT SPECTRUM", "lambda1": 6.0, "max_abs_excess": 0.0, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 6, "k": 3, "method": "EXACT SPECTRUM", "lambda1": 5.999999999999999, "max_abs_excess": 5.551115123125783e-17, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 7, "k": 1, "method": "EXACT SPECTRUM", "lambda1": 7.0, "max_abs_excess": 0.0, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 7, "k": 2, "method": "EXACT SPECTRUM", "lambda1": 6.999999999999999, "max_abs_excess": 5.551115123125783e-17, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 7, "k": 3, "method": "EXACT SPECTRUM", "lambda1": 7.000000000000001, "max_abs_excess": 5.551115123125783e-17, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 8, "k": 1, "method": "EXACT SPECTRUM", "lambda1": 7.999999999999998, "max_abs_excess": 1.1102230246251565e-16, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 8, "k": 2, "method": "EXACT SPECTRUM", "lambda1": 8.0, "max_abs_excess": 0.0, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 8, "k": 3, "method": "EXACT SPECTRUM", "lambda1": 7.999999999999998, "max_abs_excess": 1.1102230246251565e-16, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 8, "k": 4, "method": "EXACT SPECTRUM", "lambda1": 7.999999999999998, "max_abs_excess": 1.1102230246251565e-16, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 9, "k": 1, "method": "EXACT SPECTRUM", "lambda1": 9.0, "max_abs_excess": 0.0, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 9, "k": 2, "method": "EXACT SPECTRUM", "lambda1": 9.0, "max_abs_excess": 0.0, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 9, "k": 3, "method": "EXACT SPECTRUM", "lambda1": 9.0, "max_abs_excess": 0.0, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 9, "k": 4, "method": "EXACT SPECTRUM", "lambda1": 9.0, "max_abs_excess": 0.0, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 10, "k": 1, "method": "EXACT SPECTRUM", "lambda1": 10.0, "max_abs_excess": 0.0, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 10, "k": 2, "method": "EXACT SPECTRUM", "lambda1": 10.0, "max_abs_excess": 0.0, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 10, "k": 3, "method": "EXACT SPECTRUM", "lambda1": 9.999999999999998, "max_abs_excess": 5.551115123125783e-17, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 10, "k": 4, "method": "EXACT SPECTRUM", "lambda1": 9.999999999999998, "max_abs_excess": 5.551115123125783e-17, "holds": true}
+{"family": "clifford_excess_vanishing", "n": 10, "k": 5, "method": "EXACT SPECTRUM", "lambda1": 9.999999999999998, "max_abs_excess": 5.551115123125783e-17, "holds": true}
+{"family": "hypothetical_excess_pos_and_zeta_inj", "n": 2, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA", "min_zeta_excess_below_n": 0.009008092852885285, "holds": true}
+{"family": "hypothetical_excess_pos_and_zeta_inj", "n": 3, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA", "min_zeta_excess_below_n": 0.002922678574661927, "holds": true}
+{"family": "hypothetical_excess_pos_and_zeta_inj", "n": 4, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA", "min_zeta_excess_below_n": 0.0012330050236854934, "holds": true}
+{"family": "hypothetical_excess_pos_and_zeta_inj", "n": 5, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA", "min_zeta_excess_below_n": 0.0006312985721269749, "holds": true}
+{"family": "hypothetical_excess_pos_and_zeta_inj", "n": 6, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA", "min_zeta_excess_below_n": 0.0003653348218327409, "holds": true}
+{"family": "hypothetical_excess_pos_and_zeta_inj", "n": 7, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA", "min_zeta_excess_below_n": 0.0002300650773057497, "holds": true}
+{"family": "hypothetical_excess_pos_and_zeta_inj", "n": 8, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA", "min_zeta_excess_below_n": 0.00015412562796068667, "holds": true}
+{"family": "hypothetical_excess_pos_and_zeta_inj", "n": 9, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA", "min_zeta_excess_below_n": 0.00010824735461710793, "holds": true}
+{"family": "hypothetical_excess_pos_and_zeta_inj", "n": 10, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA", "min_zeta_excess_below_n": 7.891232151587186e-05, "holds": true}

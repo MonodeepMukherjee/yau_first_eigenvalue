@@ -878,6 +878,36 @@ def inj_mono_n_logdet_checks(seed: int = 23):
     return out
 
 
+def excess_vanishing_checks(cliff, seed: int = 25):
+    """Iteration 25: Lean `heatExcess_eq_zero_iff` / `zetaExcess_eq_zero_iff` (vanishing <=>
+    lam = n). On Clifford S^k x S^{n-k} the lam1 is COMPUTED FROM THE EXACT SPECTRUM (lam1 = n),
+    so both excesses vanish; on a HYPOTHETICAL grid lam in [n/2, n) both are strictly positive.
+    `commutator_zeta_inj` is checked on RANDOM ALGEBRAIC DATA. Does not test Yau."""
+    out = []
+    for r in cliff:
+        n, lam = r["n"], r["lambda1"]
+        hz = [abs(np.exp(-t * lam) - np.exp(-t * n)) for t in (0.1, 0.5, 1.0)]
+        zz = [abs(lam ** (-s) - n ** (-s)) for s in (0.5, 1.0, 2.0)]
+        out.append({"family": "clifford_excess_vanishing", "n": n, "k": r["k"],
+                    "method": "EXACT SPECTRUM", "lambda1": lam,
+                    "max_abs_excess": float(max(hz + zz)),
+                    "holds": bool(max(hz + zz) < 1e-12 and abs(lam - n) < 1e-9)})
+    rng = np.random.default_rng(seed)
+    for n in range(2, 11):
+        lams = np.linspace(0.5 * n, n, 21)[:-1]
+        mins = min(float(np.min(lams ** (-s) - n ** (-s))) for s in (0.5, 1, 1.5, 2, 3))
+        ok = True
+        for _ in range(40):
+            a, b = rng.uniform(0.5 * n, n, 2)
+            ma, mb = rng.uniform(0.1, 5.0, 2)
+            za, zb = (a * ma / ma) ** -1.5 - n ** -1.5, (b * mb / mb) ** -1.5 - n ** -1.5
+            ok = ok and bool((za == zb) == (a == b))
+        out.append({"family": "hypothetical_excess_pos_and_zeta_inj", "n": n,
+                    "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA",
+                    "min_zeta_excess_below_n": mins, "holds": bool(mins > 0 and ok)})
+    return out
+
+
 def heat_anti_lam1_checks(seed: int = 17):
     """Iteration 17: Lean `heatExcess_anti_lam1` / `heatExcess_strict_anti_lam1` (EXACT on a
     HYPOTHETICAL lam <= mu x t grid) and `commutator_heat_le_of_comm_lower` /
@@ -949,8 +979,10 @@ def main():
     r21 = antisymm_logdet_gap_checks()
     r22 = cocycle_anti_logdet_checks()
     r23 = inj_mono_n_logdet_checks()
+    r25 = excess_vanishing_checks(cliff)
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
-            + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23)
+            + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
+            + r25)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -1347,6 +1379,15 @@ def main():
     L.append(f"- `logdet_shift_strict_mono_n` (EXACT, hypothetical lam, n -> n+1): {len(mn)} "
              f"cases, all hold = {all(r['holds'] for r in mn)}, min increase "
              f"{min(r['min_increase'] for r in mn):.3e}.")
+    L.append("\n## Iteration 25: excess vanishing characterises lam1 = n\n")
+    cv = [r for r in r25 if r["family"] == "clifford_excess_vanishing"]
+    hp = [r for r in r25 if r["family"] == "hypothetical_excess_pos_and_zeta_inj"]
+    L.append(f"- `heatExcess_eq_zero_iff` / `zetaExcess_eq_zero_iff` on Clifford tori (EXACT "
+             f"SPECTRUM, lam1 = n): {len(cv)} cases, all vanish = {all(r['holds'] for r in cv)}, "
+             f"max |excess| {max(r['max_abs_excess'] for r in cv):.1e}.")
+    L.append(f"- Strict positivity below n + `commutator_zeta_inj` (HYPOTHETICAL lam in [n/2,n), "
+             f"RANDOM ALGEBRAIC DATA): {len(hp)} cases, all hold = "
+             f"{all(r['holds'] for r in hp)}. Algebra; does not test Yau.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

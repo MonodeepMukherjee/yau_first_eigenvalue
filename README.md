@@ -504,6 +504,10 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 24: `heatExcess_inj_lam1` (t > 0) and `zetaExcess_inj_lam1` (s > 0, λ, μ > 0):
   each excess determines λ₁, unconditional; `commutator_heat_inj` (equal heat excess at the
   commutator Rayleigh quotient ⇒ equal λ₁; identification only, does not decide the gap).
+  Iteration 25: `heatExcess_eq_zero_iff` (t > 0) and `zetaExcess_eq_zero_iff` (s > 0, λ, n > 0):
+  excess = 0 ⇔ λ₁ = n, unconditional algebra (proving the vanishing for a minimal hypersurface
+  *is* the open gap); `commutator_zeta_inj` (equal zeta excess at the commutator quotient ⇒
+  equal λ₁). Numerics: both excesses vanish to 1e-16 on the exact Clifford spectra (λ₁ = n).
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

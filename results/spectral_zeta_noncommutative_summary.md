@@ -248,3 +248,8 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 
 - `commutator_logdet_inj` (RANDOM ALGEBRAIC DATA, lam in [n/2,n]): 9 cases, all hold = True. Algebra; does not test Yau.
 - `logdet_shift_strict_mono_n` (EXACT, hypothetical lam, n -> n+1): 8 cases, all hold = True, min increase 1.054e-01.
+
+## Iteration 25: excess vanishing characterises lam1 = n
+
+- `heatExcess_eq_zero_iff` / `zetaExcess_eq_zero_iff` on Clifford tori (EXACT SPECTRUM, lam1 = n): 25 cases, all vanish = True, max |excess| 1.1e-16.
+- Strict positivity below n + `commutator_zeta_inj` (HYPOTHETICAL lam in [n/2,n), RANDOM ALGEBRAIC DATA): 9 cases, all hold = True. Algebra; does not test Yau.

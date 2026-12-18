@@ -423,4 +423,19 @@ theorem commutator_heat_inj {n : ℕ} (E F : ConnesEigenData n) {t : ℝ} (ht : 
   rw [hE, hF] at h
   exact (heatExcess_inj_lam1 ht).1 h
 
+/-! ### Iteration 25: the zeta excess at the commutator Rayleigh quotient determines `λ₁` -/
+
+/-- Two commutator data with equal zeta excess at the commutator quotient `‖[D,u]‖²/‖u‖²`
+(for some `s > 0`) have equal `λ₁`, given `λ₁ > 0` for both. Identification only. -/
+theorem commutator_zeta_inj {n : ℕ} (E F : ConnesEigenData n) {s : ℝ} (hs : 0 < s)
+    (hE1 : 0 < E.lam1) (hF1 : 0 < F.lam1)
+    (h : zetaExcess (E.commEnergyU / E.massU) n s =
+      zetaExcess (F.commEnergyU / F.massU) n s) : E.lam1 = F.lam1 := by
+  have hE : E.commEnergyU / E.massU = E.lam1 := by
+    rw [E.h_comm_rayleigh]; field_simp [E.h_mass.ne']
+  have hF : F.commEnergyU / F.massU = F.lam1 := by
+    rw [F.h_comm_rayleigh]; field_simp [F.h_mass.ne']
+  rw [hE, hF] at h
+  exact (zetaExcess_inj_lam1 hE1 hF1 hs).1 h
+
 end YauFirstEigenvalue.ZetaNoncommutative
