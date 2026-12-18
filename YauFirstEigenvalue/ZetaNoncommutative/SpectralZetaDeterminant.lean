@@ -244,4 +244,20 @@ theorem zetaExcess_ge_tangent {lam1 n s : ℝ} (h1 : 0 < lam1) (hn : 0 < n) (hs 
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hlog hs) hp
   exact this.trans (logdet_shift_le_zetaExcess h1 hn)
 
+
+/-! ### Iteration 5: explicit eigenvalue lower bound from a zeta-excess bound -/
+
+/-- **Conditional** (`δ(s) ≤ ε` is the analytic hypothesis): for `s > 0`,
+`λ₁ ≥ n · exp(-ε nˢ / s)`. As `ε → 0` this recovers `λ₁ → n`; it does not prove Yau. -/
+theorem lam1_ge_of_excess_le {lam1 n s ε : ℝ} (h1 : 0 < lam1) (hn : 0 < n) (hs : 0 < s)
+    (hε : zetaExcess lam1 n s ≤ ε) : n * Real.exp (-(ε * n ^ s / s)) ≤ lam1 := by
+  have h := logdet_shift_le_of_excess_le h1 hn hε
+  have hlog : Real.log n - Real.log lam1 ≤ ε * n ^ s / s := by
+    rw [le_div_iff₀ hs, ← Real.log_div hn.ne' h1.ne']; linarith
+  have hexp : Real.exp (Real.log n - ε * n ^ s / s) ≤ lam1 := by
+    calc Real.exp (Real.log n - ε * n ^ s / s) ≤ Real.exp (Real.log lam1) :=
+          Real.exp_le_exp.mpr (by linarith)
+      _ = lam1 := Real.exp_log h1
+  rwa [sub_eq_add_neg, Real.exp_add, Real.exp_log hn] at hexp
+
 end YauFirstEigenvalue.ZetaNoncommutative

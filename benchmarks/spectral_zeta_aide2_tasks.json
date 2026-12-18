@@ -46,5 +46,17 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "Commutator deficit n m - ||[D,u]||^2 = (n - lam1) m, zero iff lam1 = n",
     "status": "done (iteration 4: commutator_deficit_eq, commutator_deficit_zero_iff)"
+  },
+  {
+    "id": "zeta-6",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "Explicit bound lam1 >= n exp(-eps n^s / s) from delta(s) <= eps",
+    "status": "done (iteration 5: lam1_ge_of_excess_le)"
+  },
+  {
+    "id": "ncg-4",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "Commutator energy window [n/2, n] m under hypothesis lam1 >= n/2",
+    "status": "done (iteration 5: commutator_energy_window)"
   }
 ]

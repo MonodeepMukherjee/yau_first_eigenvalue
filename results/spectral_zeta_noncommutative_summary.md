@@ -1,4 +1,4 @@
-# Spectral zeta / Connes Dirac numerics (iteration 4)
+# Spectral zeta / Connes Dirac numerics (iteration 5)
 
 Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.
 
@@ -141,3 +141,15 @@ Lean chain: s(1-lam1/n)n^{-s} <= s log(n/lam1) n^{-s} <= delta(s) <= s log(n/lam
 | 1.5 | 99 | True | 2.8284 |
 | 2.0 | 99 | True | 4.0000 |
 | 3.0 | 99 | True | 8.0000 |
+
+## Iteration 5: lam1 recovery from an excess bound (EXACT, hypothetical)
+
+Lean `lam1_ge_of_excess_le`: delta(s) <= eps => lam1 >= n exp(-eps n^s/s). Here eps = delta(s) exactly; slack = lam1 - bound. Small s gives the tightest recovery. `commutator_energy_window` checked on the same grid.
+
+| s | #cases | all hold | window holds | max slack | max slack/n |
+|---|---|---|---|---|---|
+| 0.5 | 99 | True | True | 0.6326 | 0.0633 |
+| 1.0 | 99 | True | True | 1.3212 | 0.1321 |
+| 1.5 | 99 | True | True | 2.0446 | 0.2045 |
+| 2.0 | 99 | True | True | 2.7687 | 0.2769 |
+| 3.0 | 99 | True | True | 4.0303 | 0.4030 |

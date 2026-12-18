@@ -355,6 +355,27 @@ def sandwich_checks():
     return out
 
 
+def excess_recovery_checks():
+    """Iteration 5: Lean `lam1_ge_of_excess_le` gives lam1 >= n exp(-eps n^s / s) from
+    delta(s) <= eps. Take eps = delta(s) exactly (HYPOTHETICAL lam1 in [n/2, n]) and report
+    the recovered lower bound and its slack. Also checks `commutator_energy_window`:
+    ||[D,u]||^2 / ||u||^2 = lam1 in [n/2, n]. Exact closed forms."""
+    out = []
+    for n in range(2, 11):
+        for frac in np.linspace(0.5, 1.0, 11):
+            l1 = float(frac * n)
+            for s in S_VALUES:
+                eps = l1 ** (-s) - n ** (-s)
+                bound = n * math.exp(-eps * n ** s / s)
+                out.append({"family": "hypothetical_excess_recovery", "n": n, "lambda1": l1,
+                            "s": s, "method": "EXACT CLOSED FORM", "eps": eps,
+                            "lambda1_lower_bound": bound, "slack": l1 - bound,
+                            "holds": bound <= l1 + 1e-12,
+                            "comm_window_holds": n / 2 <= l1 <= n,
+                            "deficit_over_half_n": (n - l1) / (n / 2)})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -366,7 +387,8 @@ def main():
     fin = finite_logdet_checks()
     exl = excess_logdet_checks()
     sw = sandwich_checks()
-    recs = cliff + lawson + cm + fin + exl + sw
+    rec5 = excess_recovery_checks()
+    recs = cliff + lawson + cm + fin + exl + sw + rec5
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -399,11 +421,17 @@ def main():
         {"id": "ncg-3", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
          "goal": "Commutator deficit n m - ||[D,u]||^2 = (n - lam1) m, zero iff lam1 = n",
          "status": "done (iteration 4: commutator_deficit_eq, commutator_deficit_zero_iff)"},
+        {"id": "zeta-6", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "Explicit bound lam1 >= n exp(-eps n^s / s) from delta(s) <= eps",
+         "status": "done (iteration 5: lam1_ge_of_excess_le)"},
+        {"id": "ncg-4", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "Commutator energy window [n/2, n] m under hypothesis lam1 >= n/2",
+         "status": "done (iteration 5: commutator_energy_window)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
     L = []
-    L.append("# Spectral zeta / Connes Dirac numerics (iteration 4)\n")
+    L.append("# Spectral zeta / Connes Dirac numerics (iteration 5)\n")
     L.append("Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.\n")
     L.append("## Validation: n=2 Clifford torus (exact vs smooth-cutoff fit)\n")
     L.append("| quantity | exact | smooth fit |\n|---|---|---|")
@@ -468,6 +496,18 @@ def main():
         rs = [r for r in sw if r["s"] == s_]
         wr = [r["width_ratio"] for r in rs if r["width_ratio"] is not None]
         L.append(f"| {s_} | {len(rs)} | {all(r['holds'] for r in rs)} | {max(wr):.4f} |")
+    L.append("\n## Iteration 5: lam1 recovery from an excess bound (EXACT, hypothetical)\n")
+    L.append("Lean `lam1_ge_of_excess_le`: delta(s) <= eps => lam1 >= n exp(-eps n^s/s). "
+             "Here eps = delta(s) exactly; slack = lam1 - bound. Small s gives the "
+             "tightest recovery. `commutator_energy_window` checked on the same grid.\n")
+    L.append("| s | #cases | all hold | window holds | max slack | max slack/n |")
+    L.append("|---|---|---|---|---|---|")
+    for s_ in S_VALUES:
+        rs = [r for r in rec5 if r["s"] == s_]
+        L.append(f"| {s_} | {len(rs)} | {all(r['holds'] for r in rs)} | "
+                 f"{all(r['comm_window_holds'] for r in rs)} | "
+                 f"{max(r['slack'] for r in rs):.4f} | "
+                 f"{max(r['slack'] / r['n'] for r in rs):.4f} |")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

@@ -156,4 +156,19 @@ theorem commutator_deficit_zero_iff {n : ℕ} (E : ConnesEigenData n) :
   · intro h; exact mul_right_cancel₀ E.h_mass.ne' h
   · intro h; rw [h]
 
+/-! ### Iteration 5: commutator energy window under a Choi–Wang-type hypothesis -/
+
+/-- **Conditional** (`n/2 ≤ λ₁` is a hypothesis, e.g. Choi–Wang): the commutator energy
+of a first eigenfunction lies in `[n/2, n] · ‖u‖²`, and the deficit is at most `(n/2)‖u‖²`. -/
+theorem commutator_energy_window {n : ℕ} (E : ConnesEigenData n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) :
+    (n : ℝ) / 2 * E.massU ≤ E.commEnergyU ∧ E.commEnergyU ≤ (n : ℝ) * E.massU ∧
+      (n : ℝ) * E.massU - E.commEnergyU ≤ (n : ℝ) / 2 * E.massU := by
+  rw [E.h_comm_rayleigh]
+  have hm := E.h_mass
+  refine ⟨?_, ?_, ?_⟩
+  · nlinarith
+  · nlinarith [E.h_takahashi]
+  · nlinarith
+
 end YauFirstEigenvalue.ZetaNoncommutative
