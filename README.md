@@ -436,6 +436,8 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   unconditional `heatExcess_ge_tangent` / `heatExcess_le_tangent`
   (t(n−λ₁)e^{−tn} ≤ e^{−tλ₁} − e^{−tn} ≤ t(n−λ₁)e^{−tλ₁}) and conditional
   `lam1_ge_of_heatExcess_le` (an assumed excess ≤ ε at t > 0 gives λ₁ ≥ n − ε e^{tn}/t).
+  Iteration 10: conditional `lam1_ge_of_logdet_shift_le` (an assumed log(n/λ₁) ≤ ε gives
+  λ₁ ≥ n e^{−ε}).
 - `ConnesDiracTriple.lean`: `commutator_energy_sum` (Σₐ‖[D,xₐ]‖² = n), `exists_commutator_ge_avg`,
   `dirac_sq_formula`, `dirac_sq_pinched` (|A|² ≤ n ⇒ D² ≥ n(n−2)/4), `clifford_scalar`.
   Iteration 3: `scalar_nonneg_iff` (R ≥ 0 ⇔ |A|² ≤ n(n−1)), `dirac_sq_nonneg_of_secondForm_le`,
@@ -451,6 +453,8 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   `commutator_quotient_window` (assuming λ₁ ≥ n/2: the quotient lies in [n/2, n]).
   Iteration 9: `commutator_relative_deficit` ((n‖u‖² − ‖[D,u]‖²)/(n‖u‖²) = 1 − λ₁/n) and
   `lam1_window_of_relative_deficit` (an assumed relative deficit ≤ ε gives (1 − ε)n ≤ λ₁ ≤ n).
+  Iteration 10: `dirac_sq_pinched_eq` (algebraic: under |A|² ≤ n and n > 0, D² = n(n−2)/4
+  forces |A|² = n and zero rough energy).
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

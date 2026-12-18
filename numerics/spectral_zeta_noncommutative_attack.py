@@ -478,6 +478,36 @@ def heat_tangent_checks():
     return out
 
 
+def logdet_recovery_pinch_checks(samples: int = 40, seed: int = 10):
+    """Iteration 10: Lean `lam1_ge_of_logdet_shift_le` (log(n/lam1) <= eps =>
+    n e^{-eps} <= lam1; HYPOTHETICAL lam1, eps = shift + slack, EXACT) and
+    `dirac_sq_pinched_eq` (|A|^2 <= n, rough >= 0: D^2 = rough + (n(n-1)-|A|^2)/4 >= n(n-2)/4,
+    equality only at |A|^2 = n, rough = 0; RANDOM ALGEBRAIC DATA + Clifford |A|^2 = n)."""
+    out = []
+    for n in range(2, 11):
+        for frac in np.linspace(0.5, 1.0, 11):
+            l1 = float(frac * n)
+            for slack in (0.0, 0.05, 0.2):
+                eps = float(np.log(n / l1)) + slack
+                b = n * np.exp(-eps)
+                out.append({"family": "hypothetical_logdet_recovery", "n": n, "lambda1": l1,
+                            "eps": eps, "method": "EXACT CLOSED FORM", "bound": float(b),
+                            "holds": bool(b <= l1 + 1e-12)})
+    rng = np.random.default_rng(seed)
+    for n in range(2, 11):
+        floor = n * (n - 2) / 4
+        gaps = []
+        for _ in range(samples):
+            a2, rough = rng.uniform(0, n), rng.exponential(1.0)
+            gaps.append(rough + (n * (n - 1) - a2) / 4 - floor)
+        cliff = (n * (n - 1) - n) / 4 - floor
+        out.append({"family": "dirac_pinched_equality", "n": n,
+                    "method": "RANDOM ALGEBRAIC DATA + CLIFFORD EXACT", "samples": samples,
+                    "min_gap_random": float(min(gaps)), "clifford_gap": float(cliff),
+                    "holds": bool(min(gaps) > 0 and abs(cliff) < 1e-12)})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -494,7 +524,8 @@ def main():
     w7 = window_logdet_comm_checks()
     h8 = heat_excess_checks()
     h9 = heat_tangent_checks()
-    recs = cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9
+    r10 = logdet_recovery_pinch_checks()
+    recs = cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -559,11 +590,17 @@ def main():
          "goal": "relative commutator deficit = 1 - lam1/n; (1-eps)n <= lam1 under hypothesis",
          "status": "done (iteration 9: commutator_relative_deficit, "
                    "lam1_window_of_relative_deficit)"},
+        {"id": "zeta-11", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "n exp(-eps) <= lam1 from log det' shift log(n/lam1) <= eps",
+         "status": "done (iteration 10: lam1_ge_of_logdet_shift_le)"},
+        {"id": "ncg-9", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "equality D^2 = n(n-2)/4 under |A|^2 <= n forces |A|^2 = n, rough = 0",
+         "status": "done (iteration 10: dirac_sq_pinched_eq)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
     L = []
-    L.append("# Spectral zeta / Connes Dirac numerics (iteration 9)\n")
+    L.append("# Spectral zeta / Connes Dirac numerics (iteration 10)\n")
     L.append("Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.\n")
     L.append("## Validation: n=2 Clifford torus (exact vs smooth-cutoff fit)\n")
     L.append("| quantity | exact | smooth fit |\n|---|---|---|")
@@ -674,6 +711,15 @@ def main():
              f"{max(r['lambda1'] - r['recovery_bound'] for r in h9):.3e} overall, "
              f"{max(r['lambda1'] - r['recovery_bound'] for r in h9 if r['t'] == 0.1):.4f} "
              f"at t = 0.1 (factor e^(tn)/t makes recovery useful only for small t).")
+    L.append("\n## Iteration 10: log det' recovery and pinched Dirac equality\n")
+    lr = [r for r in r10 if r["family"] == "hypothetical_logdet_recovery"]
+    dp = [r for r in r10 if r["family"] == "dirac_pinched_equality"]
+    L.append(f"- `lam1_ge_of_logdet_shift_le` (EXACT, hypothetical lam1 in [n/2,n], "
+             f"eps = log(n/lam1) + slack, slack in {{0,0.05,0.2}}): {len(lr)} cases, "
+             f"all hold = {all(r['holds'] for r in lr)} (equality at slack 0).")
+    L.append(f"- `dirac_sq_pinched_eq` (RANDOM ALGEBRAIC DATA, not geometry): n = 2..10, "
+             f"all hold = {all(r['holds'] for r in dp)}; random min gap = "
+             f"{min(r['min_gap_random'] for r in dp):.3e} > 0, Clifford |A|^2 = n gap = 0.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

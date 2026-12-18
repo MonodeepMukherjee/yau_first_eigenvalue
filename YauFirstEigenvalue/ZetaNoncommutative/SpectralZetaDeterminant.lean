@@ -351,4 +351,14 @@ theorem lam1_ge_of_heatExcess_le {lam1 n t ε : ℝ} (ht : 0 < t)
   rw [sub_le_iff_le_add, ← sub_le_iff_le_add', le_div_iff₀ ht]
   linarith
 
+/-! ### Iteration 10: exponential window from the `log det'` shift -/
+
+/-- **Conditional** (`log (n/λ₁) ≤ ε` is a hypothesis): `n e^{-ε} ≤ λ₁`. -/
+theorem lam1_ge_of_logdet_shift_le {lam1 n ε : ℝ} (h1 : 0 < lam1) (hn : 0 < n)
+    (h : Real.log (n / lam1) ≤ ε) : n * Real.exp (-ε) ≤ lam1 := by
+  rw [Real.log_div hn.ne' h1.ne'] at h
+  have hpos : 0 < n * Real.exp (-ε) := mul_pos hn (Real.exp_pos _)
+  rw [← Real.log_le_log_iff hpos h1, Real.log_mul hn.ne' (Real.exp_pos _).ne', Real.log_exp]
+  linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

@@ -223,4 +223,16 @@ theorem lam1_window_of_relative_deficit {n : ℕ} (E : ConnesEigenData n) (hn : 
     le_div_iff₀ hn'] at h
   exact ⟨by linarith, E.h_takahashi⟩
 
+/-! ### Iteration 10: equality case of the pinched Lichnerowicz bound -/
+
+/-- Under `|A|² ≤ n`, equality `D² = n(n-2)/4` forces `|A|² = n` and zero rough energy
+(when `n > 0`). Purely algebraic in the Lichnerowicz–Gauss fields. -/
+theorem dirac_sq_pinched_eq {n : ℕ} (L : LichnerowiczGaussData n) (hn : 0 < n)
+    (h_pinch : L.secondFormSq ≤ n) (h_eq : L.diracSq = (n : ℝ) * (n - 2) / 4) :
+    L.secondFormSq = n ∧ L.roughEnergy = 0 := by
+  have hD := dirac_sq_formula L
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  have hr := L.h_rough_nonneg
+  constructor <;> nlinarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

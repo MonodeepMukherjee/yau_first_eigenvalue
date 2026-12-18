@@ -1,4 +1,4 @@
-# Spectral zeta / Connes Dirac numerics (iteration 9)
+# Spectral zeta / Connes Dirac numerics (iteration 10)
 
 Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.
 
@@ -178,3 +178,8 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 9: heat-excess tangent sandwich and relative deficit
 
 - `heatExcess_ge_tangent` / `heatExcess_le_tangent` / `lam1_ge_of_heatExcess_le` / `lam1_window_of_relative_deficit` (EXACT, hypothetical lam1 in [n/2,n], t in {0.1,0.5,1,2}): 396 cases, all hold = True, max (lam1 - recovery bound) = 1.101e+04 overall, 1.4872 at t = 0.1 (factor e^(tn)/t makes recovery useful only for small t).
+
+## Iteration 10: log det' recovery and pinched Dirac equality
+
+- `lam1_ge_of_logdet_shift_le` (EXACT, hypothetical lam1 in [n/2,n], eps = log(n/lam1) + slack, slack in {0,0.05,0.2}): 297 cases, all hold = True (equality at slack 0).
+- `dirac_sq_pinched_eq` (RANDOM ALGEBRAIC DATA, not geometry): n = 2..10, all hold = True; random min gap = 8.834e-02 > 0, Clifford |A|^2 = n gap = 0.
