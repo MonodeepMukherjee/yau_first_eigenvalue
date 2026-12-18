@@ -3761,3 +3761,21 @@
 {"family": "commutator_logdet_nonpos_iff", "n": 8, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
 {"family": "commutator_logdet_nonpos_iff", "n": 9, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
 {"family": "commutator_logdet_nonpos_iff", "n": 10, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "hypothetical_logdet_cocycle", "n": 2, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n] x 15 m", "max_residual": 2.220446049250313e-16, "holds": true}
+{"family": "hypothetical_logdet_cocycle", "n": 3, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n] x 15 m", "max_residual": 2.220446049250313e-16, "holds": true}
+{"family": "hypothetical_logdet_cocycle", "n": 4, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n] x 15 m", "max_residual": 2.220446049250313e-16, "holds": true}
+{"family": "hypothetical_logdet_cocycle", "n": 5, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n] x 15 m", "max_residual": 2.498001805406602e-16, "holds": true}
+{"family": "hypothetical_logdet_cocycle", "n": 6, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n] x 15 m", "max_residual": 2.220446049250313e-16, "holds": true}
+{"family": "hypothetical_logdet_cocycle", "n": 7, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n] x 15 m", "max_residual": 2.220446049250313e-16, "holds": true}
+{"family": "hypothetical_logdet_cocycle", "n": 8, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n] x 15 m", "max_residual": 2.220446049250313e-16, "holds": true}
+{"family": "hypothetical_logdet_cocycle", "n": 9, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n] x 15 m", "max_residual": 2.220446049250313e-16, "holds": true}
+{"family": "hypothetical_logdet_cocycle", "n": 10, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n] x 15 m", "max_residual": 2.498001805406602e-16, "holds": true}
+{"family": "commutator_logdet_strict_anti", "n": 2, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_strict_anti", "n": 3, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_strict_anti", "n": 4, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_strict_anti", "n": 5, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_strict_anti", "n": 6, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_strict_anti", "n": 7, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_strict_anti", "n": 8, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_strict_anti", "n": 9, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_strict_anti", "n": 10, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}

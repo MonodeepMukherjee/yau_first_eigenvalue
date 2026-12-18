@@ -827,6 +827,33 @@ def antisymm_logdet_gap_checks(seed: int = 21):
     return out
 
 
+def cocycle_anti_logdet_checks(seed: int = 22):
+    """Iteration 22: Lean `logdet_shift_cocycle` / `commutator_logdet_cocycle` (EXACT identity on
+    a HYPOTHETICAL (lam, m) grid; max float residual) and `logdet_shift_strict_anti` /
+    `commutator_logdet_strict_anti` (RANDOM ALGEBRAIC DATA: lam < mu => log(n/mu) < log(n/lam))."""
+    out = []
+    for n in range(2, 11):
+        res = 0.0
+        for lam in np.linspace(0.5 * n, n, 11):
+            for m in np.linspace(0.25 * n, 2.0 * n, 15):
+                res = max(res, abs(np.log(n / lam) - np.log(n / m) - np.log(m / lam)))
+        out.append({"family": "hypothetical_logdet_cocycle", "n": n,
+                    "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n] x 15 m",
+                    "max_residual": float(res), "holds": bool(res < 1e-12)})
+    rng = np.random.default_rng(seed)
+    for n in range(2, 11):
+        ok = True
+        for _ in range(40):
+            a, b = sorted(rng.uniform(0.5 * n, n, 2))
+            if a == b:
+                continue
+            ma, mb = rng.uniform(0.1, 5.0, 2)
+            ok = ok and bool(np.log(n * mb / (b * mb)) < np.log(n * ma / (a * ma)))
+        out.append({"family": "commutator_logdet_strict_anti", "n": n,
+                    "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": bool(ok)})
+    return out
+
+
 def heat_anti_lam1_checks(seed: int = 17):
     """Iteration 17: Lean `heatExcess_anti_lam1` / `heatExcess_strict_anti_lam1` (EXACT on a
     HYPOTHETICAL lam <= mu x t grid) and `commutator_heat_le_of_comm_lower` /
@@ -896,8 +923,9 @@ def main():
     r19 = n_mono_gap_detect_checks()
     r20 = cocycle_heat_gap_checks()
     r21 = antisymm_logdet_gap_checks()
+    r22 = cocycle_anti_logdet_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
-            + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21)
+            + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -1035,11 +1063,18 @@ def main():
         {"id": "ncg-21", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
          "goal": "lam1 > 0: log(n|u|^2/|[D,u]|^2) <= 0 <-> lam1 = n (restatement, not proof)",
          "status": "done (iteration 21: commutator_logdet_nonpos_iff)"},
+        {"id": "zeta-23", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "log(n/lam) = log(n/m) + log(m/lam); lam < mu => log(n/mu) < log(n/lam)",
+         "status": "done (iteration 22: logdet_shift_cocycle, logdet_shift_strict_anti)"},
+        {"id": "ncg-22", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "commutator log det' shift: cocycle split and strict order in lam1",
+         "status": "done (iteration 22: commutator_logdet_cocycle, "
+                   "commutator_logdet_strict_anti)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
     L = []
-    L.append("# Spectral zeta / Connes Dirac numerics (iteration 21)\n")
+    L.append("# Spectral zeta / Connes Dirac numerics (iteration 22)\n")
     L.append("Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.\n")
     L.append("## Validation: n=2 Clifford torus (exact vs smooth-cutoff fit)\n")
     L.append("| quantity | exact | smooth fit |\n|---|---|---|")
@@ -1263,6 +1298,15 @@ def main():
              f"lam in [n/2,n]): {len(an)} cases, all hold = {all(r['holds'] for r in an)}.")
     L.append(f"- `commutator_logdet_nonpos_iff` (RANDOM ALGEBRAIC DATA, lam1 in [n/2,n]): "
              f"{len(lg)} cases, all hold = {all(r['holds'] for r in lg)}. Restates the gap; "
+             f"does not test Yau.")
+    L.append("\n## Iteration 22: log det' cocycle; strict order in lam1\n")
+    cy = [r for r in r22 if r["family"] == "hypothetical_logdet_cocycle"]
+    so = [r for r in r22 if r["family"] == "commutator_logdet_strict_anti"]
+    L.append(f"- `logdet_shift_cocycle` (EXACT identity, hypothetical lam, m): {len(cy)} cases, "
+             f"all hold = {all(r['holds'] for r in cy)}, max residual "
+             f"{max(r['max_residual'] for r in cy):.1e}.")
+    L.append(f"- `commutator_logdet_strict_anti` (RANDOM ALGEBRAIC DATA, lam in [n/2,n]): "
+             f"{len(so)} cases, all hold = {all(r['holds'] for r in so)}. Algebra; "
              f"does not test Yau.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))

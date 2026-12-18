@@ -495,6 +495,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 21: `zetaExcess_antisymm` / `heatExcess_antisymm` (unconditional algebra);
   `logdet_shift_nonpos_iff` and `commutator_logdet_nonpos_iff` (0 < λ₁ ≤ n: log(n/λ₁) ≤ 0 iff
   λ₁ = n; log det' restatement of the gap, does not decide it).
+  Iteration 22: `logdet_shift_cocycle` / `logdet_shift_strict_anti` (unconditional algebra:
+  log(n/λ) = log(n/m) + log(m/λ); λ < μ ⇒ log(n/μ) < log(n/λ)); `commutator_logdet_cocycle`
+  and `commutator_logdet_strict_anti` (commutator analogues; order data, do not decide the gap).
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
@@ -534,10 +537,11 @@ assumes n‖u‖² ≤ ‖[D,u]‖² for the first eigenfunction. Each assumptio
 - Iteration 8: the heat-excess lemmas and the commutator-quotient window are checked in closed
   form on 396 hypothetical (n, λ₁, t) cases (all satisfied; excess/ceiling = 1 at λ₁ = n/2).
   These test the Lean inequalities, not the conjecture.
-- Iterations 9–21: further closed-form / random-algebraic checks of each new Lean inequality
+- Iterations 9–22: further closed-form / random-algebraic checks of each new Lean inequality
   (iteration 20: 9 cocycle-identity cases, max float residual < 1e-15, and 9 random heat-sign
-  gap-detection cases; iteration 21: 9 antisymmetry cases and 9 random log det'-sign cases,
-  all satisfied); see the summary file. They do not test the conjecture.
+  gap-detection cases; iteration 21: 9 antisymmetry cases and 9 random log det'-sign cases;
+  iteration 22: 9 log det'-cocycle cases, max residual < 1e-15, and 9 random strict-order
+  cases; all satisfied); see the summary file. They do not test the conjecture.
 
 ![Spectral zeta landscape](visuals/spectral_zeta_determinant_landscape_4k.png)
 ![Connes Dirac](visuals/connes_dirac_torsion_minimal_3d_4k.png)

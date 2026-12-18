@@ -528,4 +528,17 @@ theorem logdet_shift_nonpos_iff {lam1 n : ℝ} (h1 : 0 < lam1) (hle : lam1 ≤ n
     linarith [logdet_shift_pos h1 (lt_of_le_of_ne hle hne)]
   · intro h; rw [h, div_self (by linarith : n ≠ 0), Real.log_one]
 
+/-! ### Iteration 22: `log det'` shift cocycle and strict antitonicity -/
+
+/-- Cocycle (positive reals): `log (n/λ) = log (n/m) + log (m/λ)`. Pure algebra. -/
+theorem logdet_shift_cocycle {lam m n : ℝ} (hl : 0 < lam) (hm : 0 < m) (hn : 0 < n) :
+    Real.log (n / lam) = Real.log (n / m) + Real.log (m / lam) := by
+  rw [Real.log_div hn.ne' hl.ne', Real.log_div hn.ne' hm.ne', Real.log_div hm.ne' hl.ne']
+  ring
+
+/-- Strict antitonicity in `λ₁`: `0 < λ < μ`, `0 < n` ⇒ `log (n/μ) < log (n/λ)`. -/
+theorem logdet_shift_strict_anti {lam mu n : ℝ} (hl : 0 < lam) (hlt : lam < mu) (hn : 0 < n) :
+    Real.log (n / mu) < Real.log (n / lam) :=
+  Real.log_lt_log (div_pos hn (hl.trans hlt)) (div_lt_div_of_pos_left hn hl hlt)
+
 end YauFirstEigenvalue.ZetaNoncommutative

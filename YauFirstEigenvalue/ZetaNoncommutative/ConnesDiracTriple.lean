@@ -378,4 +378,24 @@ theorem commutator_logdet_nonpos_iff {n : ℕ} (E : ConnesEigenData n) (h1 : 0 <
   rw [commutator_logdet_ratio]
   exact logdet_shift_nonpos_iff h1 E.h_takahashi
 
+/-! ### Iteration 22: comparing commutator `log det'` shifts -/
+
+/-- For `λ₁ > 0` and any reference `0 < m`: the commutator `log det'` shift splits as
+`log (n/m) + log (m/λ₁)`. Algebra only; does not decide the gap. -/
+theorem commutator_logdet_cocycle {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n)
+    (h1 : 0 < E.lam1) {m : ℝ} (hm : 0 < m) :
+    Real.log ((n : ℝ) * E.massU / E.commEnergyU) =
+      Real.log ((n : ℝ) / m) + Real.log (m / E.lam1) := by
+  rw [commutator_logdet_ratio]
+  exact logdet_shift_cocycle h1 hm (by exact_mod_cast hn)
+
+/-- Two commutator data with `0 < λ₁(E) < λ₁(F)`: the shift of `E` strictly exceeds that of
+`F`. Orders hypothetical surfaces by `log det'`; does not decide the gap. -/
+theorem commutator_logdet_strict_anti {n : ℕ} (E F : ConnesEigenData n) (hn : 0 < n)
+    (h1 : 0 < E.lam1) (hlt : E.lam1 < F.lam1) :
+    Real.log ((n : ℝ) * F.massU / F.commEnergyU) <
+      Real.log ((n : ℝ) * E.massU / E.commEnergyU) := by
+  rw [commutator_logdet_ratio, commutator_logdet_ratio]
+  exact logdet_shift_strict_anti h1 hlt (by exact_mod_cast hn)
+
 end YauFirstEigenvalue.ZetaNoncommutative
