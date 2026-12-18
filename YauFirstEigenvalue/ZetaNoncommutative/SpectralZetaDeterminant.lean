@@ -477,4 +477,20 @@ theorem zetaExcess_strict_anti_lam1 {lam mu n s : ℝ} (hlam : 0 < lam) (hs : 0 
   have := Real.rpow_lt_rpow_of_neg hlam hlt (by linarith : -s < 0)
   linarith
 
+/-! ### Iteration 19: monotonicity of the excesses in the model eigenvalue `n` -/
+
+/-- For `s ≥ 0` and `0 < n ≤ m`, `zetaExcess λ n s ≤ zetaExcess λ m s` (elementary). -/
+theorem zetaExcess_mono_n {lam n m s : ℝ} (hn : 0 < n) (hs : 0 ≤ s) (hle : n ≤ m) :
+    zetaExcess lam n s ≤ zetaExcess lam m s := by
+  unfold zetaExcess
+  have := Real.rpow_le_rpow_of_nonpos hn hle (by linarith : -s ≤ 0)
+  linarith
+
+/-- For `t ≥ 0` and `n ≤ m`, `heatExcess λ n t ≤ heatExcess λ m t` (elementary). -/
+theorem heatExcess_mono_n {lam n m t : ℝ} (ht : 0 ≤ t) (hle : n ≤ m) :
+    heatExcess lam n t ≤ heatExcess lam m t := by
+  unfold heatExcess
+  have : -(t * m) ≤ -(t * n) := by nlinarith
+  linarith [Real.exp_le_exp.mpr this]
+
 end YauFirstEigenvalue.ZetaNoncommutative

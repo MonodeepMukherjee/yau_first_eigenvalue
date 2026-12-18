@@ -3707,3 +3707,21 @@
 {"family": "commutator_zeta_le_of_comm_lower", "n": 8, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 0.0002735791257935556, "holds": true}
 {"family": "commutator_zeta_le_of_comm_lower", "n": 9, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 0.0016617981550011152, "holds": true}
 {"family": "commutator_zeta_le_of_comm_lower", "n": 10, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 0.000105671719872739, "holds": true}
+{"family": "hypothetical_excess_mono_n", "n": 2, "method": "EXACT CLOSED FORM", "grid": "6 lam x 6 m x (6 s | 31 t)", "min_slack_zeta": 0.0, "min_slack_heat": 0.0, "holds": true}
+{"family": "hypothetical_excess_mono_n", "n": 3, "method": "EXACT CLOSED FORM", "grid": "6 lam x 6 m x (6 s | 31 t)", "min_slack_zeta": 0.0, "min_slack_heat": 0.0, "holds": true}
+{"family": "hypothetical_excess_mono_n", "n": 4, "method": "EXACT CLOSED FORM", "grid": "6 lam x 6 m x (6 s | 31 t)", "min_slack_zeta": 0.0, "min_slack_heat": 0.0, "holds": true}
+{"family": "hypothetical_excess_mono_n", "n": 5, "method": "EXACT CLOSED FORM", "grid": "6 lam x 6 m x (6 s | 31 t)", "min_slack_zeta": 0.0, "min_slack_heat": 0.0, "holds": true}
+{"family": "hypothetical_excess_mono_n", "n": 6, "method": "EXACT CLOSED FORM", "grid": "6 lam x 6 m x (6 s | 31 t)", "min_slack_zeta": 0.0, "min_slack_heat": 0.0, "holds": true}
+{"family": "hypothetical_excess_mono_n", "n": 7, "method": "EXACT CLOSED FORM", "grid": "6 lam x 6 m x (6 s | 31 t)", "min_slack_zeta": 0.0, "min_slack_heat": 0.0, "holds": true}
+{"family": "hypothetical_excess_mono_n", "n": 8, "method": "EXACT CLOSED FORM", "grid": "6 lam x 6 m x (6 s | 31 t)", "min_slack_zeta": 0.0, "min_slack_heat": 0.0, "holds": true}
+{"family": "hypothetical_excess_mono_n", "n": 9, "method": "EXACT CLOSED FORM", "grid": "6 lam x 6 m x (6 s | 31 t)", "min_slack_zeta": 0.0, "min_slack_heat": 0.0, "holds": true}
+{"family": "hypothetical_excess_mono_n", "n": 10, "method": "EXACT CLOSED FORM", "grid": "6 lam x 6 m x (6 s | 31 t)", "min_slack_zeta": 0.0, "min_slack_heat": 0.0, "holds": true}
+{"family": "commutator_zeta_nonpos_iff", "n": 2, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_zeta_nonpos_iff", "n": 3, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_zeta_nonpos_iff", "n": 4, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_zeta_nonpos_iff", "n": 5, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_zeta_nonpos_iff", "n": 6, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_zeta_nonpos_iff", "n": 7, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_zeta_nonpos_iff", "n": 8, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_zeta_nonpos_iff", "n": 9, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_zeta_nonpos_iff", "n": 10, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}

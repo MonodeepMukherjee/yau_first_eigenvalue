@@ -733,6 +733,38 @@ def zeta_anti_lam1_checks(seed: int = 18):
     return out
 
 
+def n_mono_gap_detect_checks(seed: int = 19):
+    """Iteration 19: Lean `zetaExcess_mono_n` / `heatExcess_mono_n` (EXACT on a HYPOTHETICAL
+    0 < n <= m grid) and `commutator_zeta_nonpos_iff` (RANDOM ALGEBRAIC DATA: sign of the
+    zeta excess of q = lam1 vs the test lam1 == n)."""
+    out = []
+    ss = np.array([0.0, 0.5, 1.0, 1.5, 2.0, 3.0])
+    ts = np.linspace(0.0, 3.0, 31)
+    for n in range(2, 11):
+        wz, wh, ok = np.inf, np.inf, True
+        for lam in np.linspace(0.5 * n, n, 6):
+            for m in np.linspace(n, 2 * n, 6):
+                dz = (lam ** (-ss) - m ** (-ss)) - (lam ** (-ss) - n ** (-ss))
+                dh = ((np.exp(-ts * lam) - np.exp(-ts * m))
+                      - (np.exp(-ts * lam) - np.exp(-ts * n)))
+                wz, wh = min(wz, float(dz.min())), min(wh, float(dh.min()))
+                ok = ok and bool(dz.min() >= -1e-12 and dh.min() >= -1e-12)
+        out.append({"family": "hypothetical_excess_mono_n", "n": n,
+                    "method": "EXACT CLOSED FORM", "grid": "6 lam x 6 m x (6 s | 31 t)",
+                    "min_slack_zeta": wz, "min_slack_heat": wh, "holds": ok})
+    rng = np.random.default_rng(seed)
+    for n in range(2, 11):
+        ok = True
+        for k in range(40):
+            l1 = float(n) if k % 4 == 0 else rng.uniform(0.1, n)
+            s = rng.uniform(0.05, 3)
+            ze = l1 ** (-s) - n ** (-s)
+            ok = ok and ((ze <= 1e-15) == (l1 == n))
+        out.append({"family": "commutator_zeta_nonpos_iff", "n": n,
+                    "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": bool(ok)})
+    return out
+
+
 def heat_anti_lam1_checks(seed: int = 17):
     """Iteration 17: Lean `heatExcess_anti_lam1` / `heatExcess_strict_anti_lam1` (EXACT on a
     HYPOTHETICAL lam <= mu x t grid) and `commutator_heat_le_of_comm_lower` /
@@ -799,8 +831,9 @@ def main():
     r16 = logdet_heat_lower_checks()
     r17 = heat_anti_lam1_checks()
     r18 = zeta_anti_lam1_checks()
+    r19 = n_mono_gap_detect_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
-            + r12 + r13 + r14 + r15 + r16 + r17 + r18)
+            + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -919,11 +952,17 @@ def main():
         {"id": "ncg-18", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
          "goal": "assumed c|u|^2 <= |[D,u]|^2, c > 0 => zetaExcess(q) <= zetaExcess(c)",
          "status": "done (iteration 18: commutator_zeta_le_of_comm_lower, _nonpos_of_comm_n)"},
+        {"id": "zeta-20", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "0 < n <= m => zetaExcess lam n s <= zetaExcess lam m s (s >= 0); heat analog",
+         "status": "done (iteration 19: zetaExcess_mono_n, heatExcess_mono_n)"},
+        {"id": "ncg-19", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "lam1 > 0, s > 0: zetaExcess(q) <= 0 <-> lam1 = n (restatement, not proof)",
+         "status": "done (iteration 19: commutator_zeta_nonpos_iff)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
     L = []
-    L.append("# Spectral zeta / Connes Dirac numerics (iteration 18)\n")
+    L.append("# Spectral zeta / Connes Dirac numerics (iteration 19)\n")
     L.append("Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.\n")
     L.append("## Validation: n=2 Clifford torus (exact vs smooth-cutoff fit)\n")
     L.append("| quantity | exact | smooth fit |\n|---|---|---|")
@@ -1120,6 +1159,16 @@ def main():
     L.append(f"- `commutator_zeta_le_of_comm_lower` (RANDOM ALGEBRAIC DATA, assumed 0 < c <= q): "
              f"{len(cz)} cases, all hold = {all(r['holds'] for r in cz)}; min slack "
              f"{min(r['min_slack'] for r in cz):.2e}.")
+    L.append("\n## Iteration 19: excesses monotone in n; gap detection by zeta sign\n")
+    mn = [r for r in r19 if r["family"] == "hypothetical_excess_mono_n"]
+    gd = [r for r in r19 if r["family"] == "commutator_zeta_nonpos_iff"]
+    L.append(f"- `zetaExcess_mono_n` / `heatExcess_mono_n` (EXACT, hypothetical lam in "
+             f"[n/2,n], m in [n,2n]): {len(mn)} cases, all hold = "
+             f"{all(r['holds'] for r in mn)}; min slack zeta "
+             f"{min(r['min_slack_zeta'] for r in mn):.2e}, heat "
+             f"{min(r['min_slack_heat'] for r in mn):.2e}.")
+    L.append(f"- `commutator_zeta_nonpos_iff` (RANDOM ALGEBRAIC DATA, s > 0): {len(gd)} cases, "
+             f"all hold = {all(r['holds'] for r in gd)}. Restates the gap; does not test Yau.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

@@ -340,4 +340,19 @@ theorem commutator_zeta_nonpos_of_comm_n {n : ℕ} (E : ConnesEigenData n) (hn :
   have := commutator_zeta_le_of_comm_lower E (by exact_mod_cast hn) hs h_lower
   rwa [zeta_excess_eq_zero_of_eq] at this
 
+/-! ### Iteration 19: the zeta excess of the commutator quotient detects the gap -/
+
+/-- Given `λ₁ > 0` (a hypothesis) and `s > 0`: the zeta excess of `q = ‖[D,u]‖²/‖u‖²` is
+`≤ 0` iff `λ₁ = n`. This restates the gap; it does not decide which side holds. -/
+theorem commutator_zeta_nonpos_iff {n : ℕ} (E : ConnesEigenData n) (h1 : 0 < E.lam1)
+    {s : ℝ} (hs : 0 < s) :
+    zetaExcess (E.commEnergyU / E.massU) n s ≤ 0 ↔ E.lam1 = n := by
+  rw [commutator_rayleigh_quotient]
+  constructor
+  · intro h
+    by_contra hne
+    have hlt : E.lam1 < n := lt_of_le_of_ne E.h_takahashi hne
+    linarith [zeta_excess_pos h1 hlt hs]
+  · intro h; rw [h, zeta_excess_eq_zero_of_eq]
+
 end YauFirstEigenvalue.ZetaNoncommutative
