@@ -364,3 +364,8 @@ No license has been chosen yet; all rights reserved by the author until one is a
 ## Persistent Homology, Morse Theory & Topological Data Analysis (TDA)
 - Lean: `YauFirstEigenvalue/Topology/MorsePersistentHomology.lean` (`courant_total_nodal_domains`, `morse_barcode_closes_yau`, 0 sorries)
 - Numerics & Plot: `numerics/morse_persistent_homology.py` -> `visualizations/morse_persistent_homology.png`
+
+## Frobenius Involutive Foliation & Higher-Dimensional Lawson Sweeps
+
+- Lean: `YauFirstEigenvalue/Frobenius/FrobeniusLawsonRigidity.lean` (`frobenius_foliation_closes_yau`, `lawson_product_factor_balance`, `lawson_genus_g_yau_verified`, 0 sorries, 0 axioms)
+- Numerics & Plots: `frobenius_yau_attack.py`, `five_yau_attacks.py`, `lawson_higher_dim_sweep.py`, `lawson_lanczos_n6_12_sweep.py`, `lawson_genus_g_fem_sweep.py` -> `visuals/`
