@@ -1673,6 +1673,38 @@ def zeta_ten_nine_window_checks(seed: int = 52):
     return out
 
 
+def zeta_eleven_ten_window_checks(seed: int = 53):
+    """Iteration 53: Lean `zetaExcess_eleven_ten_window` / `commutator_zeta_eleven_ten_window`:
+    n/2 <= lam <= n => (11/(10n)) delta(10) <= delta(11) <= (2047/(1023n)) delta(10). EXACT
+    CLOSED FORM on a HYPOTHETICAL lam grid with RANDOM ALGEBRAIC mass data. Not a Yau test.
+    Also checks delta(11) = (1/lam - 1/n) * sum_j lam^-(10-j) n^-j."""
+    out = []
+    rng = np.random.default_rng(seed)
+    for n in range(2, 11):
+        ok, min_lo, min_hi, fac_err = True, np.inf, np.inf, 0.0
+        ratios = []
+        for lam in np.linspace(n / 2.0, n, 41)[:-1]:
+            mass = rng.uniform(0.1, 5.0)
+            q = (lam * mass) / mass
+            d10 = q ** -10 - float(n) ** -10
+            d11 = q ** -11 - float(n) ** -11
+            a, b = 1.0 / q, 1.0 / n
+            fac = (a - b) * sum(a ** (10 - j) * b ** j for j in range(11))
+            fac_err = max(fac_err, abs(fac - d11) / max(abs(d11), 1e-300))
+            lo = d11 - (11.0 / (10 * n)) * d10
+            hi = (2047.0 / (1023 * n)) * d10 - d11
+            min_lo, min_hi = min(min_lo, lo), min(min_hi, hi)
+            ok = ok and lo >= -1e-14 and hi >= -1e-14
+            ratios.append(n * d11 / d10)
+        out.append({"family": "zeta_eleven_ten_window", "n": n,
+                    "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)",
+                    "min_lower_slack": float(min_lo), "min_upper_slack": float(min_hi),
+                    "factor_rel_err": float(fac_err),
+                    "n_ratio_range": [float(min(ratios)), float(max(ratios))],
+                    "holds": bool(ok and fac_err < 1e-10)})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -1731,11 +1763,12 @@ def main():
     r50 = zeta_eight_seven_window_checks()
     r51 = zeta_nine_eight_window_checks()
     r52 = zeta_ten_nine_window_checks()
+    r53 = zeta_eleven_ten_window_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
             + r36 + r37 + r38 + r39 + r40 + r41 + r42 + r43 + r44 + r45 + r46 + r47
-            + r48 + r49 + r50 + r51 + r52)
+            + r48 + r49 + r50 + r51 + r52 + r53)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -1991,6 +2024,10 @@ def main():
          "goal": "n/2 <= lam1 => (10/(9n)) delta(9) <= delta(10) <= (1023/(511n)) delta(9)",
          "status": "done (iteration 52: zetaExcess_ten_factor, "
                    "zetaExcess_ten_nine_window, commutator_zeta_ten_nine_window)"},
+        {"id": "ncg-53", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "n/2 <= lam1 => (11/(10n)) delta(10) <= delta(11) <= (2047/(1023n)) delta(10)",
+         "status": "done (iteration 53: zetaExcess_eleven_factor, "
+                   "zetaExcess_eleven_ten_window, commutator_zeta_eleven_ten_window)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -2490,6 +2527,18 @@ def main():
              f"{max(r['factor_rel_err'] for r in r52):.1e}; n*delta(10)/delta(9) observed in "
              f"[{lo_r:.4f}, {hi_r:.4f}] vs bounds [{10/9:.4f}, {1023/511:.4f}] (upper tight at "
              f"lam = n/2). Algebra; does not test Yau.")
+    L.append("\n## Iteration 53: s = 11 factorization; delta(11) vs delta(10) on [n/2, n]\n")
+    lo_r = min(r["n_ratio_range"][0] for r in r53)
+    hi_r = max(r["n_ratio_range"][1] for r in r53)
+    L.append(f"- `zetaExcess_eleven_factor`, `zetaExcess_eleven_ten_window` + "
+             f"`commutator_zeta_eleven_ten_window` (HYPOTHETICAL lam in [n/2,n), RANDOM "
+             f"ALGEBRAIC DATA): {len(r53)} cases, all hold = {all(r['holds'] for r in r53)}; "
+             f"(11/(10n)) delta(10) <= delta(11) <= (2047/(1023n)) delta(10), min slacks lower "
+             f"{min(r['min_lower_slack'] for r in r53):.1e}, upper "
+             f"{min(r['min_upper_slack'] for r in r53):.1e}; max factorization rel. error "
+             f"{max(r['factor_rel_err'] for r in r53):.1e}; n*delta(11)/delta(10) observed in "
+             f"[{lo_r:.4f}, {hi_r:.4f}] vs bounds [{11/10:.4f}, {2047/1023:.4f}] (upper tight "
+             f"at lam = n/2). Algebra; does not test Yau.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

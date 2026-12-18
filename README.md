@@ -607,6 +607,10 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   `commutator_zeta_ten_nine_window` (**conditional** on n/2 ≤ λ₁ ≤ n):
   (10/(9n))δ(9) ≤ δ(10) ≤ (1023/(511n))δ(9); upper tight at λ₁ = n/2. Does not close the gap.
   Numerics: hypothetical λ grid, n = 2..10.
+  Iteration 53: `zetaExcess_eleven_factor` (exact) and `zetaExcess_eleven_ten_window` /
+  `commutator_zeta_eleven_ten_window` (**conditional** on n/2 ≤ λ₁ ≤ n):
+  (11/(10n))δ(10) ≤ δ(11) ≤ (2047/(1023n))δ(10); upper tight at λ₁ = n/2. Does not close the gap.
+  Numerics: hypothetical λ grid, n = 2..10.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

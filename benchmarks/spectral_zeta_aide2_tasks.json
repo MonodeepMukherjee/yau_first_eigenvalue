@@ -436,5 +436,11 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "n/2 <= lam1 => (10/(9n)) delta(9) <= delta(10) <= (1023/(511n)) delta(9)",
     "status": "done (iteration 52: zetaExcess_ten_factor, zetaExcess_ten_nine_window, commutator_zeta_ten_nine_window)"
+  },
+  {
+    "id": "ncg-53",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n/2 <= lam1 => (11/(10n)) delta(10) <= delta(11) <= (2047/(1023n)) delta(10)",
+    "status": "done (iteration 53: zetaExcess_eleven_factor, zetaExcess_eleven_ten_window, commutator_zeta_eleven_ten_window)"
   }
 ]
