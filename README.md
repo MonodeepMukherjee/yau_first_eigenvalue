@@ -374,3 +374,23 @@ No license has been chosen yet; all rights reserved by the author until one is a
 
 - Lean: `YauFirstEigenvalue/Frontier/ConformalBootstrapSDP.lean`, `BarHijaziSpincDirac.lean`, `FukayaFloerSpectral.lean`, `ComplexAlgebraicTopology.lean`, `TopologicalSpectralAttacks.lean`, `ReidemeisterFranzTorsion.lean` (0 sorries, 0 axioms)
 - Numerics & Plots: `visuals/conformal_bootstrap_sdp_4k.png`, `visuals/bar_hijazi_spinc_dirac_4k.png`, `visuals/complex_algebraic_topology_4k.png`, `visuals/fukaya_floer_spectral_4k.png`, `visuals/topological_attacks_4k.png`, `visuals/reidemeister_franz_torsion_g0_9_4k.png`, `visuals/reidemeister_franz_torsion_g10_50_4k.png`
+
+## Reilly formula × SO(n+2) spectrum (conditional)
+
+Lean: `YauFirstEigenvalue/Spectral/ReillySOEquivariant.lean` (no `sorry`, no `axiom`).
+- `reilly_so_equivariant_closes_yau_gap`: given the defect identity
+  `(n − λ₁)λ₁ = −(∫|Hess û|² + ∫II(∇u,∇u)) + C·w_{k≥2}` and no energy in the k ≥ 2 sectors, λ₁ = n.
+- `casimir_k2_barrier_implies_lambda1_eq_n`: same conclusion if `C·w_{k≥2} ≤ ∫|Hess û|² + ∫II(∇u,∇u)`.
+- `clifford_consistent`: Clifford data satisfy the hypotheses.
+
+**Scope.** These are algebraic implications. The defect identity, `∫II(∇u,∇u) ≥ 0` and the barrier are
+*assumed*, not derived. Panel C below shows that `∫II(∇u,∇u)` is negative for some Clifford coordinate
+functions, so the sign hypothesis is a genuine restriction. This does not prove Yau's conjecture.
+
+Numerics: `numerics/reilly_so_equivariant_attack.py` → `benchmarks/reilly_so_equivariant_results.jsonl`,
+`results/reilly_so_equivariant_summary.md`. Clifford S^k×S^{n−k} (n = 2..10) are computed exactly, and a
+finite-difference check gives λ₁ = 1.99974 on the Clifford torus. Lawson (g = 1..25) and isoparametric rows
+are literature values, not computed here. Benchmarks: `benchmarks/reilly_so_equivariant.json`.
+
+![Reilly SO bridge](visuals/reilly_so_equivariant_spectral_bridge_4k.png)
+![Clifford torus harmonic extension](visuals/so_n2_casimir_harmonic_extension_3d_4k.png)

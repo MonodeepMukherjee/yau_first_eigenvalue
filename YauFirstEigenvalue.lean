@@ -81,6 +81,7 @@ import YauFirstEigenvalue.Frontier.LanglandsAutomorphicSpectrum
 import YauFirstEigenvalue.Frontier.ConnesSpectralTriple
 import YauFirstEigenvalue.Frontier.MotivicHomotopySpectrum
 import YauFirstEigenvalue.Frontier.RiemannianTopologySpectrum
+import YauFirstEigenvalue.Spectral.ReillySOEquivariant
 
 
 

@@ -1,0 +1,54 @@
+{"family": "clifford", "n": 2, "k": 1, "lambda1": 2.0, "choi_wang": 1.0, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 2.0, "II_coord_factor2": -2.0, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 3, "k": 1, "lambda1": 3.0, "choi_wang": 1.5, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 4.242640687119286, "II_coord_factor2": -2.121320343559643, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 4, "k": 1, "lambda1": 4.0, "choi_wang": 2.0, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 6.928203230275509, "II_coord_factor2": -2.309401076758503, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 4, "k": 2, "lambda1": 4.0, "choi_wang": 2.0, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 4.0, "II_coord_factor2": -4.0, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 5, "k": 1, "lambda1": 5.0, "choi_wang": 2.5, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 10.0, "II_coord_factor2": -2.5, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 5, "k": 2, "lambda1": 5.0, "choi_wang": 2.5, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 6.123724356957945, "II_coord_factor2": -4.08248290463863, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 6, "k": 1, "lambda1": 6.0, "choi_wang": 3.0, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 13.416407864998739, "II_coord_factor2": -2.6832815729997477, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 6, "k": 2, "lambda1": 6.0, "choi_wang": 3.0, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 8.485281374238571, "II_coord_factor2": -4.242640687119286, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 6, "k": 3, "lambda1": 6.0, "choi_wang": 3.0, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 6.0, "II_coord_factor2": -6.0, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 7, "k": 1, "lambda1": 7.0, "choi_wang": 3.5, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 17.146428199482244, "II_coord_factor2": -2.857738033247041, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 7, "k": 2, "lambda1": 7.0, "choi_wang": 3.5, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 11.067971810589329, "II_coord_factor2": -4.427188724235731, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 7, "k": 3, "lambda1": 7.0, "choi_wang": 3.5, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 8.08290376865476, "II_coord_factor2": -6.06217782649107, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 8, "k": 1, "lambda1": 8.0, "choi_wang": 4.0, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 21.166010488516726, "II_coord_factor2": -3.0237157840738176, "II_trace_sum": 4.440892098500626e-16, "source": "computed"}
+{"family": "clifford", "n": 8, "k": 2, "lambda1": 8.0, "choi_wang": 4.0, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 13.856406460551018, "II_coord_factor2": -4.618802153517006, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 8, "k": 3, "lambda1": 8.0, "choi_wang": 4.0, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 10.327955589886445, "II_coord_factor2": -6.196773353931867, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 8, "k": 4, "lambda1": 8.0, "choi_wang": 4.0, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 8.0, "II_coord_factor2": -8.0, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 9, "k": 1, "lambda1": 9.0, "choi_wang": 4.5, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 25.455844122715714, "II_coord_factor2": -3.1819805153394642, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 9, "k": 2, "lambda1": 9.0, "choi_wang": 4.5, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 16.837458240482736, "II_coord_factor2": -4.810702354423639, "II_trace_sum": -4.440892098500626e-16, "source": "computed"}
+{"family": "clifford", "n": 9, "k": 3, "lambda1": 9.0, "choi_wang": 4.5, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 12.727922061357857, "II_coord_factor2": -6.3639610306789285, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 9, "k": 4, "lambda1": 9.0, "choi_wang": 4.5, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 10.062305898749054, "II_coord_factor2": -8.049844718999243, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 10, "k": 1, "lambda1": 10.0, "choi_wang": 5.0, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 30.0, "II_coord_factor2": -3.333333333333333, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 10, "k": 2, "lambda1": 10.0, "choi_wang": 5.0, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 20.0, "II_coord_factor2": -5.0, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 10, "k": 3, "lambda1": 10.0, "choi_wang": 5.0, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 15.275252316519467, "II_coord_factor2": -6.54653670707977, "II_trace_sum": 8.881784197001252e-16, "source": "computed"}
+{"family": "clifford", "n": 10, "k": 4, "lambda1": 10.0, "choi_wang": 5.0, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 12.24744871391589, "II_coord_factor2": -8.16496580927726, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford", "n": 10, "k": 5, "lambda1": 10.0, "choi_wang": 5.0, "gap_closed": true, "w_k1": 1.0, "w_k_ge2": 0.0, "hess_uhat_sq": 0.0, "II_coord_factor1": 10.0, "II_coord_factor2": -10.0, "II_trace_sum": 0.0, "source": "computed"}
+{"family": "clifford_fd_check", "n": 2, "k": 1, "lambda1": 1.9997429922640335, "exact": 2.0, "rel_err": 0.00012850386798324287, "source": "computed"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 1, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 2, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 3, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 4, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 5, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 6, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 7, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 8, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 9, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 10, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 11, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 12, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 13, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 14, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 15, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 16, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 17, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 18, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 19, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 20, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 21, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 22, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 23, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 24, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "lawson_xi_g1", "n": 2, "genus": 25, "lambda1": 2.0, "source": "literature (Choi-Soret 2015)"}
+{"family": "isoparametric", "g": 3, "n": 3, "lambda1": 3.0, "source": "literature (Tang-Yan 2013; Tang-Xie-Yan 2014)"}
+{"family": "isoparametric", "g": 4, "n": 6, "lambda1": 6.0, "source": "literature (Tang-Yan 2013; Tang-Xie-Yan 2014)"}
+{"family": "isoparametric", "g": 6, "n": 12, "lambda1": 12.0, "source": "literature (Tang-Yan 2013; Tang-Xie-Yan 2014)"}

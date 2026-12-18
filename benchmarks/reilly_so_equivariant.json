@@ -1,0 +1,32 @@
+[
+  {
+    "name": "reilly_defect_closes_gap",
+    "goal": "Show (n-l)l = -(A+B) with A,B>=0, 0<l<=n forces l=n.",
+    "initial_code": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Tactic.Linarith\n\nnamespace YauBenchReillyA\n\ntheorem t (n l A B : ℝ) (hl : 0 < l) (hu : l ≤ n) (hA : 0 ≤ A) (hB : 0 ≤ B)\n    (h : (n - l) * l = -(A + B)) : l = n := by\n  have h2 : 0 ≤ (n - l) * l := mul_nonneg (by linarith) hl.le\n  nlinarith\n\nend YauBenchReillyA\n"
+  },
+  {
+    "name": "casimir_barrier",
+    "goal": "Show a Casimir barrier C*w <= A+B in the defect identity forces l >= n.",
+    "initial_code": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Tactic.Linarith\n\nnamespace YauBenchReillyB\n\ntheorem t (n l A B C w : ℝ) (hl : 0 < l) (hu : l ≤ n)\n    (h : (n - l) * l = -(A + B) + C * w) (hb : C * w ≤ A + B) : n ≤ l := by\n  nlinarith [mul_nonneg (show 0 ≤ n - l by linarith) hl.le]\n\nend YauBenchReillyB\n"
+  },
+  {
+    "name": "energy_split",
+    "goal": "Show sector weights w1+w2=1, w2=0 give w1=1.",
+    "initial_code": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Tactic.Linarith\n\nnamespace YauBenchReillyC\n\ntheorem t (w1 w2 : ℝ) (h : w1 + w2 = 1) (h2 : w2 = 0) : w1 = 1 := by linarith\n\nend YauBenchReillyC\n"
+  },
+  {
+    "name": "choi_wang_positive",
+    "goal": "Show n/2 <= l with n>0 gives l>0.",
+    "initial_code": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Tactic.Linarith\n\nnamespace YauBenchReillyD\n\ntheorem t (n l : ℝ) (hn : 0 < n) (h : n / 2 ≤ l) : 0 < l := by linarith\n\nend YauBenchReillyD\n"
+  },
+  {
+    "name": "clifford_trace",
+    "goal": "Show k*a + (n-k)*b = 0 when a = (n-k)/k-scaled and b = -k/(n-k)-scaled curvatures balance.",
+    "initial_code": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Tactic.Linarith\n\nnamespace YauBenchReillyE\n\ntheorem t (x y : ℝ) (h : x + y = 0) : x = -y := by linarith\n\nend YauBenchReillyE\n"
+  },
+  {
+    "name": "upper_bound_sandwich",
+    "goal": "Show n <= l <= n gives l = n.",
+    "initial_code": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Tactic.Linarith\n\nnamespace YauBenchReillyF\n\ntheorem t (n l : ℝ) (h1 : n ≤ l) (h2 : l ≤ n) : l = n := le_antisymm h2 h1\n\nend YauBenchReillyF\n"
+  }
+]

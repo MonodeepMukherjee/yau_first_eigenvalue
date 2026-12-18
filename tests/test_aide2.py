@@ -257,5 +257,9 @@ class HyperkahlerBenchmarkTests(HerschCoordinateBenchmarkTests):
     PATH = Path(__file__).resolve().parents[1] / "benchmarks" / "yau_hyperkahler.json"
 
 
+class ReillySOBenchmarkTests(HerschCoordinateBenchmarkTests):
+    PATH = Path(__file__).resolve().parents[1] / "benchmarks" / "reilly_so_equivariant.json"
+
+
 if __name__ == "__main__":
     unittest.main()
