@@ -142,5 +142,17 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "|A|^2 <= n, D^2 <= n(n-2)/4 + eta => rough <= eta, n - |A|^2 <= 4 eta",
     "status": "done (iteration 12: dirac_sq_near_pinched)"
+  },
+  {
+    "id": "zeta-14",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "n/2 <= lam1 <= n => log(n/lam1) <= 2(n - lam1)/n",
+    "status": "done (iteration 13: logdet_shift_le_two_relative)"
+  },
+  {
+    "id": "ncg-12",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n|u|^2/|[D,u]|^2 = n/lam1 (commutator form of log det' shift)",
+    "status": "done (iteration 13: commutator_logdet_ratio)"
   }
 ]

@@ -381,4 +381,15 @@ theorem relative_le_logdet_shift {lam1 n : ℝ} (h1 : 0 < lam1) (hn : 0 < n) :
   rw [Real.log_div hn.ne' h1.ne', sub_div, div_self hn.ne']
   linarith
 
+/-! ### Iteration 13: linear comparability of the `log det'` shift on `[n/2, n]` -/
+
+/-- **Conditional** (`n/2 ≤ λ₁ ≤ n` are hypotheses): `log (n/λ₁) ≤ 2 (n - λ₁)/n`.
+With `relative_le_logdet_shift` the shift is within a factor 2 of `(n - λ₁)/n`. -/
+theorem logdet_shift_le_two_relative {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 ≤ lam1)
+    (h_le : lam1 ≤ n) : Real.log (n / lam1) ≤ 2 * (n - lam1) / n := by
+  have h1 : 0 < lam1 := by linarith
+  refine (logdet_shift_le_relative h1 hn).trans ?_
+  rw [div_le_div_iff₀ h1 hn]
+  nlinarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

@@ -255,4 +255,12 @@ theorem dirac_sq_near_pinched {n : ℕ} (L : LichnerowiczGaussData n) {η : ℝ}
   have hr := L.h_rough_nonneg
   constructor <;> nlinarith
 
+/-! ### Iteration 13: commutator form of the `log det'` shift ratio -/
+
+/-- The inverse commutator quotient `n‖u‖²/‖[D,u]‖²` equals `n/λ₁`; its logarithm is the
+per-multiplicity `log det'` shift `log (n/λ₁)` of `SpectralZetaDeterminant`. -/
+theorem commutator_logdet_ratio {n : ℕ} (E : ConnesEigenData n) :
+    (n : ℝ) * E.massU / E.commEnergyU = (n : ℝ) / E.lam1 := by
+  rw [E.h_comm_rayleigh, mul_div_mul_right _ _ E.h_mass.ne']
+
 end YauFirstEigenvalue.ZetaNoncommutative

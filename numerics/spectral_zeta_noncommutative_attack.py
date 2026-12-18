@@ -562,6 +562,30 @@ def logdet_sandwich_near_pinch_checks(samples: int = 40, seed: int = 12):
     return out
 
 
+def two_relative_commutator_ratio_checks(samples: int = 40, seed: int = 13):
+    """Iteration 13: Lean `logdet_shift_le_two_relative` (n/2 <= lam1 <= n =>
+    log(n/lam1) <= 2(n-lam1)/n; EXACT on a HYPOTHETICAL lam1 grid) and
+    `commutator_logdet_ratio` (n|u|^2/|[D,u]|^2 = n/lam1; RANDOM ALGEBRAIC DATA)."""
+    out = []
+    for n in range(2, 11):
+        for frac in np.linspace(0.5, 1.0, 11):
+            l1 = float(frac * n)
+            ld, hi = float(np.log(n / l1)), 2 * (n - l1) / n
+            out.append({"family": "hypothetical_logdet_two_relative", "n": n, "lambda1": l1,
+                        "method": "EXACT CLOSED FORM", "logdet_shift": ld, "upper": hi,
+                        "slack": hi - ld, "holds": bool(ld <= hi + 1e-12)})
+    rng = np.random.default_rng(seed)
+    for n in range(2, 11):
+        worst = 0.0
+        for _ in range(samples):
+            l1, m = rng.uniform(n / 2, n), rng.exponential(1.0) + 1e-3
+            worst = max(worst, abs(n * m / (l1 * m) - n / l1))
+        out.append({"family": "commutator_logdet_ratio", "n": n,
+                    "method": "RANDOM ALGEBRAIC DATA", "samples": samples,
+                    "max_abs_err": float(worst), "holds": bool(worst < 1e-12)})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -581,8 +605,9 @@ def main():
     r10 = logdet_recovery_pinch_checks()
     r11 = relative_logdet_stability_checks()
     r12 = logdet_sandwich_near_pinch_checks()
+    r13 = two_relative_commutator_ratio_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
-            + r12)
+            + r12 + r13)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -665,11 +690,17 @@ def main():
         {"id": "ncg-11", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
          "goal": "|A|^2 <= n, D^2 <= n(n-2)/4 + eta => rough <= eta, n - |A|^2 <= 4 eta",
          "status": "done (iteration 12: dirac_sq_near_pinched)"},
+        {"id": "zeta-14", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "n/2 <= lam1 <= n => log(n/lam1) <= 2(n - lam1)/n",
+         "status": "done (iteration 13: logdet_shift_le_two_relative)"},
+        {"id": "ncg-12", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "n|u|^2/|[D,u]|^2 = n/lam1 (commutator form of log det' shift)",
+         "status": "done (iteration 13: commutator_logdet_ratio)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
     L = []
-    L.append("# Spectral zeta / Connes Dirac numerics (iteration 12)\n")
+    L.append("# Spectral zeta / Connes Dirac numerics (iteration 13)\n")
     L.append("Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.\n")
     L.append("## Validation: n=2 Clifford torus (exact vs smooth-cutoff fit)\n")
     L.append("| quantity | exact | smooth fit |\n|---|---|---|")
@@ -808,6 +839,15 @@ def main():
     L.append(f"- `dirac_sq_near_pinched` (RANDOM ALGEBRAIC DATA, tightest eta): {len(npd)} "
              f"cases, all hold = {all(r['holds'] for r in npd)}; min slack "
              f"{min(r['min_slack'] for r in npd):.3e}.")
+    L.append("\n## Iteration 13: factor-2 log det' comparability and commutator ratio\n")
+    tr = [r for r in r13 if r["family"] == "hypothetical_logdet_two_relative"]
+    cr = [r for r in r13 if r["family"] == "commutator_logdet_ratio"]
+    L.append(f"- `logdet_shift_le_two_relative` (EXACT, hypothetical lam1 in [n/2,n]): "
+             f"{len(tr)} cases, all hold = {all(r['holds'] for r in tr)}; max slack "
+             f"{max(r['slack'] for r in tr):.4f} (lam1 = n/2: 1 - log 2).")
+    L.append(f"- `commutator_logdet_ratio` (RANDOM ALGEBRAIC DATA): {len(cr)} cases, all hold "
+             f"= {all(r['holds'] for r in cr)}; max abs err "
+             f"{max(r['max_abs_err'] for r in cr):.1e}.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

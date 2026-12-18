@@ -440,6 +440,8 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   λ₁ ≥ n e^{−ε}).
   Iteration 11: unconditional `logdet_shift_le_relative` (log(n/λ₁) ≤ (n−λ₁)/λ₁).
   Iteration 12: unconditional `relative_le_logdet_shift` ((n−λ₁)/n ≤ log(n/λ₁)).
+  Iteration 13: conditional `logdet_shift_le_two_relative` (assumed n/2 ≤ λ₁ ≤ n gives
+  log(n/λ₁) ≤ 2(n−λ₁)/n).
 - `ConnesDiracTriple.lean`: `commutator_energy_sum` (Σₐ‖[D,xₐ]‖² = n), `exists_commutator_ge_avg`,
   `dirac_sq_formula`, `dirac_sq_pinched` (|A|² ≤ n ⇒ D² ≥ n(n−2)/4), `clifford_scalar`.
   Iteration 3: `scalar_nonneg_iff` (R ≥ 0 ⇔ |A|² ≤ n(n−1)), `dirac_sq_nonneg_of_secondForm_le`,
@@ -461,6 +463,7 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   D² ≥ n(n−2)/4 − ε/4).
   Iteration 12: `dirac_sq_near_pinched` (algebraic: assumed |A|² ≤ n and
   D² ≤ n(n−2)/4 + η give rough energy ≤ η and n − |A|² ≤ 4η).
+  Iteration 13: `commutator_logdet_ratio` (n‖u‖²/‖[D,u]‖² = n/λ₁ from the Rayleigh field).
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
