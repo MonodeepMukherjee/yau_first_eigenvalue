@@ -559,4 +559,28 @@ theorem logdet_shift_strict_mono_n {lam n n' : ℝ} (hl : 0 < lam) (hn : 0 < n) 
     Real.log (n / lam) < Real.log (n' / lam) :=
   Real.log_lt_log (div_pos hn hl) (div_lt_div_of_pos_right hlt hl)
 
+/-! ### Iteration 24: injectivity of the heat and zeta excesses in `λ₁` -/
+
+/-- For `t > 0`, the heat excess determines `λ₁`: `e^{-tλ}-e^{-tn} = e^{-tμ}-e^{-tn} ↔ λ = μ`. -/
+theorem heatExcess_inj_lam1 {lam mu n t : ℝ} (ht : 0 < t) :
+    heatExcess lam n t = heatExcess mu n t ↔ lam = mu := by
+  constructor
+  · intro h
+    rcases lt_trichotomy lam mu with hlt | heq | hgt
+    · exact absurd h (heatExcess_strict_anti_lam1 (n := n) ht hlt).ne'
+    · exact heq
+    · exact absurd h (heatExcess_strict_anti_lam1 (n := n) ht hgt).ne
+  · intro h; rw [h]
+
+/-- For `s > 0` and positive `λ, μ`, the zeta excess determines `λ₁`. -/
+theorem zetaExcess_inj_lam1 {lam mu n s : ℝ} (hl : 0 < lam) (hm : 0 < mu) (hs : 0 < s) :
+    zetaExcess lam n s = zetaExcess mu n s ↔ lam = mu := by
+  constructor
+  · intro h
+    rcases lt_trichotomy lam mu with hlt | heq | hgt
+    · exact absurd h (zetaExcess_strict_anti_lam1 (n := n) hl hs hlt).ne'
+    · exact heq
+    · exact absurd h (zetaExcess_strict_anti_lam1 (n := n) hm hs hgt).ne
+  · intro h; rw [h]
+
 end YauFirstEigenvalue.ZetaNoncommutative

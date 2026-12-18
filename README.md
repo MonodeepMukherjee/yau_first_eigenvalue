@@ -501,6 +501,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 23: `logdet_shift_inj` (log(n/λ) = log(n/μ) ⇔ λ = μ) and
   `logdet_shift_strict_mono_n` (n < n' ⇒ log(n/λ) < log(n'/λ)), unconditional algebra;
   `commutator_logdet_inj` (equal commutator shifts ⇒ equal λ₁; does not decide the gap).
+  Iteration 24: `heatExcess_inj_lam1` (t > 0) and `zetaExcess_inj_lam1` (s > 0, λ, μ > 0):
+  each excess determines λ₁, unconditional; `commutator_heat_inj` (equal heat excess at the
+  commutator Rayleigh quotient ⇒ equal λ₁; identification only, does not decide the gap).
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

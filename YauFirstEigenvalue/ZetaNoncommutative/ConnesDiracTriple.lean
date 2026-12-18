@@ -409,4 +409,18 @@ theorem commutator_logdet_inj {n : ℕ} (E F : ConnesEigenData n) (hn : 0 < n)
   rw [commutator_logdet_ratio, commutator_logdet_ratio] at h
   exact (logdet_shift_inj hE hF (by exact_mod_cast hn)).1 h
 
+/-! ### Iteration 24: the heat excess at the commutator Rayleigh quotient determines `λ₁` -/
+
+/-- Two commutator data with equal heat excess at the commutator quotient `‖[D,u]‖²/‖u‖²`
+(for some `t > 0`) have equal `λ₁`. Identification only; does not decide the gap. -/
+theorem commutator_heat_inj {n : ℕ} (E F : ConnesEigenData n) {t : ℝ} (ht : 0 < t)
+    (h : heatExcess (E.commEnergyU / E.massU) n t =
+      heatExcess (F.commEnergyU / F.massU) n t) : E.lam1 = F.lam1 := by
+  have hE : E.commEnergyU / E.massU = E.lam1 := by
+    rw [E.h_comm_rayleigh]; field_simp [E.h_mass.ne']
+  have hF : F.commEnergyU / F.massU = F.lam1 := by
+    rw [F.h_comm_rayleigh]; field_simp [F.h_mass.ne']
+  rw [hE, hF] at h
+  exact (heatExcess_inj_lam1 ht).1 h
+
 end YauFirstEigenvalue.ZetaNoncommutative
