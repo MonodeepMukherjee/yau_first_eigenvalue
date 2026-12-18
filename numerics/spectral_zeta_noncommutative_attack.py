@@ -396,6 +396,38 @@ def half_window_checks():
     return out
 
 
+def window_logdet_comm_checks(samples: int = 200, seed: int = 7):
+    """Iteration 7: Lean `logdet_shift_window` (n/2 <= lam1 <= n => 0 <= log(n/lam1) <= log 2;
+    HYPOTHETICAL lam1, exact) and `commSq_le_dim` on Clifford S^k(r1) x S^{n-k}(r2),
+    r1^2 = k/n: |grad^T x_a|^2 = 1 - x_a^2/r_i^2 at random points (EXACT formula, sampled)."""
+    out = []
+    for n in range(2, 11):
+        for frac in np.linspace(0.5, 1.0, 11):
+            l1 = float(frac * n)
+            sh = float(np.log(n / l1))
+            out.append({"family": "hypothetical_logdet_window", "n": n, "lambda1": l1,
+                        "method": "EXACT CLOSED FORM", "logdet_shift": sh,
+                        "holds": bool(-1e-12 <= sh <= np.log(2) + 1e-12)})
+    rng = np.random.default_rng(seed)
+    for n in range(2, 11):
+        for k in range(1, n // 2 + 1):
+            radii = (np.sqrt(k / n), np.sqrt((n - k) / n))
+            mx, err = 0.0, 0.0
+            for _ in range(samples):
+                g = []
+                for dim, r in ((k, radii[0]), (n - k, radii[1])):
+                    v = rng.standard_normal(dim + 1)
+                    v *= r / np.linalg.norm(v)
+                    g.extend(1.0 - (v / r) ** 2)
+                g = np.array(g)
+                mx, err = max(mx, g.max()), max(err, abs(g.sum() - n))
+            out.append({"family": "clifford_comm_ceiling", "n": n, "k": k,
+                        "method": "EXACT FORMULA, RANDOM POINTS", "samples": samples,
+                        "max_commSq": float(mx), "sum_err": float(err),
+                        "holds": bool(mx <= n + 1e-12 and err < 1e-9)})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -409,7 +441,8 @@ def main():
     sw = sandwich_checks()
     rec5 = excess_recovery_checks()
     hw6 = half_window_checks()
-    recs = cliff + lawson + cm + fin + exl + sw + rec5 + hw6
+    w7 = window_logdet_comm_checks()
+    recs = cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -454,11 +487,17 @@ def main():
         {"id": "ncg-5", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
          "goal": "n - eta <= lam1 <= n from deficit <= eta m",
          "status": "done (iteration 6: lam1_window_of_deficit_le)"},
+        {"id": "zeta-8", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "0 <= log(n/lam1) <= log 2 under n/2 <= lam1 <= n",
+         "status": "done (iteration 7: logdet_shift_window)"},
+        {"id": "ncg-6", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "each ||[D,x_a]||^2 <= n given |grad^T x_a|^2 >= 0",
+         "status": "done (iteration 7: commSq_le_dim)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
     L = []
-    L.append("# Spectral zeta / Connes Dirac numerics (iteration 6)\n")
+    L.append("# Spectral zeta / Connes Dirac numerics (iteration 7)\n")
     L.append("Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.\n")
     L.append("## Validation: n=2 Clifford torus (exact vs smooth-cutoff fit)\n")
     L.append("| quantity | exact | smooth fit |\n|---|---|---|")
@@ -545,6 +584,16 @@ def main():
         L.append(f"| {s_} | {len(rs)} | {all(r['holds'] for r in rs)} | "
                  f"{all(r['deficit_window_holds'] for r in rs)} | "
                  f"{max(r['ratio'] for r in rs):.6f} |")
+    L.append("\n## Iteration 7: log det' window and commutator ceiling\n")
+    lw = [r for r in w7 if r["family"] == "hypothetical_logdet_window"]
+    cc = [r for r in w7 if r["family"] == "clifford_comm_ceiling"]
+    L.append(f"- `logdet_shift_window` (EXACT, hypothetical lam1 in [n/2,n]): {len(lw)} cases, "
+             f"all hold = {all(r['holds'] for r in lw)}, "
+             f"max shift = {max(r['logdet_shift'] for r in lw):.6f} (log 2 = {np.log(2):.6f}).")
+    L.append(f"- `commSq_le_dim` (Clifford S^k x S^(n-k), sampled points): {len(cc)} tori, "
+             f"all hold = {all(r['holds'] for r in cc)}, "
+             f"max single commSq = {max(r['max_commSq'] for r in cc):.6f}, "
+             f"max |sum - n| = {max(r['sum_err'] for r in cc):.2e}.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

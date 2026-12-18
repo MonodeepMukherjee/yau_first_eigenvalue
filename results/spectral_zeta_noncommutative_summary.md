@@ -1,4 +1,4 @@
-# Spectral zeta / Connes Dirac numerics (iteration 6)
+# Spectral zeta / Connes Dirac numerics (iteration 7)
 
 Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.
 
@@ -165,3 +165,8 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 | 1.5 | 99 | True | True | 1.000000 |
 | 2.0 | 99 | True | True | 1.000000 |
 | 3.0 | 99 | True | True | 1.000000 |
+
+## Iteration 7: log det' window and commutator ceiling
+
+- `logdet_shift_window` (EXACT, hypothetical lam1 in [n/2,n]): 99 cases, all hold = True, max shift = 0.693147 (log 2 = 0.693147).
+- `commSq_le_dim` (Clifford S^k x S^(n-k), sampled points): 25 tori, all hold = True, max single commSq = 1.000000, max |sum - n| = 3.55e-15.

@@ -276,4 +276,15 @@ theorem zetaExcess_le_half_window {lam1 n s : ℝ} (hn : 0 < n) (hs : 0 ≤ s)
   rw [heq] at hle
   linarith
 
+/-! ### Iteration 7: log-determinant shift in the window `[n/2, n]` -/
+
+/-- **Conditional** (`n/2 ≤ λ₁` is a hypothesis; `λ₁ ≤ n` is Takahashi's bound): the
+per-multiplicity `log det'` shift satisfies `0 ≤ log (n/λ₁) ≤ log 2`. -/
+theorem logdet_shift_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 ≤ lam1)
+    (h_le : lam1 ≤ n) : 0 ≤ Real.log (n / lam1) ∧ Real.log (n / lam1) ≤ Real.log 2 := by
+  have h1 : 0 < lam1 := by linarith
+  refine ⟨Real.log_nonneg ((one_le_div h1).2 h_le), ?_⟩
+  apply Real.log_le_log (div_pos hn h1)
+  rw [div_le_iff₀ h1]; linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

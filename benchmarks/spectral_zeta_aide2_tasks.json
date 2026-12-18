@@ -70,5 +70,17 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "n - eta <= lam1 <= n from deficit <= eta m",
     "status": "done (iteration 6: lam1_window_of_deficit_le)"
+  },
+  {
+    "id": "zeta-8",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "0 <= log(n/lam1) <= log 2 under n/2 <= lam1 <= n",
+    "status": "done (iteration 7: logdet_shift_window)"
+  },
+  {
+    "id": "ncg-6",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "each ||[D,x_a]||^2 <= n given |grad^T x_a|^2 >= 0",
+    "status": "done (iteration 7: commSq_le_dim)"
   }
 ]

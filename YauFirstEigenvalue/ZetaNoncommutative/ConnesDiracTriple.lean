@@ -184,4 +184,13 @@ theorem lam1_window_of_deficit_le {n : ℕ} (E : ConnesEigenData n) {η : ℝ}
   have : ((n : ℝ) - η) * E.massU ≤ E.lam1 * E.massU := by nlinarith
   exact le_of_mul_le_mul_right this hm
 
+/-! ### Iteration 7: single-coordinate commutator ceiling -/
+
+/-- With `|∇ᵀx_a|² ≥ 0` (a hypothesis on the data), each coordinate commutator
+`‖[D,x_a]‖²` is at most the total energy `n`. -/
+theorem commSq_le_dim {n : ℕ} (P : ConnesDiracPoint n) (h_nonneg : ∀ a, 0 ≤ P.gradTSq a)
+    (a : Fin (n + 2)) : P.commSq a ≤ (n : ℝ) := by
+  rw [P.h_comm a, ← P.h_tangent_sum]
+  exact Finset.single_le_sum (fun b _ => h_nonneg b) (Finset.mem_univ a)
+
 end YauFirstEigenvalue.ZetaNoncommutative
