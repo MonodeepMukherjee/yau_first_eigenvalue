@@ -429,7 +429,10 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   (if δ(s) ≤ ε is assumed, then s·log(n/λ₁) ≤ ε·n^s). Iteration 5: `lam1_ge_of_excess_le`
   (conditional on δ(s) ≤ ε, s > 0: λ₁ ≥ n·exp(−ε·n^s/s)). Iteration 6:
   `zetaExcess_le_half_window` (assuming λ₁ ≥ n/2 as a hypothesis, s ≥ 0: δ(s) ≤ (2^s − 1)·n^{-s}). Iteration 7:
-  `logdet_shift_window` (assuming n/2 ≤ λ₁ ≤ n: 0 ≤ log(n/λ₁) ≤ log 2).
+  `logdet_shift_window` (assuming n/2 ≤ λ₁ ≤ n: 0 ≤ log(n/λ₁) ≤ log 2). Iteration 8:
+  `heatExcess_pos` (t > 0, λ₁ < n ⇒ e^{−tλ₁} − e^{−tn} > 0), `le_of_heatExcess_nonpos`
+  (conditional: an assumed heat excess ≤ 0 at one t > 0 gives n ≤ λ₁), and
+  `heatExcess_le_half_window` (assuming λ₁ ≥ n/2: excess ≤ e^{−tn/2} − e^{−tn}).
 - `ConnesDiracTriple.lean`: `commutator_energy_sum` (Σₐ‖[D,xₐ]‖² = n), `exists_commutator_ge_avg`,
   `dirac_sq_formula`, `dirac_sq_pinched` (|A|² ≤ n ⇒ D² ≥ n(n−2)/4), `clifford_scalar`.
   Iteration 3: `scalar_nonneg_iff` (R ≥ 0 ⇔ |A|² ≤ n(n−1)), `dirac_sq_nonneg_of_secondForm_le`,
@@ -441,6 +444,8 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 6: `lam1_window_of_deficit_le` (if the deficit n‖u‖² − ‖[D,u]‖² ≤ η‖u‖² is assumed,
   then n − η ≤ λ₁ ≤ n; η = 0 recovers the conditional gap-closing theorem).
   Iteration 7: `commSq_le_dim` (if |∇ᵀxₐ|² ≥ 0 is assumed, each ‖[D,xₐ]‖² ≤ n).
+  Iteration 8: `commutator_rayleigh_quotient` (‖[D,u]‖²/‖u‖² = λ₁) and
+  `commutator_quotient_window` (assuming λ₁ ≥ n/2: the quotient lies in [n/2, n]).
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
@@ -477,6 +482,9 @@ assumes n‖u‖² ≤ ‖[D,u]‖² for the first eigenfunction. Each assumptio
 - Iteration 7: `logdet_shift_window` checked in closed form on 99 hypothetical λ₁ ∈ [n/2, n]
   (max shift = log 2 at λ₁ = n/2). `commSq_le_dim` checked on 25 Clifford tori at 200 random
   points each using |∇ᵀxₐ|² = 1 − xₐ²/rᵢ² (max single term 1, |Σ − n| ≤ 4·10⁻¹⁵).
+- Iteration 8: the heat-excess lemmas and the commutator-quotient window are checked in closed
+  form on 396 hypothetical (n, λ₁, t) cases (all satisfied; excess/ceiling = 1 at λ₁ = n/2).
+  These test the Lean inequalities, not the conjecture.
 
 ![Spectral zeta landscape](visuals/spectral_zeta_determinant_landscape_4k.png)
 ![Connes Dirac](visuals/connes_dirac_torsion_minimal_3d_4k.png)

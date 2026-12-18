@@ -193,4 +193,17 @@ theorem commSq_le_dim {n : ℕ} (P : ConnesDiracPoint n) (h_nonneg : ∀ a, 0 �
   rw [P.h_comm a, ← P.h_tangent_sum]
   exact Finset.single_le_sum (fun b _ => h_nonneg b) (Finset.mem_univ a)
 
+/-! ### Iteration 8: commutator Rayleigh quotient -/
+
+/-- The commutator Rayleigh quotient `‖[D,u]‖² / ‖u‖²` of a first eigenfunction equals `λ₁`. -/
+theorem commutator_rayleigh_quotient {n : ℕ} (E : ConnesEigenData n) :
+    E.commEnergyU / E.massU = E.lam1 := by
+  rw [E.h_comm_rayleigh]; field_simp [E.h_mass.ne']
+
+/-- **Conditional** (`n/2 ≤ λ₁` is a hypothesis): the quotient lies in `[n/2, n]`. -/
+theorem commutator_quotient_window {n : ℕ} (E : ConnesEigenData n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) :
+    (n : ℝ) / 2 ≤ E.commEnergyU / E.massU ∧ E.commEnergyU / E.massU ≤ n := by
+  rw [commutator_rayleigh_quotient]; exact ⟨h_half, E.h_takahashi⟩
+
 end YauFirstEigenvalue.ZetaNoncommutative

@@ -82,5 +82,17 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "each ||[D,x_a]||^2 <= n given |grad^T x_a|^2 >= 0",
     "status": "done (iteration 7: commSq_le_dim)"
+  },
+  {
+    "id": "zeta-9",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "heat excess e^{-t lam1}-e^{-t n} > 0 for lam1 < n; window ceiling",
+    "status": "done (iteration 8: heatExcess_pos, heatExcess_le_half_window)"
+  },
+  {
+    "id": "ncg-7",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "commutator Rayleigh quotient = lam1, in [n/2, n] under hypothesis",
+    "status": "done (iteration 8: commutator_quotient_window)"
   }
 ]

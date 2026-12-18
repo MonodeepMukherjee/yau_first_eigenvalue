@@ -428,6 +428,29 @@ def window_logdet_comm_checks(samples: int = 200, seed: int = 7):
     return out
 
 
+def heat_excess_checks():
+    """Iteration 8: Lean `heatExcess_pos`, `le_of_heatExcess_nonpos` and
+    `heatExcess_le_half_window`: for HYPOTHETICAL lam1 in [n/2, n] and t > 0,
+    0 < e^{-t lam1} - e^{-t n} <= e^{-t n/2} - e^{-t n} (strict pos only if lam1 < n);
+    also `commutator_quotient_window` (quotient = lam1). EXACT closed forms."""
+    out = []
+    for n in range(2, 11):
+        for frac in np.linspace(0.5, 1.0, 11):
+            l1 = float(frac * n)
+            for t in (0.1, 0.5, 1.0, 2.0):
+                he = np.exp(-t * l1) - np.exp(-t * n)
+                ceil = np.exp(-t * n / 2) - np.exp(-t * n)
+                pos_ok = he > 0 if l1 < n - 1e-12 else abs(he) < 1e-15
+                m = 1.7
+                q = (l1 * m) / m
+                out.append({"family": "hypothetical_heat_excess", "n": n, "lambda1": l1,
+                            "t": t, "method": "EXACT CLOSED FORM", "heat_excess": float(he),
+                            "ceiling": float(ceil),
+                            "holds": bool(pos_ok and he <= ceil + 1e-15
+                                          and n / 2 - 1e-12 <= q <= n + 1e-12)})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -442,7 +465,8 @@ def main():
     rec5 = excess_recovery_checks()
     hw6 = half_window_checks()
     w7 = window_logdet_comm_checks()
-    recs = cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7
+    h8 = heat_excess_checks()
+    recs = cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -493,11 +517,17 @@ def main():
         {"id": "ncg-6", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
          "goal": "each ||[D,x_a]||^2 <= n given |grad^T x_a|^2 >= 0",
          "status": "done (iteration 7: commSq_le_dim)"},
+        {"id": "zeta-9", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "heat excess e^{-t lam1}-e^{-t n} > 0 for lam1 < n; window ceiling",
+         "status": "done (iteration 8: heatExcess_pos, heatExcess_le_half_window)"},
+        {"id": "ncg-7", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "commutator Rayleigh quotient = lam1, in [n/2, n] under hypothesis",
+         "status": "done (iteration 8: commutator_quotient_window)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
     L = []
-    L.append("# Spectral zeta / Connes Dirac numerics (iteration 7)\n")
+    L.append("# Spectral zeta / Connes Dirac numerics (iteration 8)\n")
     L.append("Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.\n")
     L.append("## Validation: n=2 Clifford torus (exact vs smooth-cutoff fit)\n")
     L.append("| quantity | exact | smooth fit |\n|---|---|---|")
@@ -594,6 +624,12 @@ def main():
              f"all hold = {all(r['holds'] for r in cc)}, "
              f"max single commSq = {max(r['max_commSq'] for r in cc):.6f}, "
              f"max |sum - n| = {max(r['sum_err'] for r in cc):.2e}.")
+    L.append("\n## Iteration 8: heat-trace excess and commutator quotient\n")
+    L.append(f"- `heatExcess_pos` / `heatExcess_le_half_window` / `commutator_quotient_window` "
+             f"(EXACT, hypothetical lam1 in [n/2,n], t in {{0.1,0.5,1,2}}): {len(h8)} cases, "
+             f"all hold = {all(r['holds'] for r in h8)}, "
+             f"max excess/ceiling = "
+             f"{max(r['heat_excess'] / r['ceiling'] for r in h8):.6f}.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

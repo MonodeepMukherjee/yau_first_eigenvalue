@@ -287,4 +287,31 @@ theorem logdet_shift_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 ≤ lam1
   apply Real.log_le_log (div_pos hn h1)
   rw [div_le_iff₀ h1]; linarith
 
+/-! ### Iteration 8: heat-trace excess (the `t`-side of the Mellin picture) -/
+
+/-- Heat-trace excess of the `λ₁`-block over the model value `n`: `e^{-tλ₁} - e^{-tn}`. -/
+noncomputable def heatExcess (lam1 n t : ℝ) : ℝ :=
+  Real.exp (-(t * lam1)) - Real.exp (-(t * n))
+
+/-- For `t > 0` and `λ₁ < n` the heat-trace excess is strictly positive. -/
+theorem heatExcess_pos {lam1 n t : ℝ} (ht : 0 < t) (hlt : lam1 < n) :
+    0 < heatExcess lam1 n t := by
+  unfold heatExcess
+  have : -(t * n) < -(t * lam1) := by nlinarith
+  linarith [Real.exp_lt_exp.mpr this]
+
+/-- **Conditional** (`heatExcess ≤ 0` at one `t > 0` is the analytic hypothesis): `n ≤ λ₁`.
+Combined with Takahashi's `λ₁ ≤ n` this gives `λ₁ = n`; the hypothesis is not proved. -/
+theorem le_of_heatExcess_nonpos {lam1 n t : ℝ} (ht : 0 < t)
+    (h : heatExcess lam1 n t ≤ 0) : n ≤ lam1 := by
+  by_contra hc
+  exact absurd h (not_le.mpr (heatExcess_pos ht (lt_of_not_ge hc)))
+
+/-- **Conditional** (`n/2 ≤ λ₁` is a hypothesis): `heatExcess ≤ e^{-tn/2} - e^{-tn}` for `t ≥ 0`. -/
+theorem heatExcess_le_half_window {lam1 n t : ℝ} (ht : 0 ≤ t) (h_half : n / 2 ≤ lam1) :
+    heatExcess lam1 n t ≤ Real.exp (-(t * (n / 2))) - Real.exp (-(t * n)) := by
+  unfold heatExcess
+  have : -(t * lam1) ≤ -(t * (n / 2)) := by nlinarith
+  linarith [Real.exp_le_exp.mpr this]
+
 end YauFirstEigenvalue.ZetaNoncommutative
