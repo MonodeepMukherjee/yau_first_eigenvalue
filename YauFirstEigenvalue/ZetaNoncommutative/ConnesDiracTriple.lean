@@ -206,4 +206,21 @@ theorem commutator_quotient_window {n : ℕ} (E : ConnesEigenData n)
     (n : ℝ) / 2 ≤ E.commEnergyU / E.massU ∧ E.commEnergyU / E.massU ≤ n := by
   rw [commutator_rayleigh_quotient]; exact ⟨h_half, E.h_takahashi⟩
 
+/-! ### Iteration 9: relative commutator deficit -/
+
+/-- Relative deficit: `(n‖u‖² - ‖[D,u]‖²)/(n‖u‖²) = 1 - λ₁/n` for `n > 0`. -/
+theorem commutator_relative_deficit {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n) :
+    ((n : ℝ) * E.massU - E.commEnergyU) / ((n : ℝ) * E.massU) = 1 - E.lam1 / n := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  rw [E.h_comm_rayleigh]; field_simp [E.h_mass.ne', hn'.ne']
+
+/-- **Conditional** (relative deficit `≤ ε` is a hypothesis): `(1 - ε) n ≤ λ₁ ≤ n`. -/
+theorem lam1_window_of_relative_deficit {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n) {ε : ℝ}
+    (h : ((n : ℝ) * E.massU - E.commEnergyU) / ((n : ℝ) * E.massU) ≤ ε) :
+    (1 - ε) * n ≤ E.lam1 ∧ E.lam1 ≤ n := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_relative_deficit E hn, sub_le_iff_le_add, ← sub_le_iff_le_add',
+    le_div_iff₀ hn'] at h
+  exact ⟨by linarith, E.h_takahashi⟩
+
 end YauFirstEigenvalue.ZetaNoncommutative

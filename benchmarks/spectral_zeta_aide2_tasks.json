@@ -94,5 +94,17 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "commutator Rayleigh quotient = lam1, in [n/2, n] under hypothesis",
     "status": "done (iteration 8: commutator_quotient_window)"
+  },
+  {
+    "id": "zeta-10",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "tangent sandwich t(n-l)e^{-tn} <= heatExcess <= t(n-l)e^{-tl}; recovery",
+    "status": "done (iteration 9: heatExcess_ge_tangent, heatExcess_le_tangent, lam1_ge_of_heatExcess_le)"
+  },
+  {
+    "id": "ncg-8",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "relative commutator deficit = 1 - lam1/n; (1-eps)n <= lam1 under hypothesis",
+    "status": "done (iteration 9: commutator_relative_deficit, lam1_window_of_relative_deficit)"
   }
 ]

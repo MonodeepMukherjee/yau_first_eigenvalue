@@ -451,6 +451,33 @@ def heat_excess_checks():
     return out
 
 
+def heat_tangent_checks():
+    """Iteration 9: Lean `heatExcess_ge_tangent`, `heatExcess_le_tangent`,
+    `lam1_ge_of_heatExcess_le` and `lam1_window_of_relative_deficit` for HYPOTHETICAL
+    lam1 in [n/2, n]: t(n-l)e^{-tn} <= e^{-tl}-e^{-tn} <= t(n-l)e^{-tl}; recovery
+    n - eps e^{tn}/t <= lam1 with eps = heat excess; relative deficit = 1 - lam1/n. EXACT."""
+    out = []
+    for n in range(2, 11):
+        for frac in np.linspace(0.5, 1.0, 11):
+            l1 = float(frac * n)
+            for t in (0.1, 0.5, 1.0, 2.0):
+                he = np.exp(-t * l1) - np.exp(-t * n)
+                lo = t * (n - l1) * np.exp(-t * n)
+                hi = t * (n - l1) * np.exp(-t * l1)
+                rec = n - he * np.exp(t * n) / t
+                m = 1.3
+                rel = (n * m - l1 * m) / (n * m)
+                tol = 1e-12 * max(1.0, abs(hi))
+                out.append({"family": "hypothetical_heat_tangent", "n": n, "lambda1": l1,
+                            "t": t, "method": "EXACT CLOSED FORM", "lower": float(lo),
+                            "heat_excess": float(he), "upper": float(hi),
+                            "recovery_bound": float(rec), "relative_deficit": float(rel),
+                            "holds": bool(lo <= he + tol and he <= hi + tol
+                                          and rec <= l1 + 1e-9
+                                          and (1 - rel) * n <= l1 + 1e-12)})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -466,7 +493,8 @@ def main():
     hw6 = half_window_checks()
     w7 = window_logdet_comm_checks()
     h8 = heat_excess_checks()
-    recs = cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8
+    h9 = heat_tangent_checks()
+    recs = cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -523,11 +551,19 @@ def main():
         {"id": "ncg-7", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
          "goal": "commutator Rayleigh quotient = lam1, in [n/2, n] under hypothesis",
          "status": "done (iteration 8: commutator_quotient_window)"},
+        {"id": "zeta-10", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "tangent sandwich t(n-l)e^{-tn} <= heatExcess <= t(n-l)e^{-tl}; recovery",
+         "status": "done (iteration 9: heatExcess_ge_tangent, heatExcess_le_tangent, "
+                   "lam1_ge_of_heatExcess_le)"},
+        {"id": "ncg-8", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "relative commutator deficit = 1 - lam1/n; (1-eps)n <= lam1 under hypothesis",
+         "status": "done (iteration 9: commutator_relative_deficit, "
+                   "lam1_window_of_relative_deficit)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
     L = []
-    L.append("# Spectral zeta / Connes Dirac numerics (iteration 8)\n")
+    L.append("# Spectral zeta / Connes Dirac numerics (iteration 9)\n")
     L.append("Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.\n")
     L.append("## Validation: n=2 Clifford torus (exact vs smooth-cutoff fit)\n")
     L.append("| quantity | exact | smooth fit |\n|---|---|---|")
@@ -630,6 +666,14 @@ def main():
              f"all hold = {all(r['holds'] for r in h8)}, "
              f"max excess/ceiling = "
              f"{max(r['heat_excess'] / r['ceiling'] for r in h8):.6f}.")
+    L.append("\n## Iteration 9: heat-excess tangent sandwich and relative deficit\n")
+    L.append(f"- `heatExcess_ge_tangent` / `heatExcess_le_tangent` / `lam1_ge_of_heatExcess_le` / "
+             f"`lam1_window_of_relative_deficit` (EXACT, hypothetical lam1 in [n/2,n], "
+             f"t in {{0.1,0.5,1,2}}): {len(h9)} cases, all hold = {all(r['holds'] for r in h9)}, "
+             f"max (lam1 - recovery bound) = "
+             f"{max(r['lambda1'] - r['recovery_bound'] for r in h9):.3e} overall, "
+             f"{max(r['lambda1'] - r['recovery_bound'] for r in h9 if r['t'] == 0.1):.4f} "
+             f"at t = 0.1 (factor e^(tn)/t makes recovery useful only for small t).")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

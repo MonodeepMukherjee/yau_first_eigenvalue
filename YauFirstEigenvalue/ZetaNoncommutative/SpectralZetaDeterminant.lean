@@ -314,4 +314,41 @@ theorem heatExcess_le_half_window {lam1 n t : ℝ} (ht : 0 ≤ t) (h_half : n / 
   have : -(t * lam1) ≤ -(t * (n / 2)) := by nlinarith
   linarith [Real.exp_le_exp.mpr this]
 
+/-! ### Iteration 9: tangent sandwich for the heat-trace excess -/
+
+/-- Unconditional lower bound from `1 + x ≤ eˣ`: `t(n-λ₁)e^{-tn} ≤ heatExcess`. -/
+theorem heatExcess_ge_tangent (lam1 n t : ℝ) :
+    t * (n - lam1) * Real.exp (-(t * n)) ≤ heatExcess lam1 n t := by
+  unfold heatExcess
+  have h := Real.add_one_le_exp (t * (n - lam1))
+  have he : Real.exp (-(t * lam1)) = Real.exp (-(t * n)) * Real.exp (t * (n - lam1)) := by
+    rw [← Real.exp_add]; ring_nf
+  rw [he]
+  nlinarith [Real.exp_pos (-(t * n))]
+
+/-- Unconditional upper bound from `1 - x ≤ e^{-x}`: `heatExcess ≤ t(n-λ₁)e^{-tλ₁}`. -/
+theorem heatExcess_le_tangent (lam1 n t : ℝ) :
+    heatExcess lam1 n t ≤ t * (n - lam1) * Real.exp (-(t * lam1)) := by
+  unfold heatExcess
+  have h := Real.add_one_le_exp (-(t * (n - lam1)))
+  have he : Real.exp (-(t * n)) = Real.exp (-(t * lam1)) * Real.exp (-(t * (n - lam1))) := by
+    rw [← Real.exp_add]; ring_nf
+  rw [he]
+  nlinarith [Real.exp_pos (-(t * lam1))]
+
+/-- **Conditional** (`heatExcess ≤ ε` at some `t > 0` is a hypothesis): `n - ε e^{tn}/t ≤ λ₁`. -/
+theorem lam1_ge_of_heatExcess_le {lam1 n t ε : ℝ} (ht : 0 < t)
+    (h : heatExcess lam1 n t ≤ ε) : n - ε * Real.exp (t * n) / t ≤ lam1 := by
+  have h1 := heatExcess_ge_tangent lam1 n t
+  have hE : Real.exp (-(t * n)) * Real.exp (t * n) = 1 := by
+    rw [← Real.exp_add]; simp
+  have hpos := Real.exp_pos (t * n)
+  have key : t * (n - lam1) ≤ ε * Real.exp (t * n) := by
+    have := mul_le_mul_of_nonneg_right (h1.trans h) hpos.le
+    calc t * (n - lam1) = t * (n - lam1) * Real.exp (-(t * n)) * Real.exp (t * n) := by
+          rw [mul_assoc _ (Real.exp _), hE, mul_one]
+      _ ≤ ε * Real.exp (t * n) := this
+  rw [sub_le_iff_le_add, ← sub_le_iff_le_add', le_div_iff₀ ht]
+  linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

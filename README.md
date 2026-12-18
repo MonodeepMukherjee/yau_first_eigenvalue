@@ -432,7 +432,10 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   `logdet_shift_window` (assuming n/2 ≤ λ₁ ≤ n: 0 ≤ log(n/λ₁) ≤ log 2). Iteration 8:
   `heatExcess_pos` (t > 0, λ₁ < n ⇒ e^{−tλ₁} − e^{−tn} > 0), `le_of_heatExcess_nonpos`
   (conditional: an assumed heat excess ≤ 0 at one t > 0 gives n ≤ λ₁), and
-  `heatExcess_le_half_window` (assuming λ₁ ≥ n/2: excess ≤ e^{−tn/2} − e^{−tn}).
+  `heatExcess_le_half_window` (assuming λ₁ ≥ n/2: excess ≤ e^{−tn/2} − e^{−tn}). Iteration 9:
+  unconditional `heatExcess_ge_tangent` / `heatExcess_le_tangent`
+  (t(n−λ₁)e^{−tn} ≤ e^{−tλ₁} − e^{−tn} ≤ t(n−λ₁)e^{−tλ₁}) and conditional
+  `lam1_ge_of_heatExcess_le` (an assumed excess ≤ ε at t > 0 gives λ₁ ≥ n − ε e^{tn}/t).
 - `ConnesDiracTriple.lean`: `commutator_energy_sum` (Σₐ‖[D,xₐ]‖² = n), `exists_commutator_ge_avg`,
   `dirac_sq_formula`, `dirac_sq_pinched` (|A|² ≤ n ⇒ D² ≥ n(n−2)/4), `clifford_scalar`.
   Iteration 3: `scalar_nonneg_iff` (R ≥ 0 ⇔ |A|² ≤ n(n−1)), `dirac_sq_nonneg_of_secondForm_le`,
@@ -446,6 +449,8 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 7: `commSq_le_dim` (if |∇ᵀxₐ|² ≥ 0 is assumed, each ‖[D,xₐ]‖² ≤ n).
   Iteration 8: `commutator_rayleigh_quotient` (‖[D,u]‖²/‖u‖² = λ₁) and
   `commutator_quotient_window` (assuming λ₁ ≥ n/2: the quotient lies in [n/2, n]).
+  Iteration 9: `commutator_relative_deficit` ((n‖u‖² − ‖[D,u]‖²)/(n‖u‖²) = 1 − λ₁/n) and
+  `lam1_window_of_relative_deficit` (an assumed relative deficit ≤ ε gives (1 − ε)n ≤ λ₁ ≤ n).
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
