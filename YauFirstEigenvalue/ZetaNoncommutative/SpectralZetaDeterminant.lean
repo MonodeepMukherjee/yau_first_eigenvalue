@@ -1255,4 +1255,42 @@ theorem zetaExcess_six_three_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 
   rw [fac]
   constructor <;> nlinarith [mul_nonneg hq hlo, mul_nonneg hq hhi]
 
+/-! ### Iteration 48: `s = 6` excess comparable to `s = 4` excess on the half-window -/
+
+/-- **Conditional** (`n/2 ≤ λ₁ ≤ n` are hypotheses):
+`(3/(2n²)) δ(4) ≤ δ(6) ≤ (21/(5n²)) δ(4)`; upper tight at `λ₁ = n/2`, lower as `λ₁ → n`.
+With `a = λ₁⁻¹, b = n⁻¹`, `δ(6)/δ(4) = (a⁴+a²b²+b⁴)/(a²+b²) ∈ [3b²/2, 21b²/5]`.
+Algebra; proves nothing about Yau. -/
+theorem zetaExcess_six_four_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 ≤ lam1)
+    (hle : lam1 ≤ n) :
+    3 / (2 * n ^ 2) * zetaExcess lam1 n 4 ≤ zetaExcess lam1 n 6
+      ∧ zetaExcess lam1 n 6 ≤ 21 / (5 * n ^ 2) * zetaExcess lam1 n 4 := by
+  have h1 : 0 < lam1 := by linarith
+  have e1 : zetaExcess lam1 n 1 = lam1⁻¹ - n⁻¹ := by
+    unfold zetaExcess
+    rw [Real.rpow_neg_one, Real.rpow_neg_one]
+  rw [zetaExcess_six_factor h1 hn, zetaExcess_four_factor h1 hn,
+    zetaExcess_two_factor h1 hn, e1]
+  have hni : 0 < n⁻¹ := inv_pos.mpr hn
+  have ha : n⁻¹ ≤ lam1⁻¹ := inv_anti₀ h1 hle
+  have hb : lam1⁻¹ ≤ 2 * n⁻¹ := by
+    rw [inv_le_comm₀ h1 (by positivity), mul_inv, inv_inv]
+    rw [div_le_iff₀ (by norm_num : (0 : ℝ) < 2)] at h_half
+    field_simp; linarith
+  have e3 : 3 / (2 * n ^ 2) = 3 / 2 * n⁻¹ ^ 2 := by field_simp
+  have e21 : 21 / (5 * n ^ 2) = 21 / 5 * n⁻¹ ^ 2 := by field_simp
+  rw [e3, e21]
+  set a := lam1⁻¹
+  set b := n⁻¹
+  have hb0 : 0 ≤ b := hni.le
+  have ha0 : 0 ≤ a := by linarith
+  have hp : 0 ≤ (a - b) * (a + b) := mul_nonneg (by linarith) (by linarith)
+  have hlo : 0 ≤ (a - b) * (a + b) * (2 * a ^ 2 + b ^ 2) := mul_nonneg hp (by positivity)
+  have hhi : 0 ≤ (2 * b - a) * (2 * b + a) * (5 * a ^ 2 + 4 * b ^ 2) :=
+    mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by positivity)
+  have fac : (a - b) * (a ^ 5 + a ^ 4 * b + a ^ 3 * b ^ 2 + a ^ 2 * b ^ 3 + a * b ^ 4 + b ^ 5)
+      = (a - b) * (a + b) * (a ^ 4 + a ^ 2 * b ^ 2 + b ^ 4) := by ring
+  rw [fac]
+  constructor <;> nlinarith [mul_nonneg hp hlo, mul_nonneg hp hhi]
+
 end YauFirstEigenvalue.ZetaNoncommutative
