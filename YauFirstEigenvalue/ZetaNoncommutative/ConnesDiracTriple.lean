@@ -438,4 +438,17 @@ theorem commutator_zeta_inj {n : ℕ} (E F : ConnesEigenData n) {s : ℝ} (hs : 
   rw [hE, hF] at h
   exact (zetaExcess_inj_lam1 hE1 hF1 hs).1 h
 
+/-! ### Iteration 26: two-sided zeta-excess window for the commutator quotient -/
+
+/-- **Conditional** (`n/2 ≤ λ₁` is a hypothesis): for `q = ‖[D,u]‖²/‖u‖²` and `s ≥ 0`,
+`0 ≤ q^{-s} - n^{-s} ≤ (2ˢ - 1) n^{-s}`. Zeta analogue of `commutator_heat_window`. -/
+theorem commutator_zeta_window {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n) {s : ℝ}
+    (hs : 0 ≤ s) (h_half : (n : ℝ) / 2 ≤ E.lam1) :
+    0 ≤ zetaExcess (E.commEnergyU / E.massU) n s ∧
+      zetaExcess (E.commEnergyU / E.massU) n s ≤ ((2 : ℝ) ^ s - 1) * (n : ℝ) ^ (-s) := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  have h1 : 0 < E.lam1 := by linarith
+  rw [commutator_rayleigh_quotient]
+  exact ⟨zetaExcess_nonneg h1 E.h_takahashi hs, zetaExcess_le_half_window hn' hs h_half⟩
+
 end YauFirstEigenvalue.ZetaNoncommutative

@@ -274,5 +274,11 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "equal commutator log det' shifts (lam1 > 0) => equal lam1",
     "status": "done (iteration 23: commutator_logdet_inj)"
+  },
+  {
+    "id": "ncg-26",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n/2 <= lam1 => 0 <= zetaExcess(q) <= (2^s-1) n^-s (q = commutator quotient)",
+    "status": "done (iteration 26: zetaExcess_nonneg, commutator_zeta_window)"
   }
 ]

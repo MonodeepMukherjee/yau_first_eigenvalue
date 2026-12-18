@@ -597,4 +597,14 @@ theorem zetaExcess_eq_zero_iff {lam n s : ℝ} (hl : 0 < lam) (hn : 0 < n) (hs :
   rw [← (zeta_excess_eq_zero_of_eq : zetaExcess n n s = 0)]
   exact zetaExcess_inj_lam1 hl hn hs
 
+/-! ### Iteration 26: nonnegativity of the zeta excess under Takahashi's bound -/
+
+/-- For `0 < λ ≤ n` (Takahashi's `λ₁ ≤ n`) and `s ≥ 0`: `0 ≤ zetaExcess λ n s`.
+Unconditional algebra; it does not decide whether the excess vanishes. -/
+theorem zetaExcess_nonneg {lam n s : ℝ} (hl : 0 < lam) (hle : lam ≤ n) (hs : 0 ≤ s) :
+    0 ≤ zetaExcess lam n s := by
+  unfold zetaExcess
+  have := Real.rpow_le_rpow_of_nonpos hl hle (by linarith : -s ≤ 0)
+  linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

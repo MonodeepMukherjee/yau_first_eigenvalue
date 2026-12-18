@@ -3830,3 +3830,12 @@
 {"family": "hypothetical_excess_pos_and_zeta_inj", "n": 8, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA", "min_zeta_excess_below_n": 0.00015412562796068667, "holds": true}
 {"family": "hypothetical_excess_pos_and_zeta_inj", "n": 9, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA", "min_zeta_excess_below_n": 0.00010824735461710793, "holds": true}
 {"family": "hypothetical_excess_pos_and_zeta_inj", "n": 10, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA", "min_zeta_excess_below_n": 7.891232151587186e-05, "holds": true}
+{"family": "commutator_zeta_window", "n": 2, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_upper_slack": 0.0, "holds": true}
+{"family": "commutator_zeta_window", "n": 3, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_upper_slack": 0.0, "holds": true}
+{"family": "commutator_zeta_window", "n": 4, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_upper_slack": 0.0, "holds": true}
+{"family": "commutator_zeta_window", "n": 5, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_upper_slack": 0.0, "holds": true}
+{"family": "commutator_zeta_window", "n": 6, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_upper_slack": 0.0, "holds": true}
+{"family": "commutator_zeta_window", "n": 7, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_upper_slack": 0.0, "holds": true}
+{"family": "commutator_zeta_window", "n": 8, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_upper_slack": 0.0, "holds": true}
+{"family": "commutator_zeta_window", "n": 9, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_upper_slack": 0.0, "holds": true}
+{"family": "commutator_zeta_window", "n": 10, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_upper_slack": 0.0, "holds": true}

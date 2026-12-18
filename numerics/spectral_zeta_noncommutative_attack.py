@@ -908,6 +908,29 @@ def excess_vanishing_checks(cliff, seed: int = 25):
     return out
 
 
+def zeta_window_checks(seed: int = 26):
+    """Iteration 26: Lean `zetaExcess_nonneg` (0 < lam <= n, s >= 0) and the conditional
+    `commutator_zeta_window` (n/2 <= lam1 => 0 <= q^-s - n^-s <= (2^s-1) n^-s, q = comm/mass).
+    EXACT CLOSED FORM on a HYPOTHETICAL lam grid in [n/2, n] with RANDOM ALGEBRAIC mass data;
+    the n/2 lower bound is an assumption. Does not test Yau."""
+    out = []
+    rng = np.random.default_rng(seed)
+    for n in range(2, 11):
+        ok, min_slack = True, np.inf
+        for lam in np.linspace(0.5 * n, n, 21):
+            mass = rng.uniform(0.1, 5.0)
+            q = (lam * mass) / mass
+            for s in (0.0, 0.5, 1.0, 1.5, 2.0, 3.0):
+                d = q ** (-s) - n ** (-s)
+                ub = (2.0 ** s - 1.0) * n ** (-s)
+                ok = ok and bool(d >= -1e-15 and d <= ub + 1e-15)
+                min_slack = min(min_slack, ub - d)
+        out.append({"family": "commutator_zeta_window", "n": n,
+                    "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)",
+                    "min_upper_slack": float(min_slack), "holds": ok})
+    return out
+
+
 def heat_anti_lam1_checks(seed: int = 17):
     """Iteration 17: Lean `heatExcess_anti_lam1` / `heatExcess_strict_anti_lam1` (EXACT on a
     HYPOTHETICAL lam <= mu x t grid) and `commutator_heat_le_of_comm_lower` /
@@ -980,9 +1003,10 @@ def main():
     r22 = cocycle_anti_logdet_checks()
     r23 = inj_mono_n_logdet_checks()
     r25 = excess_vanishing_checks(cliff)
+    r26 = zeta_window_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
-            + r25)
+            + r25 + r26)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -1133,6 +1157,9 @@ def main():
         {"id": "ncg-23", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
          "goal": "equal commutator log det' shifts (lam1 > 0) => equal lam1",
          "status": "done (iteration 23: commutator_logdet_inj)"},
+        {"id": "ncg-26", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "n/2 <= lam1 => 0 <= zetaExcess(q) <= (2^s-1) n^-s (q = commutator quotient)",
+         "status": "done (iteration 26: zetaExcess_nonneg, commutator_zeta_window)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -1388,6 +1415,11 @@ def main():
     L.append(f"- Strict positivity below n + `commutator_zeta_inj` (HYPOTHETICAL lam in [n/2,n), "
              f"RANDOM ALGEBRAIC DATA): {len(hp)} cases, all hold = "
              f"{all(r['holds'] for r in hp)}. Algebra; does not test Yau.")
+    L.append("\n## Iteration 26: two-sided zeta-excess window for the commutator quotient\n")
+    L.append(f"- `zetaExcess_nonneg` + `commutator_zeta_window` (HYPOTHETICAL lam in [n/2,n], "
+             f"RANDOM ALGEBRAIC DATA, s in 0..3): {len(r26)} cases, all hold = "
+             f"{all(r['holds'] for r in r26)}, min upper slack "
+             f"{min(r['min_upper_slack'] for r in r26):.1e} (equality at lam = n/2).")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 
