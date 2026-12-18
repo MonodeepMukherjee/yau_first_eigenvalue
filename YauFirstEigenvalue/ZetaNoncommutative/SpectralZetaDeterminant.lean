@@ -636,4 +636,13 @@ theorem logdet_shift_lt_log_two {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 < la
   apply Real.log_lt_log (div_pos hn h1)
   rw [div_lt_iff₀ h1]; linarith
 
+/-! ### Iteration 29: exact `s = 1` zeta excess -/
+
+/-- Exact identity at `s = 1`: `λ₁⁻¹ - n⁻¹ = (n - λ₁)/(n λ₁)` for `λ₁, n > 0`. -/
+theorem zetaExcess_one {lam1 n : ℝ} (h1 : 0 < lam1) (hn : 0 < n) :
+    zetaExcess lam1 n 1 = (n - lam1) / (n * lam1) := by
+  unfold zetaExcess
+  rw [Real.rpow_neg_one, Real.rpow_neg_one]
+  field_simp
+
 end YauFirstEigenvalue.ZetaNoncommutative

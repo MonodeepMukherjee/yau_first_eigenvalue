@@ -475,4 +475,17 @@ theorem commutator_heat_logdet_strict {n : ℕ} (E : ConnesEigenData n) (hn : 0 
   rw [commutator_rayleigh_quotient, commutator_logdet_ratio]
   exact ⟨heatExcess_lt_half_window ht h_half, logdet_shift_lt_log_two hn' h_half⟩
 
+/-! ### Iteration 29: `s = 1` zeta excess as a commutator deficit -/
+
+/-- For `λ₁ > 0`, the `s = 1` zeta excess of `q = ‖[D,u]‖²/‖u‖²` equals the commutator
+deficit ratio `(n‖u‖² - ‖[D,u]‖²)/(n‖[D,u]‖²)`. Pure algebra; proves nothing about Yau. -/
+theorem commutator_zeta_one_deficit {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n)
+    (h1 : 0 < E.lam1) :
+    zetaExcess (E.commEnergyU / E.massU) n 1
+      = ((n : ℝ) * E.massU - E.commEnergyU) / ((n : ℝ) * E.commEnergyU) := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  have hm := E.h_mass
+  rw [commutator_rayleigh_quotient, zetaExcess_one h1 hn', E.h_comm_rayleigh]
+  field_simp
+
 end YauFirstEigenvalue.ZetaNoncommutative

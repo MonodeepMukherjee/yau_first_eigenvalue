@@ -3857,3 +3857,12 @@
 {"family": "commutator_heat_logdet_strict", "n": 8, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_heat_gap": 0.00011059530372366369, "min_logdet_gap": 0.04879016416943205, "holds": true}
 {"family": "commutator_heat_logdet_strict", "n": 9, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_heat_gap": 4.4720238814884865e-05, "min_logdet_gap": 0.04879016416943205, "holds": true}
 {"family": "commutator_heat_logdet_strict", "n": 10, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_heat_gap": 1.7863480412737696e-05, "min_logdet_gap": 0.04879016416943216, "holds": true}
+{"family": "commutator_zeta_one_deficit", "n": 2, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "max_rel_err": 2.1673253303687269e-16, "clifford_lam_eq_n_excess": 0.0, "holds": true}
+{"family": "commutator_zeta_one_deficit", "n": 3, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "max_rel_err": 2.220446049250313e-16, "clifford_lam_eq_n_excess": 0.0, "holds": true}
+{"family": "commutator_zeta_one_deficit", "n": 4, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "max_rel_err": 2.220446049250313e-16, "clifford_lam_eq_n_excess": 0.0, "holds": true}
+{"family": "commutator_zeta_one_deficit", "n": 5, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "max_rel_err": 1.216033753856857e-16, "clifford_lam_eq_n_excess": 0.0, "holds": true}
+{"family": "commutator_zeta_one_deficit", "n": 6, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "max_rel_err": 3.739698609263686e-16, "clifford_lam_eq_n_excess": 0.0, "holds": true}
+{"family": "commutator_zeta_one_deficit", "n": 7, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "max_rel_err": 1.7024472553995997e-16, "clifford_lam_eq_n_excess": 0.0, "holds": true}
+{"family": "commutator_zeta_one_deficit", "n": 8, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "max_rel_err": 1.1102230246251565e-16, "clifford_lam_eq_n_excess": 0.0, "holds": true}
+{"family": "commutator_zeta_one_deficit", "n": 9, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "max_rel_err": 2.220446049250313e-16, "clifford_lam_eq_n_excess": 0.0, "holds": true}
+{"family": "commutator_zeta_one_deficit", "n": 10, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "max_rel_err": 2.220446049250313e-16, "clifford_lam_eq_n_excess": 0.0, "holds": true}

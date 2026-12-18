@@ -520,6 +520,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   `commutator_heat_logdet_strict` (**conditional** on the hypothesis n/2 < λ₁, t > 0: strict
   heat ceiling e^{-tq} − e^{-tn} < e^{-tn/2} − e^{-tn} and log(n/q) < log 2). Numerics: exact
   closed-form check on a hypothetical λ grid in (n/2, n], n = 2..10, t ∈ {0.05,…,2}.
+  Iteration 29: `zetaExcess_one` and `commutator_zeta_one_deficit` (proved algebra, λ₁ > 0):
+  λ₁⁻¹ − n⁻¹ = (n‖u‖² − ‖[D,u]‖²)/(n‖[D,u]‖²). Restates the gap; does not close it. Numerics:
+  closed-form vs float check on a hypothetical λ grid, n = 2..10 (max rel. err 3.7e-16).
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

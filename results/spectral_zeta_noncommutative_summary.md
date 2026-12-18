@@ -265,3 +265,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 28: strict heat and log det' ceilings inside the open window
 
 - `heatExcess_lt_half_window` + `logdet_shift_lt_log_two` + `commutator_heat_logdet_strict` (HYPOTHETICAL lam in (n/2,n], RANDOM ALGEBRAIC DATA, t in 0.05..2): 9 cases, all hold = True, min heat gap 1.79e-05, min log det' gap 4.88e-02. Algebra; does not test Yau.
+
+## Iteration 29: s = 1 zeta excess as a commutator deficit
+
+- `zetaExcess_one` + `commutator_zeta_one_deficit` (HYPOTHETICAL lam in (0,n], RANDOM ALGEBRAIC DATA): 9 cases, all hold = True, max rel err 3.7e-16; lam = n gives zero excess. Algebra; does not test Yau.
