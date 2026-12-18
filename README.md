@@ -394,3 +394,19 @@ are literature values, not computed here. Benchmarks: `benchmarks/reilly_so_equi
 
 ![Reilly SO bridge](visuals/reilly_so_equivariant_spectral_bridge_4k.png)
 ![Clifford torus harmonic extension](visuals/so_n2_casimir_harmonic_extension_3d_4k.png)
+
+## Microlocal defect measures & ambient coupling (conditional)
+
+Lean: `YauFirstEigenvalue/Microlocal/{SemiclassicalDefect,AmbientEgorovJacobi}.lean` (no `sorry`/`axiom`).
+- `DefectMeasure`: positivity, mass one and Egorov invariance are *structure fields* (assumed).
+  Proved consequences: `defect_monotone`, `defect_bounded`, `defect_bracket_invariant`.
+- `microlocal_defect_closes_yau_gap`: `cov = 1 + n/λ` and `cov ≤ 2` ⇒ `n ≤ λ`.
+  **Circular:** `covariance_is_two` and `sandwich_hypothesis_iff` show the true covariance is 2, so the
+  hypothesis is equivalent to `λ = n`.
+- `closed_geodesic_scarring_obstruction`: the scarring statement is an assumed field.
+
+Numerics: `numerics/microlocal_quantum_chaos_attack.py` (Clifford torus only, 50 modes) gives
+R_micro = 2 to 4·10⁻¹⁶ for every mode, so it carries no spectral information. Lawson and
+isoparametric cases were not computed. This does not prove Yau's conjecture.
+
+![Microlocal covariance](visuals/microlocal_phase_space_scarring_4k.png)
