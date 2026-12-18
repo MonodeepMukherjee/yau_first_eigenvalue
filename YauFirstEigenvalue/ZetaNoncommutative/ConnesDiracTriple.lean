@@ -462,4 +462,17 @@ theorem commutator_zeta_window_strict {n : ℕ} (E : ConnesEigenData n) (hn : 0 
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_lt_half_window hn' hs h_half
 
+/-! ### Iteration 28: strict heat and `log det'` ceilings for the commutator quotient -/
+
+/-- **Conditional** (`n/2 < λ₁` is a hypothesis): for `q = ‖[D,u]‖²/‖u‖²` and `t > 0`,
+`e^{-tq} - e^{-tn} < e^{-tn/2} - e^{-tn}`, and `log (n‖u‖²/‖[D,u]‖²) < log 2`. -/
+theorem commutator_heat_logdet_strict {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n) {t : ℝ}
+    (ht : 0 < t) (h_half : (n : ℝ) / 2 < E.lam1) :
+    heatExcess (E.commEnergyU / E.massU) n t
+        < Real.exp (-(t * ((n : ℝ) / 2))) - Real.exp (-(t * n)) ∧
+      Real.log ((n : ℝ) * E.massU / E.commEnergyU) < Real.log 2 := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient, commutator_logdet_ratio]
+  exact ⟨heatExcess_lt_half_window ht h_half, logdet_shift_lt_log_two hn' h_half⟩
+
 end YauFirstEigenvalue.ZetaNoncommutative

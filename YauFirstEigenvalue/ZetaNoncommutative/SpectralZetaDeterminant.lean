@@ -618,4 +618,22 @@ theorem zetaExcess_lt_half_window {lam1 n s : ℝ} (hn : 0 < n) (hs : 0 < s)
   have hle := zetaExcess_le_half_window hn hs.le (le_refl (n / 2))
   linarith
 
+/-! ### Iteration 28: strict half-window ceilings for the heat excess and `log det'` shift -/
+
+/-- **Conditional** (`n/2 < λ₁` is a hypothesis): for `t > 0`,
+`heatExcess λ₁ n t < e^{-tn/2} - e^{-tn}`; equality in `heatExcess_le_half_window` needs
+`λ₁ = n/2`. -/
+theorem heatExcess_lt_half_window {lam1 n t : ℝ} (ht : 0 < t) (h_half : n / 2 < lam1) :
+    heatExcess lam1 n t < Real.exp (-(t * (n / 2))) - Real.exp (-(t * n)) := by
+  have := heatExcess_strict_anti_lam1 (n := n) ht h_half
+  unfold heatExcess at this ⊢
+  linarith
+
+/-- **Conditional** (`n/2 < λ₁` is a hypothesis): `log (n/λ₁) < log 2` for `n > 0`. -/
+theorem logdet_shift_lt_log_two {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 < lam1) :
+    Real.log (n / lam1) < Real.log 2 := by
+  have h1 : 0 < lam1 := by linarith
+  apply Real.log_lt_log (div_pos hn h1)
+  rw [div_lt_iff₀ h1]; linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

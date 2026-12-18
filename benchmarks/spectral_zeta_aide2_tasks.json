@@ -286,5 +286,11 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "n/2 < lam1, s > 0 => zetaExcess(q) < (2^s-1) n^-s strictly",
     "status": "done (iteration 27: zetaExcess_lt_half_window, commutator_zeta_window_strict)"
+  },
+  {
+    "id": "ncg-28",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n/2 < lam1, t > 0 => heatExcess(q) < e^-tn/2 - e^-tn, log(n/q) < log 2",
+    "status": "done (iteration 28: heatExcess_lt_half_window, logdet_shift_lt_log_two, commutator_heat_logdet_strict)"
   }
 ]
