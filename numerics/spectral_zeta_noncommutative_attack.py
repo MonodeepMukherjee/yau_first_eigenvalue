@@ -1705,6 +1705,33 @@ def zeta_eleven_ten_window_checks(seed: int = 53):
     return out
 
 
+def zeta_succ_lower_window_checks(seed: int = 54):
+    """Iteration 54: Lean `zetaExcess_succ_lower_window` / `commutator_zeta_succ_lower_window`:
+    lam, n > 0, k >= 1 => ((k+1)/(k n)) delta(k) <= delta(k+1). EXACT CLOSED FORM on a
+    HYPOTHETICAL lam grid in [0.2n, 3n] (beyond [n/2, n]; the lemma needs only positivity),
+    k = 1..30, relative slack. Not a Yau test."""
+    out = []
+    rng = np.random.default_rng(seed)
+    for n in range(2, 11):
+        ok, min_rel = True, np.inf
+        for k in range(1, 31):
+            for lam in np.linspace(0.2 * n, 3.0 * n, 57):
+                lam = lam * (1.0 + 1e-3 * rng.uniform(-1, 1))
+                u = lam / n  # n^{k+1} * slack / lam^{-(k+1)} scale: k - (k+1)u + u^{k+1}
+                bern = k - (k + 1) * u + u ** (k + 1)
+                dk = lam ** -k - float(n) ** -k
+                dk1 = lam ** -(k + 1) - float(n) ** -(k + 1)
+                slack = dk1 - (k + 1.0) / (k * n) * dk
+                scale = max(abs(dk1), abs(dk) / n, 1e-300)
+                min_rel = min(min_rel, slack / scale)
+                ok = ok and bern >= -1e-9 * max(1.0, u ** (k + 1)) and slack >= -1e-12 * scale
+        out.append({"family": "zeta_succ_lower_window", "n": n, "k_range": [1, 30],
+                    "lam_over_n_range": [0.2, 3.0],
+                    "method": "EXACT CLOSED FORM (HYPOTHETICAL lam), BERNOULLI CHECK",
+                    "min_rel_slack": float(min_rel), "holds": bool(ok)})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -1764,11 +1791,12 @@ def main():
     r51 = zeta_nine_eight_window_checks()
     r52 = zeta_ten_nine_window_checks()
     r53 = zeta_eleven_ten_window_checks()
+    r54 = zeta_succ_lower_window_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
             + r36 + r37 + r38 + r39 + r40 + r41 + r42 + r43 + r44 + r45 + r46 + r47
-            + r48 + r49 + r50 + r51 + r52 + r53)
+            + r48 + r49 + r50 + r51 + r52 + r53 + r54)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -2028,6 +2056,10 @@ def main():
          "goal": "n/2 <= lam1 => (11/(10n)) delta(10) <= delta(11) <= (2047/(1023n)) delta(10)",
          "status": "done (iteration 53: zetaExcess_eleven_factor, "
                    "zetaExcess_eleven_ten_window, commutator_zeta_eleven_ten_window)"},
+        {"id": "ncg-54", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "lam1, n > 0, k >= 1 => ((k+1)/(k n)) delta(k) <= delta(k+1)",
+         "status": "done (iteration 54: zetaExcess_natCast, bernoulli_homogeneous, "
+                   "zetaExcess_succ_lower_window, commutator_zeta_succ_lower_window)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -2539,6 +2571,12 @@ def main():
              f"{max(r['factor_rel_err'] for r in r53):.1e}; n*delta(11)/delta(10) observed in "
              f"[{lo_r:.4f}, {hi_r:.4f}] vs bounds [{11/10:.4f}, {2047/1023:.4f}] (upper tight "
              f"at lam = n/2). Algebra; does not test Yau.")
+    L.append("\n## Iteration 54: all-k lower window delta(k+1) >= ((k+1)/(k n)) delta(k)\n")
+    L.append(f"- `zetaExcess_succ_lower_window` + `commutator_zeta_succ_lower_window` "
+             f"(HYPOTHETICAL lam/n in [0.2, 3], k = 1..30): {len(r54)} cases, all hold = "
+             f"{all(r['holds'] for r in r54)}; min relative slack "
+             f"{min(r['min_rel_slack'] for r in r54):.1e}. Lean proof via Bernoulli; needs only "
+             f"lam, n > 0. Subsumes lower halves of iterations 40-53. Algebra; not a Yau test.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

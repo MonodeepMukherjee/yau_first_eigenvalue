@@ -365,3 +365,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 53: s = 11 factorization; delta(11) vs delta(10) on [n/2, n]
 
 - `zetaExcess_eleven_factor`, `zetaExcess_eleven_ten_window` + `commutator_zeta_eleven_ten_window` (HYPOTHETICAL lam in [n/2,n), RANDOM ALGEBRAIC DATA): 9 cases, all hold = True; (11/(10n)) delta(10) <= delta(11) <= (2047/(1023n)) delta(10), min slacks lower 9.5e-15, upper -1.7e-18; max factorization rel. error 9.0e-15; n*delta(11)/delta(10) observed in [1.1071, 2.0010] vs bounds [1.1000, 2.0010] (upper tight at lam = n/2). Algebra; does not test Yau.
+
+## Iteration 54: all-k lower window delta(k+1) >= ((k+1)/(k n)) delta(k)
+
+- `zetaExcess_succ_lower_window` + `commutator_zeta_succ_lower_window` (HYPOTHETICAL lam/n in [0.2, 3], k = 1..30): 9 cases, all hold = True; min relative slack 1.7e-08. Lean proof via Bernoulli; needs only lam, n > 0. Subsumes lower halves of iterations 40-53. Algebra; not a Yau test.

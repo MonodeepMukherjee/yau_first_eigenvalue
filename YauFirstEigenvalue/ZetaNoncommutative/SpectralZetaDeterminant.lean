@@ -1539,4 +1539,44 @@ theorem zetaExcess_eleven_ten_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2
     mul_nonneg hab (mul_nonneg (by linarith) (by positivity))
   constructor <;> nlinarith [hlo, hhi]
 
+/-! ### Iteration 54: all-`k` lower window from Bernoulli's inequality -/
+
+/-- `δ(k)` at a natural exponent is a difference of inverse powers. Exact. -/
+theorem zetaExcess_natCast {lam1 n : ℝ} (h1 : 0 < lam1) (hn : 0 < n) (k : ℕ) :
+    zetaExcess lam1 n k = lam1⁻¹ ^ k - n⁻¹ ^ k := by
+  unfold zetaExcess
+  rw [Real.rpow_neg h1.le, Real.rpow_neg hn.le, Real.rpow_natCast, Real.rpow_natCast,
+    inv_pow, inv_pow]
+
+/-- Homogeneous Bernoulli: `(k+1) b a^k ≤ k a^(k+1) + b^(k+1)` for `a > 0`, `b ≥ 0`. -/
+theorem bernoulli_homogeneous {a b : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (k : ℕ) :
+    ((k : ℝ) + 1) * b * a ^ k ≤ k * a ^ (k + 1) + b ^ (k + 1) := by
+  have hu : -2 ≤ b / a - 1 := by have := div_nonneg hb ha.le; linarith
+  have h := one_add_mul_le_pow hu (k + 1)
+  rw [add_sub_cancel, div_pow] at h
+  have hak : 0 < a ^ (k + 1) := pow_pos ha _
+  rw [le_div_iff₀ hak] at h
+  have e : (1 + ((k + 1 : ℕ) : ℝ) * (b / a - 1)) * a ^ (k + 1)
+      = a ^ (k + 1) + ((k : ℝ) + 1) * b * a ^ k - ((k : ℝ) + 1) * a ^ (k + 1) := by
+    push_cast; field_simp; ring
+  rw [e] at h
+  linarith
+
+/-- **All natural `k ≥ 1`, unconditional in `λ₁` vs `n`** (only `λ₁, n > 0`):
+`((k+1)/(k n)) δ(k) ≤ δ(k+1)`. Subsumes the lower halves of the `δ(k+1)/δ(k)` windows of
+iterations 40–53. Proof: Bernoulli `u^(k+1) ≥ 1 + (k+1)(u-1)` with `u = λ₁/n`.
+Algebra; proves nothing about Yau. -/
+theorem zetaExcess_succ_lower_window {lam1 n : ℝ} (h1 : 0 < lam1) (hn : 0 < n) {k : ℕ}
+    (hk : 0 < k) :
+    ((k : ℝ) + 1) / (k * n) * zetaExcess lam1 n k ≤ zetaExcess lam1 n ((k : ℝ) + 1) := by
+  have hk' : (0 : ℝ) < k := by exact_mod_cast hk
+  have e1 : ((k : ℝ) + 1) = ((k + 1 : ℕ) : ℝ) := by push_cast; ring
+  rw [e1, zetaExcess_natCast h1 hn, zetaExcess_natCast h1 hn, ← e1]
+  have hB := bernoulli_homogeneous (inv_pos.mpr h1) (inv_pos.mpr hn).le k
+  have ec : ((k : ℝ) + 1) / (k * n) = ((k : ℝ) + 1) * n⁻¹ / k := by field_simp
+  rw [ec, div_mul_eq_mul_div, div_le_iff₀ hk']
+  have hp : n⁻¹ ^ (k + 1) = n⁻¹ ^ k * n⁻¹ := pow_succ _ _
+  rw [hp] at hB ⊢
+  linarith [hB]
+
 end YauFirstEigenvalue.ZetaNoncommutative

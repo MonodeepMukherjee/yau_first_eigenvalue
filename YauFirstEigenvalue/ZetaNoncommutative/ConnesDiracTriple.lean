@@ -850,4 +850,16 @@ theorem commutator_zeta_eleven_ten_window {n : ℕ} (E : ConnesEigenData n) (hn 
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_eleven_ten_window hn' h_half E.h_takahashi
 
+/-! ### Iteration 54: commutator lower window for every natural `k ≥ 1` -/
+
+/-- **All `k ≥ 1`** (uses only positivity of `λ₁` and `n`): with `q = ‖[D,u]‖²/‖u‖²`,
+`((k+1)/(k n)) δ_q(k) ≤ δ_q(k+1)`. Algebra; proves nothing about Yau. -/
+theorem commutator_zeta_succ_lower_window {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n)
+    (h1 : 0 < E.lam1) {k : ℕ} (hk : 0 < k) :
+    ((k : ℝ) + 1) / (k * (n : ℝ)) * zetaExcess (E.commEnergyU / E.massU) n k
+      ≤ zetaExcess (E.commEnergyU / E.massU) n ((k : ℝ) + 1) := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_succ_lower_window h1 hn' hk
+
 end YauFirstEigenvalue.ZetaNoncommutative
