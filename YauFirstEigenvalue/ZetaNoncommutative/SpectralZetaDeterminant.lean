@@ -460,4 +460,21 @@ theorem heatExcess_strict_anti_lam1 {lam mu n t : ℝ} (ht : 0 < t) (hlt : lam <
   have : -(t * mu) < -(t * lam) := by nlinarith
   linarith [Real.exp_lt_exp.mpr this]
 
+/-! ### Iteration 18: monotonicity of the zeta excess in `λ₁` -/
+
+/-- For `s ≥ 0` and `0 < λ ≤ μ`, `zetaExcess μ n s ≤ zetaExcess λ n s` (elementary).
+Any lower bound on `λ₁` (an analytic input) transfers to an upper bound on `δ(s)`. -/
+theorem zetaExcess_anti_lam1 {lam mu n s : ℝ} (hlam : 0 < lam) (hs : 0 ≤ s)
+    (hle : lam ≤ mu) : zetaExcess mu n s ≤ zetaExcess lam n s := by
+  unfold zetaExcess
+  have := Real.rpow_le_rpow_of_nonpos hlam hle (by linarith : -s ≤ 0)
+  linarith
+
+/-- Strict version: for `s > 0` and `0 < λ < μ`, `zetaExcess μ n s < zetaExcess λ n s`. -/
+theorem zetaExcess_strict_anti_lam1 {lam mu n s : ℝ} (hlam : 0 < lam) (hs : 0 < s)
+    (hlt : lam < mu) : zetaExcess mu n s < zetaExcess lam n s := by
+  unfold zetaExcess
+  have := Real.rpow_lt_rpow_of_neg hlam hlt (by linarith : -s < 0)
+  linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

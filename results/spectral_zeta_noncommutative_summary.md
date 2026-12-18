@@ -1,4 +1,4 @@
-# Spectral zeta / Connes Dirac numerics (iteration 17)
+# Spectral zeta / Connes Dirac numerics (iteration 18)
 
 Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.
 
@@ -218,3 +218,8 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 
 - `heatExcess_anti_lam1` (EXACT, hypothetical lam <= mu in [0,n], t in [0,3]): 9 cases, all hold = True, strict for t > 0 = True; min slack 0.00e+00 (0 at t = 0 or lam = mu).
 - `commutator_heat_le_of_comm_lower` (RANDOM ALGEBRAIC DATA, assumed c <= q): 9 cases, all hold = True; min slack 3.07e-09.
+
+## Iteration 18: zeta excess antitone in lam1; commutator transfer
+
+- `zetaExcess_anti_lam1` (EXACT, hypothetical 0 < lam <= mu in [0.1n,n], s in {0,..,3}): 9 cases, all hold = True, strict for s > 0 = True; min slack 0.00e+00 (0 at s = 0 or lam = mu).
+- `commutator_zeta_le_of_comm_lower` (RANDOM ALGEBRAIC DATA, assumed 0 < c <= q): 9 cases, all hold = True; min slack 1.06e-04.

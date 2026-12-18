@@ -322,4 +322,22 @@ theorem commutator_heat_lt_of_comm_lower {n : ℕ} (E : ConnesEigenData n) {c t 
   apply heatExcess_strict_anti_lam1 ht
   rw [lt_div_iff₀ E.h_mass]; exact h_lower
 
+/-! ### Iteration 18: assumed commutator lower bounds transfer to the zeta side -/
+
+/-- **Conditional** (`c‖u‖² ≤ ‖[D,u]‖²` with `c > 0` is a hypothesis, `s ≥ 0`): with
+`q = ‖[D,u]‖²/‖u‖²`, `zetaExcess q n s ≤ zetaExcess c n s`; with `c = n` the right side is `0`. -/
+theorem commutator_zeta_le_of_comm_lower {n : ℕ} (E : ConnesEigenData n) {c s : ℝ}
+    (hc : 0 < c) (hs : 0 ≤ s) (h_lower : c * E.massU ≤ E.commEnergyU) :
+    zetaExcess (E.commEnergyU / E.massU) n s ≤ zetaExcess c n s := by
+  apply zetaExcess_anti_lam1 hc hs
+  rw [le_div_iff₀ E.h_mass]; exact h_lower
+
+/-- **Conditional**: with `c = n` (the full, unproved commutator bound) the zeta excess of the
+commutator quotient is `≤ 0`. -/
+theorem commutator_zeta_nonpos_of_comm_n {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n)
+    {s : ℝ} (hs : 0 ≤ s) (h_lower : (n : ℝ) * E.massU ≤ E.commEnergyU) :
+    zetaExcess (E.commEnergyU / E.massU) n s ≤ 0 := by
+  have := commutator_zeta_le_of_comm_lower E (by exact_mod_cast hn) hs h_lower
+  rwa [zeta_excess_eq_zero_of_eq] at this
+
 end YauFirstEigenvalue.ZetaNoncommutative

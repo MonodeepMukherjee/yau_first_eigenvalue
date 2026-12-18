@@ -480,6 +480,11 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   t·(n/2)·log(n/q)·e^{−tn} ≤ e^{−tq} − e^{−tn}).
   Iteration 17: `commutator_heat_le_of_comm_lower` / `_lt_` (assuming c‖u‖² ≤ ‖[D,u]‖², a
   hypothesis: heatExcess(q) ≤ heatExcess(c); with c = n the right side is 0).
+  Iteration 18: `zetaExcess_anti_lam1` / `zetaExcess_strict_anti_lam1` (unconditional: for
+  s ≥ 0, 0 < λ ≤ μ ⇒ zeta excess at μ ≤ zeta excess at λ; strict for s > 0, λ < μ).
+  Iteration 18: `commutator_zeta_le_of_comm_lower` / `commutator_zeta_nonpos_of_comm_n`
+  (assuming c‖u‖² ≤ ‖[D,u]‖² with c > 0, a hypothesis: zetaExcess(q) ≤ zetaExcess(c); the
+  c = n case is the unproved full commutator bound and gives zetaExcess(q) ≤ 0).
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
@@ -519,9 +524,9 @@ assumes n‖u‖² ≤ ‖[D,u]‖² for the first eigenfunction. Each assumptio
 - Iteration 8: the heat-excess lemmas and the commutator-quotient window are checked in closed
   form on 396 hypothetical (n, λ₁, t) cases (all satisfied; excess/ceiling = 1 at λ₁ = n/2).
   These test the Lean inequalities, not the conjecture.
-- Iterations 9–17: further closed-form / random-algebraic checks of each new Lean inequality
-  (iteration 17: 9 monotonicity cases on a (λ ≤ μ)×31 t grid and 9 random commutator-transfer
-  cases, all satisfied); see the summary file. They do not test the conjecture.
+- Iterations 9–18: further closed-form / random-algebraic checks of each new Lean inequality
+  (iteration 18: 9 zeta-monotonicity cases on a (0 < λ ≤ μ)×6 s grid and 9 random
+  commutator-to-zeta transfer cases, all satisfied); see the summary file. They do not test the conjecture.
 
 ![Spectral zeta landscape](visuals/spectral_zeta_determinant_landscape_4k.png)
 ![Connes Dirac](visuals/connes_dirac_torsion_minimal_3d_4k.png)

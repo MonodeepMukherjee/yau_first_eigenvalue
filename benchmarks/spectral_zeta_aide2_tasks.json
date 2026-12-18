@@ -202,5 +202,17 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "assumed c|u|^2 <= |[D,u]|^2 => heatExcess(q) <= heatExcess(c)",
     "status": "done (iteration 17: commutator_heat_le_of_comm_lower, _lt_)"
+  },
+  {
+    "id": "zeta-19",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "s >= 0, 0 < lam <= mu => zetaExcess mu <= zetaExcess lam (strict s > 0)",
+    "status": "done (iteration 18: zetaExcess_anti_lam1, zetaExcess_strict_anti_lam1)"
+  },
+  {
+    "id": "ncg-18",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "assumed c|u|^2 <= |[D,u]|^2, c > 0 => zetaExcess(q) <= zetaExcess(c)",
+    "status": "done (iteration 18: commutator_zeta_le_of_comm_lower, _nonpos_of_comm_n)"
   }
 ]
