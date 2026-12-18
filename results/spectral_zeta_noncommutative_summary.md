@@ -1,4 +1,4 @@
-# Spectral zeta / Connes Dirac numerics (iteration 22)
+# Spectral zeta / Connes Dirac numerics (iteration 23)
 
 Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.
 
@@ -243,3 +243,8 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 
 - `logdet_shift_cocycle` (EXACT identity, hypothetical lam, m): 9 cases, all hold = True, max residual 2.5e-16.
 - `commutator_logdet_strict_anti` (RANDOM ALGEBRAIC DATA, lam in [n/2,n]): 9 cases, all hold = True. Algebra; does not test Yau.
+
+## Iteration 23: log det' injectivity; strict monotonicity in n
+
+- `commutator_logdet_inj` (RANDOM ALGEBRAIC DATA, lam in [n/2,n]): 9 cases, all hold = True. Algebra; does not test Yau.
+- `logdet_shift_strict_mono_n` (EXACT, hypothetical lam, n -> n+1): 8 cases, all hold = True, min increase 1.054e-01.

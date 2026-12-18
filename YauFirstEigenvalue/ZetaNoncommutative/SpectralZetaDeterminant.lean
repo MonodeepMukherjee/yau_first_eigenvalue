@@ -541,4 +541,22 @@ theorem logdet_shift_strict_anti {lam mu n : ℝ} (hl : 0 < lam) (hlt : lam < mu
     Real.log (n / mu) < Real.log (n / lam) :=
   Real.log_lt_log (div_pos hn (hl.trans hlt)) (div_lt_div_of_pos_left hn hl hlt)
 
+/-! ### Iteration 23: injectivity of the `log det'` shift; strict monotonicity in `n` -/
+
+/-- Injectivity (positive reals): `log (n/λ) = log (n/μ) ↔ λ = μ`. Pure algebra. -/
+theorem logdet_shift_inj {lam mu n : ℝ} (hl : 0 < lam) (hm : 0 < mu) (hn : 0 < n) :
+    Real.log (n / lam) = Real.log (n / mu) ↔ lam = mu := by
+  constructor
+  · intro h
+    rcases lt_trichotomy lam mu with hlt | heq | hgt
+    · exact absurd h (logdet_shift_strict_anti hl hlt hn).ne'
+    · exact heq
+    · exact absurd h (logdet_shift_strict_anti hm hgt hn).ne
+  · intro h; rw [h]
+
+/-- Strict monotonicity in the dimension: `0 < λ`, `0 < n < n'` ⇒ `log (n/λ) < log (n'/λ)`. -/
+theorem logdet_shift_strict_mono_n {lam n n' : ℝ} (hl : 0 < lam) (hn : 0 < n) (hlt : n < n') :
+    Real.log (n / lam) < Real.log (n' / lam) :=
+  Real.log_lt_log (div_pos hn hl) (div_lt_div_of_pos_right hlt hl)
+
 end YauFirstEigenvalue.ZetaNoncommutative

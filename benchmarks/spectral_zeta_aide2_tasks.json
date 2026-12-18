@@ -262,5 +262,17 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "commutator log det' shift: cocycle split and strict order in lam1",
     "status": "done (iteration 22: commutator_logdet_cocycle, commutator_logdet_strict_anti)"
+  },
+  {
+    "id": "zeta-24",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "log(n/lam) = log(n/mu) <-> lam = mu; n < n' => log(n/lam) < log(n'/lam)",
+    "status": "done (iteration 23: logdet_shift_inj, logdet_shift_strict_mono_n)"
+  },
+  {
+    "id": "ncg-23",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "equal commutator log det' shifts (lam1 > 0) => equal lam1",
+    "status": "done (iteration 23: commutator_logdet_inj)"
   }
 ]

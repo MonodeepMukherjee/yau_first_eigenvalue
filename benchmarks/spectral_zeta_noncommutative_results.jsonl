@@ -3779,3 +3779,20 @@
 {"family": "commutator_logdet_strict_anti", "n": 8, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
 {"family": "commutator_logdet_strict_anti", "n": 9, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
 {"family": "commutator_logdet_strict_anti", "n": 10, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_inj", "n": 2, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_inj", "n": 3, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_inj", "n": 4, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_inj", "n": 5, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_inj", "n": 6, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_inj", "n": 7, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_inj", "n": 8, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_inj", "n": 9, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_inj", "n": 10, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "hypothetical_logdet_mono_n", "n": 2, "n_prime": 3, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n]", "min_increase": 0.4054651081081643, "holds": true}
+{"family": "hypothetical_logdet_mono_n", "n": 3, "n_prime": 4, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n]", "min_increase": 0.28768207245178085, "holds": true}
+{"family": "hypothetical_logdet_mono_n", "n": 4, "n_prime": 5, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n]", "min_increase": 0.2231435513142097, "holds": true}
+{"family": "hypothetical_logdet_mono_n", "n": 5, "n_prime": 6, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n]", "min_increase": 0.1823215567939545, "holds": true}
+{"family": "hypothetical_logdet_mono_n", "n": 6, "n_prime": 7, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n]", "min_increase": 0.15415067982725816, "holds": true}
+{"family": "hypothetical_logdet_mono_n", "n": 7, "n_prime": 8, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n]", "min_increase": 0.13353139262452252, "holds": true}
+{"family": "hypothetical_logdet_mono_n", "n": 8, "n_prime": 9, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n]", "min_increase": 0.11778303565638337, "holds": true}
+{"family": "hypothetical_logdet_mono_n", "n": 9, "n_prime": 10, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n]", "min_increase": 0.10536051565782623, "holds": true}

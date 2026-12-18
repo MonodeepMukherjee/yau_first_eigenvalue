@@ -398,4 +398,15 @@ theorem commutator_logdet_strict_anti {n : ℕ} (E F : ConnesEigenData n) (hn : 
   rw [commutator_logdet_ratio, commutator_logdet_ratio]
   exact logdet_shift_strict_anti h1 hlt (by exact_mod_cast hn)
 
+/-! ### Iteration 23: the commutator `log det'` shift determines `λ₁` -/
+
+/-- Two commutator data with positive `λ₁` and equal commutator `log det'` shifts have equal
+`λ₁`. Identifies hypothetical surfaces by the shift; does not decide the gap. -/
+theorem commutator_logdet_inj {n : ℕ} (E F : ConnesEigenData n) (hn : 0 < n)
+    (hE : 0 < E.lam1) (hF : 0 < F.lam1)
+    (h : Real.log ((n : ℝ) * E.massU / E.commEnergyU) =
+      Real.log ((n : ℝ) * F.massU / F.commEnergyU)) : E.lam1 = F.lam1 := by
+  rw [commutator_logdet_ratio, commutator_logdet_ratio] at h
+  exact (logdet_shift_inj hE hF (by exact_mod_cast hn)).1 h
+
 end YauFirstEigenvalue.ZetaNoncommutative

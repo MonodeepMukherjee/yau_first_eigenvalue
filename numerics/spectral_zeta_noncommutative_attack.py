@@ -854,6 +854,30 @@ def cocycle_anti_logdet_checks(seed: int = 22):
     return out
 
 
+def inj_mono_n_logdet_checks(seed: int = 23):
+    """Iteration 23: Lean `logdet_shift_inj` / `commutator_logdet_inj` (RANDOM ALGEBRAIC DATA:
+    equal shifts <=> equal lam; distinct lam give distinct shifts) and
+    `logdet_shift_strict_mono_n` (EXACT on a HYPOTHETICAL lam grid: n < n' => strict increase)."""
+    out = []
+    rng = np.random.default_rng(seed)
+    for n in range(2, 11):
+        ok = True
+        for _ in range(40):
+            a, b = rng.uniform(0.5 * n, n, 2)
+            ma, mb = rng.uniform(0.1, 5.0, 2)
+            la, lb = np.log(n * ma / (a * ma)), np.log(n * mb / (b * mb))
+            ok = ok and bool((la == lb) == (a == b))
+        out.append({"family": "commutator_logdet_inj", "n": n,
+                    "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": bool(ok)})
+    for n in range(2, 10):
+        lams = np.linspace(0.5 * n, n, 11)
+        gaps = np.log((n + 1) / lams) - np.log(n / lams)
+        out.append({"family": "hypothetical_logdet_mono_n", "n": n, "n_prime": n + 1,
+                    "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n]",
+                    "min_increase": float(gaps.min()), "holds": bool(gaps.min() > 0)})
+    return out
+
+
 def heat_anti_lam1_checks(seed: int = 17):
     """Iteration 17: Lean `heatExcess_anti_lam1` / `heatExcess_strict_anti_lam1` (EXACT on a
     HYPOTHETICAL lam <= mu x t grid) and `commutator_heat_le_of_comm_lower` /
@@ -924,8 +948,9 @@ def main():
     r20 = cocycle_heat_gap_checks()
     r21 = antisymm_logdet_gap_checks()
     r22 = cocycle_anti_logdet_checks()
+    r23 = inj_mono_n_logdet_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
-            + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22)
+            + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -1070,11 +1095,17 @@ def main():
          "goal": "commutator log det' shift: cocycle split and strict order in lam1",
          "status": "done (iteration 22: commutator_logdet_cocycle, "
                    "commutator_logdet_strict_anti)"},
+        {"id": "zeta-24", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "log(n/lam) = log(n/mu) <-> lam = mu; n < n' => log(n/lam) < log(n'/lam)",
+         "status": "done (iteration 23: logdet_shift_inj, logdet_shift_strict_mono_n)"},
+        {"id": "ncg-23", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "equal commutator log det' shifts (lam1 > 0) => equal lam1",
+         "status": "done (iteration 23: commutator_logdet_inj)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
     L = []
-    L.append("# Spectral zeta / Connes Dirac numerics (iteration 22)\n")
+    L.append("# Spectral zeta / Connes Dirac numerics (iteration 23)\n")
     L.append("Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.\n")
     L.append("## Validation: n=2 Clifford torus (exact vs smooth-cutoff fit)\n")
     L.append("| quantity | exact | smooth fit |\n|---|---|---|")
@@ -1308,6 +1339,14 @@ def main():
     L.append(f"- `commutator_logdet_strict_anti` (RANDOM ALGEBRAIC DATA, lam in [n/2,n]): "
              f"{len(so)} cases, all hold = {all(r['holds'] for r in so)}. Algebra; "
              f"does not test Yau.")
+    L.append("\n## Iteration 23: log det' injectivity; strict monotonicity in n\n")
+    ij = [r for r in r23 if r["family"] == "commutator_logdet_inj"]
+    mn = [r for r in r23 if r["family"] == "hypothetical_logdet_mono_n"]
+    L.append(f"- `commutator_logdet_inj` (RANDOM ALGEBRAIC DATA, lam in [n/2,n]): {len(ij)} "
+             f"cases, all hold = {all(r['holds'] for r in ij)}. Algebra; does not test Yau.")
+    L.append(f"- `logdet_shift_strict_mono_n` (EXACT, hypothetical lam, n -> n+1): {len(mn)} "
+             f"cases, all hold = {all(r['holds'] for r in mn)}, min increase "
+             f"{min(r['min_increase'] for r in mn):.3e}.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 
