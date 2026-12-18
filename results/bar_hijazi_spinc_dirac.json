@@ -1,0 +1,12 @@
+{
+  "module": "YauFirstEigenvalue/Frontier/BarHijaziSpincDirac.lean",
+  "theorems": [
+    "totally_geodesic_scalar_curvature",
+    "clifford_scalar_curvature",
+    "dirac_spinc_lower_bound_closes_gap",
+    "bar_hijazi_spinc_closes_yau"
+  ],
+  "n2_geodesic_R_scal": 2.0,
+  "n2_clifford_R_scal": 0.0,
+  "calibrated_spinc_dirac_floor": 2.0
+}
