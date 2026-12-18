@@ -1,0 +1,13 @@
+{
+  "module": "YauFirstEigenvalue/Frontier/FukayaFloerSpectral.lean",
+  "theorems": [
+    "floer_spectral_width_bounds",
+    "fukaya_triangle_subadditivity",
+    "maslov_index_prevents_subgap_bubbling",
+    "floer_capacity_lower_bound",
+    "fukaya_floer_closes_yau"
+  ],
+  "saturated_floer_spectral_width_n2": 2.0,
+  "maslov_index_n2": 3,
+  "triangle_subadditivity_verified": true
+}
