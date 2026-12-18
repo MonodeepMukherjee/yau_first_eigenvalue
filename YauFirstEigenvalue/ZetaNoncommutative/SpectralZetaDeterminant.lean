@@ -721,4 +721,30 @@ theorem zetaExcess_two_one_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 �
   · rw [mul_comm]; exact mul_le_mul_of_nonneg_left hlo hd
   · rw [mul_comm (3 / n)]; exact mul_le_mul_of_nonneg_left hhi hd
 
+/-! ### Iteration 34: `s = 2` excess sandwiched by the `log det'` shift -/
+
+/-- **Conditional** (`n/2 ≤ λ₁ ≤ n` are hypotheses):
+`(2/n²) log (n/λ₁) ≤ δ(2) ≤ (6/n²) log (n/λ₁)`, chaining iterations 32 and 33.
+Algebra; proves nothing about Yau. -/
+theorem zetaExcess_two_logdet_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 ≤ lam1)
+    (hle : lam1 ≤ n) :
+    2 / n ^ 2 * Real.log (n / lam1) ≤ zetaExcess lam1 n 2
+      ∧ zetaExcess lam1 n 2 ≤ 6 / n ^ 2 * Real.log (n / lam1) := by
+  obtain ⟨hL1, hL2⟩ := logdet_shift_zeta_one_window hn h_half hle
+  obtain ⟨hZ1, hZ2⟩ := zetaExcess_two_one_window hn h_half hle
+  have hd1 : Real.log (n / lam1) / n ≤ zetaExcess lam1 n 1 := by
+    rw [div_le_iff₀ hn]; linarith
+  have hd2 : zetaExcess lam1 n 1 ≤ 2 / n * Real.log (n / lam1) := by
+    rw [div_mul_eq_mul_div, le_div_iff₀ hn]; linarith
+  have h2n : (0 : ℝ) ≤ 2 / n := by positivity
+  have h3n : (0 : ℝ) ≤ 3 / n := by positivity
+  constructor
+  · calc 2 / n ^ 2 * Real.log (n / lam1) = 2 / n * (Real.log (n / lam1) / n) := by
+          field_simp
+      _ ≤ 2 / n * zetaExcess lam1 n 1 := mul_le_mul_of_nonneg_left hd1 h2n
+      _ ≤ _ := hZ1
+  · calc zetaExcess lam1 n 2 ≤ 3 / n * zetaExcess lam1 n 1 := hZ2
+      _ ≤ 3 / n * (2 / n * Real.log (n / lam1)) := mul_le_mul_of_nonneg_left hd2 h3n
+      _ = 6 / n ^ 2 * Real.log (n / lam1) := by field_simp; ring
+
 end YauFirstEigenvalue.ZetaNoncommutative
