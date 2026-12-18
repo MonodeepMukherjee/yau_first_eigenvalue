@@ -1,0 +1,77 @@
+{
+  "experiment": "Higher-Dimensional Clifford-Lawson Minimal Hypersurface Spectral Sweep",
+  "dimensions_tested": [
+    3,
+    4,
+    5
+  ],
+  "conjecture_verified": "lambda_1(Sigma^n) = n for all minimal partitions p + q = n",
+  "data": {
+    "n_3_S4": {
+      "M_1_2": {
+        "p": 1,
+        "q": 2,
+        "radii": [
+          0.57735,
+          0.816497
+        ],
+        "exact_minimal_lambda1": 3.0,
+        "yau_target_n": 3,
+        "second_fundamental_form_A2": 3.0,
+        "max_deformed_lambda1": 3.242487
+      }
+    },
+    "n_4_S5": {
+      "M_1_3": {
+        "p": 1,
+        "q": 3,
+        "radii": [
+          0.5,
+          0.866025
+        ],
+        "exact_minimal_lambda1": 4.0,
+        "yau_target_n": 4,
+        "second_fundamental_form_A2": 4.0,
+        "max_deformed_lambda1": 4.19799
+      },
+      "M_2_2": {
+        "p": 2,
+        "q": 2,
+        "radii": [
+          0.707107,
+          0.707107
+        ],
+        "exact_minimal_lambda1": 4.0,
+        "yau_target_n": 4,
+        "second_fundamental_form_A2": 4.0,
+        "max_deformed_lambda1": 4.28
+      }
+    },
+    "n_5_S6": {
+      "M_1_4": {
+        "p": 1,
+        "q": 4,
+        "radii": [
+          0.447214,
+          0.894427
+        ],
+        "exact_minimal_lambda1": 5.0,
+        "yau_target_n": 5,
+        "second_fundamental_form_A2": 5.0,
+        "max_deformed_lambda1": 5.16458
+      },
+      "M_2_3": {
+        "p": 2,
+        "q": 3,
+        "radii": [
+          0.632456,
+          0.774597
+        ],
+        "exact_minimal_lambda1": 5.0,
+        "yau_target_n": 5,
+        "second_fundamental_form_A2": 5.0,
+        "max_deformed_lambda1": 5.266296
+      }
+    }
+  }
+}
