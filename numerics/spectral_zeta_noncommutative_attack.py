@@ -797,6 +797,36 @@ def cocycle_heat_gap_checks(seed: int = 20):
     return out
 
 
+def antisymm_logdet_gap_checks(seed: int = 21):
+    """Iteration 21: Lean `zetaExcess_antisymm` / `heatExcess_antisymm` (EXACT identity on a
+    HYPOTHETICAL lam grid; max float residual) and `logdet_shift_nonpos_iff` /
+    `commutator_logdet_nonpos_iff` (RANDOM ALGEBRAIC DATA: log(n/lam1) <= 0 vs lam1 == n)."""
+    out = []
+    ss = np.array([0.0, 0.5, 1.0, 1.5, 2.0, 3.0])
+    ts = np.linspace(0.0, 3.0, 31)
+    for n in range(2, 11):
+        rz, rh = 0.0, 0.0
+        for lam in np.linspace(0.5 * n, n, 11):
+            rz = max(rz, float(np.abs((lam ** -ss - n ** -ss) + (n ** -ss - lam ** -ss)).max()))
+            rh = max(rh, float(np.abs((np.exp(-ts * lam) - np.exp(-ts * n))
+                                      + (np.exp(-ts * n) - np.exp(-ts * lam))).max()))
+        out.append({"family": "hypothetical_excess_antisymm", "n": n,
+                    "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n] x (6 s | 31 t)",
+                    "max_residual_zeta": rz, "max_residual_heat": rh,
+                    "holds": bool(rz < 1e-12 and rh < 1e-12)})
+    rng = np.random.default_rng(seed)
+    for n in range(2, 11):
+        ok = True
+        for k in range(40):
+            l1 = float(n) if k % 4 == 0 else rng.uniform(0.5 * n, n * (1 - 1e-6))
+            mass = rng.uniform(0.1, 5.0)
+            ld = np.log(n * mass / (l1 * mass))
+            ok = ok and ((ld <= 0) == (l1 == n))
+        out.append({"family": "commutator_logdet_nonpos_iff", "n": n,
+                    "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": bool(ok)})
+    return out
+
+
 def heat_anti_lam1_checks(seed: int = 17):
     """Iteration 17: Lean `heatExcess_anti_lam1` / `heatExcess_strict_anti_lam1` (EXACT on a
     HYPOTHETICAL lam <= mu x t grid) and `commutator_heat_le_of_comm_lower` /
@@ -865,8 +895,9 @@ def main():
     r18 = zeta_anti_lam1_checks()
     r19 = n_mono_gap_detect_checks()
     r20 = cocycle_heat_gap_checks()
+    r21 = antisymm_logdet_gap_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
-            + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20)
+            + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -997,11 +1028,18 @@ def main():
         {"id": "ncg-20", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
          "goal": "t > 0: heatExcess(q) <= 0 <-> lam1 = n (restatement, not proof)",
          "status": "done (iteration 20: commutator_heat_nonpos_iff)"},
+        {"id": "zeta-22", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "antisymmetry of excesses; 0<lam1<=n: log(n/lam1) <= 0 <-> lam1 = n",
+         "status": "done (iteration 21: zetaExcess_antisymm, heatExcess_antisymm, "
+                   "logdet_shift_nonpos_iff)"},
+        {"id": "ncg-21", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "lam1 > 0: log(n|u|^2/|[D,u]|^2) <= 0 <-> lam1 = n (restatement, not proof)",
+         "status": "done (iteration 21: commutator_logdet_nonpos_iff)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
     L = []
-    L.append("# Spectral zeta / Connes Dirac numerics (iteration 20)\n")
+    L.append("# Spectral zeta / Connes Dirac numerics (iteration 21)\n")
     L.append("Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.\n")
     L.append("## Validation: n=2 Clifford torus (exact vs smooth-cutoff fit)\n")
     L.append("| quantity | exact | smooth fit |\n|---|---|---|")
@@ -1218,6 +1256,14 @@ def main():
              f"{max(r['max_residual_heat'] for r in cc):.1e}.")
     L.append(f"- `commutator_heat_nonpos_iff` (RANDOM ALGEBRAIC DATA, t > 0): {len(hg)} cases, "
              f"all hold = {all(r['holds'] for r in hg)}. Restates the gap; does not test Yau.")
+    L.append("\n## Iteration 21: excess antisymmetry; gap detection by log det' sign\n")
+    an = [r for r in r21 if r["family"] == "hypothetical_excess_antisymm"]
+    lg = [r for r in r21 if r["family"] == "commutator_logdet_nonpos_iff"]
+    L.append(f"- `zetaExcess_antisymm` / `heatExcess_antisymm` (EXACT identity, hypothetical "
+             f"lam in [n/2,n]): {len(an)} cases, all hold = {all(r['holds'] for r in an)}.")
+    L.append(f"- `commutator_logdet_nonpos_iff` (RANDOM ALGEBRAIC DATA, lam1 in [n/2,n]): "
+             f"{len(lg)} cases, all hold = {all(r['holds'] for r in lg)}. Restates the gap; "
+             f"does not test Yau.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

@@ -238,5 +238,17 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "t > 0: heatExcess(q) <= 0 <-> lam1 = n (restatement, not proof)",
     "status": "done (iteration 20: commutator_heat_nonpos_iff)"
+  },
+  {
+    "id": "zeta-22",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "antisymmetry of excesses; 0<lam1<=n: log(n/lam1) <= 0 <-> lam1 = n",
+    "status": "done (iteration 21: zetaExcess_antisymm, heatExcess_antisymm, logdet_shift_nonpos_iff)"
+  },
+  {
+    "id": "ncg-21",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "lam1 > 0: log(n|u|^2/|[D,u]|^2) <= 0 <-> lam1 = n (restatement, not proof)",
+    "status": "done (iteration 21: commutator_logdet_nonpos_iff)"
   }
 ]

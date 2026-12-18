@@ -369,4 +369,13 @@ theorem commutator_heat_nonpos_iff {n : ℕ} (E : ConnesEigenData n) {t : ℝ} (
     linarith [heatExcess_pos ht hlt]
   · intro h; rw [h, heatExcess_self]
 
+/-! ### Iteration 21: the commutator `log det'` shift detects the gap -/
+
+/-- For `λ₁ > 0`: `log (n‖u‖²/‖[D,u]‖²) ≤ 0 ↔ λ₁ = n`. `log det'` analogue of
+`commutator_heat_nonpos_iff`; restates the gap, does not decide it. -/
+theorem commutator_logdet_nonpos_iff {n : ℕ} (E : ConnesEigenData n) (h1 : 0 < E.lam1) :
+    Real.log ((n : ℝ) * E.massU / E.commEnergyU) ≤ 0 ↔ E.lam1 = n := by
+  rw [commutator_logdet_ratio]
+  exact logdet_shift_nonpos_iff h1 E.h_takahashi
+
 end YauFirstEigenvalue.ZetaNoncommutative

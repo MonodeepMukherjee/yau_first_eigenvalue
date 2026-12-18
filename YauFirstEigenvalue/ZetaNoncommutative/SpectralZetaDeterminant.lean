@@ -509,4 +509,23 @@ theorem heatExcess_cocycle (lam m n t : ℝ) :
 theorem heatExcess_self (n t : ℝ) : heatExcess n n t = 0 := by
   unfold heatExcess; ring
 
+/-! ### Iteration 21: antisymmetry and `log det'` gap detection -/
+
+/-- Antisymmetry: `zetaExcess λ n s = -zetaExcess n λ s` (pure algebra). -/
+theorem zetaExcess_antisymm (lam n s : ℝ) : zetaExcess lam n s = -zetaExcess n lam s := by
+  unfold zetaExcess; ring
+
+/-- Antisymmetry: `heatExcess λ n t = -heatExcess n λ t` (pure algebra). -/
+theorem heatExcess_antisymm (lam n t : ℝ) : heatExcess lam n t = -heatExcess n lam t := by
+  unfold heatExcess; ring
+
+/-- For `0 < λ₁ ≤ n`: `log (n/λ₁) ≤ 0 ↔ λ₁ = n`. Restates the gap; does not decide it. -/
+theorem logdet_shift_nonpos_iff {lam1 n : ℝ} (h1 : 0 < lam1) (hle : lam1 ≤ n) :
+    Real.log (n / lam1) ≤ 0 ↔ lam1 = n := by
+  constructor
+  · intro h
+    by_contra hne
+    linarith [logdet_shift_pos h1 (lt_of_le_of_ne hle hne)]
+  · intro h; rw [h, div_self (by linarith : n ≠ 0), Real.log_one]
+
 end YauFirstEigenvalue.ZetaNoncommutative

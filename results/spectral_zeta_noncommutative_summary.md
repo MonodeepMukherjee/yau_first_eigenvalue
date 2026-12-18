@@ -1,4 +1,4 @@
-# Spectral zeta / Connes Dirac numerics (iteration 20)
+# Spectral zeta / Connes Dirac numerics (iteration 21)
 
 Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.
 
@@ -233,3 +233,8 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 
 - `zetaExcess_cocycle` / `heatExcess_cocycle` (EXACT identity, hypothetical lam in [n/2,n], m in [n/4,2n]): 9 cases, all hold = True; max float residual zeta 4.4e-16, heat 5.6e-17.
 - `commutator_heat_nonpos_iff` (RANDOM ALGEBRAIC DATA, t > 0): 9 cases, all hold = True. Restates the gap; does not test Yau.
+
+## Iteration 21: excess antisymmetry; gap detection by log det' sign
+
+- `zetaExcess_antisymm` / `heatExcess_antisymm` (EXACT identity, hypothetical lam in [n/2,n]): 9 cases, all hold = True.
+- `commutator_logdet_nonpos_iff` (RANDOM ALGEBRAIC DATA, lam1 in [n/2,n]): 9 cases, all hold = True. Restates the gap; does not test Yau.

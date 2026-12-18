@@ -3743,3 +3743,21 @@
 {"family": "commutator_heat_nonpos_iff", "n": 8, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
 {"family": "commutator_heat_nonpos_iff", "n": 9, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
 {"family": "commutator_heat_nonpos_iff", "n": 10, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "hypothetical_excess_antisymm", "n": 2, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n] x (6 s | 31 t)", "max_residual_zeta": 0.0, "max_residual_heat": 0.0, "holds": true}
+{"family": "hypothetical_excess_antisymm", "n": 3, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n] x (6 s | 31 t)", "max_residual_zeta": 0.0, "max_residual_heat": 0.0, "holds": true}
+{"family": "hypothetical_excess_antisymm", "n": 4, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n] x (6 s | 31 t)", "max_residual_zeta": 0.0, "max_residual_heat": 0.0, "holds": true}
+{"family": "hypothetical_excess_antisymm", "n": 5, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n] x (6 s | 31 t)", "max_residual_zeta": 0.0, "max_residual_heat": 0.0, "holds": true}
+{"family": "hypothetical_excess_antisymm", "n": 6, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n] x (6 s | 31 t)", "max_residual_zeta": 0.0, "max_residual_heat": 0.0, "holds": true}
+{"family": "hypothetical_excess_antisymm", "n": 7, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n] x (6 s | 31 t)", "max_residual_zeta": 0.0, "max_residual_heat": 0.0, "holds": true}
+{"family": "hypothetical_excess_antisymm", "n": 8, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n] x (6 s | 31 t)", "max_residual_zeta": 0.0, "max_residual_heat": 0.0, "holds": true}
+{"family": "hypothetical_excess_antisymm", "n": 9, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n] x (6 s | 31 t)", "max_residual_zeta": 0.0, "max_residual_heat": 0.0, "holds": true}
+{"family": "hypothetical_excess_antisymm", "n": 10, "method": "EXACT CLOSED FORM", "grid": "11 lam in [n/2,n] x (6 s | 31 t)", "max_residual_zeta": 0.0, "max_residual_heat": 0.0, "holds": true}
+{"family": "commutator_logdet_nonpos_iff", "n": 2, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_nonpos_iff", "n": 3, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_nonpos_iff", "n": 4, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_nonpos_iff", "n": 5, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_nonpos_iff", "n": 6, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_nonpos_iff", "n": 7, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_nonpos_iff", "n": 8, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_nonpos_iff", "n": 9, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
+{"family": "commutator_logdet_nonpos_iff", "n": 10, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "holds": true}
