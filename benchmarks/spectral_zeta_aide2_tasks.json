@@ -280,5 +280,11 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "n/2 <= lam1 => 0 <= zetaExcess(q) <= (2^s-1) n^-s (q = commutator quotient)",
     "status": "done (iteration 26: zetaExcess_nonneg, commutator_zeta_window)"
+  },
+  {
+    "id": "ncg-27",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n/2 < lam1, s > 0 => zetaExcess(q) < (2^s-1) n^-s strictly",
+    "status": "done (iteration 27: zetaExcess_lt_half_window, commutator_zeta_window_strict)"
   }
 ]

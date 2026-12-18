@@ -451,4 +451,15 @@ theorem commutator_zeta_window {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n) {s
   rw [commutator_rayleigh_quotient]
   exact ⟨zetaExcess_nonneg h1 E.h_takahashi hs, zetaExcess_le_half_window hn' hs h_half⟩
 
+/-! ### Iteration 27: strict zeta-excess ceiling for the commutator quotient -/
+
+/-- **Conditional** (`n/2 < λ₁` is a hypothesis): for `q = ‖[D,u]‖²/‖u‖²` and `s > 0`,
+`q^{-s} - n^{-s} < (2ˢ - 1) n^{-s}`. Strict form of `commutator_zeta_window`. -/
+theorem commutator_zeta_window_strict {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n) {s : ℝ}
+    (hs : 0 < s) (h_half : (n : ℝ) / 2 < E.lam1) :
+    zetaExcess (E.commEnergyU / E.massU) n s < ((2 : ℝ) ^ s - 1) * (n : ℝ) ^ (-s) := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_lt_half_window hn' hs h_half
+
 end YauFirstEigenvalue.ZetaNoncommutative

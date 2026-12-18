@@ -931,6 +931,31 @@ def zeta_window_checks(seed: int = 26):
     return out
 
 
+def zeta_window_strict_checks(seed: int = 27):
+    """Iteration 27: Lean `zetaExcess_lt_half_window` / `commutator_zeta_window_strict`
+    (n/2 < lam1, s > 0 => q^-s - n^-s < (2^s-1) n^-s strictly). EXACT CLOSED FORM on a
+    HYPOTHETICAL lam grid in (n/2, n] with RANDOM ALGEBRAIC mass data; the n/2 lower bound
+    is an assumption. Also records the boundary lam = n/2 where equality holds. Not a Yau test."""
+    out = []
+    rng = np.random.default_rng(seed)
+    for n in range(2, 11):
+        ok, min_gap, max_eq_err = True, np.inf, 0.0
+        for s in (0.5, 1.0, 1.5, 2.0, 3.0):
+            ub = (2.0 ** s - 1.0) * n ** (-s)
+            max_eq_err = max(max_eq_err, abs((0.5 * n) ** (-s) - n ** (-s) - ub))
+            for lam in np.linspace(0.5 * n, n, 21)[1:]:
+                mass = rng.uniform(0.1, 5.0)
+                q = (lam * mass) / mass
+                gap = ub - (q ** (-s) - n ** (-s))
+                ok = ok and bool(gap > 0)
+                min_gap = min(min_gap, gap)
+        out.append({"family": "commutator_zeta_window_strict", "n": n,
+                    "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)",
+                    "min_strict_gap": float(min_gap), "boundary_equality_err": max_eq_err,
+                    "holds": ok})
+    return out
+
+
 def heat_anti_lam1_checks(seed: int = 17):
     """Iteration 17: Lean `heatExcess_anti_lam1` / `heatExcess_strict_anti_lam1` (EXACT on a
     HYPOTHETICAL lam <= mu x t grid) and `commutator_heat_le_of_comm_lower` /
@@ -1004,9 +1029,10 @@ def main():
     r23 = inj_mono_n_logdet_checks()
     r25 = excess_vanishing_checks(cliff)
     r26 = zeta_window_checks()
+    r27 = zeta_window_strict_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
-            + r25 + r26)
+            + r25 + r26 + r27)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -1160,6 +1186,10 @@ def main():
         {"id": "ncg-26", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
          "goal": "n/2 <= lam1 => 0 <= zetaExcess(q) <= (2^s-1) n^-s (q = commutator quotient)",
          "status": "done (iteration 26: zetaExcess_nonneg, commutator_zeta_window)"},
+        {"id": "ncg-27", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "n/2 < lam1, s > 0 => zetaExcess(q) < (2^s-1) n^-s strictly",
+         "status": "done (iteration 27: zetaExcess_lt_half_window, "
+                   "commutator_zeta_window_strict)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -1420,6 +1450,12 @@ def main():
              f"RANDOM ALGEBRAIC DATA, s in 0..3): {len(r26)} cases, all hold = "
              f"{all(r['holds'] for r in r26)}, min upper slack "
              f"{min(r['min_upper_slack'] for r in r26):.1e} (equality at lam = n/2).")
+    L.append("\n## Iteration 27: strict zeta-excess ceiling inside the open window\n")
+    L.append(f"- `zetaExcess_lt_half_window` + `commutator_zeta_window_strict` (HYPOTHETICAL "
+             f"lam in (n/2,n], RANDOM ALGEBRAIC DATA, s in 0.5..3): {len(r27)} cases, all hold = "
+             f"{all(r['holds'] for r in r27)}, min strict gap "
+             f"{min(r['min_strict_gap'] for r in r27):.2e}; boundary lam = n/2 equality err "
+             f"{max(r['boundary_equality_err'] for r in r27):.1e}. Algebra; does not test Yau.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

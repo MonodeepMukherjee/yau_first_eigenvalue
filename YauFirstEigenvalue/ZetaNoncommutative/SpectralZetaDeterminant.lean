@@ -607,4 +607,15 @@ theorem zetaExcess_nonneg {lam n s : ℝ} (hl : 0 < lam) (hle : lam ≤ n) (hs :
   have := Real.rpow_le_rpow_of_nonpos hl hle (by linarith : -s ≤ 0)
   linarith
 
+/-! ### Iteration 27: strict half-window ceiling for the zeta excess -/
+
+/-- **Conditional** (`n/2 < λ₁` is a hypothesis): for `s > 0`, the half-window ceiling is
+strict, `δ(s) < (2ˢ - 1) n^{-s}`; equality in `zetaExcess_le_half_window` needs `λ₁ = n/2`. -/
+theorem zetaExcess_lt_half_window {lam1 n s : ℝ} (hn : 0 < n) (hs : 0 < s)
+    (h_half : n / 2 < lam1) : zetaExcess lam1 n s < ((2 : ℝ) ^ s - 1) * n ^ (-s) := by
+  have h2 : (0 : ℝ) < n / 2 := by linarith
+  have hlt := zetaExcess_strict_anti_lam1 (n := n) h2 hs h_half
+  have hle := zetaExcess_le_half_window hn hs.le (le_refl (n / 2))
+  linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

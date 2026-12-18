@@ -512,6 +512,10 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   `commutator_zeta_window` (**conditional** on the hypothesis n/2 ≤ λ₁: 0 ≤ q^{-s} − n^{-s} ≤
   (2ˢ − 1) n^{-s} for the commutator quotient q). Numerics: exact closed-form check on a
   hypothetical λ grid in [n/2, n], n = 2..10; upper bound attained at λ = n/2.
+  Iteration 27: `zetaExcess_lt_half_window` and `commutator_zeta_window_strict`
+  (**conditional** on the hypothesis n/2 < λ₁, s > 0: the ceiling (2ˢ − 1) n^{-s} is strict).
+  Numerics: exact closed-form check on a hypothetical λ grid in (n/2, n], n = 2..10, min gap
+  1.1e-3; equality only at the excluded boundary λ = n/2.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

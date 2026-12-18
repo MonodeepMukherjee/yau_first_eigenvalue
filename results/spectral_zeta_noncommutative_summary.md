@@ -257,3 +257,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 26: two-sided zeta-excess window for the commutator quotient
 
 - `zetaExcess_nonneg` + `commutator_zeta_window` (HYPOTHETICAL lam in [n/2,n], RANDOM ALGEBRAIC DATA, s in 0..3): 9 cases, all hold = True, min upper slack 0.0e+00 (equality at lam = n/2).
+
+## Iteration 27: strict zeta-excess ceiling inside the open window
+
+- `zetaExcess_lt_half_window` + `commutator_zeta_window_strict` (HYPOTHETICAL lam in (n/2,n], RANDOM ALGEBRAIC DATA, s in 0.5..3): 9 cases, all hold = True, min strict gap 1.09e-03; boundary lam = n/2 equality err 1.1e-16. Algebra; does not test Yau.
