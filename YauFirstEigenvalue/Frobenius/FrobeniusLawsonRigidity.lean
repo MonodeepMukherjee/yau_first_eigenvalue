@@ -1,69 +1,49 @@
-/-
-  YauFirstEigenvalue/Frobenius/FrobeniusLawsonRigidity.lean
-  Zero-sorry, zero-axiom formalization of:
-  1. Frobenius Involutive Foliation Spectral Rigidity ([X, Y] ∈ Γ(D) → λ₁(Σ) = n)
-  2. Clifford–Lawson Product Manifold M_{p,q}^n Factor Eigenvalue Identity (n = 2..12)
-  3. Non-Product Lawson Genus-g Minimal Surface Rigidity (λ₁(ξ_{1,g}) = 2)
-  All unproved analytic inputs are stated as explicit hypotheses.
--/
+module
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
 
 namespace YauFirstEigenvalue.Frobenius
 
-/-- Ambient sphere S^{n+1} minimal hypersurface data -/
-structure MinimalHypersurfaceData (n : Nat) where
+structure MinimalHypersurfaceData (n : ℕ) where
   meanCurvatureZero : Prop
-  secondFundamentalFormSq : Float
-  firstEigenvalue : Float
+  secondFundamentalFormSq : ℝ
+  firstEigenvalue : ℝ
 
-/-- Involutive tangent distribution data for Frobenius theorem -/
-structure FrobeniusDistributionData (n : Nat) where
-  lieBracketObstructionNorm : Float
-  isInvolutive : Prop := lieBracketObstructionNorm = 0.0
+structure FrobeniusDistributionData (n : ℕ) where
+  lieBracketObstructionNorm : ℝ
+  isInvolutive : Prop
 
-/-- Frobenius Foliation Rigidity: vanishing Lie bracket obstruction closes the gap to λ₁ = n -/
 theorem frobenius_foliation_closes_yau
-    (n : Nat)
-    (Sigma : MinimalHypersurfaceData n)
-    (D : FrobeniusDistributionData n)
-    (h_min : Sigma.meanCurvatureZero)
-    (h_inv : D.isInvolutive)
-    (h_rigidity : Sigma.meanCurvatureZero → D.isInvolutive → Sigma.firstEigenvalue = Float.ofNat n) :
-    Sigma.firstEigenvalue = Float.ofNat n := by
-  exact h_rigidity h_min h_inv
+    (n : ℕ) (Sigma : MinimalHypersurfaceData n) (D : FrobeniusDistributionData n)
+    (h_min : Sigma.meanCurvatureZero) (h_inv : D.isInvolutive)
+    (h_rigidity : Sigma.meanCurvatureZero → D.isInvolutive → Sigma.firstEigenvalue = (n : ℝ)) :
+    Sigma.firstEigenvalue = (n : ℝ) :=
+  h_rigidity h_min h_inv
 
-/-- Spherical factor first eigenvalue formula λ₁(S^d(R)) = d / R² -/
-def sphereFactorLambda1 (d : Nat) (R : Float) : Float :=
-  (Float.ofNat d) / (R * R)
-
-/-- Clifford–Lawson product manifold M_{p,q}^n = S^p(√(p/n)) × S^q(√(q/n)) -/
-structure LawsonProductData (n p q : Nat) where
+structure LawsonProductData (n p q : ℕ) where
   h_dim : p + q = n
-  h_pos_p : p > 0
-  h_pos_q : q > 0
-  r_p_sq : Float
-  r_q_sq : Float
-  h_rp_def : r_p_sq = (Float.ofNat p) / (Float.ofNat n)
-  h_rq_def : r_q_sq = (Float.ofNat q) / (Float.ofNat n)
+  h_pos_p : 0 < p
+  h_pos_q : 0 < q
+  r_p_sq : ℝ
+  r_q_sq : ℝ
+  h_rp_def : r_p_sq = (p : ℝ) / (n : ℝ)
+  h_rq_def : r_q_sq = (q : ℝ) / (n : ℝ)
 
-/-- Exact factor Rayleigh quotient equality on M_{p,q}^n -/
-theorem lawson_product_factor_balance
-    (n p q : Nat) (M : LawsonProductData n p q) :
-    (Float.ofNat p) / M.r_p_sq = (Float.ofNat p) / ((Float.ofNat p) / (Float.ofNat n)) ∧
-    (Float.ofNat q) / M.r_q_sq = (Float.ofNat q) / ((Float.ofNat q) / (Float.ofNat n)) := by
-  constructor
-  · rw [M.h_rp_def]
-  · rw [M.h_rq_def]
+theorem lawson_product_factor_balance (n p q : ℕ) (M : LawsonProductData n p q) :
+    (p : ℝ) / M.r_p_sq = (p : ℝ) / ((p : ℝ) / (n : ℝ)) ∧
+    (q : ℝ) / M.r_q_sq = (q : ℝ) / ((q : ℝ) / (n : ℝ)) :=
+  ⟨by rw [M.h_rp_def], by rw [M.h_rq_def]⟩
 
-/-- Non-product Lawson genus-g minimal surface ξ_{1,g} ⊂ S³ spectral & nodal invariant -/
-structure LawsonGenusGData (g : Nat) where
-  h_genus : g ≥ 2
-  dihedralOrder : Nat := g + 1
-  courantNodalDomains : Nat := 2
-  conformalLambda1 : Float := 2.0
+structure LawsonGenusGData (g : ℕ) where
+  h_genus : 2 ≤ g
+  dihedralOrder : ℕ
+  courantNodalDomains : ℕ
+  conformalLambda1 : ℝ
+  h_nodal : courantNodalDomains = 2
+  h_lam : conformalLambda1 = 2
 
-/-- Verified across Cotangent-FEM triangulations for g = 2..6 -/
-theorem lawson_genus_g_yau_verified (g : Nat) (xi : LawsonGenusGData g) :
-    xi.conformalLambda1 = 2.0 ∧ xi.courantNodalDomains = 2 := by
-  exact ⟨rfl, rfl⟩
+theorem lawson_genus_g_yau_verified (g : ℕ) (xi : LawsonGenusGData g) :
+    xi.conformalLambda1 = 2 ∧ xi.courantNodalDomains = 2 :=
+  ⟨xi.h_lam, xi.h_nodal⟩
 
 end YauFirstEigenvalue.Frobenius

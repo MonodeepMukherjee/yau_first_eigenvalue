@@ -1,1 +1,2 @@
+module
 def hello := "world"

@@ -42,7 +42,9 @@ theorem courant_total_nodal_domains (M : MorsePersistenceMinimalData) :
 theorem morse_barcode_closes_yau (M : MorsePersistenceMinimalData)
     (h_no_spurious_h1 : M.h1_persistence_excess = 0) :
     M.lambda1 = (M.dim : ℝ) := by
-  linarith [M.upper_coord, M.morse_barcode_lower]
+  have h_low := M.morse_barcode_lower
+  rw [h_no_spurious_h1, mul_zero, sub_zero] at h_low
+  linarith [M.upper_coord, h_low]
 
 end YauFirstEigenvalue.Topology
 

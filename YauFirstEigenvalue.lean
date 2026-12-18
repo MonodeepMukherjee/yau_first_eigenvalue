@@ -68,6 +68,19 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import YauFirstEigenvalue.Sobolev.AmbientHarmonicTruncation
+import YauFirstEigenvalue.Frobenius.FrobeniusLawsonRigidity
+import YauFirstEigenvalue.Frontier.TenNewAttacks
+import YauFirstEigenvalue.Frontier.ConformalBootstrapSDP
+import YauFirstEigenvalue.Frontier.BarHijaziSpincDirac
+import YauFirstEigenvalue.Frontier.FukayaFloerSpectral
+import YauFirstEigenvalue.Frontier.ComplexAlgebraicTopology
+import YauFirstEigenvalue.Frontier.TopologicalSpectralAttacks
+import YauFirstEigenvalue.Frontier.ReidemeisterFranzTorsion
+import YauFirstEigenvalue.Frontier.AlgebraicHyperbolicTopology
+import YauFirstEigenvalue.Frontier.LanglandsAutomorphicSpectrum
+import YauFirstEigenvalue.Frontier.ConnesSpectralTriple
+import YauFirstEigenvalue.Frontier.MotivicHomotopySpectrum
+import YauFirstEigenvalue.Frontier.RiemannianTopologySpectrum
 
 
 
