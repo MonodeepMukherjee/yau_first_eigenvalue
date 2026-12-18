@@ -260,4 +260,20 @@ theorem lam1_ge_of_excess_le {lam1 n s ε : ℝ} (h1 : 0 < lam1) (hn : 0 < n) (h
       _ = lam1 := Real.exp_log h1
   rwa [sub_eq_add_neg, Real.exp_add, Real.exp_log hn] at hexp
 
+/-! ### Iteration 6: uniform excess bound in the window `[n/2, n]` -/
+
+/-- **Conditional** (`n/2 ≤ λ₁` is a hypothesis, e.g. Choi–Wang-type): for `s ≥ 0`,
+`δ(s) ≤ (2ˢ - 1) n^{-s}`. A uniform ceiling on the zeta excess over the window. -/
+theorem zetaExcess_le_half_window {lam1 n s : ℝ} (hn : 0 < n) (hs : 0 ≤ s)
+    (h_half : n / 2 ≤ lam1) : zetaExcess lam1 n s ≤ ((2 : ℝ) ^ s - 1) * n ^ (-s) := by
+  unfold zetaExcess
+  have h2 : (0 : ℝ) < n / 2 := by linarith
+  have hle : lam1 ^ (-s) ≤ (n / 2) ^ (-s) :=
+    Real.rpow_le_rpow_of_nonpos h2 h_half (by linarith)
+  have heq : (n / 2) ^ (-s) = (2 : ℝ) ^ s * n ^ (-s) := by
+    rw [Real.div_rpow hn.le (by norm_num : (0 : ℝ) ≤ 2), Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2),
+      div_inv_eq_mul, mul_comm]
+  rw [heq] at hle
+  linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

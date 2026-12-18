@@ -427,7 +427,8 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   bound `logdet_shift_le_zetaExcess` (s·log(n/λ₁)·n^{-s} ≤ δ(s)), `zetaExcess_ge_tangent`
   (δ(s) ≥ s·(1 − λ₁/n)·n^{-s}, s ≥ 0), and `logdet_shift_le_of_excess_le`
   (if δ(s) ≤ ε is assumed, then s·log(n/λ₁) ≤ ε·n^s). Iteration 5: `lam1_ge_of_excess_le`
-  (conditional on δ(s) ≤ ε, s > 0: λ₁ ≥ n·exp(−ε·n^s/s)).
+  (conditional on δ(s) ≤ ε, s > 0: λ₁ ≥ n·exp(−ε·n^s/s)). Iteration 6:
+  `zetaExcess_le_half_window` (assuming λ₁ ≥ n/2 as a hypothesis, s ≥ 0: δ(s) ≤ (2^s − 1)·n^{-s}).
 - `ConnesDiracTriple.lean`: `commutator_energy_sum` (Σₐ‖[D,xₐ]‖² = n), `exists_commutator_ge_avg`,
   `dirac_sq_formula`, `dirac_sq_pinched` (|A|² ≤ n ⇒ D² ≥ n(n−2)/4), `clifford_scalar`.
   Iteration 3: `scalar_nonneg_iff` (R ≥ 0 ⇔ |A|² ≤ n(n−1)), `dirac_sq_nonneg_of_secondForm_le`,
@@ -436,6 +437,8 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   (n‖u‖² − ‖[D,u]‖² = (n − λ₁)‖u‖² ≥ 0) and `commutator_deficit_zero_iff` (deficit = 0 ⇔ λ₁ = n).
   Iteration 5: `commutator_energy_window` (assuming λ₁ ≥ n/2 as a hypothesis, e.g. Choi–Wang:
   (n/2)‖u‖² ≤ ‖[D,u]‖² ≤ n‖u‖² and deficit ≤ (n/2)‖u‖²).
+  Iteration 6: `lam1_window_of_deficit_le` (if the deficit n‖u‖² − ‖[D,u]‖² ≤ η‖u‖² is assumed,
+  then n − η ≤ λ₁ ≤ n; η = 0 recovers the conditional gap-closing theorem).
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
@@ -466,6 +469,9 @@ assumes n‖u‖² ≤ ‖[D,u]‖² for the first eigenfunction. Each assumptio
 - Iteration 5: with ε = δ(s) exactly, the recovered bound n·exp(−ε·n^s/s) ≤ λ₁ holds on all
   495 hypothetical cases; the slack grows with s (max 6% of n at s = 0.5, 40% at s = 3).
   No new spectral input: these check the Lean inequality, not the conjecture.
+- Iteration 6: `zetaExcess_le_half_window` and `lam1_window_of_deficit_le` are checked on the same
+  495 hypothetical cases (all satisfied; δ/ceiling = 1 exactly at λ₁ = n/2). Again a check of
+  the Lean inequalities on test inputs, not evidence for the conjecture.
 
 ![Spectral zeta landscape](visuals/spectral_zeta_determinant_landscape_4k.png)
 ![Connes Dirac](visuals/connes_dirac_torsion_minimal_3d_4k.png)

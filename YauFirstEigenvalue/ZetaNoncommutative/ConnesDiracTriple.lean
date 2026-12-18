@@ -171,4 +171,17 @@ theorem commutator_energy_window {n : ℕ} (E : ConnesEigenData n)
   · nlinarith [E.h_takahashi]
   · nlinarith
 
+/-! ### Iteration 6: eigenvalue bound from a commutator-deficit bound -/
+
+/-- **Conditional** (the deficit bound `n‖u‖² - ‖[D,u]‖² ≤ η‖u‖²` is a hypothesis):
+`n - η ≤ λ₁ ≤ n`. With `η = 0` this is `connes_commutator_closes_yau_gap`. -/
+theorem lam1_window_of_deficit_le {n : ℕ} (E : ConnesEigenData n) {η : ℝ}
+    (hη : (n : ℝ) * E.massU - E.commEnergyU ≤ η * E.massU) :
+    (n : ℝ) - η ≤ E.lam1 ∧ E.lam1 ≤ n := by
+  rw [E.h_comm_rayleigh] at hη
+  refine ⟨?_, E.h_takahashi⟩
+  have hm := E.h_mass
+  have : ((n : ℝ) - η) * E.massU ≤ E.lam1 * E.massU := by nlinarith
+  exact le_of_mul_le_mul_right this hm
+
 end YauFirstEigenvalue.ZetaNoncommutative

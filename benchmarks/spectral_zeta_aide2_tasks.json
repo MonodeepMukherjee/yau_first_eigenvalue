@@ -58,5 +58,17 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "Commutator energy window [n/2, n] m under hypothesis lam1 >= n/2",
     "status": "done (iteration 5: commutator_energy_window)"
+  },
+  {
+    "id": "zeta-7",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "Uniform ceiling delta(s) <= (2^s - 1) n^-s under lam1 >= n/2",
+    "status": "done (iteration 6: zetaExcess_le_half_window)"
+  },
+  {
+    "id": "ncg-5",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n - eta <= lam1 <= n from deficit <= eta m",
+    "status": "done (iteration 6: lam1_window_of_deficit_le)"
   }
 ]

@@ -1,4 +1,4 @@
-# Spectral zeta / Connes Dirac numerics (iteration 5)
+# Spectral zeta / Connes Dirac numerics (iteration 6)
 
 Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.
 
@@ -153,3 +153,15 @@ Lean `lam1_ge_of_excess_le`: delta(s) <= eps => lam1 >= n exp(-eps n^s/s). Here 
 | 1.5 | 99 | True | True | 2.0446 | 0.2045 |
 | 2.0 | 99 | True | True | 2.7687 | 0.2769 |
 | 3.0 | 99 | True | True | 4.0303 | 0.4030 |
+
+## Iteration 6: uniform excess ceiling on [n/2, n] (EXACT, hypothetical)
+
+Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equality at lam1 = n/2. `lam1_window_of_deficit_le` checked with eta = n - lam1.
+
+| s | #cases | all hold | deficit window holds | max delta/ceiling |
+|---|---|---|---|---|
+| 0.5 | 99 | True | True | 1.000000 |
+| 1.0 | 99 | True | True | 1.000000 |
+| 1.5 | 99 | True | True | 1.000000 |
+| 2.0 | 99 | True | True | 1.000000 |
+| 3.0 | 99 | True | True | 1.000000 |

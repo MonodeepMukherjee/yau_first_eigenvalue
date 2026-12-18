@@ -376,6 +376,26 @@ def excess_recovery_checks():
     return out
 
 
+def half_window_checks():
+    """Iteration 6: Lean `zetaExcess_le_half_window` (n/2 <= lam1 => delta(s) <= (2^s-1) n^-s)
+    and `lam1_window_of_deficit_le` (deficit <= eta m => n - eta <= lam1 <= n), with
+    eta = n - lam1 exactly. HYPOTHETICAL lam1 in [n/2, n]; exact closed forms."""
+    out = []
+    for n in range(2, 11):
+        for frac in np.linspace(0.5, 1.0, 11):
+            l1 = float(frac * n)
+            for s in S_VALUES:
+                delta = l1 ** (-s) - n ** (-s)
+                ceil = (2 ** s - 1) * n ** (-s)
+                eta = n - l1
+                out.append({"family": "hypothetical_half_window", "n": n, "lambda1": l1,
+                            "s": s, "method": "EXACT CLOSED FORM", "delta": delta,
+                            "ceiling": ceil, "ratio": delta / ceil,
+                            "holds": delta <= ceil * (1 + 1e-12),
+                            "deficit_window_holds": n - eta <= l1 + 1e-12 and l1 <= n})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -388,7 +408,8 @@ def main():
     exl = excess_logdet_checks()
     sw = sandwich_checks()
     rec5 = excess_recovery_checks()
-    recs = cliff + lawson + cm + fin + exl + sw + rec5
+    hw6 = half_window_checks()
+    recs = cliff + lawson + cm + fin + exl + sw + rec5 + hw6
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -427,11 +448,17 @@ def main():
         {"id": "ncg-4", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
          "goal": "Commutator energy window [n/2, n] m under hypothesis lam1 >= n/2",
          "status": "done (iteration 5: commutator_energy_window)"},
+        {"id": "zeta-7", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "Uniform ceiling delta(s) <= (2^s - 1) n^-s under lam1 >= n/2",
+         "status": "done (iteration 6: zetaExcess_le_half_window)"},
+        {"id": "ncg-5", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "n - eta <= lam1 <= n from deficit <= eta m",
+         "status": "done (iteration 6: lam1_window_of_deficit_le)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
     L = []
-    L.append("# Spectral zeta / Connes Dirac numerics (iteration 5)\n")
+    L.append("# Spectral zeta / Connes Dirac numerics (iteration 6)\n")
     L.append("Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.\n")
     L.append("## Validation: n=2 Clifford torus (exact vs smooth-cutoff fit)\n")
     L.append("| quantity | exact | smooth fit |\n|---|---|---|")
@@ -508,6 +535,16 @@ def main():
                  f"{all(r['comm_window_holds'] for r in rs)} | "
                  f"{max(r['slack'] for r in rs):.4f} | "
                  f"{max(r['slack'] / r['n'] for r in rs):.4f} |")
+    L.append("\n## Iteration 6: uniform excess ceiling on [n/2, n] (EXACT, hypothetical)\n")
+    L.append("Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; "
+             "equality at lam1 = n/2. `lam1_window_of_deficit_le` checked with eta = n - lam1.\n")
+    L.append("| s | #cases | all hold | deficit window holds | max delta/ceiling |")
+    L.append("|---|---|---|---|---|")
+    for s_ in S_VALUES:
+        rs = [r for r in hw6 if r["s"] == s_]
+        L.append(f"| {s_} | {len(rs)} | {all(r['holds'] for r in rs)} | "
+                 f"{all(r['deficit_window_holds'] for r in rs)} | "
+                 f"{max(r['ratio'] for r in rs):.6f} |")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 
