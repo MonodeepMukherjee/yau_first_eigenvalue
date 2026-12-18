@@ -785,4 +785,33 @@ theorem zetaExcess_three_one_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 
   · rw [mul_comm]; exact mul_le_mul_of_nonneg_left hlo hd
   · rw [mul_comm (7 / n ^ 2)]; exact mul_le_mul_of_nonneg_left hhi hd
 
+/-! ### Iteration 36: `s = 3` excess sandwiched by the `s = 2` excess on the half-window -/
+
+/-- **Conditional** (`n/2 ≤ λ₁ ≤ n` are hypotheses):
+`(3/(2n)) δ(2) ≤ δ(3) ≤ (7/(3n)) δ(2)`. Uses the exact factorizations through `δ(1)`;
+the slacks are `δ(1)(2a+b)(a-b)` and `δ(1)(3a+2b)(2b-a)/3` with `a = λ₁⁻¹`, `b = n⁻¹`.
+Algebra; proves nothing about Yau. -/
+theorem zetaExcess_three_two_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 ≤ lam1)
+    (hle : lam1 ≤ n) :
+    3 / (2 * n) * zetaExcess lam1 n 2 ≤ zetaExcess lam1 n 3
+      ∧ zetaExcess lam1 n 3 ≤ 7 / (3 * n) * zetaExcess lam1 n 2 := by
+  have h1 : 0 < lam1 := by linarith
+  have hd : 0 ≤ zetaExcess lam1 n 1 := by
+    rw [zetaExcess_one h1 hn]; exact div_nonneg (by linarith) (by positivity)
+  rw [zetaExcess_three_factor h1 hn, zetaExcess_two_factor h1 hn]
+  have hni : 0 < n⁻¹ := inv_pos.mpr hn
+  have ha : n⁻¹ ≤ lam1⁻¹ := inv_anti₀ h1 hle
+  have hb : lam1⁻¹ ≤ 2 * n⁻¹ := by
+    rw [inv_le_comm₀ h1 (by positivity), mul_inv, inv_inv]
+    rw [div_le_iff₀ (by norm_num : (0 : ℝ) < 2)] at h_half
+    field_simp; linarith
+  have e3 : 3 / (2 * n) = 3 / 2 * n⁻¹ := by field_simp
+  have e7 : 7 / (3 * n) = 7 / 3 * n⁻¹ := by field_simp
+  rw [e3, e7]
+  have hlo := mul_nonneg hd (mul_nonneg (by linarith : 0 ≤ 2 * lam1⁻¹ + n⁻¹)
+    (by linarith : 0 ≤ lam1⁻¹ - n⁻¹))
+  have hhi := mul_nonneg hd (mul_nonneg (by linarith : 0 ≤ 3 * lam1⁻¹ + 2 * n⁻¹)
+    (by linarith : 0 ≤ 2 * n⁻¹ - lam1⁻¹))
+  constructor <;> nlinarith [hlo, hhi]
+
 end YauFirstEigenvalue.ZetaNoncommutative
