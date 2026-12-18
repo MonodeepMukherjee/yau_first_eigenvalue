@@ -104,4 +104,25 @@ theorem gap_violates_commutator_bound {n : ℕ} (E : ConnesEigenData n) (hlt : E
     E.commEnergyU < (n : ℝ) * E.massU := by
   rw [E.h_comm_rayleigh]; exact mul_lt_mul_of_pos_right hlt E.h_mass
 
+/-! ### Iteration 3: sign of the Lichnerowicz potential -/
+
+/-- Gauss: `R ≥ 0` iff `|A|² ≤ n(n-1)`. -/
+theorem scalar_nonneg_iff {n : ℕ} (L : LichnerowiczGaussData n) :
+    0 ≤ L.scalar ↔ L.secondFormSq ≤ (n : ℝ) * (n - 1) := by
+  rw [L.h_gauss]; constructor <;> intro h <;> linarith
+
+/-- If `R ≥ 0` (i.e. `|A|² ≤ n(n-1)`), then `D² ≥ 0` in the quadratic-form sense. -/
+theorem dirac_sq_nonneg_of_secondForm_le {n : ℕ} (L : LichnerowiczGaussData n)
+    (h : L.secondFormSq ≤ (n : ℝ) * (n - 1)) : 0 ≤ L.diracSq := by
+  have := (scalar_nonneg_iff L).2 h
+  linarith [dirac_sq_ge_scalar L]
+
+/-- Isoparametric specialisation: `|A|² = (g-1)n` (Cartan–Münzner, `g` principal curvatures)
+gives `R = n(n-g)` and `D² ≥ n(n-g)/4`. The value of `|A|²` is a hypothesis. -/
+theorem isoparametric_scalar {n : ℕ} (L : LichnerowiczGaussData n) (g : ℝ)
+    (h : L.secondFormSq = (g - 1) * n) :
+    L.scalar = (n : ℝ) * (n - g) ∧ (n : ℝ) * (n - g) / 4 ≤ L.diracSq := by
+  have hR : L.scalar = (n : ℝ) * (n - g) := by rw [L.h_gauss, h]; ring
+  exact ⟨hR, hR ▸ dirac_sq_ge_scalar L⟩
+
 end YauFirstEigenvalue.ZetaNoncommutative

@@ -421,8 +421,13 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   `logdet_shift_pos` (log(n/λ₁) > 0), `zeta_gt_model_of_gap`. Iteration 2:
   `hasDerivAt_zetaTrunc` (d/ds Σλₖ^{-s} = −Σ log λₖ·λₖ^{-s}), `neg_zetaTrunc_deriv_zero`
   (−ζ_N′(0) = Σ log λₖ for a finite spectrum; no regularisation), `logdetTrunc_mono`.
+  Iteration 3: `zetaTrunc_strict_anti` (lowering one eigenvalue strictly raises ζ_N(s), s > 0),
+  `zetaExcess_factor` (δ(s) = λ₁^{-s}(1 − (λ₁/n)^s)) and the unconditional
+  `zetaExcess_le_logdet_shift` (δ(s) ≤ s·log(n/λ₁)·λ₁^{-s}).
 - `ConnesDiracTriple.lean`: `commutator_energy_sum` (Σₐ‖[D,xₐ]‖² = n), `exists_commutator_ge_avg`,
   `dirac_sq_formula`, `dirac_sq_pinched` (|A|² ≤ n ⇒ D² ≥ n(n−2)/4), `clifford_scalar`.
+  Iteration 3: `scalar_nonneg_iff` (R ≥ 0 ⇔ |A|² ≤ n(n−1)), `dirac_sq_nonneg_of_secondForm_le`,
+  `isoparametric_scalar` (if |A|² = (g−1)n is assumed, then R = n(n−g), D² ≥ n(n−g)/4).
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
@@ -445,6 +450,9 @@ assumes n‖u‖² ≤ ‖[D,u]‖² for the first eigenfunction. Each assumptio
 - Iteration 2: on truncated Clifford spectra (λ ≤ 60, exact finite sums) a central difference of
   ζ_N at 0 matches Σ log λₖ to rel. err ≤ 3·10⁻¹⁰, checking `neg_zetaTrunc_deriv_zero`. These are
   truncated sums, not the regularised log det′.
+- Iteration 3: `zetaExcess_le_logdet_shift` is checked in closed form for hypothetical
+  λ₁ ∈ [n/2, n], n = 2..10, all five s values (495 cases, all satisfied; δ/bound → 1 as λ₁ → n).
+  These λ₁ values are test inputs; they are not spectra of any known minimal hypersurface.
 
 ![Spectral zeta landscape](visuals/spectral_zeta_determinant_landscape_4k.png)
 ![Connes Dirac](visuals/connes_dirac_torsion_minimal_3d_4k.png)

@@ -1,4 +1,4 @@
-# Spectral zeta / Connes Dirac numerics (iteration 2)
+# Spectral zeta / Connes Dirac numerics (iteration 3)
 
 Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.
 
@@ -115,3 +115,17 @@ Truncated Clifford spectra (lam <= 60); central difference vs Lean identity `neg
 | 10 | 3 | 1485 | 5.640747e+03 | 5.640747e+03 | 2.5e-10 | 2.2e-16 |
 | 10 | 4 | 1583 | 6.041415e+03 | 6.041415e+03 | 2.5e-10 | 2.2e-16 |
 | 10 | 5 | 1428 | 5.401920e+03 | 5.401920e+03 | 2.4e-10 | 2.2e-16 |
+
+## Iteration 3: excess vs log det' shift (EXACT, hypothetical lam1)
+
+Lean `zetaExcess_le_logdet_shift`: delta(s) <= s log(n/lam1) lam1^{-s}. lam1 ranges over [n/2, n]; these are NOT spectra of known minimal surfaces (all known examples have lam1 = n).
+
+| s | #cases | all hold | max ratio delta/bound | min ratio |
+|---|---|---|---|---|
+| 0.5 | 99 | True | 0.9873 | 0.8451 |
+| 1.0 | 99 | True | 0.9748 | 0.7213 |
+| 1.5 | 99 | True | 0.9625 | 0.6218 |
+| 2.0 | 99 | True | 0.9504 | 0.5410 |
+| 3.0 | 99 | True | 0.9269 | 0.4208 |
+
+Ratio -> 1 as lam1 -> n (first-order tightness).

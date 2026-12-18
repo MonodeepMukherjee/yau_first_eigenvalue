@@ -313,6 +313,24 @@ def finite_logdet_checks(lam_max: float = 60.0, h: float = 1e-5):
     return out
 
 
+def excess_logdet_checks():
+    """Iteration 3: test the Lean inequality zetaExcess_le_logdet_shift,
+    delta(s) = lam1^{-s} - n^{-s} <= s log(n/lam1) lam1^{-s}, on HYPOTHETICAL
+    lam1 in the window [n/2, n] (Choi-Wang lower bound n/2). Exact closed forms."""
+    out = []
+    for n in range(2, 11):
+        for frac in np.linspace(0.5, 1.0, 11):
+            l1 = float(frac * n)
+            for s in S_VALUES:
+                d = l1 ** (-s) - n ** (-s)
+                b = s * math.log(n / l1) * l1 ** (-s)
+                out.append({"family": "hypothetical_window", "n": n, "lambda1": l1,
+                            "s": s, "method": "EXACT CLOSED FORM", "delta": d,
+                            "logdet_bound": b, "ratio": d / b if b > 0 else None,
+                            "holds": d <= b + 1e-15})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -322,7 +340,8 @@ def main():
     lawson, c_area = lawson_records()
     cm = cartan_munzner_records()
     fin = finite_logdet_checks()
-    recs = cliff + lawson + cm + fin
+    exl = excess_logdet_checks()
+    recs = cliff + lawson + cm + fin + exl
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -331,7 +350,8 @@ def main():
     ex = t2["exact_check"]
     tasks = [
         {"id": "zeta-1", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
-         "goal": "Prove zetaTrunc strictly decreasing in lam1 when s > 0", "status": "open"},
+         "goal": "Prove zetaTrunc strictly decreasing in lam1 when s > 0",
+         "status": "done (iteration 3: zetaTrunc_strict_anti)"},
         {"id": "zeta-2", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
          "goal": "Finite-spectrum log det' as sum of logs; shift lemma for one eigenvalue",
          "status": "done (iteration 2: neg_zetaTrunc_deriv_zero, logdet_yau_rigidity)"},
@@ -342,12 +362,16 @@ def main():
          "goal": "Integrated commutator energy sum_a ||[D,x_a]||^2 = n Vol from pointwise data",
          "status": "open"},
         {"id": "ncg-2", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
-         "goal": "Isoparametric specialisation |A|^2=(g-1)n => R = n(n-g)", "status": "open"},
+         "goal": "Isoparametric specialisation |A|^2=(g-1)n => R = n(n-g)",
+         "status": "done (iteration 3: isoparametric_scalar)"},
+        {"id": "zeta-4", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "Excess-determinant bound delta(s) <= s log(n/lam1) lam1^{-s}",
+         "status": "done (iteration 3: zetaExcess_le_logdet_shift)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
     L = []
-    L.append("# Spectral zeta / Connes Dirac numerics (iteration 2)\n")
+    L.append("# Spectral zeta / Connes Dirac numerics (iteration 3)\n")
     L.append("Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.\n")
     L.append("## Validation: n=2 Clifford torus (exact vs smooth-cutoff fit)\n")
     L.append("| quantity | exact | smooth fit |\n|---|---|---|")
@@ -391,6 +415,18 @@ def main():
         L.append(f"| {r['n']} | {r['k']} | {r['N_eigs']:.0f} | {r['neg_zeta_prime0_fd']:.6e} | "
                  f"{r['sum_log_lambda']:.6e} | {r['rel_err']:.1e} | "
                  f"{r['logdet_shift_log_n_over_lam1']:.1e} |")
+    L.append("\n## Iteration 3: excess vs log det' shift (EXACT, hypothetical lam1)\n")
+    L.append("Lean `zetaExcess_le_logdet_shift`: delta(s) <= s log(n/lam1) lam1^{-s}. "
+             "lam1 ranges over [n/2, n]; these are NOT spectra of known minimal surfaces "
+             "(all known examples have lam1 = n).\n")
+    L.append("| s | #cases | all hold | max ratio delta/bound | min ratio |")
+    L.append("|---|---|---|---|---|")
+    for s_ in S_VALUES:
+        rs = [r for r in exl if r["s"] == s_]
+        rat = [r["ratio"] for r in rs if r["ratio"] is not None]
+        L.append(f"| {s_} | {len(rs)} | {all(r['holds'] for r in rs)} | "
+                 f"{max(rat):.4f} | {min(rat):.4f} |")
+    L.append("\nRatio -> 1 as lam1 -> n (first-order tightness).")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

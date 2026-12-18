@@ -161,4 +161,39 @@ theorem logdet_yau_rigidity {n lam1 mult tail ld ldModel : ℝ} (h1 : 0 < lam1)
   rw [logdet_shift_eq h1 (h1.trans hlt)] at hsh
   nlinarith
 
+/-! ### Iteration 3: zeta excess controlled by the `log det'` shift -/
+
+/-- Factorisation `δ(s) = λ₁^{-s} (1 - (λ₁/n)^s)`. -/
+theorem zetaExcess_factor {lam1 n : ℝ} (h1 : 0 < lam1) (hn : 0 < n) (s : ℝ) :
+    zetaExcess lam1 n s = lam1 ^ (-s) * (1 - (lam1 / n) ^ s) := by
+  unfold zetaExcess
+  rw [Real.div_rpow h1.le hn.le, mul_sub, mul_one, Real.rpow_neg h1.le, Real.rpow_neg hn.le]
+  have ha : 0 < lam1 ^ s := Real.rpow_pos_of_pos h1 s
+  have hb : 0 < n ^ s := Real.rpow_pos_of_pos hn s
+  field_simp
+
+/-- **Excess–determinant inequality** (unconditional, elementary):
+`δ(s) ≤ s · log (n/λ₁) · λ₁^{-s}` for all real `s`. The zeta excess is at most linear in the
+`log det'` shift; both vanish exactly when `λ₁ = n`. -/
+theorem zetaExcess_le_logdet_shift {lam1 n s : ℝ} (h1 : 0 < lam1) (hn : 0 < n) :
+    zetaExcess lam1 n s ≤ s * Real.log (n / lam1) * lam1 ^ (-s) := by
+  rw [zetaExcess_factor h1 hn s]
+  have hq : 0 < lam1 / n := div_pos h1 hn
+  have hexp : (lam1 / n) ^ s = Real.exp (-(s * Real.log (n / lam1))) := by
+    rw [Real.rpow_def_of_pos hq, ← inv_div, Real.log_inv]; ring_nf
+  have key : 1 - (lam1 / n) ^ s ≤ s * Real.log (n / lam1) := by
+    rw [hexp]; linarith [Real.add_one_le_exp (-(s * Real.log (n / lam1)))]
+  have hp : 0 ≤ lam1 ^ (-s) := (Real.rpow_pos_of_pos h1 _).le
+  nlinarith
+
+/-- Strict antitonicity of the truncated zeta in the spectrum for `s > 0`: lowering any
+single eigenvalue strictly raises `ζ_N(s)`. -/
+theorem zetaTrunc_strict_anti {N : ℕ} (lam mu : Fin N → ℝ) (hpos : ∀ k, 0 < lam k)
+    (hle : ∀ k, lam k ≤ mu k) (j : Fin N) (hj : lam j < mu j) {s : ℝ} (hs : 0 < s) :
+    zetaTrunc mu s < zetaTrunc lam s := by
+  unfold zetaTrunc
+  exact Finset.sum_lt_sum
+    (fun k _ => Real.rpow_le_rpow_of_nonpos (hpos k) (hle k) (by linarith))
+    ⟨j, Finset.mem_univ _, Real.rpow_lt_rpow_of_neg (hpos j) hj (by linarith)⟩
+
 end YauFirstEigenvalue.ZetaNoncommutative

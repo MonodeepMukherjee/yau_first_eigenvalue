@@ -3,7 +3,7 @@
     "id": "zeta-1",
     "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
     "goal": "Prove zetaTrunc strictly decreasing in lam1 when s > 0",
-    "status": "open"
+    "status": "done (iteration 3: zetaTrunc_strict_anti)"
   },
   {
     "id": "zeta-2",
@@ -27,6 +27,12 @@
     "id": "ncg-2",
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "Isoparametric specialisation |A|^2=(g-1)n => R = n(n-g)",
-    "status": "open"
+    "status": "done (iteration 3: isoparametric_scalar)"
+  },
+  {
+    "id": "zeta-4",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "Excess-determinant bound delta(s) <= s log(n/lam1) lam1^{-s}",
+    "status": "done (iteration 3: zetaExcess_le_logdet_shift)"
   }
 ]
