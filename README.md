@@ -526,6 +526,10 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 30: `zetaExcess_two_factor` and `commutator_zeta_two_factor` (proved algebra,
   λ₁ > 0): λ₁⁻² − n⁻² = (λ₁⁻¹ − n⁻¹)(‖u‖²/‖[D,u]‖² + n⁻¹). Restates the gap; does not close
   it. Numerics: closed-form vs float check, hypothetical λ grid, n = 2..10 (max rel. err 3.8e-16).
+  Iteration 31: `zetaExcess_one_gap_sandwich` and `commutator_gap_zeta_one_sandwich`
+  (proved algebra, **conditional** on the hypothesis n/2 ≤ λ₁; λ₁ ≤ n is the Takahashi field):
+  n²δ(1)/2 ≤ n − ‖[D,u]‖²/‖u‖² ≤ n²δ(1), so δ(1) controls the gap linearly on [n/2, n]. It does
+  not close the gap. Numerics: closed-form check, hypothetical λ grid, n = 2..10 (all hold).
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

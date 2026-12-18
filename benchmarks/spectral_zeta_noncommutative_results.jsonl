@@ -3875,3 +3875,12 @@
 {"family": "commutator_zeta_two_factor", "n": 8, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "max_rel_err": 1.580246969170084e-16, "holds": true}
 {"family": "commutator_zeta_two_factor", "n": 9, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "max_rel_err": 2.0000000703558878e-16, "holds": true}
 {"family": "commutator_zeta_two_factor", "n": 10, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "max_rel_err": 1.234567944664128e-16, "holds": true}
+{"family": "zeta_one_gap_sandwich", "n": 2, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_one_gap_sandwich", "n": 3, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_one_gap_sandwich", "n": 4, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_one_gap_sandwich", "n": 5, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_one_gap_sandwich", "n": 6, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_one_gap_sandwich", "n": 7, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_one_gap_sandwich", "n": 8, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_one_gap_sandwich", "n": 9, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_one_gap_sandwich", "n": 10, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": 0.0, "holds": true}

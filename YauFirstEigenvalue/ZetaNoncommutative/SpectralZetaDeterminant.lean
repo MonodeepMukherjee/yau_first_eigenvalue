@@ -656,4 +656,20 @@ theorem zetaExcess_two_factor {lam1 n : ℝ} (h1 : 0 < lam1) (hn : 0 < n) :
   field_simp
   ring
 
+/-! ### Iteration 31: `s = 1` excess is linearly equivalent to the gap on the half-window -/
+
+/-- **Conditional** (`n/2 ≤ λ₁ ≤ n` are hypotheses): the `s = 1` excess is sandwiched
+`(n - λ₁)/n² ≤ δ(1) ≤ 2(n - λ₁)/n²`. Algebra; proves nothing about Yau. -/
+theorem zetaExcess_one_gap_sandwich {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 ≤ lam1)
+    (hle : lam1 ≤ n) :
+    (n - lam1) / n ^ 2 ≤ zetaExcess lam1 n 1 ∧ zetaExcess lam1 n 1 ≤ 2 * (n - lam1) / n ^ 2 := by
+  have h1 : 0 < lam1 := by linarith
+  have hg : 0 ≤ n - lam1 := by linarith
+  rw [zetaExcess_one h1 hn]
+  constructor
+  · rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith [mul_nonneg hg (mul_nonneg hn.le (sub_nonneg.2 hle))]
+  · rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith [mul_nonneg hg (mul_nonneg hn.le (sub_nonneg.2 h_half))]
+
 end YauFirstEigenvalue.ZetaNoncommutative

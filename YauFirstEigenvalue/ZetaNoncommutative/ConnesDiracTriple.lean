@@ -501,4 +501,23 @@ theorem commutator_zeta_two_factor {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n
   have hq : 0 < E.commEnergyU / E.massU := by rw [commutator_rayleigh_quotient]; exact h1
   rw [zetaExcess_two_factor hq hn', inv_div]
 
+/-! ### Iteration 31: commutator gap controlled by the `s = 1` zeta excess -/
+
+/-- **Conditional** (`n/2 ≤ λ₁` is a hypothesis; `λ₁ ≤ n` is the Takahashi field): with
+`q = ‖[D,u]‖²/‖u‖²`, the commutator gap satisfies `n²δ(1)/2 ≤ n - q ≤ n²δ(1)`.
+So `δ(1) = 0` iff `q = n`. Pure algebra; proves nothing about Yau. -/
+theorem commutator_gap_zeta_one_sandwich {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) :
+    (n : ℝ) ^ 2 * zetaExcess (E.commEnergyU / E.massU) n 1 / 2
+        ≤ (n : ℝ) - E.commEnergyU / E.massU
+      ∧ (n : ℝ) - E.commEnergyU / E.massU
+        ≤ (n : ℝ) ^ 2 * zetaExcess (E.commEnergyU / E.massU) n 1 := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  have hn2 : (0 : ℝ) < (n : ℝ) ^ 2 := by positivity
+  rw [commutator_rayleigh_quotient]
+  obtain ⟨hlo, hhi⟩ := zetaExcess_one_gap_sandwich hn' h_half E.h_takahashi
+  rw [div_le_iff₀ hn2] at hlo
+  rw [le_div_iff₀ hn2] at hhi
+  constructor <;> nlinarith
+
 end YauFirstEigenvalue.ZetaNoncommutative
