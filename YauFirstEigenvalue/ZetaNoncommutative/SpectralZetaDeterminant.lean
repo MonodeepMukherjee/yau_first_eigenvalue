@@ -814,4 +814,45 @@ theorem zetaExcess_three_two_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 
     (by linarith : 0 ≤ 2 * n⁻¹ - lam1⁻¹))
   constructor <;> nlinarith [hlo, hhi]
 
+/-! ### Iteration 37: `s = 4` excess factors through `s = 2`; half-window sandwich -/
+
+/-- Exact identity: `λ₁⁻⁴ - n⁻⁴ = (λ₁⁻² - n⁻²)(λ₁⁻² + n⁻²)` for `λ₁, n > 0`. -/
+theorem zetaExcess_four_factor {lam1 n : ℝ} (h1 : 0 < lam1) (hn : 0 < n) :
+    zetaExcess lam1 n 4 = zetaExcess lam1 n 2 * (lam1⁻¹ ^ 2 + n⁻¹ ^ 2) := by
+  have h1' := h1.ne'
+  have hn' := hn.ne'
+  unfold zetaExcess
+  rw [show (-(4 : ℝ)) = ((-4 : ℤ) : ℝ) by norm_num,
+    show (-(2 : ℝ)) = ((-2 : ℤ) : ℝ) by norm_num,
+    Real.rpow_intCast, Real.rpow_intCast, Real.rpow_intCast, Real.rpow_intCast]
+  field_simp
+  ring
+
+/-- **Conditional** (`n/2 ≤ λ₁ ≤ n` are hypotheses):
+`(2/n²) δ(2) ≤ δ(4) ≤ (5/n²) δ(2)`; upper bound tight at `λ₁ = n/2`, lower as `λ₁ → n`.
+Algebra; proves nothing about Yau. -/
+theorem zetaExcess_four_two_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 ≤ lam1)
+    (hle : lam1 ≤ n) :
+    2 / n ^ 2 * zetaExcess lam1 n 2 ≤ zetaExcess lam1 n 4
+      ∧ zetaExcess lam1 n 4 ≤ 5 / n ^ 2 * zetaExcess lam1 n 2 := by
+  have h1 : 0 < lam1 := by linarith
+  have hd : 0 ≤ zetaExcess lam1 n 2 := by
+    rw [zetaExcess_two_factor h1 hn, zetaExcess_one h1 hn]
+    exact mul_nonneg (div_nonneg (by linarith) (by positivity)) (by positivity)
+  rw [zetaExcess_four_factor h1 hn]
+  have hni : 0 < n⁻¹ := inv_pos.mpr hn
+  have ha : n⁻¹ ≤ lam1⁻¹ := inv_anti₀ h1 hle
+  have hb : lam1⁻¹ ≤ 2 * n⁻¹ := by
+    rw [inv_le_comm₀ h1 (by positivity), mul_inv, inv_inv]
+    rw [div_le_iff₀ (by norm_num : (0 : ℝ) < 2)] at h_half
+    field_simp; linarith
+  have e2 : 2 / n ^ 2 = 2 * n⁻¹ ^ 2 := by field_simp
+  have e5 : 5 / n ^ 2 = 5 * n⁻¹ ^ 2 := by field_simp
+  rw [e2, e5]
+  have hlo := mul_nonneg hd (mul_nonneg (by linarith : 0 ≤ lam1⁻¹ + n⁻¹)
+    (by linarith : 0 ≤ lam1⁻¹ - n⁻¹))
+  have hhi := mul_nonneg hd (mul_nonneg (by linarith : 0 ≤ 2 * n⁻¹ + lam1⁻¹)
+    (by linarith : 0 ≤ 2 * n⁻¹ - lam1⁻¹))
+  constructor <;> nlinarith [hlo, hhi]
+
 end YauFirstEigenvalue.ZetaNoncommutative
