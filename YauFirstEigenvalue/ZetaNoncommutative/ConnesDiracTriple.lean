@@ -355,4 +355,18 @@ theorem commutator_zeta_nonpos_iff {n : ℕ} (E : ConnesEigenData n) (h1 : 0 < E
     linarith [zeta_excess_pos h1 hlt hs]
   · intro h; rw [h, zeta_excess_eq_zero_of_eq]
 
+/-! ### Iteration 20: the heat excess of the commutator quotient detects the gap -/
+
+/-- For `t > 0`: the heat excess of `q = ‖[D,u]‖²/‖u‖²` is `≤ 0` iff `λ₁ = n`.
+Heat analogue of `commutator_zeta_nonpos_iff`; restates the gap, does not decide it. -/
+theorem commutator_heat_nonpos_iff {n : ℕ} (E : ConnesEigenData n) {t : ℝ} (ht : 0 < t) :
+    heatExcess (E.commEnergyU / E.massU) n t ≤ 0 ↔ E.lam1 = n := by
+  rw [commutator_rayleigh_quotient]
+  constructor
+  · intro h
+    by_contra hne
+    have hlt : E.lam1 < n := lt_of_le_of_ne E.h_takahashi hne
+    linarith [heatExcess_pos ht hlt]
+  · intro h; rw [h, heatExcess_self]
+
 end YauFirstEigenvalue.ZetaNoncommutative

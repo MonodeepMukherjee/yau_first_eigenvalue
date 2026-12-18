@@ -226,5 +226,17 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "lam1 > 0, s > 0: zetaExcess(q) <= 0 <-> lam1 = n (restatement, not proof)",
     "status": "done (iteration 19: commutator_zeta_nonpos_iff)"
+  },
+  {
+    "id": "zeta-21",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "cocycle: excess(lam,n) = excess(lam,m) + excess(m,n) (zeta and heat)",
+    "status": "done (iteration 20: zetaExcess_cocycle, heatExcess_cocycle)"
+  },
+  {
+    "id": "ncg-20",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "t > 0: heatExcess(q) <= 0 <-> lam1 = n (restatement, not proof)",
+    "status": "done (iteration 20: commutator_heat_nonpos_iff)"
   }
 ]

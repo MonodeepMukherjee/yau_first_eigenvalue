@@ -493,4 +493,20 @@ theorem heatExcess_mono_n {lam n m t : ℝ} (ht : 0 ≤ t) (hle : n ≤ m) :
   have : -(t * m) ≤ -(t * n) := by nlinarith
   linarith [Real.exp_le_exp.mpr this]
 
+/-! ### Iteration 20: cocycle identities for the excesses -/
+
+/-- Cocycle: `zetaExcess λ n s = zetaExcess λ m s + zetaExcess m n s` (pure algebra). -/
+theorem zetaExcess_cocycle (lam m n s : ℝ) :
+    zetaExcess lam n s = zetaExcess lam m s + zetaExcess m n s := by
+  unfold zetaExcess; ring
+
+/-- Cocycle: `heatExcess λ n t = heatExcess λ m t + heatExcess m n t` (pure algebra). -/
+theorem heatExcess_cocycle (lam m n t : ℝ) :
+    heatExcess lam n t = heatExcess lam m t + heatExcess m n t := by
+  unfold heatExcess; ring
+
+/-- `heatExcess n n t = 0`. -/
+theorem heatExcess_self (n t : ℝ) : heatExcess n n t = 0 := by
+  unfold heatExcess; ring
+
 end YauFirstEigenvalue.ZetaNoncommutative

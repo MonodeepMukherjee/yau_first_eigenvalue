@@ -489,6 +489,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   monotone in the model eigenvalue, 0 < n ≤ m ⇒ excess at n ≤ excess at m, for s, t ≥ 0).
   Iteration 19: `commutator_zeta_nonpos_iff` (assuming λ₁ > 0, s > 0: zetaExcess(q) ≤ 0 iff
   λ₁ = n; an equivalent restatement of the gap, not progress on deciding it).
+  Iteration 20: `zetaExcess_cocycle` / `heatExcess_cocycle` (unconditional algebra:
+  excess(λ,n) = excess(λ,m) + excess(m,n)). Iteration 20: `commutator_heat_nonpos_iff` (t > 0:
+  heatExcess(q) ≤ 0 iff λ₁ = n; heat analogue of the zeta restatement, does not decide the gap).
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
@@ -528,9 +531,9 @@ assumes n‖u‖² ≤ ‖[D,u]‖² for the first eigenfunction. Each assumptio
 - Iteration 8: the heat-excess lemmas and the commutator-quotient window are checked in closed
   form on 396 hypothetical (n, λ₁, t) cases (all satisfied; excess/ceiling = 1 at λ₁ = n/2).
   These test the Lean inequalities, not the conjecture.
-- Iterations 9–19: further closed-form / random-algebraic checks of each new Lean inequality
-  (iteration 19: 9 n-monotonicity cases on λ∈[n/2,n], m∈[n,2n] × s/t grids and 9 random
-  gap-detection sign cases, all satisfied); see the summary file. They do not test the conjecture.
+- Iterations 9–20: further closed-form / random-algebraic checks of each new Lean inequality
+  (iteration 20: 9 cocycle-identity cases, max float residual < 1e-15, and 9 random heat-sign
+  gap-detection cases, all satisfied); see the summary file. They do not test the conjecture.
 
 ![Spectral zeta landscape](visuals/spectral_zeta_determinant_landscape_4k.png)
 ![Connes Dirac](visuals/connes_dirac_torsion_minimal_3d_4k.png)
