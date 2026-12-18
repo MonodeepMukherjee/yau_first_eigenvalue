@@ -774,4 +774,19 @@ theorem commutator_zeta_six_four_window {n : ℕ} (E : ConnesEigenData n) (hn : 
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_six_four_window hn' h_half E.h_takahashi
 
+/-! ### Iteration 49: commutator `δ(7)` sandwiched by the commutator `δ(6)` -/
+
+/-- **Conditional** (`n/2 ≤ λ₁` is a hypothesis; `λ₁ ≤ n` is the Takahashi field): with
+`q = ‖[D,u]‖²/‖u‖²`, `(7/(6n)) δ_q(6) ≤ δ_q(7) ≤ (127/(63n)) δ_q(6)`.
+Algebra; proves nothing about Yau. -/
+theorem commutator_zeta_seven_six_window {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) :
+    7 / (6 * (n : ℝ)) * zetaExcess (E.commEnergyU / E.massU) n 6
+        ≤ zetaExcess (E.commEnergyU / E.massU) n 7
+      ∧ zetaExcess (E.commEnergyU / E.massU) n 7
+        ≤ 127 / (63 * (n : ℝ)) * zetaExcess (E.commEnergyU / E.massU) n 6 := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_seven_six_window hn' h_half E.h_takahashi
+
 end YauFirstEigenvalue.ZetaNoncommutative

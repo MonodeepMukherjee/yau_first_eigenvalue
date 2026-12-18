@@ -1545,6 +1545,38 @@ def zeta_six_four_window_checks(seed: int = 48):
     return out
 
 
+def zeta_seven_six_window_checks(seed: int = 49):
+    """Iteration 49: Lean `zetaExcess_seven_six_window` / `commutator_zeta_seven_six_window`:
+    n/2 <= lam <= n => (7/(6n)) delta(6) <= delta(7) <= (127/(63n)) delta(6). EXACT CLOSED
+    FORM on a HYPOTHETICAL lam grid with RANDOM ALGEBRAIC mass data. Not a Yau test. Also
+    checks the factorization delta(7) = (1/lam - 1/n) * sum_j lam^-(6-j) n^-j."""
+    out = []
+    rng = np.random.default_rng(seed)
+    for n in range(2, 11):
+        ok, min_lo, min_hi, fac_err = True, np.inf, np.inf, 0.0
+        ratios = []
+        for lam in np.linspace(n / 2.0, n, 41)[:-1]:
+            mass = rng.uniform(0.1, 5.0)
+            q = (lam * mass) / mass
+            d6 = q ** -6 - float(n) ** -6
+            d7 = q ** -7 - float(n) ** -7
+            a, b = 1.0 / q, 1.0 / n
+            fac = (a - b) * sum(a ** (6 - j) * b ** j for j in range(7))
+            fac_err = max(fac_err, abs(fac - d7) / max(abs(d7), 1e-300))
+            lo = d7 - (7.0 / (6 * n)) * d6
+            hi = (127.0 / (63 * n)) * d6 - d7
+            min_lo, min_hi = min(min_lo, lo), min(min_hi, hi)
+            ok = ok and lo >= -1e-14 and hi >= -1e-14
+            ratios.append(n * d7 / d6)
+        out.append({"family": "zeta_seven_six_window", "n": n,
+                    "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)",
+                    "min_lower_slack": float(min_lo), "min_upper_slack": float(min_hi),
+                    "factor_rel_err": float(fac_err),
+                    "n_ratio_range": [float(min(ratios)), float(max(ratios))],
+                    "holds": bool(ok and fac_err < 1e-10)})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -1599,11 +1631,12 @@ def main():
     r46 = zeta_six_two_window_checks()
     r47 = zeta_six_three_window_checks()
     r48 = zeta_six_four_window_checks()
+    r49 = zeta_seven_six_window_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
             + r36 + r37 + r38 + r39 + r40 + r41 + r42 + r43 + r44 + r45 + r46 + r47
-            + r48)
+            + r48 + r49)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -1843,6 +1876,10 @@ def main():
          "goal": "n/2 <= lam1 => (3/(2n^2)) delta(4) <= delta(6) <= (21/(5n^2)) delta(4)",
          "status": "done (iteration 48: zetaExcess_six_four_window, "
                    "commutator_zeta_six_four_window)"},
+        {"id": "ncg-49", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "n/2 <= lam1 => (7/(6n)) delta(6) <= delta(7) <= (127/(63n)) delta(6)",
+         "status": "done (iteration 49: zetaExcess_seven_factor, zetaExcess_seven_six_window, "
+                   "commutator_zeta_seven_six_window)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -2294,6 +2331,18 @@ def main():
              f"{min(r['min_upper_slack'] for r in r48):.1e}; n^2*delta(6)/delta(4) "
              f"observed in [{lo_r:.4f}, {hi_r:.4f}] vs bounds [1.5, 4.2] (upper tight at "
              f"lam = n/2, lower approached as lam -> n). Algebra; does not test Yau.")
+    L.append("\n## Iteration 49: s = 7 factorization; delta(7) vs delta(6) on [n/2, n]\n")
+    lo_r = min(r["n_ratio_range"][0] for r in r49)
+    hi_r = max(r["n_ratio_range"][1] for r in r49)
+    L.append(f"- `zetaExcess_seven_factor`, `zetaExcess_seven_six_window` + "
+             f"`commutator_zeta_seven_six_window` (HYPOTHETICAL lam in [n/2,n), RANDOM "
+             f"ALGEBRAIC DATA): {len(r49)} cases, all hold = {all(r['holds'] for r in r49)}; "
+             f"(7/(6n)) delta(6) <= delta(7) <= (127/(63n)) delta(6), min slacks lower "
+             f"{min(r['min_lower_slack'] for r in r49):.1e}, upper "
+             f"{min(r['min_upper_slack'] for r in r49):.1e}; max factorization rel. error "
+             f"{max(r['factor_rel_err'] for r in r49):.1e}; n*delta(7)/delta(6) observed in "
+             f"[{lo_r:.4f}, {hi_r:.4f}] vs bounds [{7/6:.4f}, {127/63:.4f}] (upper tight at "
+             f"lam = n/2). Algebra; does not test Yau.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

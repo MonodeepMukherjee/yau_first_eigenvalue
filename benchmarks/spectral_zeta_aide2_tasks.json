@@ -412,5 +412,11 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "n/2 <= lam1 => (3/(2n^2)) delta(4) <= delta(6) <= (21/(5n^2)) delta(4)",
     "status": "done (iteration 48: zetaExcess_six_four_window, commutator_zeta_six_four_window)"
+  },
+  {
+    "id": "ncg-49",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n/2 <= lam1 => (7/(6n)) delta(6) <= delta(7) <= (127/(63n)) delta(6)",
+    "status": "done (iteration 49: zetaExcess_seven_factor, zetaExcess_seven_six_window, commutator_zeta_seven_six_window)"
   }
 ]
