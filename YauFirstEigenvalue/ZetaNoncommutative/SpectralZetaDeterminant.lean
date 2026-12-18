@@ -698,4 +698,27 @@ theorem logdet_shift_zeta_one_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2
     rw [zetaExcess_one h1 hn]; exact div_nonneg (by linarith) (by positivity)
   exact ⟨le_trans (mul_le_mul_of_nonneg_right h_half hd) hlo, hhi⟩
 
+/-! ### Iteration 33: `s = 2` excess is comparable to `s = 1` excess on the half-window -/
+
+/-- **Conditional** (`n/2 ≤ λ₁ ≤ n` are hypotheses): `(2/n) δ(1) ≤ δ(2) ≤ (3/n) δ(1)`,
+via `δ(2) = δ(1)(λ₁⁻¹ + n⁻¹)`. Algebra; proves nothing about Yau. -/
+theorem zetaExcess_two_one_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 ≤ lam1)
+    (hle : lam1 ≤ n) :
+    2 / n * zetaExcess lam1 n 1 ≤ zetaExcess lam1 n 2
+      ∧ zetaExcess lam1 n 2 ≤ 3 / n * zetaExcess lam1 n 1 := by
+  have h1 : 0 < lam1 := by linarith
+  have hd : 0 ≤ zetaExcess lam1 n 1 := by
+    rw [zetaExcess_one h1 hn]; exact div_nonneg (by linarith) (by positivity)
+  rw [zetaExcess_two_factor h1 hn]
+  have hlo : 2 / n ≤ lam1⁻¹ + n⁻¹ := by
+    have : n⁻¹ ≤ lam1⁻¹ := inv_anti₀ h1 hle
+    rw [div_eq_mul_inv]; linarith
+  have hhi : lam1⁻¹ + n⁻¹ ≤ 3 / n := by
+    have : lam1⁻¹ ≤ 2 / n := by
+      rw [inv_le_comm₀ h1 (by positivity), inv_div]; linarith
+    rw [show (3 : ℝ) / n = 2 / n + n⁻¹ by field_simp; norm_num]; linarith
+  constructor
+  · rw [mul_comm]; exact mul_le_mul_of_nonneg_left hlo hd
+  · rw [mul_comm (3 / n)]; exact mul_le_mul_of_nonneg_left hhi hd
+
 end YauFirstEigenvalue.ZetaNoncommutative

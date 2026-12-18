@@ -534,6 +534,10 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   λ₁δ(1) ≤ log(n/λ₁) ≤ nδ(1)) and `commutator_logdet_zeta_one_window` (**conditional** on
   n/2 ≤ λ₁): (n/2)δ(1) ≤ log(n‖u‖²/‖[D,u]‖²) ≤ nδ(1), so the log det' shift and δ(1) are
   comparable on [n/2, n]. Does not close the gap. Numerics: hypothetical λ grid, n = 2..10.
+  Iteration 33: `zetaExcess_two_one_window` and `commutator_zeta_two_one_window`
+  (**conditional** on n/2 ≤ λ₁ ≤ n): (2/n)δ(1) ≤ δ(2) ≤ (3/n)δ(1), so the s = 1 and s = 2
+  excesses are comparable on [n/2, n]. Does not close the gap. Numerics: hypothetical λ grid,
+  n = 2..10 (all hold).
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

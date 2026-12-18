@@ -3893,3 +3893,12 @@
 {"family": "logdet_zeta_one_window", "n": 8, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": 0.0, "holds": true}
 {"family": "logdet_zeta_one_window", "n": 9, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": 0.0, "holds": true}
 {"family": "logdet_zeta_one_window", "n": 10, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_two_one_window", "n": 2, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_two_one_window", "n": 3, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_two_one_window", "n": 4, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_two_one_window", "n": 5, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_two_one_window", "n": 6, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_two_one_window", "n": 7, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": -6.938893903907228e-18, "holds": true}
+{"family": "zeta_two_one_window", "n": 8, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_two_one_window", "n": 9, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_two_one_window", "n": 10, "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)", "min_lower_slack": 0.0, "min_upper_slack": 0.0, "holds": true}
