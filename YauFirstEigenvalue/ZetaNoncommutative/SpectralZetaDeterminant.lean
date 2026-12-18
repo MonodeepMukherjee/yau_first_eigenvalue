@@ -918,4 +918,51 @@ theorem zetaExcess_four_one_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 �
     mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by positivity)
   constructor <;> nlinarith [hlo, hhi]
 
+/-! ### Iteration 40: `s = 5` excess comparable to `s = 4` excess on the half-window -/
+
+/-- Exact factorisation `δ(5) = (λ₁⁻¹ - n⁻¹)(a⁴+a³b+a²b²+ab³+b⁴)`, `a = λ₁⁻¹, b = n⁻¹`. -/
+theorem zetaExcess_five_factor {lam1 n : ℝ} (h1 : 0 < lam1) (hn : 0 < n) :
+    zetaExcess lam1 n 5 = (lam1⁻¹ - n⁻¹) * (lam1⁻¹ ^ 4 + lam1⁻¹ ^ 3 * n⁻¹
+      + lam1⁻¹ ^ 2 * n⁻¹ ^ 2 + lam1⁻¹ * n⁻¹ ^ 3 + n⁻¹ ^ 4) := by
+  have h1' := h1.ne'
+  have hn' := hn.ne'
+  unfold zetaExcess
+  rw [show (-(5 : ℝ)) = ((-5 : ℤ) : ℝ) by norm_num, Real.rpow_intCast, Real.rpow_intCast]
+  field_simp
+  ring
+
+/-- **Conditional** (`n/2 ≤ λ₁ ≤ n` are hypotheses):
+`(5/(4n)) δ(4) ≤ δ(5) ≤ (31/(15n)) δ(4)`; upper tight at `λ₁ = n/2`, lower as `λ₁ → n`.
+With `a = λ₁⁻¹, b = n⁻¹` the slacks are `(a-b)²(4a³+3a²b+2ab²+b³)/4` and
+`(a-b)(2b-a)(15a³+14a²b+12ab²+8b³)/15`. Algebra; proves nothing about Yau. -/
+theorem zetaExcess_five_four_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 ≤ lam1)
+    (hle : lam1 ≤ n) :
+    5 / (4 * n) * zetaExcess lam1 n 4 ≤ zetaExcess lam1 n 5
+      ∧ zetaExcess lam1 n 5 ≤ 31 / (15 * n) * zetaExcess lam1 n 4 := by
+  have h1 : 0 < lam1 := by linarith
+  have e1 : zetaExcess lam1 n 1 = lam1⁻¹ - n⁻¹ := by
+    unfold zetaExcess
+    rw [Real.rpow_neg_one, Real.rpow_neg_one]
+  rw [zetaExcess_five_factor h1 hn, zetaExcess_four_factor h1 hn,
+    zetaExcess_two_factor h1 hn, e1]
+  have hni : 0 < n⁻¹ := inv_pos.mpr hn
+  have ha : n⁻¹ ≤ lam1⁻¹ := inv_anti₀ h1 hle
+  have hb : lam1⁻¹ ≤ 2 * n⁻¹ := by
+    rw [inv_le_comm₀ h1 (by positivity), mul_inv, inv_inv]
+    rw [div_le_iff₀ (by norm_num : (0 : ℝ) < 2)] at h_half
+    field_simp; linarith
+  have e4 : 5 / (4 * n) = 5 / 4 * n⁻¹ := by field_simp
+  have e15 : 31 / (15 * n) = 31 / 15 * n⁻¹ := by field_simp
+  rw [e4, e15]
+  set a := lam1⁻¹
+  set b := n⁻¹
+  have hlo : 0 ≤ (a - b) ^ 2 * (4 * a ^ 3 + 3 * a ^ 2 * b + 2 * a * b ^ 2 + b ^ 3) := by
+    have : 0 ≤ a := by linarith
+    positivity
+  have hhi : 0 ≤ (a - b) * (2 * b - a) * (15 * a ^ 3 + 14 * a ^ 2 * b + 12 * a * b ^ 2
+      + 8 * b ^ 3) := by
+    have : 0 ≤ a := by linarith
+    exact mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by positivity)
+  constructor <;> nlinarith [hlo, hhi]
+
 end YauFirstEigenvalue.ZetaNoncommutative
