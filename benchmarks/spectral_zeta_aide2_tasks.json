@@ -118,5 +118,17 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "equality D^2 = n(n-2)/4 under |A|^2 <= n forces |A|^2 = n, rough = 0",
     "status": "done (iteration 10: dirac_sq_pinched_eq)"
+  },
+  {
+    "id": "zeta-12",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "log(n/lam1) <= (n - lam1)/lam1 unconditionally",
+    "status": "done (iteration 11: logdet_shift_le_relative)"
+  },
+  {
+    "id": "ncg-10",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "|A|^2 <= n + eps => D^2 >= n(n-2)/4 - eps/4",
+    "status": "done (iteration 11: dirac_sq_pinched_stable)"
   }
 ]

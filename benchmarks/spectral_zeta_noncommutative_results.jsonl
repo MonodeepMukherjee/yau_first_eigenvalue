@@ -3275,3 +3275,129 @@
 {"family": "dirac_pinched_equality", "n": 8, "method": "RANDOM ALGEBRAIC DATA + CLIFFORD EXACT", "samples": 40, "min_gap_random": 0.3725289856031768, "clifford_gap": 0.0, "holds": true}
 {"family": "dirac_pinched_equality", "n": 9, "method": "RANDOM ALGEBRAIC DATA + CLIFFORD EXACT", "samples": 40, "min_gap_random": 0.2862419665779967, "clifford_gap": 0.0, "holds": true}
 {"family": "dirac_pinched_equality", "n": 10, "method": "RANDOM ALGEBRAIC DATA + CLIFFORD EXACT", "samples": 40, "min_gap_random": 0.15551355487891527, "clifford_gap": 0.0, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 2, "lambda1": 1.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.6931471805599453, "relative": 1.0, "slack": 0.3068528194400547, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 2, "lambda1": 1.1, "method": "EXACT CLOSED FORM", "logdet_shift": 0.5978370007556204, "relative": 0.818181818181818, "slack": 0.2203448174261976, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 2, "lambda1": 1.2, "method": "EXACT CLOSED FORM", "logdet_shift": 0.5108256237659907, "relative": 0.6666666666666667, "slack": 0.15584104290067602, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 2, "lambda1": 1.3, "method": "EXACT CLOSED FORM", "logdet_shift": 0.43078291609245417, "relative": 0.5384615384615384, "slack": 0.10767862236908426, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 2, "lambda1": 1.4, "method": "EXACT CLOSED FORM", "logdet_shift": 0.3566749439387324, "relative": 0.42857142857142866, "slack": 0.07189648463269627, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 2, "lambda1": 1.5, "method": "EXACT CLOSED FORM", "logdet_shift": 0.28768207245178085, "relative": 0.3333333333333333, "slack": 0.04565126088155247, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 2, "lambda1": 1.6, "method": "EXACT CLOSED FORM", "logdet_shift": 0.22314355131420976, "relative": 0.24999999999999994, "slack": 0.02685644868579018, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 2, "lambda1": 1.7000000000000002, "method": "EXACT CLOSED FORM", "logdet_shift": 0.16251892949777474, "relative": 0.176470588235294, "slack": 0.013951658737519246, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 2, "lambda1": 1.8, "method": "EXACT CLOSED FORM", "logdet_shift": 0.10536051565782635, "relative": 0.11111111111111108, "slack": 0.005750595453284726, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 2, "lambda1": 1.9, "method": "EXACT CLOSED FORM", "logdet_shift": 0.05129329438755048, "relative": 0.052631578947368474, "slack": 0.0013382845598179927, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 2, "lambda1": 2.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.0, "relative": 0.0, "slack": 0.0, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 3, "lambda1": 1.5, "method": "EXACT CLOSED FORM", "logdet_shift": 0.6931471805599453, "relative": 1.0, "slack": 0.3068528194400547, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 3, "lambda1": 1.6500000000000001, "method": "EXACT CLOSED FORM", "logdet_shift": 0.5978370007556204, "relative": 0.818181818181818, "slack": 0.2203448174261976, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 3, "lambda1": 1.7999999999999998, "method": "EXACT CLOSED FORM", "logdet_shift": 0.5108256237659907, "relative": 0.6666666666666669, "slack": 0.15584104290067613, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 3, "lambda1": 1.9500000000000002, "method": "EXACT CLOSED FORM", "logdet_shift": 0.43078291609245417, "relative": 0.5384615384615383, "slack": 0.10767862236908415, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 3, "lambda1": 2.0999999999999996, "method": "EXACT CLOSED FORM", "logdet_shift": 0.35667494393873256, "relative": 0.4285714285714288, "slack": 0.07189648463269627, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 3, "lambda1": 2.25, "method": "EXACT CLOSED FORM", "logdet_shift": 0.28768207245178085, "relative": 0.3333333333333333, "slack": 0.04565126088155247, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 3, "lambda1": 2.4000000000000004, "method": "EXACT CLOSED FORM", "logdet_shift": 0.22314355131420957, "relative": 0.2499999999999998, "slack": 0.026856448685790235, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 3, "lambda1": 2.5500000000000003, "method": "EXACT CLOSED FORM", "logdet_shift": 0.16251892949777474, "relative": 0.176470588235294, "slack": 0.013951658737519246, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 3, "lambda1": 2.7, "method": "EXACT CLOSED FORM", "logdet_shift": 0.10536051565782614, "relative": 0.11111111111111104, "slack": 0.005750595453284893, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 3, "lambda1": 2.8499999999999996, "method": "EXACT CLOSED FORM", "logdet_shift": 0.05129329438755069, "relative": 0.05263157894736855, "slack": 0.0013382845598178608, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 3, "lambda1": 3.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.0, "relative": 0.0, "slack": 0.0, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 4, "lambda1": 2.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.6931471805599453, "relative": 1.0, "slack": 0.3068528194400547, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 4, "lambda1": 2.2, "method": "EXACT CLOSED FORM", "logdet_shift": 0.5978370007556204, "relative": 0.818181818181818, "slack": 0.2203448174261976, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 4, "lambda1": 2.4, "method": "EXACT CLOSED FORM", "logdet_shift": 0.5108256237659907, "relative": 0.6666666666666667, "slack": 0.15584104290067602, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 4, "lambda1": 2.6, "method": "EXACT CLOSED FORM", "logdet_shift": 0.43078291609245417, "relative": 0.5384615384615384, "slack": 0.10767862236908426, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 4, "lambda1": 2.8, "method": "EXACT CLOSED FORM", "logdet_shift": 0.3566749439387324, "relative": 0.42857142857142866, "slack": 0.07189648463269627, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 4, "lambda1": 3.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.28768207245178085, "relative": 0.3333333333333333, "slack": 0.04565126088155247, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 4, "lambda1": 3.2, "method": "EXACT CLOSED FORM", "logdet_shift": 0.22314355131420976, "relative": 0.24999999999999994, "slack": 0.02685644868579018, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 4, "lambda1": 3.4000000000000004, "method": "EXACT CLOSED FORM", "logdet_shift": 0.16251892949777474, "relative": 0.176470588235294, "slack": 0.013951658737519246, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 4, "lambda1": 3.6, "method": "EXACT CLOSED FORM", "logdet_shift": 0.10536051565782635, "relative": 0.11111111111111108, "slack": 0.005750595453284726, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 4, "lambda1": 3.8, "method": "EXACT CLOSED FORM", "logdet_shift": 0.05129329438755048, "relative": 0.052631578947368474, "slack": 0.0013382845598179927, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 4, "lambda1": 4.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.0, "relative": 0.0, "slack": 0.0, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 5, "lambda1": 2.5, "method": "EXACT CLOSED FORM", "logdet_shift": 0.6931471805599453, "relative": 1.0, "slack": 0.3068528194400547, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 5, "lambda1": 2.75, "method": "EXACT CLOSED FORM", "logdet_shift": 0.5978370007556204, "relative": 0.8181818181818182, "slack": 0.22034481742619783, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 5, "lambda1": 3.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.5108256237659907, "relative": 0.6666666666666666, "slack": 0.1558410429006759, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 5, "lambda1": 3.25, "method": "EXACT CLOSED FORM", "logdet_shift": 0.43078291609245434, "relative": 0.5384615384615384, "slack": 0.1076786223690841, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 5, "lambda1": 3.5, "method": "EXACT CLOSED FORM", "logdet_shift": 0.3566749439387324, "relative": 0.42857142857142855, "slack": 0.07189648463269616, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 5, "lambda1": 3.75, "method": "EXACT CLOSED FORM", "logdet_shift": 0.28768207245178085, "relative": 0.3333333333333333, "slack": 0.04565126088155247, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 5, "lambda1": 4.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.22314355131420976, "relative": 0.25, "slack": 0.026856448685790235, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 5, "lambda1": 4.25, "method": "EXACT CLOSED FORM", "logdet_shift": 0.16251892949777494, "relative": 0.17647058823529413, "slack": 0.01395165873751919, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 5, "lambda1": 4.5, "method": "EXACT CLOSED FORM", "logdet_shift": 0.10536051565782635, "relative": 0.1111111111111111, "slack": 0.005750595453284754, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 5, "lambda1": 4.75, "method": "EXACT CLOSED FORM", "logdet_shift": 0.05129329438755048, "relative": 0.05263157894736842, "slack": 0.0013382845598179371, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 5, "lambda1": 5.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.0, "relative": 0.0, "slack": 0.0, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 6, "lambda1": 3.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.6931471805599453, "relative": 1.0, "slack": 0.3068528194400547, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 6, "lambda1": 3.3000000000000003, "method": "EXACT CLOSED FORM", "logdet_shift": 0.5978370007556204, "relative": 0.818181818181818, "slack": 0.2203448174261976, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 6, "lambda1": 3.5999999999999996, "method": "EXACT CLOSED FORM", "logdet_shift": 0.5108256237659907, "relative": 0.6666666666666669, "slack": 0.15584104290067613, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 6, "lambda1": 3.9000000000000004, "method": "EXACT CLOSED FORM", "logdet_shift": 0.43078291609245417, "relative": 0.5384615384615383, "slack": 0.10767862236908415, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 6, "lambda1": 4.199999999999999, "method": "EXACT CLOSED FORM", "logdet_shift": 0.35667494393873256, "relative": 0.4285714285714288, "slack": 0.07189648463269627, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 6, "lambda1": 4.5, "method": "EXACT CLOSED FORM", "logdet_shift": 0.28768207245178085, "relative": 0.3333333333333333, "slack": 0.04565126088155247, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 6, "lambda1": 4.800000000000001, "method": "EXACT CLOSED FORM", "logdet_shift": 0.22314355131420957, "relative": 0.2499999999999998, "slack": 0.026856448685790235, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 6, "lambda1": 5.1000000000000005, "method": "EXACT CLOSED FORM", "logdet_shift": 0.16251892949777474, "relative": 0.176470588235294, "slack": 0.013951658737519246, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 6, "lambda1": 5.4, "method": "EXACT CLOSED FORM", "logdet_shift": 0.10536051565782614, "relative": 0.11111111111111104, "slack": 0.005750595453284893, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 6, "lambda1": 5.699999999999999, "method": "EXACT CLOSED FORM", "logdet_shift": 0.05129329438755069, "relative": 0.05263157894736855, "slack": 0.0013382845598178608, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 6, "lambda1": 6.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.0, "relative": 0.0, "slack": 0.0, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 7, "lambda1": 3.5, "method": "EXACT CLOSED FORM", "logdet_shift": 0.6931471805599453, "relative": 1.0, "slack": 0.3068528194400547, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 7, "lambda1": 3.8500000000000005, "method": "EXACT CLOSED FORM", "logdet_shift": 0.5978370007556203, "relative": 0.8181818181818179, "slack": 0.2203448174261976, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 7, "lambda1": 4.2, "method": "EXACT CLOSED FORM", "logdet_shift": 0.5108256237659906, "relative": 0.6666666666666666, "slack": 0.15584104290067602, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 7, "lambda1": 4.55, "method": "EXACT CLOSED FORM", "logdet_shift": 0.43078291609245434, "relative": 0.5384615384615385, "slack": 0.10767862236908421, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 7, "lambda1": 4.8999999999999995, "method": "EXACT CLOSED FORM", "logdet_shift": 0.35667494393873256, "relative": 0.4285714285714287, "slack": 0.07189648463269616, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 7, "lambda1": 5.25, "method": "EXACT CLOSED FORM", "logdet_shift": 0.28768207245178085, "relative": 0.3333333333333333, "slack": 0.04565126088155247, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 7, "lambda1": 5.6000000000000005, "method": "EXACT CLOSED FORM", "logdet_shift": 0.22314355131420957, "relative": 0.2499999999999999, "slack": 0.02685644868579032, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 7, "lambda1": 5.950000000000001, "method": "EXACT CLOSED FORM", "logdet_shift": 0.16251892949777474, "relative": 0.1764705882352939, "slack": 0.013951658737519163, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 7, "lambda1": 6.3, "method": "EXACT CLOSED FORM", "logdet_shift": 0.10536051565782635, "relative": 0.11111111111111115, "slack": 0.005750595453284796, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 7, "lambda1": 6.6499999999999995, "method": "EXACT CLOSED FORM", "logdet_shift": 0.05129329438755069, "relative": 0.05263157894736851, "slack": 0.0013382845598178192, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 7, "lambda1": 7.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.0, "relative": 0.0, "slack": 0.0, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 8, "lambda1": 4.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.6931471805599453, "relative": 1.0, "slack": 0.3068528194400547, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 8, "lambda1": 4.4, "method": "EXACT CLOSED FORM", "logdet_shift": 0.5978370007556204, "relative": 0.818181818181818, "slack": 0.2203448174261976, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 8, "lambda1": 4.8, "method": "EXACT CLOSED FORM", "logdet_shift": 0.5108256237659907, "relative": 0.6666666666666667, "slack": 0.15584104290067602, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 8, "lambda1": 5.2, "method": "EXACT CLOSED FORM", "logdet_shift": 0.43078291609245417, "relative": 0.5384615384615384, "slack": 0.10767862236908426, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 8, "lambda1": 5.6, "method": "EXACT CLOSED FORM", "logdet_shift": 0.3566749439387324, "relative": 0.42857142857142866, "slack": 0.07189648463269627, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 8, "lambda1": 6.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.28768207245178085, "relative": 0.3333333333333333, "slack": 0.04565126088155247, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 8, "lambda1": 6.4, "method": "EXACT CLOSED FORM", "logdet_shift": 0.22314355131420976, "relative": 0.24999999999999994, "slack": 0.02685644868579018, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 8, "lambda1": 6.800000000000001, "method": "EXACT CLOSED FORM", "logdet_shift": 0.16251892949777474, "relative": 0.176470588235294, "slack": 0.013951658737519246, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 8, "lambda1": 7.2, "method": "EXACT CLOSED FORM", "logdet_shift": 0.10536051565782635, "relative": 0.11111111111111108, "slack": 0.005750595453284726, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 8, "lambda1": 7.6, "method": "EXACT CLOSED FORM", "logdet_shift": 0.05129329438755048, "relative": 0.052631578947368474, "slack": 0.0013382845598179927, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 8, "lambda1": 8.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.0, "relative": 0.0, "slack": 0.0, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 9, "lambda1": 4.5, "method": "EXACT CLOSED FORM", "logdet_shift": 0.6931471805599453, "relative": 1.0, "slack": 0.3068528194400547, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 9, "lambda1": 4.95, "method": "EXACT CLOSED FORM", "logdet_shift": 0.5978370007556204, "relative": 0.8181818181818181, "slack": 0.22034481742619771, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 9, "lambda1": 5.3999999999999995, "method": "EXACT CLOSED FORM", "logdet_shift": 0.5108256237659907, "relative": 0.6666666666666669, "slack": 0.15584104290067613, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 9, "lambda1": 5.8500000000000005, "method": "EXACT CLOSED FORM", "logdet_shift": 0.43078291609245417, "relative": 0.5384615384615383, "slack": 0.10767862236908415, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 9, "lambda1": 6.3, "method": "EXACT CLOSED FORM", "logdet_shift": 0.3566749439387324, "relative": 0.4285714285714286, "slack": 0.07189648463269621, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 9, "lambda1": 6.75, "method": "EXACT CLOSED FORM", "logdet_shift": 0.28768207245178085, "relative": 0.3333333333333333, "slack": 0.04565126088155247, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 9, "lambda1": 7.2, "method": "EXACT CLOSED FORM", "logdet_shift": 0.22314355131420976, "relative": 0.24999999999999997, "slack": 0.026856448685790207, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 9, "lambda1": 7.65, "method": "EXACT CLOSED FORM", "logdet_shift": 0.16251892949777494, "relative": 0.17647058823529407, "slack": 0.013951658737519135, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 9, "lambda1": 8.1, "method": "EXACT CLOSED FORM", "logdet_shift": 0.10536051565782635, "relative": 0.11111111111111116, "slack": 0.00575059545328481, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 9, "lambda1": 8.549999999999999, "method": "EXACT CLOSED FORM", "logdet_shift": 0.05129329438755069, "relative": 0.05263157894736855, "slack": 0.0013382845598178608, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 9, "lambda1": 9.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.0, "relative": 0.0, "slack": 0.0, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 10, "lambda1": 5.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.6931471805599453, "relative": 1.0, "slack": 0.3068528194400547, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 10, "lambda1": 5.5, "method": "EXACT CLOSED FORM", "logdet_shift": 0.5978370007556204, "relative": 0.8181818181818182, "slack": 0.22034481742619783, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 10, "lambda1": 6.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.5108256237659907, "relative": 0.6666666666666666, "slack": 0.1558410429006759, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 10, "lambda1": 6.5, "method": "EXACT CLOSED FORM", "logdet_shift": 0.43078291609245434, "relative": 0.5384615384615384, "slack": 0.1076786223690841, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 10, "lambda1": 7.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.3566749439387324, "relative": 0.42857142857142855, "slack": 0.07189648463269616, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 10, "lambda1": 7.5, "method": "EXACT CLOSED FORM", "logdet_shift": 0.28768207245178085, "relative": 0.3333333333333333, "slack": 0.04565126088155247, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 10, "lambda1": 8.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.22314355131420976, "relative": 0.25, "slack": 0.026856448685790235, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 10, "lambda1": 8.5, "method": "EXACT CLOSED FORM", "logdet_shift": 0.16251892949777494, "relative": 0.17647058823529413, "slack": 0.01395165873751919, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 10, "lambda1": 9.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.10536051565782635, "relative": 0.1111111111111111, "slack": 0.005750595453284754, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 10, "lambda1": 9.5, "method": "EXACT CLOSED FORM", "logdet_shift": 0.05129329438755048, "relative": 0.05263157894736842, "slack": 0.0013382845598179371, "holds": true}
+{"family": "hypothetical_logdet_relative", "n": 10, "lambda1": 10.0, "method": "EXACT CLOSED FORM", "logdet_shift": 0.0, "relative": 0.0, "slack": 0.0, "holds": true}
+{"family": "dirac_pinched_stable", "n": 2, "eps": 0.0, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.10374150811034333, "holds": true}
+{"family": "dirac_pinched_stable", "n": 2, "eps": 0.5, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.1582752193048763, "holds": true}
+{"family": "dirac_pinched_stable", "n": 2, "eps": 2.0, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.08986936263447098, "holds": true}
+{"family": "dirac_pinched_stable", "n": 3, "eps": 0.0, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.20603278582275197, "holds": true}
+{"family": "dirac_pinched_stable", "n": 3, "eps": 0.5, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.5130717604016373, "holds": true}
+{"family": "dirac_pinched_stable", "n": 3, "eps": 2.0, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.31689426284788436, "holds": true}
+{"family": "dirac_pinched_stable", "n": 4, "eps": 0.0, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.13496025799060574, "holds": true}
+{"family": "dirac_pinched_stable", "n": 4, "eps": 0.5, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.5215673540621952, "holds": true}
+{"family": "dirac_pinched_stable", "n": 4, "eps": 2.0, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.17312211407493527, "holds": true}
+{"family": "dirac_pinched_stable", "n": 5, "eps": 0.0, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.27502887820671784, "holds": true}
+{"family": "dirac_pinched_stable", "n": 5, "eps": 0.5, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.0750898636500934, "holds": true}
+{"family": "dirac_pinched_stable", "n": 5, "eps": 2.0, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.1300214307657428, "holds": true}
+{"family": "dirac_pinched_stable", "n": 6, "eps": 0.0, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.32561358706636145, "holds": true}
+{"family": "dirac_pinched_stable", "n": 6, "eps": 0.5, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.14862299475826823, "holds": true}
+{"family": "dirac_pinched_stable", "n": 6, "eps": 2.0, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.5102731557042794, "holds": true}
+{"family": "dirac_pinched_stable", "n": 7, "eps": 0.0, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.22482740288730163, "holds": true}
+{"family": "dirac_pinched_stable", "n": 7, "eps": 0.5, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.08775368777406278, "holds": true}
+{"family": "dirac_pinched_stable", "n": 7, "eps": 2.0, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.6421251085308732, "holds": true}
+{"family": "dirac_pinched_stable", "n": 8, "eps": 0.0, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.31010768811475664, "holds": true}
+{"family": "dirac_pinched_stable", "n": 8, "eps": 0.5, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.3238884856216657, "holds": true}
+{"family": "dirac_pinched_stable", "n": 8, "eps": 2.0, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.12867331183151265, "holds": true}
+{"family": "dirac_pinched_stable", "n": 9, "eps": 0.0, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.30821164508689236, "holds": true}
+{"family": "dirac_pinched_stable", "n": 9, "eps": 0.5, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.6119850569762022, "holds": true}
+{"family": "dirac_pinched_stable", "n": 9, "eps": 2.0, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.21665299980926278, "holds": true}
+{"family": "dirac_pinched_stable", "n": 10, "eps": 0.0, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.10997694279993198, "holds": true}
+{"family": "dirac_pinched_stable", "n": 10, "eps": 0.5, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.9988844397015733, "holds": true}
+{"family": "dirac_pinched_stable", "n": 10, "eps": 2.0, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_gap": 0.11510973585862416, "holds": true}

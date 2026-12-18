@@ -361,4 +361,13 @@ theorem lam1_ge_of_logdet_shift_le {lam1 n ε : ℝ} (h1 : 0 < lam1) (hn : 0 < n
   rw [← Real.log_le_log_iff hpos h1, Real.log_mul hn.ne' (Real.exp_pos _).ne', Real.log_exp]
   linarith
 
+/-! ### Iteration 11: relative upper bound for the `log det'` shift -/
+
+/-- Unconditional: `log (n/λ₁) ≤ (n - λ₁)/λ₁` for `λ₁, n > 0` (from `log x ≤ x - 1`). -/
+theorem logdet_shift_le_relative {lam1 n : ℝ} (h1 : 0 < lam1) (hn : 0 < n) :
+    Real.log (n / lam1) ≤ (n - lam1) / lam1 := by
+  have h := Real.log_le_sub_one_of_pos (div_pos hn h1)
+  rw [sub_div, div_self h1.ne']
+  exact h
+
 end YauFirstEigenvalue.ZetaNoncommutative

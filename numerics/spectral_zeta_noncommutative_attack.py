@@ -508,6 +508,32 @@ def logdet_recovery_pinch_checks(samples: int = 40, seed: int = 10):
     return out
 
 
+def relative_logdet_stability_checks(samples: int = 40, seed: int = 11):
+    """Iteration 11: Lean `logdet_shift_le_relative` (log(n/lam1) <= (n-lam1)/lam1; EXACT on a
+    HYPOTHETICAL lam1 grid in [n/2, n]) and `dirac_sq_pinched_stable` (|A|^2 <= n + eps =>
+    D^2 >= n(n-2)/4 - eps/4; RANDOM ALGEBRAIC DATA, not geometry)."""
+    out = []
+    for n in range(2, 11):
+        for frac in np.linspace(0.5, 1.0, 11):
+            l1 = float(frac * n)
+            ld, rel = float(np.log(n / l1)), (n - l1) / l1
+            out.append({"family": "hypothetical_logdet_relative", "n": n, "lambda1": l1,
+                        "method": "EXACT CLOSED FORM", "logdet_shift": ld, "relative": rel,
+                        "slack": rel - ld, "holds": bool(ld <= rel + 1e-12)})
+    rng = np.random.default_rng(seed)
+    for n in range(2, 11):
+        for eps in (0.0, 0.5, 2.0):
+            gaps = []
+            for _ in range(samples):
+                a2, rough = rng.uniform(0, n + eps), rng.exponential(1.0)
+                d2 = rough + (n * (n - 1) - a2) / 4
+                gaps.append(d2 - (n * (n - 2) / 4 - eps / 4))
+            out.append({"family": "dirac_pinched_stable", "n": n, "eps": eps,
+                        "method": "RANDOM ALGEBRAIC DATA", "samples": samples,
+                        "min_gap": float(min(gaps)), "holds": bool(min(gaps) >= -1e-12)})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -525,7 +551,8 @@ def main():
     h8 = heat_excess_checks()
     h9 = heat_tangent_checks()
     r10 = logdet_recovery_pinch_checks()
-    recs = cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10
+    r11 = relative_logdet_stability_checks()
+    recs = cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -596,11 +623,17 @@ def main():
         {"id": "ncg-9", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
          "goal": "equality D^2 = n(n-2)/4 under |A|^2 <= n forces |A|^2 = n, rough = 0",
          "status": "done (iteration 10: dirac_sq_pinched_eq)"},
+        {"id": "zeta-12", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "log(n/lam1) <= (n - lam1)/lam1 unconditionally",
+         "status": "done (iteration 11: logdet_shift_le_relative)"},
+        {"id": "ncg-10", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "|A|^2 <= n + eps => D^2 >= n(n-2)/4 - eps/4",
+         "status": "done (iteration 11: dirac_sq_pinched_stable)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
     L = []
-    L.append("# Spectral zeta / Connes Dirac numerics (iteration 10)\n")
+    L.append("# Spectral zeta / Connes Dirac numerics (iteration 11)\n")
     L.append("Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.\n")
     L.append("## Validation: n=2 Clifford torus (exact vs smooth-cutoff fit)\n")
     L.append("| quantity | exact | smooth fit |\n|---|---|---|")
@@ -720,6 +753,15 @@ def main():
     L.append(f"- `dirac_sq_pinched_eq` (RANDOM ALGEBRAIC DATA, not geometry): n = 2..10, "
              f"all hold = {all(r['holds'] for r in dp)}; random min gap = "
              f"{min(r['min_gap_random'] for r in dp):.3e} > 0, Clifford |A|^2 = n gap = 0.")
+    L.append("\n## Iteration 11: relative log det' bound and pinched Dirac stability\n")
+    rl = [r for r in r11 if r["family"] == "hypothetical_logdet_relative"]
+    ps = [r for r in r11 if r["family"] == "dirac_pinched_stable"]
+    L.append(f"- `logdet_shift_le_relative` (EXACT, hypothetical lam1 in [n/2,n]): {len(rl)} "
+             f"cases, all hold = {all(r['holds'] for r in rl)}; max slack "
+             f"{max(r['slack'] for r in rl):.4f} (at lam1 = n/2: 1 - log 2).")
+    L.append(f"- `dirac_sq_pinched_stable` (RANDOM ALGEBRAIC DATA, eps in {{0,0.5,2}}): "
+             f"{len(ps)} cases, all hold = {all(r['holds'] for r in ps)}; min gap "
+             f"{min(r['min_gap'] for r in ps):.3e}.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

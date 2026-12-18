@@ -235,4 +235,13 @@ theorem dirac_sq_pinched_eq {n : ℕ} (L : LichnerowiczGaussData n) (hn : 0 < n)
   have hr := L.h_rough_nonneg
   constructor <;> nlinarith
 
+/-! ### Iteration 11: stability of the pinched Lichnerowicz bound -/
+
+/-- If `|A|² ≤ n + ε` (a hypothesis), then `D² ≥ n(n-2)/4 - ε/4`. Algebraic. -/
+theorem dirac_sq_pinched_stable {n : ℕ} (L : LichnerowiczGaussData n) {ε : ℝ}
+    (h_pinch : L.secondFormSq ≤ n + ε) : (n : ℝ) * (n - 2) / 4 - ε / 4 ≤ L.diracSq := by
+  have hD := dirac_sq_formula L
+  have hr := L.h_rough_nonneg
+  nlinarith
+
 end YauFirstEigenvalue.ZetaNoncommutative
