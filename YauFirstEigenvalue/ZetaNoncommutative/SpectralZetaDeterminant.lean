@@ -965,4 +965,48 @@ theorem zetaExcess_five_four_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 
     exact mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by positivity)
   constructor <;> nlinarith [hlo, hhi]
 
+/-! ### Iteration 41: `s = 5` excess comparable to `s = 1` excess on the half-window -/
+
+/-- **Conditional** (`n/2 ≤ λ₁ ≤ n` are hypotheses):
+`(5/n⁴) δ(1) ≤ δ(5) ≤ (31/n⁴) δ(1)`; upper tight at `λ₁ = n/2`, lower as `λ₁ → n`.
+With `a = λ₁⁻¹, b = n⁻¹`, `δ(5) = (a-b)(a⁴+a³b+a²b²+ab³+b⁴)` and the second factor lies in
+`[5b⁴, 31b⁴]` for `b ≤ a ≤ 2b`. Algebra; proves nothing about Yau. -/
+theorem zetaExcess_five_one_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 ≤ lam1)
+    (hle : lam1 ≤ n) :
+    5 / n ^ 4 * zetaExcess lam1 n 1 ≤ zetaExcess lam1 n 5
+      ∧ zetaExcess lam1 n 5 ≤ 31 / n ^ 4 * zetaExcess lam1 n 1 := by
+  have h1 : 0 < lam1 := by linarith
+  have e1 : zetaExcess lam1 n 1 = lam1⁻¹ - n⁻¹ := by
+    unfold zetaExcess
+    rw [Real.rpow_neg_one, Real.rpow_neg_one]
+  rw [zetaExcess_five_factor h1 hn, e1]
+  have hni : 0 < n⁻¹ := inv_pos.mpr hn
+  have ha : n⁻¹ ≤ lam1⁻¹ := inv_anti₀ h1 hle
+  have hb : lam1⁻¹ ≤ 2 * n⁻¹ := by
+    rw [inv_le_comm₀ h1 (by positivity), mul_inv, inv_inv]
+    rw [div_le_iff₀ (by norm_num : (0 : ℝ) < 2)] at h_half
+    field_simp; linarith
+  have e5 : 5 / n ^ 4 = 5 * n⁻¹ ^ 4 := by field_simp
+  have e31 : 31 / n ^ 4 = 31 * n⁻¹ ^ 4 := by field_simp
+  rw [e5, e31]
+  set a := lam1⁻¹
+  set b := n⁻¹
+  have hd : 0 ≤ a - b := by linarith
+  have hlo : 0 ≤ a ^ 4 + a ^ 3 * b + a ^ 2 * b ^ 2 + a * b ^ 3 - 4 * b ^ 4 := by
+    have h2 : b ^ 2 ≤ a ^ 2 := by nlinarith
+    have h3 : b ^ 3 ≤ a ^ 3 := by nlinarith
+    have h4 : b ^ 4 ≤ a ^ 4 := by nlinarith
+    nlinarith [mul_le_mul_of_nonneg_left h2 (le_of_lt (pow_pos hni 2)),
+      mul_le_mul_of_nonneg_left h3 hni.le, mul_le_mul_of_nonneg_left ha
+        (le_of_lt (pow_pos hni 3))]
+  have hhi : 0 ≤ 30 * b ^ 4 - (a ^ 4 + a ^ 3 * b + a ^ 2 * b ^ 2 + a * b ^ 3) := by
+    have ha0 : 0 ≤ a := by linarith
+    have h2 : a ^ 2 ≤ 4 * b ^ 2 := by nlinarith
+    have h3 : a ^ 3 ≤ 8 * b ^ 3 := by nlinarith
+    have h4 : a ^ 4 ≤ 16 * b ^ 4 := by nlinarith
+    nlinarith [mul_le_mul_of_nonneg_left h2 (le_of_lt (pow_pos hni 2)),
+      mul_le_mul_of_nonneg_left h3 hni.le, mul_le_mul_of_nonneg_left hb
+        (le_of_lt (pow_pos hni 3))]
+  constructor <;> nlinarith [mul_nonneg hd hlo, mul_nonneg hd hhi]
+
 end YauFirstEigenvalue.ZetaNoncommutative
