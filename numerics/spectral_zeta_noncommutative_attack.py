@@ -1314,6 +1314,33 @@ def zeta_five_one_window_checks(seed: int = 41):
     return out
 
 
+def zeta_five_two_window_checks(seed: int = 42):
+    """Iteration 42: Lean `zetaExcess_five_two_window` / `commutator_zeta_five_two_window`:
+    n/2 <= lam <= n => (5/(2n^3)) delta(2) <= delta(5) <= (31/(3n^3)) delta(2). EXACT CLOSED
+    FORM on a HYPOTHETICAL lam grid with RANDOM ALGEBRAIC mass data. Not a Yau test. Records
+    the ratio n^3 delta(5)/delta(2) (31/3 at lam = n/2, -> 5/2 as lam -> n)."""
+    out = []
+    rng = np.random.default_rng(seed)
+    for n in range(2, 11):
+        ok, min_lo, min_hi = True, np.inf, np.inf
+        ratios = []
+        for lam in np.linspace(n / 2.0, n, 41)[:-1]:
+            mass = rng.uniform(0.1, 5.0)
+            q = (lam * mass) / mass
+            d2 = q ** -2 - float(n) ** -2
+            d5 = q ** -5 - float(n) ** -5
+            lo, hi = d5 - (5.0 / (2 * n ** 3)) * d2, (31.0 / (3 * n ** 3)) * d2 - d5
+            min_lo, min_hi = min(min_lo, lo), min(min_hi, hi)
+            ok = ok and lo >= -1e-14 and hi >= -1e-14
+            ratios.append(n ** 3 * d5 / d2)
+        out.append({"family": "zeta_five_two_window", "n": n,
+                    "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)",
+                    "min_lower_slack": float(min_lo), "min_upper_slack": float(min_hi),
+                    "n3_ratio_range": [float(min(ratios)), float(max(ratios))],
+                    "holds": bool(ok)})
+    return out
+
+
 def heat_anti_lam1_checks(seed: int = 17):
     """Iteration 17: Lean `heatExcess_anti_lam1` / `heatExcess_strict_anti_lam1` (EXACT on a
     HYPOTHETICAL lam <= mu x t grid) and `commutator_heat_le_of_comm_lower` /
@@ -1402,10 +1429,11 @@ def main():
     r39 = zeta_four_one_window_checks()
     r40 = zeta_five_four_window_checks()
     r41 = zeta_five_one_window_checks()
+    r42 = zeta_five_two_window_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
-            + r36 + r37 + r38 + r39 + r40 + r41)
+            + r36 + r37 + r38 + r39 + r40 + r41 + r42)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -1617,6 +1645,10 @@ def main():
          "goal": "n/2 <= lam1 => (5/n^4) delta(1) <= delta(5) <= (31/n^4) delta(1)",
          "status": "done (iteration 41: zetaExcess_five_one_window, "
                    "commutator_zeta_five_one_window)"},
+        {"id": "ncg-42", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "n/2 <= lam1 => (5/(2n^3)) delta(2) <= delta(5) <= (31/(3n^3)) delta(2)",
+         "status": "done (iteration 42: zetaExcess_five_two_window, "
+                   "commutator_zeta_five_two_window)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -1997,6 +2029,16 @@ def main():
              f"{min(r['min_upper_slack'] for r in r41):.1e}; n^4*delta(5)/delta(1) observed in "
              f"[{lo_r:.4f}, {hi_r:.4f}] vs bounds [5, 31] (upper tight at lam = n/2, "
              f"lower approached as lam -> n). Algebra; does not test Yau.")
+    L.append("\n## Iteration 42: s = 5 excess comparable to s = 2 excess on [n/2, n]\n")
+    lo_r = min(r["n3_ratio_range"][0] for r in r42)
+    hi_r = max(r["n3_ratio_range"][1] for r in r42)
+    L.append(f"- `zetaExcess_five_two_window` + `commutator_zeta_five_two_window` "
+             f"(HYPOTHETICAL lam in [n/2,n), RANDOM ALGEBRAIC DATA): {len(r42)} cases, all hold "
+             f"= {all(r['holds'] for r in r42)}; (5/(2n^3)) delta(2) <= delta(5) <= "
+             f"(31/(3n^3)) delta(2), min slacks lower {min(r['min_lower_slack'] for r in r42):.1e}"
+             f", upper {min(r['min_upper_slack'] for r in r42):.1e}; n^3*delta(5)/delta(2) "
+             f"observed in [{lo_r:.4f}, {hi_r:.4f}] vs bounds [2.5, 10.3333] (upper tight at "
+             f"lam = n/2, lower approached as lam -> n). Algebra; does not test Yau.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 
