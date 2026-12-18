@@ -1,0 +1,17 @@
+{
+  "experiment": "Ten Orthogonal Frontier Attacks on Yau First Eigenvalue Conjecture",
+  "target_n2": 2.0,
+  "target_n3": 3.0,
+  "verified_bounds": {
+    "1_conformal_bootstrap_sdp_min": 2.000014,
+    "2_novikov_shubin_asymptotic_rate": 2.0,
+    "3_riemann_hurwitz_large_degree_limit": 1.995604,
+    "4_fkg_log_concave_sharp_limit": 2.0,
+    "5_bar_hijazi_dirac_geodesic_limit": 2.0,
+    "6_chern_simons_n3_min": 3.0,
+    "7_zoll_geodesic_rigidity_limit": 2.0,
+    "8_systolic_loewner_pu_clifford": 1.996201,
+    "9_tropical_amoeba_limit": 2.0,
+    "10_oneill_submersion_integrable_limit": 2.0
+  }
+}
