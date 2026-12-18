@@ -1055,6 +1055,30 @@ def zeta_one_gap_sandwich_checks(seed: int = 31):
     return out
 
 
+def logdet_zeta_one_window_checks(seed: int = 32):
+    """Iteration 32: Lean `logdet_shift_zeta_one_sandwich` / `commutator_logdet_zeta_one_window`:
+    lam*delta(1) <= log(n/lam) <= n*delta(1); on n/2 <= lam <= n the lower weight is n/2.
+    EXACT CLOSED FORM on a HYPOTHETICAL lam grid with RANDOM ALGEBRAIC mass data. Not a Yau test."""
+    out = []
+    rng = np.random.default_rng(seed)
+    for n in range(2, 11):
+        ok, min_lo, min_hi = True, np.inf, np.inf
+        for lam in np.linspace(n / 2.0, n, 41):
+            mass = rng.uniform(0.1, 5.0)
+            comm = lam * mass
+            q = comm / mass
+            d1 = 1.0 / q - 1.0 / n
+            ld = np.log(n * mass / comm)
+            min_lo, min_hi = min(min_lo, ld - (n / 2.0) * d1), min(min_hi, n * d1 - ld)
+            ok = ok and q * d1 <= ld + 1e-14 and (n / 2.0) * d1 <= ld + 1e-14
+            ok = ok and ld <= n * d1 + 1e-14
+        out.append({"family": "logdet_zeta_one_window", "n": n,
+                    "method": "EXACT CLOSED FORM + RANDOM ALGEBRAIC DATA (HYPOTHETICAL lam)",
+                    "min_lower_slack": float(min_lo), "min_upper_slack": float(min_hi),
+                    "holds": bool(ok)})
+    return out
+
+
 def heat_anti_lam1_checks(seed: int = 17):
     """Iteration 17: Lean `heatExcess_anti_lam1` / `heatExcess_strict_anti_lam1` (EXACT on a
     HYPOTHETICAL lam <= mu x t grid) and `commutator_heat_le_of_comm_lower` /
@@ -1133,9 +1157,10 @@ def main():
     r29 = zeta_one_deficit_checks()
     r30 = zeta_two_factor_checks()
     r31 = zeta_one_gap_sandwich_checks()
+    r32 = logdet_zeta_one_window_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
-            + r25 + r26 + r27 + r28 + r29 + r30 + r31)
+            + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -1307,6 +1332,10 @@ def main():
          "goal": "n/2 <= lam1 => n^2 delta(1)/2 <= n - |[D,u]|^2/|u|^2 <= n^2 delta(1)",
          "status": "done (iteration 31: zetaExcess_one_gap_sandwich, "
                    "commutator_gap_zeta_one_sandwich)"},
+        {"id": "ncg-32", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "n/2 <= lam1 => (n/2) delta(1) <= log(n|u|^2/|[D,u]|^2) <= n delta(1)",
+         "status": "done (iteration 32: logdet_shift_zeta_one_sandwich, "
+                   "commutator_logdet_zeta_one_window)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -1597,6 +1626,13 @@ def main():
              f"{min(r['min_lower_slack'] for r in r31):.1e}, upper "
              f"{min(r['min_upper_slack'] for r in r31):.1e} (lower tight at lam = n, upper at "
              f"lam = n/2). Algebra; does not test Yau.")
+    L.append("\n## Iteration 32: log det' shift sandwiched by the s = 1 zeta excess\n")
+    L.append(f"- `logdet_shift_zeta_one_sandwich` + `commutator_logdet_zeta_one_window` "
+             f"(HYPOTHETICAL lam in [n/2,n], RANDOM ALGEBRAIC DATA): {len(r32)} cases, all hold = "
+             f"{all(r['holds'] for r in r32)}; (n/2) delta(1) <= log(n/lam) <= n delta(1), min "
+             f"slacks lower {min(r['min_lower_slack'] for r in r32):.1e}, upper "
+             f"{min(r['min_upper_slack'] for r in r32):.1e} (both tight at lam = n). "
+             f"Algebra; does not test Yau.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

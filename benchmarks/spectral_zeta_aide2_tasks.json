@@ -310,5 +310,11 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "n/2 <= lam1 => n^2 delta(1)/2 <= n - |[D,u]|^2/|u|^2 <= n^2 delta(1)",
     "status": "done (iteration 31: zetaExcess_one_gap_sandwich, commutator_gap_zeta_one_sandwich)"
+  },
+  {
+    "id": "ncg-32",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n/2 <= lam1 => (n/2) delta(1) <= log(n|u|^2/|[D,u]|^2) <= n delta(1)",
+    "status": "done (iteration 32: logdet_shift_zeta_one_sandwich, commutator_logdet_zeta_one_window)"
   }
 ]

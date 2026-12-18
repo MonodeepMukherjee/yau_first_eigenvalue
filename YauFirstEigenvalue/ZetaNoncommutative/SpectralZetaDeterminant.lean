@@ -672,4 +672,30 @@ theorem zetaExcess_one_gap_sandwich {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 
   · rw [div_le_div_iff₀ (by positivity) (by positivity)]
     nlinarith [mul_nonneg hg (mul_nonneg hn.le (sub_nonneg.2 h_half))]
 
+/-! ### Iteration 32: `log det'` shift sandwiched by the `s = 1` zeta excess -/
+
+/-- Unconditional (`λ₁, n > 0`): `λ₁ δ(1) ≤ log (n/λ₁) ≤ n δ(1)`. Algebra plus
+`log x ≤ x - 1`; proves nothing about Yau. -/
+theorem logdet_shift_zeta_one_sandwich {lam1 n : ℝ} (h1 : 0 < lam1) (hn : 0 < n) :
+    lam1 * zetaExcess lam1 n 1 ≤ Real.log (n / lam1)
+      ∧ Real.log (n / lam1) ≤ n * zetaExcess lam1 n 1 := by
+  rw [zetaExcess_one h1 hn]
+  have hlo := relative_le_logdet_shift h1 hn
+  have hhi := logdet_shift_le_relative h1 hn
+  have e1 : lam1 * ((n - lam1) / (n * lam1)) = (n - lam1) / n := by field_simp
+  have e2 : n * ((n - lam1) / (n * lam1)) = (n - lam1) / lam1 := by field_simp
+  rw [e1, e2]
+  exact ⟨hlo, hhi⟩
+
+/-- **Conditional** (`n/2 ≤ λ₁ ≤ n` are hypotheses): `(n/2) δ(1) ≤ log (n/λ₁) ≤ n δ(1)`. -/
+theorem logdet_shift_zeta_one_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 ≤ lam1)
+    (hle : lam1 ≤ n) :
+    n / 2 * zetaExcess lam1 n 1 ≤ Real.log (n / lam1)
+      ∧ Real.log (n / lam1) ≤ n * zetaExcess lam1 n 1 := by
+  have h1 : 0 < lam1 := by linarith
+  obtain ⟨hlo, hhi⟩ := logdet_shift_zeta_one_sandwich h1 hn
+  have hd : 0 ≤ zetaExcess lam1 n 1 := by
+    rw [zetaExcess_one h1 hn]; exact div_nonneg (by linarith) (by positivity)
+  exact ⟨le_trans (mul_le_mul_of_nonneg_right h_half hd) hlo, hhi⟩
+
 end YauFirstEigenvalue.ZetaNoncommutative

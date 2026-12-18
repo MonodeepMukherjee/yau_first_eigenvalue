@@ -520,4 +520,19 @@ theorem commutator_gap_zeta_one_sandwich {n : ℕ} (E : ConnesEigenData n) (hn :
   rw [le_div_iff₀ hn2] at hhi
   constructor <;> nlinarith
 
+/-! ### Iteration 32: commutator `log det'` shift sandwiched by `δ(1)` -/
+
+/-- **Conditional** (`n/2 ≤ λ₁` is a hypothesis; `λ₁ ≤ n` is the Takahashi field): with
+`q = ‖[D,u]‖²/‖u‖²`, `(n/2) δ_q(1) ≤ log (n‖u‖²/‖[D,u]‖²) ≤ n δ_q(1)`.
+Algebra; proves nothing about Yau. -/
+theorem commutator_logdet_zeta_one_window {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) :
+    (n : ℝ) / 2 * zetaExcess (E.commEnergyU / E.massU) n 1
+        ≤ Real.log ((n : ℝ) * E.massU / E.commEnergyU)
+      ∧ Real.log ((n : ℝ) * E.massU / E.commEnergyU)
+        ≤ (n : ℝ) * zetaExcess (E.commEnergyU / E.massU) n 1 := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient, commutator_logdet_ratio]
+  exact logdet_shift_zeta_one_window hn' h_half E.h_takahashi
+
 end YauFirstEigenvalue.ZetaNoncommutative

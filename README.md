@@ -530,6 +530,10 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   (proved algebra, **conditional** on the hypothesis n/2 ≤ λ₁; λ₁ ≤ n is the Takahashi field):
   n²δ(1)/2 ≤ n − ‖[D,u]‖²/‖u‖² ≤ n²δ(1), so δ(1) controls the gap linearly on [n/2, n]. It does
   not close the gap. Numerics: closed-form check, hypothetical λ grid, n = 2..10 (all hold).
+  Iteration 32: `logdet_shift_zeta_one_sandwich` (proved, unconditional for λ₁, n > 0:
+  λ₁δ(1) ≤ log(n/λ₁) ≤ nδ(1)) and `commutator_logdet_zeta_one_window` (**conditional** on
+  n/2 ≤ λ₁): (n/2)δ(1) ≤ log(n‖u‖²/‖[D,u]‖²) ≤ nδ(1), so the log det' shift and δ(1) are
+  comparable on [n/2, n]. Does not close the gap. Numerics: hypothetical λ grid, n = 2..10.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

@@ -277,3 +277,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 31: s = 1 excess is linearly equivalent to the gap on [n/2, n]
 
 - `zetaExcess_one_gap_sandwich` + `commutator_gap_zeta_one_sandwich` (HYPOTHETICAL lam in [n/2,n], RANDOM ALGEBRAIC DATA): 9 cases, all hold = True; min slacks lower 0.0e+00, upper 0.0e+00 (lower tight at lam = n, upper at lam = n/2). Algebra; does not test Yau.
+
+## Iteration 32: log det' shift sandwiched by the s = 1 zeta excess
+
+- `logdet_shift_zeta_one_sandwich` + `commutator_logdet_zeta_one_window` (HYPOTHETICAL lam in [n/2,n], RANDOM ALGEBRAIC DATA): 9 cases, all hold = True; (n/2) delta(1) <= log(n/lam) <= n delta(1), min slacks lower -8.3e-17, upper 0.0e+00 (both tight at lam = n). Algebra; does not test Yau.
