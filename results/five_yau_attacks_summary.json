@@ -1,0 +1,26 @@
+{
+  "repository": "yau_first_eigenvalue",
+  "target_conjecture": "lambda_1(Sigma^n) = n for embedded minimal hypersurfaces in S^{n+1}",
+  "attacks": {
+    "1_reilly_bochner": {
+      "equator_minimal_limit": 2.0,
+      "target_n2": 2.0
+    },
+    "2_yang_yau_mobius": {
+      "balanced_center_of_mass_t": 0.0,
+      "sharp_lambda1_upper_bound": 1.5676734353812334
+    },
+    "3_simons_pinching": {
+      "clifford_pinching_threshold_A2": 2.0,
+      "lambda1_at_threshold": 2.00000053518498
+    },
+    "4_cheeger_nodal": {
+      "minimal_cheeger_constant_h": 1.27324,
+      "cheeger_spectral_floor": 0.405285
+    },
+    "5_almgren_pitts_minmax": {
+      "clifford_sweepout_width": 22.6902,
+      "spectral_correspondence": 2.0
+    }
+  }
+}
