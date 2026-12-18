@@ -278,4 +278,19 @@ theorem commutator_logdet_window {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n)
   exact ⟨Real.log_nonneg ((one_le_div h1).2 E.h_takahashi),
     logdet_shift_le_two_relative hn' h_half E.h_takahashi⟩
 
+/-! ### Iteration 15: heat-trace excess of the commutator quotient -/
+
+/-- **Conditional** (`n/2 ≤ λ₁` is a hypothesis): with `q = ‖[D,u]‖²/‖u‖²`, for `t ≥ 0`,
+`0 ≤ e^{-tq} - e^{-tn} ≤ t · (n‖u‖² - ‖[D,u]‖²)/‖u‖² · e^{-tn/2}`. -/
+theorem commutator_heat_window {n : ℕ} (E : ConnesEigenData n) {t : ℝ} (ht : 0 ≤ t)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) :
+    0 ≤ heatExcess (E.commEnergyU / E.massU) n t ∧
+      heatExcess (E.commEnergyU / E.massU) n t ≤
+        t * (((n : ℝ) * E.massU - E.commEnergyU) / E.massU) * Real.exp (-(t * ((n : ℝ) / 2))) := by
+  rw [commutator_rayleigh_quotient, (commutator_deficit_eq E).1,
+    mul_div_assoc, div_self E.h_mass.ne', mul_one]
+  refine ⟨?_, heatExcess_le_window_linear ht h_half E.h_takahashi⟩
+  have hn : (0 : ℝ) ≤ (n : ℝ) - E.lam1 := by linarith [E.h_takahashi]
+  exact (mul_nonneg (mul_nonneg ht hn) (Real.exp_pos _).le).trans (heatExcess_ge_tangent _ _ _)
+
 end YauFirstEigenvalue.ZetaNoncommutative

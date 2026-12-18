@@ -156,7 +156,7 @@
     "status": "done (iteration 13: commutator_logdet_ratio)"
   },
   {
-    "id": "zeta-14",
+    "id": "zeta-15",
     "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
     "goal": "Heat excess linear in the gap on [n/2,n]: <= t(n-lam1)e^{-tn/2}",
     "status": "done (iteration 14: heatExcess_le_window_linear)"
@@ -166,5 +166,17 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "Commutator log det' window 0 <= log(n|u|^2/|[D,u]|^2) <= 2(n-lam1)/n",
     "status": "done (iteration 14: commutator_logdet_window)"
+  },
+  {
+    "id": "zeta-16",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "n/2 <= lam1 <= n => heat excess <= t n log(n/lam1) e^{-tn/2}",
+    "status": "done (iteration 15: heatExcess_le_logdet_shift_window)"
+  },
+  {
+    "id": "ncg-15",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "0 <= heatExcess(q) <= t (n|u|^2-|[D,u]|^2)/|u|^2 e^{-tn/2}",
+    "status": "done (iteration 15: commutator_heat_window)"
   }
 ]

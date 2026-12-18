@@ -1,4 +1,4 @@
-# Spectral zeta / Connes Dirac numerics (iteration 13)
+# Spectral zeta / Connes Dirac numerics (iteration 15)
 
 Yau's conjecture is OPEN. These numerics are consistency checks, not proofs.
 
@@ -203,3 +203,8 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 
 - `heatExcess_le_window_linear` (EXACT, hypothetical lam1 in [n/2,n], t in [0,3]): 9 cases, all hold = True; min slack 0.00e+00 (0 at t = 0 or lam1 = n).
 - `commutator_logdet_window` (RANDOM ALGEBRAIC DATA): 9 cases, all hold = True; min slack 1.01e-03.
+
+## Iteration 15: heat excess vs log det' shift and commutator heat window
+
+- `heatExcess_le_logdet_shift_window` (EXACT, hypothetical lam1 in [n/2,n], t in [0,3]): 9 cases, all hold = True; min slack 0.00e+00 (0 at t = 0 or lam1 = n).
+- `commutator_heat_window` (RANDOM ALGEBRAIC DATA, t in [0,3]): 9 cases, all hold = True; min slack 1.27e-06.
