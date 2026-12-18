@@ -293,4 +293,15 @@ theorem commutator_heat_window {n : ℕ} (E : ConnesEigenData n) {t : ℝ} (ht :
   have hn : (0 : ℝ) ≤ (n : ℝ) - E.lam1 := by linarith [E.h_takahashi]
   exact (mul_nonneg (mul_nonneg ht hn) (Real.exp_pos _).le).trans (heatExcess_ge_tangent _ _ _)
 
+/-! ### Iteration 16: heat-trace excess of the commutator quotient, lower bound -/
+
+/-- **Conditional** (`n/2 ≤ λ₁` is a hypothesis): with `q = ‖[D,u]‖²/‖u‖²`, for `t ≥ 0`,
+`t · (n/2) · log (n/q) · e^{-tn} ≤ e^{-tq} - e^{-tn}`. -/
+theorem commutator_heat_logdet_lower {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n)
+    {t : ℝ} (ht : 0 ≤ t) (h_half : (n : ℝ) / 2 ≤ E.lam1) :
+    t * ((n : ℝ) / 2) * Real.log ((n : ℝ) / (E.commEnergyU / E.massU)) *
+        Real.exp (-(t * (n : ℝ))) ≤ heatExcess (E.commEnergyU / E.massU) n t := by
+  rw [commutator_rayleigh_quotient]
+  exact logdet_shift_window_le_heatExcess (by exact_mod_cast hn) ht h_half E.h_takahashi
+
 end YauFirstEigenvalue.ZetaNoncommutative

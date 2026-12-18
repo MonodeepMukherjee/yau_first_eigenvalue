@@ -3653,3 +3653,21 @@
 {"family": "commutator_heat_window", "n": 8, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 2.2450991972199248e-05, "holds": true}
 {"family": "commutator_heat_window", "n": 9, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 5.329554246699506e-06, "holds": true}
 {"family": "commutator_heat_window", "n": 10, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 4.477274281824868e-06, "holds": true}
+{"family": "hypothetical_heat_logdet_lower", "n": 2, "method": "EXACT CLOSED FORM", "grid": "11 lam1 x 31 t", "min_slack": 0.0, "holds": true, "ratio_min": 0.002817825381009257, "ratio_max": 0.8020912834346626}
+{"family": "hypothetical_heat_logdet_lower", "n": 3, "method": "EXACT CLOSED FORM", "grid": "11 lam1 x 31 t", "min_slack": 0.0, "holds": true, "ratio_min": 0.00015192649840456218, "ratio_max": 0.7275826708180214}
+{"family": "hypothetical_heat_logdet_lower", "n": 4, "method": "EXACT CLOSED FORM", "grid": "11 lam1 x 31 t", "min_slack": 0.0, "holds": true, "ratio_min": 8.206518593342611e-06, "ratio_max": 0.659996756808194}
+{"family": "hypothetical_heat_logdet_lower", "n": 5, "method": "EXACT CLOSED FORM", "grid": "11 lam1 x 31 t", "min_slack": 0.0, "holds": true, "ratio_min": 4.441034007300679e-07, "ratio_max": 0.5986902161664739}
+{"family": "hypothetical_heat_logdet_lower", "n": 6, "method": "EXACT CLOSED FORM", "grid": "11 lam1 x 31 t", "min_slack": 0.0, "holds": true, "ratio_min": 2.4076924331452936e-08, "ratio_max": 0.5430795196225907}
+{"family": "hypothetical_heat_logdet_lower", "n": 7, "method": "EXACT CLOSED FORM", "grid": "11 lam1 x 31 t", "min_slack": 0.0, "holds": true, "ratio_min": 1.3076759767972804e-09, "ratio_max": 0.49263537484138714}
+{"family": "hypothetical_heat_logdet_lower", "n": 8, "method": "EXACT CLOSED FORM", "grid": "11 lam1 x 31 t", "min_slack": 0.0, "holds": true, "ratio_min": 7.114927372062068e-11, "ratio_max": 0.4468776842967412}
+{"family": "hypothetical_heat_logdet_lower", "n": 9, "method": "EXACT CLOSED FORM", "grid": "11 lam1 x 31 t", "min_slack": 0.0, "holds": true, "ratio_min": 3.877926308984696e-12, "ratio_max": 0.4053709719785074}
+{"family": "hypothetical_heat_logdet_lower", "n": 10, "method": "EXACT CLOSED FORM", "grid": "11 lam1 x 31 t", "min_slack": 0.0, "holds": true, "ratio_min": 2.1172574962588042e-13, "ratio_max": 0.36772023533034726}
+{"family": "commutator_heat_logdet_lower", "n": 2, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 0.000833244519696822, "holds": true}
+{"family": "commutator_heat_logdet_lower", "n": 3, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 9.98507117832824e-05, "holds": true}
+{"family": "commutator_heat_logdet_lower", "n": 4, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 3.0667481647606915e-06, "holds": true}
+{"family": "commutator_heat_logdet_lower", "n": 5, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 7.468451609982999e-07, "holds": true}
+{"family": "commutator_heat_logdet_lower", "n": 6, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 7.202456664246925e-07, "holds": true}
+{"family": "commutator_heat_logdet_lower", "n": 7, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 3.752837859596321e-09, "holds": true}
+{"family": "commutator_heat_logdet_lower", "n": 8, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 1.2194933062128692e-10, "holds": true}
+{"family": "commutator_heat_logdet_lower", "n": 9, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 5.821677757789194e-12, "holds": true}
+{"family": "commutator_heat_logdet_lower", "n": 10, "method": "RANDOM ALGEBRAIC DATA", "samples": 40, "min_slack": 9.248892065118189e-13, "holds": true}

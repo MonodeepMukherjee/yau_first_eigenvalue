@@ -178,5 +178,17 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "0 <= heatExcess(q) <= t (n|u|^2-|[D,u]|^2)/|u|^2 e^{-tn/2}",
     "status": "done (iteration 15: commutator_heat_window)"
+  },
+  {
+    "id": "zeta-17",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "n/2 <= lam1 <= n => t (n/2) log(n/lam1) e^{-tn} <= heat excess",
+    "status": "done (iteration 16: logdet_shift_window_le_heatExcess)"
+  },
+  {
+    "id": "ncg-16",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "t (n/2) log(n|u|^2/|[D,u]|^2) e^{-tn} <= heatExcess(q)",
+    "status": "done (iteration 16: commutator_heat_logdet_lower)"
   }
 ]

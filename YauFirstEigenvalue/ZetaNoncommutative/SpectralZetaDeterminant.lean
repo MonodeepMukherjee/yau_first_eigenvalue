@@ -423,4 +423,24 @@ theorem heatExcess_le_logdet_shift_window {lam1 n t : ℝ} (hn : 0 < n) (ht : 0 
         mul_le_mul_of_nonneg_right this he
     _ = t * n * Real.log (n / lam1) * Real.exp (-(t * (n / 2))) := by ring
 
+/-! ### Iteration 16: heat-trace excess bounded below by the `log det'` shift -/
+
+/-- **Conditional** (`n/2 ≤ λ₁ ≤ n` are hypotheses): for `t ≥ 0`,
+`t · (n/2) · log (n/λ₁) · e^{-tn} ≤ heatExcess`. Together with
+`heatExcess_le_logdet_shift_window` the heat excess is two-sided comparable to `log (n/λ₁)`. -/
+theorem logdet_shift_window_le_heatExcess {lam1 n t : ℝ} (hn : 0 < n) (ht : 0 ≤ t)
+    (h_half : n / 2 ≤ lam1) (h_le : lam1 ≤ n) :
+    t * (n / 2) * Real.log (n / lam1) * Real.exp (-(t * n)) ≤ heatExcess lam1 n t := by
+  have h1 : 0 < lam1 := by linarith
+  have hr := logdet_shift_le_relative h1 hn
+  rw [le_div_iff₀ h1] at hr
+  have hl : 0 ≤ Real.log (n / lam1) := Real.log_nonneg ((one_le_div h1).2 h_le)
+  have hg : n / 2 * Real.log (n / lam1) ≤ n - lam1 := by nlinarith
+  have he := (Real.exp_pos (-(t * n))).le
+  refine le_trans ?_ (heatExcess_ge_tangent lam1 n t)
+  calc t * (n / 2) * Real.log (n / lam1) * Real.exp (-(t * n))
+      = t * (n / 2 * Real.log (n / lam1)) * Real.exp (-(t * n)) := by ring
+    _ ≤ t * (n - lam1) * Real.exp (-(t * n)) :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hg ht) he
+
 end YauFirstEigenvalue.ZetaNoncommutative
