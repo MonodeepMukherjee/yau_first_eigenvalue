@@ -970,4 +970,16 @@ theorem commutator_zeta_tsum_le_half_window {n : ℕ} (E : ConnesEigenData n) (h
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_le_half_window hn' h_half
 
+/-! ### Iteration 495: linear gap control from commutator data -/
+
+/-- With `q = ‖[D,u]‖²/‖u‖²`, `n > 2`, `λ₁ ≥ n/2`: `n - λ₁ ≤ (n-1)² ∑_k δ_q(k)`.
+Bookkeeping only; does not close the gap. -/
+theorem commutator_zeta_tsum_linear_gap {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) :
+    (n : ℝ) - E.lam1
+      ≤ ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_linear_gap hn' h_half
+
 end YauFirstEigenvalue.ZetaNoncommutative

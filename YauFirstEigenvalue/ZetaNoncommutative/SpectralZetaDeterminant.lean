@@ -1842,4 +1842,20 @@ theorem zetaExcess_tsum_le_half_window {lam1 n : ℝ} (hn : 2 < n) (h_half : n /
     field_simp; ring
   linarith
 
+/-! ### Iteration 495: linear gap control by the summed excess -/
+
+/-- On the window `λ₁ ≥ n/2`, `n > 2`: `n - λ₁ ≤ (n - 1)² ∑_k δ(k)`, since the difference is
+`(n - λ₁)²/(λ₁ - 1) ≥ 0`. Holds on both sides of `n`. Bounding `∑_k δ(k)` by `0` is the
+missing analytic input; this does not prove Yau. -/
+theorem zetaExcess_tsum_linear_gap {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ lam1) :
+    n - lam1 ≤ (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k := by
+  rw [(zetaExcess_hasSum hn h_half).tsum_eq]
+  have hl : 0 < lam1 - 1 := by linarith
+  have hn1 : n - 1 ≠ 0 := by linarith
+  have key : (n - 1) ^ 2 * (1 / (lam1 - 1) - 1 / (n - 1)) - (n - lam1)
+      = (n - lam1) ^ 2 / (lam1 - 1) := by
+    field_simp; ring
+  have : 0 ≤ (n - lam1) ^ 2 / (lam1 - 1) := by positivity
+  linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

@@ -4156,3 +4156,11 @@
 {"family": "zeta_tsum_le_half_window", "n": 8, "bound": 0.19047619047619047, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_S": 0.1904761904761905, "equality_error": 2.7755575615628914e-17, "holds": true}
 {"family": "zeta_tsum_le_half_window", "n": 9, "bound": 0.16071428571428573, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_S": 0.1607142857142857, "equality_error": 2.7755575615628914e-17, "holds": true}
 {"family": "zeta_tsum_le_half_window", "n": 10, "bound": 0.1388888888888889, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_S": 0.1388888888888889, "equality_error": 0.0, "holds": true}
+{"family": "zeta_tsum_linear_gap", "n": 3, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": 0.0, "max_slack_identity_error": 8.881784197001252e-16, "holds": true}
+{"family": "zeta_tsum_linear_gap", "n": 4, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": 0.0, "max_slack_identity_error": 8.881784197001252e-16, "holds": true}
+{"family": "zeta_tsum_linear_gap", "n": 5, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": 0.0, "max_slack_identity_error": 1.3322676295501878e-15, "holds": true}
+{"family": "zeta_tsum_linear_gap", "n": 6, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": 0.0, "max_slack_identity_error": 1.5543122344752192e-15, "holds": true}
+{"family": "zeta_tsum_linear_gap", "n": 7, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": 0.0, "max_slack_identity_error": 1.7763568394002505e-15, "holds": true}
+{"family": "zeta_tsum_linear_gap", "n": 8, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": 0.0, "max_slack_identity_error": 8.881784197001252e-16, "holds": true}
+{"family": "zeta_tsum_linear_gap", "n": 9, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": 0.0, "max_slack_identity_error": 1.7208456881689926e-15, "holds": true}
+{"family": "zeta_tsum_linear_gap", "n": 10, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": 0.0, "max_slack_identity_error": 1.7763568394002505e-15, "holds": true}

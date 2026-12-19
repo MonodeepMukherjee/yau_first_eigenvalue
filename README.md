@@ -646,6 +646,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 494: `zetaExcess_tsum_le_half_window` / `commutator_zeta_tsum_le_half_window`
   (proved, n > 2, λ₁ ≥ n/2): ∑ₖ δ(k) ≤ n/((n−2)(n−1)), equality at λ₁ = n/2. A priori bound
   only; showing ∑ₖ δ(k) = 0 is the missing analytic input, so the conjecture is not proved.
+  Iteration 495: `zetaExcess_tsum_linear_gap` / `commutator_zeta_tsum_linear_gap` (proved,
+  n > 2, λ₁ ≥ n/2): n − λ₁ ≤ (n−1)²∑ₖ δ(k), slack (n−λ₁)²/(λ₁−1). Linear gap control only;
+  ∑ₖ δ(k) ≤ 0 remains the unproved analytic input, so the conjecture is not proved.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

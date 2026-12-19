@@ -1807,6 +1807,27 @@ def zeta_tsum_rigidity_checks():
     return out
 
 
+def zeta_tsum_linear_gap_checks():
+    """Iteration 495: Lean `zetaExcess_tsum_linear_gap`: n > 2, lam >= n/2 =>
+    n - lam <= (n-1)^2 S, slack (n-lam)^2/(lam-1). S from TRUNCATED SUM (K terms);
+    HYPOTHETICAL lam grid. Not a Yau test."""
+    out = []
+    K = 4000
+    k = np.arange(K, dtype=float)
+    for n in range(3, 11):
+        min_slack, max_err = np.inf, 0.0
+        for lam in np.linspace(0.5 * n, 1.5 * n, 41):
+            S = float(np.sum(lam ** (-k) - float(n) ** (-k)))
+            slack = (n - 1) ** 2 * S - (n - lam)
+            min_slack = min(min_slack, slack)
+            max_err = max(max_err, abs(slack - (n - lam) ** 2 / (lam - 1)))
+        out.append({"family": "zeta_tsum_linear_gap", "n": n,
+                    "method": f"TRUNCATED SUM K={K} (HYPOTHETICAL lam)",
+                    "min_slack": min_slack, "max_slack_identity_error": max_err,
+                    "holds": bool(min_slack >= -1e-9)})
+    return out
+
+
 def zeta_tsum_le_half_window_checks():
     """Iteration 494: Lean `zetaExcess_tsum_le_half_window`: n > 2, lam >= n/2 =>
     S = sum_k delta(k) <= n/((n-2)(n-1)), equality at lam = n/2. S from TRUNCATED SUM (K terms);
@@ -1947,12 +1968,13 @@ def main():
     r492 = zeta_tsum_inversion_checks()
     r493 = zeta_tsum_gap_formula_checks()
     r494 = zeta_tsum_le_half_window_checks()
+    r495 = zeta_tsum_linear_gap_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
             + r36 + r37 + r38 + r39 + r40 + r41 + r42 + r43 + r44 + r45 + r46 + r47
             + r48 + r49 + r50 + r51 + r52 + r53 + r54 + r487 + r488 + r489
-            + r490 + r491 + r492 + r493 + r494)
+            + r490 + r491 + r492 + r493 + r494 + r495)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -2250,6 +2272,10 @@ def main():
          "goal": "n > 2, n/2 <= lam1 => sum_k delta(k) <= n/((n-2)(n-1))",
          "status": "done (iteration 494: zetaExcess_tsum_le_half_window, "
                    "commutator_zeta_tsum_le_half_window)"},
+        {"id": "ncg-495", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "n > 2, n/2 <= lam1 => n - lam1 <= (n-1)^2 sum_k delta(k)",
+         "status": "done (iteration 495: zetaExcess_tsum_linear_gap, "
+                   "commutator_zeta_tsum_linear_gap)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -2806,6 +2832,11 @@ def main():
              f"[0.5, 1.5], n = 3..10): all hold = {all(r['holds'] for r in r494)}, max "
              f"equality error at lam = n/2 {max(r['equality_error'] for r in r494):.2e}. "
              f"A priori bound; not a Yau test.")
+    L.append("\n## Iteration 495: linear gap control by the summed excess\n")
+    L.append(f"- `zetaExcess_tsum_linear_gap` (TRUNCATED sum K=4000, HYPOTHETICAL lam/n in "
+             f"[0.5, 1.5], n = 3..10): all hold = {all(r['holds'] for r in r495)}, min slack "
+             f"{min(r['min_slack'] for r in r495):.2e}, slack-identity error "
+             f"{max(r['max_slack_identity_error'] for r in r495):.2e}. Not a Yau test.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 
