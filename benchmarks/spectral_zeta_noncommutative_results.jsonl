@@ -4492,3 +4492,11 @@
 {"family": "zeta_total_remainder_sub_le", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "max_slope_over_L": 0.9002130681818182, "holds": true}
 {"family": "zeta_total_remainder_sub_le", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "max_slope_over_L": 0.903274627269042, "holds": true}
 {"family": "zeta_total_remainder_sub_le", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "max_slope_over_L": 0.9055857637172516, "holds": true}
+{"family": "zeta_total_remainder_midpoint_convex", "n": 3, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_jensen_gap": 0.0, "holds": true}
+{"family": "zeta_total_remainder_midpoint_convex", "n": 4, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_jensen_gap": 0.0, "holds": true}
+{"family": "zeta_total_remainder_midpoint_convex", "n": 5, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_jensen_gap": 0.0, "holds": true}
+{"family": "zeta_total_remainder_midpoint_convex", "n": 6, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_jensen_gap": 0.0, "holds": true}
+{"family": "zeta_total_remainder_midpoint_convex", "n": 7, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_jensen_gap": 0.0, "holds": true}
+{"family": "zeta_total_remainder_midpoint_convex", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_jensen_gap": 0.0, "holds": true}
+{"family": "zeta_total_remainder_midpoint_convex", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_jensen_gap": 0.0, "holds": true}
+{"family": "zeta_total_remainder_midpoint_convex", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_jensen_gap": 0.0, "holds": true}

@@ -2967,4 +2967,57 @@ theorem zetaExcess_tsum_remainder_tsum_sub_le {lam mu n : ℝ} (hn : 2 < n)
   rw [hsplit, hfin]
   exact mul_le_mul_of_nonneg_left hcore (sq_nonneg _)
 
+/-! ### Iteration 549: the total remainder is midpoint-convex in `λ` on `[n/2, n]` -/
+
+/-- Tangent-line inequality for `f(y) = (N-y)/y²` on `(0, N]`: the gap equals
+`(a-m)²(N(m+2a)-am)/(a²m³) ≥ 0`. Elementary. -/
+theorem remainder_core_tangent {a m N : ℝ} (ha : 0 < a) (hm : 0 < m) (haN : a ≤ N) :
+    (N - m) / m ^ 2 - (2 * N - m) * (a - m) / m ^ 3 ≤ (N - a) / a ^ 2 := by
+  rw [← sub_nonneg]
+  have key : (N - a) / a ^ 2 - ((N - m) / m ^ 2 - (2 * N - m) * (a - m) / m ^ 3)
+      = (a - m) ^ 2 * (N * (m + 2 * a) - a * m) / (a ^ 2 * m ^ 3) := by
+    field_simp; ring
+  rw [key]
+  apply div_nonneg _ (by positivity)
+  exact mul_nonneg (sq_nonneg _) (by nlinarith)
+
+/-- For `n > 2` and `λ, μ ∈ [n/2, n]`, the total remainder at the midpoint is at most the
+average of the totals: `T((λ+μ)/2) ≤ (T(λ)+T(μ))/2`. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_tsum_midpoint_convex {lam mu n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hle : lam ≤ n) (hm : n / 2 ≤ mu) (hme : mu ≤ n) :
+    (∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess ((lam + mu) / 2) n i
+        - ∑ j ∈ Finset.range m, (n - (lam + mu) / 2) ^ (j + 1) / (n - 1) ^ j))
+      ≤ ((∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+          - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j))
+        + ∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess mu n i
+          - ∑ j ∈ Finset.range m, (n - mu) ^ (j + 1) / (n - 1) ^ j)) / 2 := by
+  rw [(zetaExcess_tsum_remainder_hasSum hn (by linarith : n / 2 ≤ (lam + mu) / 2)
+      (by linarith : (lam + mu) / 2 ≤ n)).tsum_eq,
+    (zetaExcess_tsum_remainder_hasSum hn hl hle).tsum_eq,
+    (zetaExcess_tsum_remainder_hasSum hn hm hme).tsum_eq]
+  set c := (lam + mu) / 2 - 1 with hc
+  have hc0 : 0 < c := by rw [hc]; linarith
+  have t1 := remainder_core_tangent (N := n - 1) (by linarith : 0 < lam - 1) hc0
+    (by linarith : lam - 1 ≤ n - 1)
+  have t2 := remainder_core_tangent (N := n - 1) (by linarith : 0 < mu - 1) hc0
+    (by linarith : mu - 1 ≤ n - 1)
+  have e1 : n - 1 - (lam - 1) = n - lam := by ring
+  have e2 : n - 1 - (mu - 1) = n - mu := by ring
+  have e3 : n - 1 - c = n - (lam + mu) / 2 := by rw [hc]; ring
+  rw [e1, e3] at t1
+  rw [e2, e3] at t2
+  have hsum : (2 * (n - 1) - c) * (lam - 1 - c) / c ^ 3
+      + (2 * (n - 1) - c) * (mu - 1 - c) / c ^ 3 = 0 := by
+    rw [← add_div, div_eq_zero_iff]; left; rw [hc]; ring
+  have hconv : (n - (lam + mu) / 2) / ((lam + mu) / 2 - 1) ^ 2
+      ≤ ((n - lam) / (lam - 1) ^ 2 + (n - mu) / (mu - 1) ^ 2) / 2 := by
+    rw [← hc]; linarith
+  have hN : 0 ≤ (n - 1) ^ 2 := sq_nonneg _
+  have := mul_le_mul_of_nonneg_left hconv hN
+  calc (n - 1) ^ 2 * (n - (lam + mu) / 2) / ((lam + mu) / 2 - 1) ^ 2
+      = (n - 1) ^ 2 * ((n - (lam + mu) / 2) / ((lam + mu) / 2 - 1) ^ 2) := by ring
+    _ ≤ (n - 1) ^ 2 * (((n - lam) / (lam - 1) ^ 2 + (n - mu) / (mu - 1) ^ 2) / 2) := this
+    _ = ((n - 1) ^ 2 * (n - lam) / (lam - 1) ^ 2
+        + (n - 1) ^ 2 * (n - mu) / (mu - 1) ^ 2) / 2 := by ring
+
 end YauFirstEigenvalue.ZetaNoncommutative

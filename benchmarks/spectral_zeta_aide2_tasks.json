@@ -748,5 +748,11 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "n > 2, n/2 <= lam <= mu <= n: R(lam) - R(mu) <= L (mu - lam); Connes",
     "status": "done (iteration 548: zetaExcess_tsum_remainder_tsum_sub_le, commutator_zeta_remainder_tsum_sub_le)"
+  },
+  {
+    "id": "ncg-549",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n > 2, lam, mu in [n/2, n]: R((lam+mu)/2) <= (R(lam)+R(mu))/2; Connes",
+    "status": "done (iteration 549: zetaExcess_tsum_remainder_tsum_midpoint_convex, commutator_zeta_remainder_tsum_midpoint_convex)"
   }
 ]

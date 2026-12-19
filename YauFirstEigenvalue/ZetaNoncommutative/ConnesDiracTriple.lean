@@ -1652,4 +1652,25 @@ theorem commutator_zeta_remainder_tsum_sub_le {n : ℕ} (E E' : ConnesEigenData 
   rw [commutator_rayleigh_quotient, commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_tsum_sub_le hn' hE hlm E'.h_takahashi
 
+/-! ### Iteration 549: the total commutator remainder is midpoint-convex in `λ₁` -/
+
+/-- For eigendata with `n > 2` and `E.λ₁, E'.λ₁ ≥ n/2` (hypotheses), the total remainder at the
+midpoint `(E.λ₁ + E'.λ₁)/2` is at most the average of the two commutator totals. Conditional on
+the `ConnesEigenData` fields; it does not prove Yau. -/
+theorem commutator_zeta_remainder_tsum_midpoint_convex {n : ℕ} (E E' : ConnesEigenData n)
+    (hn : 2 < n) (hE : (n : ℝ) / 2 ≤ E.lam1) (hE' : (n : ℝ) / 2 ≤ E'.lam1) :
+    (∑' m : ℕ, (((n : ℝ) - 1) ^ 2
+        * ∑' i : ℕ, zetaExcess ((E.lam1 + E'.lam1) / 2) n i
+        - ∑ j ∈ Finset.range m,
+          ((n : ℝ) - (E.lam1 + E'.lam1) / 2) ^ (j + 1) / ((n : ℝ) - 1) ^ j))
+      ≤ ((∑' m : ℕ, (((n : ℝ) - 1) ^ 2
+          * ∑' i : ℕ, zetaExcess (E.commEnergyU / E.massU) n i
+          - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j))
+        + ∑' m : ℕ, (((n : ℝ) - 1) ^ 2
+          * ∑' i : ℕ, zetaExcess (E'.commEnergyU / E'.massU) n i
+          - ∑ j ∈ Finset.range m, ((n : ℝ) - E'.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j)) / 2 := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient, commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_tsum_midpoint_convex hn' hE E.h_takahashi hE' E'.h_takahashi
+
 end YauFirstEigenvalue.ZetaNoncommutative
