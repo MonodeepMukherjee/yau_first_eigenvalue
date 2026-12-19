@@ -1608,4 +1608,55 @@ theorem zetaExcess_succ_upper_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2
     linarith
   nlinarith [mul_le_mul_of_nonneg_right hinv hδ]
 
+/-! ### Iteration 486: geometric-sum factorisation and a two-sided all-`k` window -/
+
+/-- **Exact factorisation** (only `λ₁, n > 0`):
+`δ(k) = δ(1) · Σ_{j<k} λ₁^{-j} n^{-(k-1-j)}` (geometric sum `a^k - b^k`).
+Algebra; proves nothing about Yau. -/
+theorem zetaExcess_geom_factor {lam1 n : ℝ} (h1 : 0 < lam1) (hn : 0 < n) (k : ℕ) :
+    zetaExcess lam1 n k = zetaExcess lam1 n 1
+      * ∑ j ∈ Finset.range k, lam1⁻¹ ^ j * n⁻¹ ^ (k - 1 - j) := by
+  have e2 : (1 : ℝ) = ((1 : ℕ) : ℝ) := by norm_num
+  rw [e2, zetaExcess_natCast h1 hn, zetaExcess_natCast h1 hn, pow_one, pow_one, mul_comm,
+    geom_sum₂_mul]
+
+/-- **Two-sided mean-value window** on `[n/2, n]`, all natural `k ≥ 1`:
+`k n^{-(k-1)} δ(1) ≤ δ(k) ≤ k (2/n)^(k-1) δ(1)`. Each geometric term lies in
+`[n^{-(k-1)}, (2/n)^(k-1)]`. Elementary; Yau's conjecture remains open. -/
+theorem zetaExcess_geom_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 ≤ lam1)
+    (h_le : lam1 ≤ n) (k : ℕ) :
+    (k : ℝ) * n⁻¹ ^ (k - 1) * zetaExcess lam1 n 1 ≤ zetaExcess lam1 n k ∧
+      zetaExcess lam1 n k ≤ (k : ℝ) * (2 / n) ^ (k - 1) * zetaExcess lam1 n 1 := by
+  have h1 : 0 < lam1 := by linarith
+  have hab : n⁻¹ ≤ lam1⁻¹ := inv_anti₀ h1 h_le
+  have hb0 : 0 ≤ n⁻¹ := (inv_pos.mpr hn).le
+  have ha2 : lam1⁻¹ ≤ 2 / n := by
+    rw [inv_eq_one_div, div_le_div_iff₀ h1 hn]; linarith
+  have hδ1 : 0 ≤ zetaExcess lam1 n 1 := by
+    have e2 : (1 : ℝ) = ((1 : ℕ) : ℝ) := by norm_num
+    rw [e2, zetaExcess_natCast h1 hn]; simp only [pow_one]; linarith
+  rw [zetaExcess_geom_factor h1 hn k]
+  have hlo : ∀ j ∈ Finset.range k, n⁻¹ ^ (k - 1) ≤ lam1⁻¹ ^ j * n⁻¹ ^ (k - 1 - j) := by
+    intro j hj
+    have hjk : j ≤ k - 1 := by have := Finset.mem_range.mp hj; omega
+    calc n⁻¹ ^ (k - 1) = n⁻¹ ^ j * n⁻¹ ^ (k - 1 - j) := by
+          rw [← pow_add, Nat.add_sub_cancel' hjk]
+      _ ≤ lam1⁻¹ ^ j * n⁻¹ ^ (k - 1 - j) :=
+          mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hb0 hab j) (pow_nonneg hb0 _)
+  have hhi : ∀ j ∈ Finset.range k,
+      lam1⁻¹ ^ j * n⁻¹ ^ (k - 1 - j) ≤ (2 / n) ^ (k - 1) := by
+    intro j hj
+    have hjk : j ≤ k - 1 := by have := Finset.mem_range.mp hj; omega
+    have hbn : n⁻¹ ≤ 2 / n := le_trans hab ha2
+    calc lam1⁻¹ ^ j * n⁻¹ ^ (k - 1 - j) ≤ (2 / n) ^ j * (2 / n) ^ (k - 1 - j) :=
+          mul_le_mul (pow_le_pow_left₀ (inv_pos.mpr h1).le ha2 j)
+            (pow_le_pow_left₀ hb0 hbn _) (pow_nonneg hb0 _) (pow_nonneg (by positivity) _)
+      _ = (2 / n) ^ (k - 1) := by rw [← pow_add, Nat.add_sub_cancel' hjk]
+  have sl := Finset.card_nsmul_le_sum _ _ _ hlo
+  have sh := Finset.sum_le_card_nsmul _ _ _ hhi
+  simp only [Finset.card_range, nsmul_eq_mul] at sl sh
+  constructor
+  · nlinarith [mul_le_mul_of_nonneg_left sl hδ1]
+  · nlinarith [mul_le_mul_of_nonneg_left sh hδ1]
+
 end YauFirstEigenvalue.ZetaNoncommutative

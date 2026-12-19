@@ -617,6 +617,10 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 485: `zetaExcess_succ_recursion` (exact, λ₁, n > 0): δ(k+1) = λ₁⁻¹δ(k) + n⁻ᵏδ(1);
   `zetaExcess_succ_upper_window` (proved, all k, on [n/2, n]):
   δ(k+1) ≤ (2/n)δ(k) + n⁻ᵏδ(1). Elementary algebra; does not close the gap.
+  Iteration 486: `zetaExcess_geom_factor` (exact, λ₁, n > 0): δ(k) = δ(1)·Σ_{j<k} λ₁⁻ʲn⁻⁽ᵏ⁻¹⁻ʲ⁾;
+  `zetaExcess_geom_window` (proved, all k, on [n/2, n]):
+  k n⁻⁽ᵏ⁻¹⁾δ(1) ≤ δ(k) ≤ k(2/n)ᵏ⁻¹δ(1). Elementary algebra; does not close the gap.
+  Numerics: sampled check of the window, k = 1..20, n = 2..10 (hypothetical λ₁ grid).
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
