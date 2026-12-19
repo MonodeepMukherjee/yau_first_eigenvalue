@@ -4564,3 +4564,11 @@
 {"family": "zeta_total_remainder_quartic_lower", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true, "quintic_identity": true}
 {"family": "zeta_total_remainder_quartic_lower", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true, "quintic_identity": true}
 {"family": "zeta_total_remainder_quartic_lower", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true, "quintic_identity": true}
+{"family": "zeta_total_remainder_strict_quartic", "n": 3, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "strict_below_n": true, "equality_at_n": true, "min_gap_below_n": 7.764734251138472e-07}
+{"family": "zeta_total_remainder_strict_quartic", "n": 4, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "strict_below_n": true, "equality_at_n": true, "min_gap_below_n": 6.429735323908927e-07}
+{"family": "zeta_total_remainder_strict_quartic", "n": 5, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "strict_below_n": true, "equality_at_n": true, "min_gap_below_n": 6.192432606009366e-07}
+{"family": "zeta_total_remainder_strict_quartic", "n": 6, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "strict_below_n": true, "equality_at_n": true, "min_gap_below_n": 6.301626102667658e-07}
+{"family": "zeta_total_remainder_strict_quartic", "n": 7, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "strict_below_n": true, "equality_at_n": true, "min_gap_below_n": 6.561637791282321e-07}
+{"family": "zeta_total_remainder_strict_quartic", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "strict_below_n": true, "equality_at_n": true, "min_gap_below_n": 6.900239087231531e-07}
+{"family": "zeta_total_remainder_strict_quartic", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "strict_below_n": true, "equality_at_n": true, "min_gap_below_n": 7.284816079702669e-07}
+{"family": "zeta_total_remainder_strict_quartic", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "strict_below_n": true, "equality_at_n": true, "min_gap_below_n": 7.698552672097646e-07}

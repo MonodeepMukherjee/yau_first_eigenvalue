@@ -860,6 +860,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   `commutator_zeta_remainder_tsum_ge_quartic` (proved; hypotheses n/2 ≤ λ₁ ≤ n):
   d + 2d²/(n−1) + 3d³/(n−1)² + 4d⁴/(n−1)³ ≤ total remainder, with exact gap
   d⁵(5(n−1) − 4d)/((n−1)³(λ₁−1)²); exact-rational numerics check it. Not Yau.
+  Iteration 558: `zetaExcess_tsum_remainder_tsum_gt_quartic` and
+  `commutator_zeta_remainder_tsum_gt_quartic` (proved; hypotheses n/2 ≤ λ₁ < n): the quartic
+  bound is strict, since d⁵(5(n−1) − 4d) > 0 for d > 0; exact-rational numerics check it. Not Yau.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
@@ -908,3 +911,39 @@ assumes n‖u‖² ≤ ‖[D,u]‖² for the first eigenfunction. Each assumptio
 
 ![Spectral zeta landscape](visuals/spectral_zeta_determinant_landscape_4k.png)
 ![Connes Dirac](visuals/connes_dirac_torsion_minimal_3d_4k.png)
+
+## Tropical / Berkovich skeleta & moment polytopes (conditional)
+
+Yau's conjecture remains **open**; nothing in this section proves it. The two "gap-closing"
+theorems below take their analytic inputs as explicit structure fields.
+
+**Proved in Lean** (`YauFirstEigenvalue/Tropical/`, no `sorry`/`axiom`/`admit`):
+- `BerkovichMetricGraph.lean`: finite metric graphs with weighted edge directions and
+  tropical zero-tension balancing. Unconditional: `cut_flux_zero` (balancing passes from
+  vertices to every cut), `no_single_edge_neck` (a balanced graph has no one-edge cut, so a
+  single-neck dumbbell is never a tropical skeleton), `two_level_energy` / `dumbbell_energy`
+  (a two-valued test function has Kirchhoff energy (a−b)²·cut weight), `kbip_quantum_lambda1`
+  (von Below value π²/(4ℓ²) for `K_{2,m+1}`) and `tropical_scale_locks_n` (it equals n iff
+  ℓ = π/(2√n): the "lock" at n is an edge-length normalisation). Conditional:
+  `tropical_skeleton_closes_yau_gap` assumes spectral convergence λ₁(Σ_t) → λ₁(Γ).
+- `MomentPolytopeSpectrum.lean`: discrete Duistermaat–Heckman measures. Unconditional:
+  `firstMoment_eq_zero_iff` (vanishing first moment ⇔ DH barycenter), `lattice_shell_ge`
+  (qᵢ ≥ n ⇒ ⟨Q m, m⟩ ≥ n for m ≠ 0), `unit_shell_eq`, `clifford_torus_shells`. Conditional:
+  `moment_polytope_barycenter_yau` assumes the Hersch/Takahashi coordinate bound and the
+  T^r weight decomposition.
+
+**Numerics** (`numerics/tropical_berkovich_moment_attack.py`, 3 workers, ~8 min; summary in
+`results/tropical_berkovich_moment_summary.md`):
+- Skeleta g = 1..50: exact secular equation, von Below and 40k-node cable FEM agree
+  (`K_{2,g+1}`: λ₁ = 2 to 1e-15 secular, 1.3e-6 FEM). At the same edge length the
+  trivalent prism skeleton has λ₁ ≈ 0.0089 at g = 50 (∼1/g²). Combinatorics, not genus,
+  controls the skeleton gap.
+- Random edge-length asymmetry ε lowers λ₁ linearly (slope ≈ 0.98 in log-log). At ε = 0.3,
+  λ₁ falls to 1.20.
+- Single-neck dumbbells: λ₁ ≤ 2.1e-4 at neck weight 1e-3, and below n/2 on the whole map.
+- Product family S^k(√c) × S^{n−k}(√(1−c)), n = 3..8, 201 slices each: λ₁ = n only at the
+  minimal (DH-balanced) slice c = k/n, and λ₁ < n off it, where the product is not minimal.
+  Zonal Sturm–Liouville FEM (N = 15000) matches the exact value to 2e-8.
+
+![Tropical spectral bridge](visuals/tropical_berkovich_spectral_bridge_4k.png)
+![Amoeba and moment polytope](visuals/amoeba_moment_polytope_minimal_3d_4k.png)

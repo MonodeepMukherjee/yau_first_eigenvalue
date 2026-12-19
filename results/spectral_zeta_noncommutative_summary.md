@@ -602,3 +602,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 557: quartic lower bound for the total remainder
 
 - `zetaExcess_tsum_remainder_tsum_ge_quartic`, `commutator_zeta_remainder_tsum_ge_quartic` (EXACT rational, HYPOTHETICAL 21-pt lam grid in [n/2, n], n = 3..10; d + 2d^2/a + 3d^3/a^2 + 4d^4/a^3 <= T(lam), a = n-1, holds = True, gap identity d^5(5a-4d) = True). Not a Yau test.
+
+## Iteration 558: strict quartic lower bound for the total remainder
+
+- `zetaExcess_tsum_remainder_tsum_gt_quartic`, `commutator_zeta_remainder_tsum_gt_quartic` (EXACT rational, HYPOTHETICAL 21-pt lam grid in [n/2, n], n = 3..10; quartic gap > 0 for lam < n: True, = 0 at lam = n: True, min gap below n = 6.192e-07). Not a Yau test.
