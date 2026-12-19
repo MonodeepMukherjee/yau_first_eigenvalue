@@ -1482,4 +1482,19 @@ theorem commutator_zeta_remainder_sq_eq_mul {n : ℕ} (E : ConnesEigenData n) (h
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_sq_eq_mul hn' hE m
 
+/-! ### Iteration 538: multi-step shift of commutator remainders -/
+
+/-- For eigendata `E` with `n > 2` and `n/2 ≤ λ₁(E)` (hypotheses), the remainders of
+`q_E = ‖[D,u]‖²/‖u‖²` satisfy `(n-1)^k R_{m+k} = (n-λ₁)^k R_m`. It does not prove Yau. -/
+theorem commutator_zeta_remainder_shift {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (hE : (n : ℝ) / 2 ≤ E.lam1) (m k : ℕ) :
+    ((n : ℝ) - 1) ^ k * (((n : ℝ) - 1) ^ 2 * ∑' i : ℕ, zetaExcess (E.commEnergyU / E.massU) n i
+        - ∑ j ∈ Finset.range (m + k), ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j)
+      = ((n : ℝ) - E.lam1) ^ k
+        * (((n : ℝ) - 1) ^ 2 * ∑' i : ℕ, zetaExcess (E.commEnergyU / E.massU) n i
+          - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_shift hn' hE m k
+
 end YauFirstEigenvalue.ZetaNoncommutative

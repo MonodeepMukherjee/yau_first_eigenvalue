@@ -2675,4 +2675,20 @@ theorem zetaExcess_tsum_remainder_sq_eq_mul {lam n : ℝ} (hn : 2 < n)
   field_simp
   ring
 
+/-! ### Iteration 538: multi-step shift of the remainders -/
+
+/-- For `n > 2` and `n/2 ≤ λ`, the remainders satisfy the `k`-step shift law
+`(n-1)^k R_{m+k} = (n-λ)^k R_m`. Elementary algebra; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_shift {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (m k : ℕ) :
+    (n - 1) ^ k * ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range (m + k), (n - lam) ^ (j + 1) / (n - 1) ^ j)
+      = (n - lam) ^ k * ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+          - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j) := by
+  rw [zetaExcess_tsum_allorder_remainder hn hl (m + k), zetaExcess_tsum_allorder_remainder hn hl m]
+  have hl1 : lam - 1 ≠ 0 := by linarith
+  have hn1 : n - 1 ≠ 0 := by linarith
+  field_simp
+  ring
+
 end YauFirstEigenvalue.ZetaNoncommutative

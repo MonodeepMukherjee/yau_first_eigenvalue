@@ -522,3 +522,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 537: remainders form a geometric sequence
 
 - `zetaExcess_tsum_remainder_sq_eq_mul`, `commutator_zeta_remainder_sq_eq_mul` (EXACT rational closed form, m = 0..12, HYPOTHETICAL 41-pt lam grid in [n/2, n], n = 3..10): R_(m+1)^2 = R_m R_(m+2): holds = True. Not a Yau test.
+
+## Iteration 538: multi-step shift of the remainders
+
+- `zetaExcess_tsum_remainder_shift`, `commutator_zeta_remainder_shift` (EXACT rational closed form, m, k = 0..8, HYPOTHETICAL 41-pt lam grid in [n/2, n], n = 3..10): (n-1)^k R_(m+k) = (n-lam)^k R_m: holds = True. Not a Yau test.
