@@ -23,6 +23,8 @@ public import YauFirstEigenvalue.ZetaNoncommutative.ConnesDiracTriple
 public import YauFirstEigenvalue.Sobolev.MinimalFaberKrahn
 public import YauFirstEigenvalue.Kahler.KahlerSurgery
 public import YauFirstEigenvalue.Toric.ToricMomentSpectrum
+public import YauFirstEigenvalue.Tropical.BerkovichMetricGraph
+public import YauFirstEigenvalue.Tropical.MomentPolytopeSpectrum
 public import YauFirstEigenvalue.Sobolev.ComplexSobolevTruncation
 public import YauFirstEigenvalue.Sobolev.ImmersedCounterexample
 public import YauFirstEigenvalue.Inequalities.KahlerEinsteinFutaki

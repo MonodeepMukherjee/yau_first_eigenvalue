@@ -1,0 +1,50 @@
+[
+ {
+  "id": "trop-1",
+  "lean_module": "Tropical.BerkovichMetricGraph",
+  "goal": "Prove the von Below transfer for equilateral graphs (replace the quantumEigenvalue definition by a theorem about Kirchhoff eigenfunctions)",
+  "status": "open"
+ },
+ {
+  "id": "trop-2",
+  "lean_module": "Tropical.BerkovichMetricGraph",
+  "goal": "Two-edge cut weight bound: balancing implies each crossing weight is at most the sum of the others in the cut",
+  "status": "open"
+ },
+ {
+  "id": "trop-3",
+  "lean_module": "Tropical.BerkovichMetricGraph",
+  "goal": "Rayleigh upper bound lambda_1 <= (a-b)^2 cutWeight / mass from two_level_energy under a min-max structure field",
+  "status": "open"
+ },
+ {
+  "id": "trop-4",
+  "lean_module": "Tropical.BerkovichMetricGraph",
+  "goal": "Show the prism skeleton C_k x K_2 has lambda_1 -> 0 (no uniform tropical gap for trivalent skeleta)",
+  "status": "open"
+ },
+ {
+  "id": "trop-5",
+  "lean_module": "Tropical.BerkovichMetricGraph",
+  "goal": "cut_flux_zero, no_single_edge_neck, two_level_energy, dumbbell_energy, kbip_quantum_lambda1, tropical_scale_locks_n",
+  "status": "done"
+ },
+ {
+  "id": "trop-6",
+  "lean_module": "Tropical.MomentPolytopeSpectrum",
+  "goal": "General (non-diagonal) Q_P: lattice_shell_ge for positive definite forms with min eigenvalue >= n restricted to integer vectors",
+  "status": "open"
+ },
+ {
+  "id": "trop-7",
+  "lean_module": "Tropical.MomentPolytopeSpectrum",
+  "goal": "Derive weight_lower from an explicit Fourier decomposition along T^r",
+  "status": "open"
+ },
+ {
+  "id": "trop-8",
+  "lean_module": "Tropical.MomentPolytopeSpectrum",
+  "goal": "firstMoment_eq_zero_iff, lattice_shell_ge, unit_shell_eq, clifford_torus_shells, moment_polytope_barycenter_yau",
+  "status": "done"
+ }
+]
