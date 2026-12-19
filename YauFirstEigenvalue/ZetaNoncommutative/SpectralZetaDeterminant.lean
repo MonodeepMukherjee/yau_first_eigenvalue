@@ -3144,4 +3144,25 @@ theorem zetaExcess_tsum_remainder_tsum_ge_quadratic {lam n : ℝ} (hn : 2 < n)
   have h3 : 0 ≤ 3 * (n - 1) - 2 * (n - lam) := by linarith
   nlinarith [mul_nonneg (mul_nonneg hd (sq_nonneg (n - lam))) h3]
 
+/-! ### Iteration 555: strict quadratic lower bound for the total remainder -/
+
+/-- For `n > 2` and `n/2 ≤ λ < n`, the quadratic lower bound is strict:
+`(n-λ) + 2(n-λ)²/(n-1) < T(λ)`, since `d³(3a-2d) > 0` for `d = n-λ > 0`, `a = n-1`.
+Refines `zetaExcess_tsum_remainder_tsum_ge_quadratic`. Elementary; not Yau. -/
+theorem zetaExcess_tsum_remainder_tsum_gt_quadratic {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hlt : lam < n) :
+    (n - lam) + 2 * (n - lam) ^ 2 / (n - 1)
+      < ∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j) := by
+  rw [(zetaExcess_tsum_remainder_hasSum hn hl hlt.le).tsum_eq]
+  have hl1 : 0 < lam - 1 := by linarith
+  have hn1 : 0 < n - 1 := by linarith
+  have key : ((n - lam) + 2 * (n - lam) ^ 2 / (n - 1)) * (lam - 1) ^ 2
+      = (n - lam) * ((n - 1) + 2 * (n - lam)) * (lam - 1) ^ 2 / (n - 1) := by
+    field_simp
+  rw [lt_div_iff₀ (pow_pos hl1 2), key, div_lt_iff₀ hn1]
+  have hd : 0 < n - lam := by linarith
+  have h3 : 0 < 3 * (n - 1) - 2 * (n - lam) := by linarith
+  nlinarith [mul_pos (mul_pos hd (pow_pos hd 2)) h3]
+
 end YauFirstEigenvalue.ZetaNoncommutative
