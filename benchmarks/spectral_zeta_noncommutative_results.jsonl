@@ -4452,3 +4452,11 @@
 {"family": "zeta_total_remainder_antitone", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "total_at_half": 21.77777777777778, "total_at_n": 0.0, "holds": true}
 {"family": "zeta_total_remainder_antitone", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "total_at_half": 23.510204081632654, "total_at_n": 0.0, "holds": true}
 {"family": "zeta_total_remainder_antitone", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "total_at_half": 25.3125, "total_at_n": 0.0, "holds": true}
+{"family": "zeta_total_remainder_ge_gap", "n": 3, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "ratio_at_half": 16.0, "holds": true}
+{"family": "zeta_total_remainder_ge_gap", "n": 4, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "ratio_at_half": 9.0, "holds": true}
+{"family": "zeta_total_remainder_ge_gap", "n": 5, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "ratio_at_half": 7.111111111111111, "holds": true}
+{"family": "zeta_total_remainder_ge_gap", "n": 6, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "ratio_at_half": 6.25, "holds": true}
+{"family": "zeta_total_remainder_ge_gap", "n": 7, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "ratio_at_half": 5.76, "holds": true}
+{"family": "zeta_total_remainder_ge_gap", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "ratio_at_half": 5.444444444444445, "holds": true}
+{"family": "zeta_total_remainder_ge_gap", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "ratio_at_half": 5.224489795918367, "holds": true}
+{"family": "zeta_total_remainder_ge_gap", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "ratio_at_half": 5.0625, "holds": true}

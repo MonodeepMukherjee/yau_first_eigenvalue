@@ -812,6 +812,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 543: `zetaExcess_tsum_remainder_tsum_antitone` and
   `commutator_zeta_remainder_tsum_antitone` (proved; same hypotheses): the total ∑ₘ R_m is
   antitone in λ₁ on [n/2, n]; exact-rational numerics check it. Elementary; not a proof of Yau.
+  Iteration 544: `zetaExcess_tsum_remainder_tsum_ge_gap` and
+  `commutator_zeta_remainder_tsum_ge_gap` (proved; same hypotheses): n − λ₁ ≤ ∑ₘ R_m, equality
+  at λ₁ = n; exact-rational numerics check it. Elementary; not a proof of Yau.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

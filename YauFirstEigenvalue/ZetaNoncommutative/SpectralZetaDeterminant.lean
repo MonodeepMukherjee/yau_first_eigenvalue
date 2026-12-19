@@ -2811,4 +2811,18 @@ theorem zetaExcess_tsum_remainder_tsum_antitone {lam mu n : ℝ} (hn : 2 < n)
   have hn1 : 0 ≤ (n - 1) ^ 2 := sq_nonneg _
   nlinarith [mul_le_mul_of_nonneg_left key hn1]
 
+/-! ### Iteration 544: the total remainder dominates the spectral gap `n - λ` -/
+
+/-- For `n > 2` and `n/2 ≤ λ ≤ n`, the total remainder is at least the gap:
+`n - λ ≤ (n-1)²(n-λ)/(λ-1)²`, with equality at `λ = n`. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_tsum_ge_gap {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hle : lam ≤ n) :
+    n - lam ≤ ∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j) := by
+  rw [(zetaExcess_tsum_remainder_hasSum hn hl hle).tsum_eq]
+  have hl1 : 0 < lam - 1 := by linarith
+  rw [le_div_iff₀ (pow_pos hl1 2)]
+  have hsq : (lam - 1) ^ 2 ≤ (n - 1) ^ 2 := by nlinarith
+  nlinarith [mul_le_mul_of_nonneg_left hsq (by linarith : (0 : ℝ) ≤ n - lam)]
+
 end YauFirstEigenvalue.ZetaNoncommutative

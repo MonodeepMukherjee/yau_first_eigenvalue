@@ -718,5 +718,11 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "n > 2, n/2 <= lam <= mu <= n: total R(mu) <= total R(lam); Connes version",
     "status": "done (iteration 543: zetaExcess_tsum_remainder_tsum_antitone, commutator_zeta_remainder_tsum_antitone)"
+  },
+  {
+    "id": "ncg-544",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n > 2, n/2 <= lam <= n: n - lam <= total R(lam); Connes version",
+    "status": "done (iteration 544: zetaExcess_tsum_remainder_tsum_ge_gap, commutator_zeta_remainder_tsum_ge_gap)"
   }
 ]
