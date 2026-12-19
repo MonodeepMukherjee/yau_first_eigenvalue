@@ -1907,4 +1907,30 @@ theorem zetaExcess_tsum_quadratic_rigidity {lam1 n : ℝ} (hn : 2 < n) (h_half :
   have := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h4
   linarith
 
+/-! ### Iteration 498: exact quadratic remainder and quadratic lower bound -/
+
+/-- Exact remainder on `λ₁ ≥ n/2`, `n > 2`:
+`(n - 1)² ∑_k δ(k) - (n - λ₁) = (n - λ₁)² / (λ₁ - 1)`. Elementary algebra; not Yau. -/
+theorem zetaExcess_tsum_quadratic_remainder {lam1 n : ℝ} (hn : 2 < n)
+    (h_half : n / 2 ≤ lam1) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k - (n - lam1)
+      = (n - lam1) ^ 2 / (lam1 - 1) := by
+  rw [(zetaExcess_hasSum hn h_half).tsum_eq]
+  have hl : lam1 - 1 ≠ 0 := by linarith
+  have hn1 : n - 1 ≠ 0 := by linarith
+  field_simp; ring
+
+/-- Quadratic lower bound on the window `n/2 ≤ λ₁ ≤ n`, `n > 2`:
+`(n - λ₁) + (n - λ₁)²/(n - 1) ≤ (n - 1)² ∑_k δ(k)`. Together with
+`zetaExcess_tsum_quadratic_upper` this pins the summed excess to second order in the gap.
+Elementary bookkeeping; it does not prove Yau. -/
+theorem zetaExcess_tsum_quadratic_lower {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ lam1)
+    (h_le : lam1 ≤ n) :
+    (n - lam1) + (n - lam1) ^ 2 / (n - 1)
+      ≤ (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k := by
+  have key := zetaExcess_tsum_quadratic_remainder hn h_half
+  have hle : (n - lam1) ^ 2 / (n - 1) ≤ (n - lam1) ^ 2 / (lam1 - 1) :=
+    div_le_div_of_nonneg_left (by positivity) (by linarith) (by linarith)
+  linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative
