@@ -676,5 +676,11 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "n > 2, lam in (n/2, n]: R_m(lam) < R_m(n/2); Connes version for q_E",
     "status": "done (iteration 524: zetaExcess_tsum_remainder_lt_half, commutator_zeta_remainder_lt_half)"
+  },
+  {
+    "id": "ncg-537",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n > 2, lam >= n/2: R_{m+1}^2 = R_m R_{m+2}; Connes version for q_E",
+    "status": "done (iteration 537: zetaExcess_tsum_remainder_sq_eq_mul, commutator_zeta_remainder_sq_eq_mul)"
   }
 ]

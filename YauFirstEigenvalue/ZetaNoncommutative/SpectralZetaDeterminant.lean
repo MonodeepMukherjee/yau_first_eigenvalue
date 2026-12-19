@@ -2656,4 +2656,23 @@ theorem zetaExcess_tsum_remainder_recover_lam {lam n : ℝ} (hn : 2 < n)
   field_simp
   ring
 
+/-! ### Iteration 537: remainders form a geometric sequence -/
+
+/-- For `n > 2` and `n/2 ≤ λ`, the remainders satisfy `R_{m+1}^2 = R_m R_{m+2}`
+(log-linearity in `m`). Elementary algebra; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_sq_eq_mul {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (m : ℕ) :
+    ((n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range (m + 1), (n - lam) ^ (j + 1) / (n - 1) ^ j) ^ 2
+      = ((n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+          - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j)
+        * ((n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+          - ∑ j ∈ Finset.range (m + 2), (n - lam) ^ (j + 1) / (n - 1) ^ j) := by
+  rw [zetaExcess_tsum_allorder_remainder hn hl (m + 1), zetaExcess_tsum_allorder_remainder hn hl m,
+    zetaExcess_tsum_allorder_remainder hn hl (m + 2)]
+  have hl1 : lam - 1 ≠ 0 := by linarith
+  have hn1 : n - 1 ≠ 0 := by linarith
+  field_simp
+  ring
+
 end YauFirstEigenvalue.ZetaNoncommutative

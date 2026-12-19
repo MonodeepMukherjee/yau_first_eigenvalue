@@ -518,3 +518,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 524: strict maximality of the remainder at lam = n/2
 
 - `zetaExcess_tsum_remainder_lt_half`, `commutator_zeta_remainder_lt_half` (EXACT rational closed form, m = 0..12, HYPOTHETICAL 40-pt lam grid in (n/2, n], n = 3..10): R_m(lam) < R_m(n/2): holds = True. Not a Yau test.
+
+## Iteration 537: remainders form a geometric sequence
+
+- `zetaExcess_tsum_remainder_sq_eq_mul`, `commutator_zeta_remainder_sq_eq_mul` (EXACT rational closed form, m = 0..12, HYPOTHETICAL 41-pt lam grid in [n/2, n], n = 3..10): R_(m+1)^2 = R_m R_(m+2): holds = True. Not a Yau test.

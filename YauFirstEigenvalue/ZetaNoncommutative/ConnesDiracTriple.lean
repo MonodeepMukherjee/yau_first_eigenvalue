@@ -1466,4 +1466,20 @@ theorem commutator_zeta_remainder_recover_lam {n : ℕ} (E : ConnesEigenData n) 
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_recover_lam hn' hE hlt m
 
+/-! ### Iteration 537: geometric commutator remainders -/
+
+/-- For eigendata `E` with `n > 2` and `n/2 ≤ λ₁(E)` (hypotheses), the remainders of
+`q_E = ‖[D,u]‖²/‖u‖²` satisfy `R_{m+1}^2 = R_m R_{m+2}`. Elementary; it does not prove Yau. -/
+theorem commutator_zeta_remainder_sq_eq_mul {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (hE : (n : ℝ) / 2 ≤ E.lam1) (m : ℕ) :
+    (((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+        - ∑ j ∈ Finset.range (m + 1), ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j) ^ 2
+      = (((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+          - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j)
+        * (((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+          - ∑ j ∈ Finset.range (m + 2), ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_sq_eq_mul hn' hE m
+
 end YauFirstEigenvalue.ZetaNoncommutative
