@@ -614,6 +614,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 54: `zetaExcess_succ_lower_window` / `commutator_zeta_succ_lower_window` (proved
   for every k ≥ 1, needing only λ₁, n > 0, via Bernoulli): ((k+1)/(kn))δ(k) ≤ δ(k+1). Covers the
   lower halves of iterations 40–53. Does not close the gap. Numerics: k = 1..30, λ/n ∈ [0.2, 3].
+  Iteration 485: `zetaExcess_succ_recursion` (exact, λ₁, n > 0): δ(k+1) = λ₁⁻¹δ(k) + n⁻ᵏδ(1);
+  `zetaExcess_succ_upper_window` (proved, all k, on [n/2, n]):
+  δ(k+1) ≤ (2/n)δ(k) + n⁻ᵏδ(1). Elementary algebra; does not close the gap.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

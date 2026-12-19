@@ -1579,4 +1579,33 @@ theorem zetaExcess_succ_lower_window {lam1 n : ℝ} (h1 : 0 < lam1) (hn : 0 < n)
   rw [hp] at hB ⊢
   linarith [hB]
 
+/-! ### Iteration 485: exact excess recursion and an all-`k` upper window -/
+
+/-- **Exact recursion** (only `λ₁, n > 0`): `δ(k+1) = λ₁⁻¹ δ(k) + n^{-k} δ(1)`,
+from `a^(k+1) - b^(k+1) = a (a^k - b^k) + b^k (a - b)`. Algebra; proves nothing about Yau. -/
+theorem zetaExcess_succ_recursion {lam1 n : ℝ} (h1 : 0 < lam1) (hn : 0 < n) (k : ℕ) :
+    zetaExcess lam1 n ((k : ℝ) + 1)
+      = lam1⁻¹ * zetaExcess lam1 n k + n⁻¹ ^ k * zetaExcess lam1 n 1 := by
+  have e1 : ((k : ℝ) + 1) = ((k + 1 : ℕ) : ℝ) := by push_cast; ring
+  have e2 : (1 : ℝ) = ((1 : ℕ) : ℝ) := by norm_num
+  rw [e1, e2, zetaExcess_natCast h1 hn, zetaExcess_natCast h1 hn, zetaExcess_natCast h1 hn]
+  ring
+
+/-- **All-`k` upper window** on `[n/2, n]`: `δ(k+1) ≤ (2/n) δ(k) + n^{-k} δ(1)`.
+Pairs with `zetaExcess_succ_lower_window`. Elementary; Yau's conjecture remains open. -/
+theorem zetaExcess_succ_upper_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 ≤ lam1)
+    (h_le : lam1 ≤ n) (k : ℕ) :
+    zetaExcess lam1 n ((k : ℝ) + 1)
+      ≤ 2 / n * zetaExcess lam1 n k + n⁻¹ ^ k * zetaExcess lam1 n 1 := by
+  have h1 : 0 < lam1 := by linarith
+  rw [zetaExcess_succ_recursion h1 hn k]
+  have hinv : lam1⁻¹ ≤ 2 / n := by
+    rw [inv_eq_one_div, div_le_div_iff₀ h1 hn]; linarith
+  have hδ : 0 ≤ zetaExcess lam1 n k := by
+    rw [zetaExcess_natCast h1 hn]
+    have : n⁻¹ ≤ lam1⁻¹ := inv_anti₀ h1 h_le
+    have := pow_le_pow_left₀ (inv_pos.mpr hn).le this k
+    linarith
+  nlinarith [mul_le_mul_of_nonneg_right hinv hδ]
+
 end YauFirstEigenvalue.ZetaNoncommutative
