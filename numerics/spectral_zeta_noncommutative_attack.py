@@ -2358,6 +2358,28 @@ def zeta_decay_checks():
     return out
 
 
+def zeta_tsum_remainder_eq_uniform_checks():
+    """Iteration 516: Lean `zetaExcess_tsum_remainder_eq_uniform_iff`: with
+    U_m = 2(n-1) g^(m+1)/((n-1)^m (n-2)), R_m = U_m iff lam = n/2 or lam = n.
+    EXACT Fractions on a HYPOTHETICAL rational lam grid in [n/2, n], m = 0..12. Not a Yau test."""
+    from fractions import Fraction as Fr
+    out = []
+    for n in range(3, 11):
+        ok = True
+        for i in range(21):
+            lam = Fr(n, 2) + Fr(n, 2) * Fr(i, 20)
+            g = n - lam
+            for m in range(13):
+                R = (n - 1) * g ** (m + 1) / (Fr(n - 1) ** m * (lam - 1))
+                U = 2 * (n - 1) * g ** (m + 1) / (Fr(n - 1) ** m * (n - 2))
+                ok &= R <= U
+                ok &= (R == U) == (lam == Fr(n, 2) or lam == n)
+        out.append({"family": "zeta_tsum_remainder_eq_uniform", "n": n,
+                    "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)",
+                    "holds": bool(ok)})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -2447,6 +2469,7 @@ def main():
     r513 = zeta_tsum_remainder_lower_bound_checks()
     r514 = zeta_tsum_remainder_ratio_checks()
     r515 = zeta_tsum_remainder_eq_lower_checks()
+    r516 = zeta_tsum_remainder_eq_uniform_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
@@ -2454,7 +2477,8 @@ def main():
             + r48 + r49 + r50 + r51 + r52 + r53 + r54 + r487 + r488 + r489
             + r490 + r491 + r492 + r493 + r494 + r495 + r496 + r497
             + r498 + r499 + r500 + r501 + r502 + r503 + r504 + r505 + r506 + r507
-            + r508 + r509 + r510 + r511 + r512 + r513 + r514 + r515)
+            + r508 + r509 + r510 + r511 + r512 + r513 + r514 + r515
+            + r516)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -2843,6 +2867,11 @@ def main():
          "goal": "n > 2, lam1 >= n/2 => (R_m = (n-lam1)^(m+1)/(n-1)^m <-> lam1 = n)",
          "status": "done (iteration 515: zetaExcess_tsum_remainder_eq_lower_iff, "
                    "commutator_zeta_remainder_eq_lower_iff)"},
+        {"id": "ncg-516", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "n > 2, lam1 >= n/2 => (R_m = 2(n-1)g^(m+1)/((n-1)^m(n-2)) <-> "
+                 "lam1 = n/2 or lam1 = n)",
+         "status": "done (iteration 516: zetaExcess_tsum_remainder_eq_uniform_iff, "
+                   "commutator_zeta_remainder_eq_uniform_iff)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -3512,6 +3541,11 @@ def main():
     L.append(f"- `zetaExcess_tsum_remainder_eq_lower_iff` (EXACT rational closed form, m = 0..12, "
              f"HYPOTHETICAL lam grid in [n/2, n], n = 3..10): (lam-1)(R_m - L_m) = (n-lam) L_m "
              f"and R_m = L_m iff lam = n: holds = {all(r['holds'] for r in r515)}. "
+             f"Not a Yau test.")
+    L.append("\n## Iteration 516: uniform upper bound attained only at window endpoints\n")
+    L.append(f"- `zetaExcess_tsum_remainder_eq_uniform_iff` (EXACT rational closed form, "
+             f"m = 0..12, HYPOTHETICAL lam grid in [n/2, n], n = 3..10): R_m <= U_m and "
+             f"R_m = U_m iff lam in {{n/2, n}}: holds = {all(r['holds'] for r in r516)}. "
              f"Not a Yau test.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))

@@ -2331,4 +2331,34 @@ theorem zetaExcess_tsum_remainder_eq_lower_iff {lam1 n : ℝ} (hn : 2 < n)
     rw [zero_mul] at h
     linarith [(mul_eq_zero.mp h).resolve_left hl]
 
+/-! ### Iteration 516: equality case of the uniform upper bound -/
+
+/-- The uniform upper bound `R_m ≤ 2(n-1)(n-λ₁)^{m+1}/((n-1)^m (n-2))` (iteration 512) is
+attained iff `λ₁ = n/2` or `λ₁ = n`, i.e. only at the endpoints of the window.
+Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_eq_uniform_iff {lam1 n : ℝ} (hn : 2 < n)
+    (h_half : n / 2 ≤ lam1) (m : ℕ) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k
+        - ∑ j ∈ Finset.range m, (n - lam1) ^ (j + 1) / (n - 1) ^ j
+        = 2 * (n - 1) * (n - lam1) ^ (m + 1) / ((n - 1) ^ m * (n - 2))
+      ↔ lam1 = n / 2 ∨ lam1 = n := by
+  rw [zetaExcess_tsum_allorder_remainder hn h_half m]
+  have hl : 0 < lam1 - 1 := by linarith
+  have hn1 : 0 < n - 1 := by linarith
+  have hn2 : 0 < n - 2 := by linarith
+  have hp : 0 < (n - 1) ^ m := pow_pos hn1 m
+  rw [div_eq_div_iff (by positivity) (by positivity)]
+  constructor
+  · intro he
+    have h2 : (n - 1) * (n - 1) ^ m * (n - lam1) ^ (m + 1) * (n - 2 * lam1) = 0 := by
+      linear_combination he
+    rcases mul_eq_zero.mp h2 with h3 | h3
+    · right
+      have h4 := (mul_eq_zero.mp h3).resolve_left (by positivity)
+      linarith [pow_eq_zero_iff (n := m + 1) (a := n - lam1) (by omega) |>.mp h4]
+    · left; linarith
+  · rintro (h | h)
+    · rw [h]; ring
+    · rw [h, sub_self, zero_pow (by omega)]; ring
+
 end YauFirstEigenvalue.ZetaNoncommutative
