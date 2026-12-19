@@ -2244,4 +2244,24 @@ theorem zetaExcess_tsum_remainder_eq_zero_iff {lam1 n : ℝ} (hn : 2 < n)
     · exfalso; exact (by positivity : (n - 1) ^ m * (lam1 - 1) ≠ 0) h
   · intro h; subst h; simp
 
+/-! ### Iteration 512: a λ₁-uniform denominator bound for the remainder -/
+
+/-- On `n/2 ≤ λ₁ ≤ n`, `n > 2`: `R_m ≤ 2(n-1)(n-λ₁)^{m+1}/((n-1)^m (n-2))`, so the
+denominator `λ₁ - 1` is replaced by the uniform `(n-2)/2`. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_uniform_bound {lam1 n : ℝ} (hn : 2 < n)
+    (h_half : n / 2 ≤ lam1) (h_le : lam1 ≤ n) (m : ℕ) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k
+        - ∑ j ∈ Finset.range m, (n - lam1) ^ (j + 1) / (n - 1) ^ j
+      ≤ 2 * (n - 1) * (n - lam1) ^ (m + 1) / ((n - 1) ^ m * (n - 2)) := by
+  rw [zetaExcess_tsum_allorder_remainder hn h_half m]
+  have hn1 : 0 < n - 1 := by linarith
+  have hn2 : 0 < n - 2 := by linarith
+  have hg : 0 ≤ (n - lam1) ^ (m + 1) := pow_nonneg (by linarith) _
+  have hp : 0 < (n - 1) ^ m := pow_pos hn1 m
+  rw [show 2 * (n - 1) * (n - lam1) ^ (m + 1) / ((n - 1) ^ m * (n - 2))
+      = (n - 1) * (n - lam1) ^ (m + 1) / ((n - 1) ^ m * ((n - 2) / 2)) by
+    field_simp]
+  apply div_le_div_of_nonneg_left (by positivity) (by positivity)
+  exact mul_le_mul_of_nonneg_left (by linarith) hp.le
+
 end YauFirstEigenvalue.ZetaNoncommutative

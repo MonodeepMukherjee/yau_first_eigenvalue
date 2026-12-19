@@ -1182,4 +1182,18 @@ theorem commutator_zeta_remainder_eq_zero_iff {n : ℕ} (E : ConnesEigenData n)
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_eq_zero_iff hn' h_half h_le m
 
+/-! ### Iteration 512: commutator form of the uniform remainder bound -/
+
+/-- With `q = ‖[D,u]‖²/‖u‖²`, `n > 2`, `n/2 ≤ λ₁ ≤ n`:
+`R_m ≤ 2(n-1)(n-λ₁)^{m+1}/((n-1)^m (n-2))`. Elementary; it does not prove Yau. -/
+theorem commutator_zeta_remainder_uniform_bound {n : ℕ} (E : ConnesEigenData n)
+    (hn : 2 < n) (h_half : (n : ℝ) / 2 ≤ E.lam1) (h_le : E.lam1 ≤ n) (m : ℕ) :
+    ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j
+      ≤ 2 * ((n : ℝ) - 1) * ((n : ℝ) - E.lam1) ^ (m + 1)
+          / (((n : ℝ) - 1) ^ m * ((n : ℝ) - 2)) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_uniform_bound hn' h_half h_le m
+
 end YauFirstEigenvalue.ZetaNoncommutative
