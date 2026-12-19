@@ -2640,4 +2640,20 @@ theorem zetaExcess_tsum_remainder_pos_iff {lam n : ℝ} (hn : 2 < n)
   rw [zetaExcess_tsum_remainder_at_right] at h
   exact lt_irrefl _ h
 
+/-! ### Iteration 536: recovering λ₁ from consecutive remainders -/
+
+/-- For `n > 2` and `n/2 ≤ λ < n`, `λ = n - (n-1) R_{m+1}/R_m`: two consecutive remainders
+determine the eigenvalue. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_recover_lam {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hl' : lam < n) (m : ℕ) :
+    lam = n - (n - 1) * ((n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range (m + 1), (n - lam) ^ (j + 1) / (n - 1) ^ j)
+      / ((n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j) := by
+  have hp := zetaExcess_tsum_remainder_pos hn hl hl' m
+  rw [zetaExcess_tsum_remainder_step hn hl m]
+  have hn1 : n - 1 ≠ 0 := by linarith
+  field_simp
+  ring
+
 end YauFirstEigenvalue.ZetaNoncommutative

@@ -787,6 +787,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 535: `zetaExcess_tsum_remainder_nonneg` (proved): R_m ≥ 0 on [n/2, n];
   `zetaExcess_tsum_remainder_pos_iff` and `commutator_zeta_remainder_pos_iff` (proved, n > 2,
   λ₁ ≥ n/2 a hypothesis): R_m > 0 ↔ λ₁ < n. Restates the gap; it does not prove Yau.
+  Iteration 536: `zetaExcess_tsum_remainder_recover_lam` and `commutator_zeta_remainder_recover_lam`
+  (proved, n > 2, λ₁ ∈ [n/2, n) a hypothesis): λ₁ = n − (n−1)·R_{m+1}/R_m. Elementary inversion;
+  it does not prove Yau.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
