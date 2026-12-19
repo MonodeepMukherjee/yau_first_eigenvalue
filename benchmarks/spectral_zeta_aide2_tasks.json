@@ -520,5 +520,11 @@
     "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
     "goal": "n > 2, n/2 <= lam1 <= n => (n-lam1) + (n-lam1)^2/(n-1) <= (n-1)^2 sum delta",
     "status": "done (iteration 498: zetaExcess_tsum_quadratic_remainder, zetaExcess_tsum_quadratic_lower)"
+  },
+  {
+    "id": "ncg-499",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "n > 2, n/2 <= lam1 <= n => g + g^2/(n-1) + g^3/(n-1)^2 <= (n-1)^2 sum delta, g = n-lam1",
+    "status": "done (iteration 499: zetaExcess_tsum_cubic_remainder, zetaExcess_tsum_cubic_lower)"
   }
 ]

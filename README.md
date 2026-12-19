@@ -660,6 +660,10 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   (n−1)²∑ₖ δ(k) − (n−λ₁) = (n−λ₁)²/(λ₁−1); `zetaExcess_tsum_quadratic_lower` (proved,
   n/2 ≤ λ₁ ≤ n): (n−λ₁) + (n−λ₁)²/(n−1) ≤ (n−1)²∑ₖ δ(k). Second-order bookkeeping only;
   numerics are truncated-sum checks on a hypothetical λ grid. The conjecture is not proved.
+  Iteration 499: `zetaExcess_tsum_cubic_remainder` (proved, n > 2, λ₁ ≥ n/2), with g = n−λ₁:
+  (n−1)²∑ₖ δ(k) − g − g²/(n−1) = g³/((n−1)(λ₁−1)); `zetaExcess_tsum_cubic_lower` (proved,
+  n/2 ≤ λ₁ ≤ n): g + g²/(n−1) + g³/(n−1)² ≤ (n−1)²∑ₖ δ(k). Third-order bookkeeping only;
+  numerics are truncated-sum checks on a hypothetical λ grid. The conjecture is not proved.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

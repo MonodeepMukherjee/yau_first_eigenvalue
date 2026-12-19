@@ -1933,4 +1933,35 @@ theorem zetaExcess_tsum_quadratic_lower {lam1 n : ℝ} (hn : 2 < n) (h_half : n 
     div_le_div_of_nonneg_left (by positivity) (by linarith) (by linarith)
   linarith
 
+/-! ### Iteration 499: exact cubic remainder and cubic lower bound -/
+
+/-- Exact cubic remainder on `λ₁ ≥ n/2`, `n > 2`:
+`(n-1)² ∑_k δ(k) - (n-λ₁) - (n-λ₁)²/(n-1) = (n-λ₁)³ / ((n-1)(λ₁-1))`.
+Elementary algebra; not Yau. -/
+theorem zetaExcess_tsum_cubic_remainder {lam1 n : ℝ} (hn : 2 < n)
+    (h_half : n / 2 ≤ lam1) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k - (n - lam1) - (n - lam1) ^ 2 / (n - 1)
+      = (n - lam1) ^ 3 / ((n - 1) * (lam1 - 1)) := by
+  have key := zetaExcess_tsum_quadratic_remainder hn h_half
+  have hl : lam1 - 1 ≠ 0 := by linarith
+  have hn1 : n - 1 ≠ 0 := by linarith
+  rw [show (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k - (n - lam1) - (n - lam1) ^ 2 / (n - 1)
+      = (n - lam1) ^ 2 / (lam1 - 1) - (n - lam1) ^ 2 / (n - 1) by linarith]
+  field_simp; ring
+
+/-- Cubic lower bound on `n/2 ≤ λ₁ ≤ n`, `n > 2`:
+`(n-λ₁) + (n-λ₁)²/(n-1) + (n-λ₁)³/(n-1)² ≤ (n-1)² ∑_k δ(k)`.
+Third-order bookkeeping; it does not prove Yau. -/
+theorem zetaExcess_tsum_cubic_lower {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ lam1)
+    (h_le : lam1 ≤ n) :
+    (n - lam1) + (n - lam1) ^ 2 / (n - 1) + (n - lam1) ^ 3 / (n - 1) ^ 2
+      ≤ (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k := by
+  have key := zetaExcess_tsum_cubic_remainder hn h_half
+  have hg : 0 ≤ (n - lam1) ^ 3 := pow_nonneg (by linarith) 3
+  have hle : (n - lam1) ^ 3 / (n - 1) ^ 2 ≤ (n - lam1) ^ 3 / ((n - 1) * (lam1 - 1)) := by
+    apply div_le_div_of_nonneg_left hg
+    · exact mul_pos (by linarith) (by linarith)
+    · rw [sq]; exact mul_le_mul_of_nonneg_left (by linarith) (by linarith)
+  linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative
