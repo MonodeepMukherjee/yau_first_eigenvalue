@@ -958,4 +958,16 @@ theorem commutator_zeta_tsum_gap_formula {n : ℕ} (E : ConnesEigenData n) (hn :
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_gap_formula hn' h_half
 
+/-! ### Iteration 494: uniform window bound from commutator data -/
+
+/-- With `q = ‖[D,u]‖²/‖u‖²`, `n > 2`, `λ₁ ≥ n/2`: `∑_k δ_q(k) ≤ n/((n-2)(n-1))`.
+A priori bound only; does not close the gap. -/
+theorem commutator_zeta_tsum_le_half_window {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) :
+    ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+      ≤ (n : ℝ) / (((n : ℝ) - 2) * ((n : ℝ) - 1)) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_le_half_window hn' h_half
+
 end YauFirstEigenvalue.ZetaNoncommutative

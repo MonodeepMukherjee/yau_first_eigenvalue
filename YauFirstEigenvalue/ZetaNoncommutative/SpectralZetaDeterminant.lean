@@ -1827,4 +1827,19 @@ theorem zetaExcess_tsum_gap_formula {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 
   field_simp
   ring
 
+/-! ### Iteration 494: uniform window bound on the summed excess -/
+
+/-- On the window `λ₁ ≥ n/2`, `n > 2`: `∑_k δ(k) ≤ n / ((n - 2)(n - 1))`, with equality iff
+`λ₁ = n/2`. A priori bound only; it does not force `∑_k δ(k) = 0`, so Yau stays open. -/
+theorem zetaExcess_tsum_le_half_window {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ lam1) :
+    ∑' k : ℕ, zetaExcess lam1 n k ≤ n / ((n - 2) * (n - 1)) := by
+  rw [(zetaExcess_hasSum hn h_half).tsum_eq]
+  have hh : 0 < n / 2 - 1 := by linarith
+  have h1 : 1 / (lam1 - 1) ≤ 1 / (n / 2 - 1) := one_div_le_one_div_of_le hh (by linarith)
+  have hn1 : n - 1 ≠ 0 := by linarith
+  have hn2 : n - 2 ≠ 0 := by linarith
+  have e : 1 / (n / 2 - 1) - 1 / (n - 1) = n / ((n - 2) * (n - 1)) := by
+    field_simp; ring
+  linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

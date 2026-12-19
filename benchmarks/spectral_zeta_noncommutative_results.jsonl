@@ -4148,3 +4148,11 @@
 {"family": "zeta_tsum_gap_formula", "n": 8, "lam_over_n_range": [0.5, 1.5], "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_gap_error": 8.881784197001252e-16, "holds": true}
 {"family": "zeta_tsum_gap_formula", "n": 9, "lam_over_n_range": [0.5, 1.5], "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_gap_error": 1.7763568394002505e-15, "holds": true}
 {"family": "zeta_tsum_gap_formula", "n": 10, "lam_over_n_range": [0.5, 1.5], "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_gap_error": 2.6645352591003757e-15, "holds": true}
+{"family": "zeta_tsum_le_half_window", "n": 3, "bound": 1.5, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_S": 1.4999999999999998, "equality_error": 2.220446049250313e-16, "holds": true}
+{"family": "zeta_tsum_le_half_window", "n": 4, "bound": 0.6666666666666666, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_S": 0.6666666666666667, "equality_error": 1.1102230246251565e-16, "holds": true}
+{"family": "zeta_tsum_le_half_window", "n": 5, "bound": 0.4166666666666667, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_S": 0.4166666666666667, "equality_error": 0.0, "holds": true}
+{"family": "zeta_tsum_le_half_window", "n": 6, "bound": 0.3, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_S": 0.3, "equality_error": 0.0, "holds": true}
+{"family": "zeta_tsum_le_half_window", "n": 7, "bound": 0.23333333333333334, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_S": 0.23333333333333328, "equality_error": 5.551115123125783e-17, "holds": true}
+{"family": "zeta_tsum_le_half_window", "n": 8, "bound": 0.19047619047619047, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_S": 0.1904761904761905, "equality_error": 2.7755575615628914e-17, "holds": true}
+{"family": "zeta_tsum_le_half_window", "n": 9, "bound": 0.16071428571428573, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_S": 0.1607142857142857, "equality_error": 2.7755575615628914e-17, "holds": true}
+{"family": "zeta_tsum_le_half_window", "n": 10, "bound": 0.1388888888888889, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_S": 0.1388888888888889, "equality_error": 0.0, "holds": true}
