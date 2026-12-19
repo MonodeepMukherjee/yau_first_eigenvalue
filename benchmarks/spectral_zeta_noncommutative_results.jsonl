@@ -4364,3 +4364,11 @@
 {"family": "zeta_tsum_remainder_lt_iff", "n": 8, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "holds": true}
 {"family": "zeta_tsum_remainder_lt_iff", "n": 9, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "holds": true}
 {"family": "zeta_tsum_remainder_lt_iff", "n": 10, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_le_iff", "n": 3, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_le_iff", "n": 4, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_le_iff", "n": 5, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_le_iff", "n": 6, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_le_iff", "n": 7, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_le_iff", "n": 8, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_le_iff", "n": 9, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_le_iff", "n": 10, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "holds": true}

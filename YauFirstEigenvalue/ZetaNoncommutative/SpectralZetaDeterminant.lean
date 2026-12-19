@@ -2450,4 +2450,16 @@ theorem zetaExcess_tsum_remainder_lt_iff {lam mu n : ℝ} (hn : 2 < n)
   · intro h
     exact zetaExcess_tsum_remainder_strictAnti_lam hn hm h hl' m
 
+/-! ### Iteration 521: non-strict order reflection of the remainder -/
+
+/-- For `n > 2` and `λ, μ ∈ [n/2, n]`, `R_m(λ) ≤ R_m(μ) ↔ μ ≤ λ`. Elementary; it does not
+prove Yau. -/
+theorem zetaExcess_tsum_remainder_le_iff {lam mu n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hl' : lam ≤ n) (hm : n / 2 ≤ mu) (hm' : mu ≤ n) (m : ℕ) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j
+      ≤ (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess mu n k
+        - ∑ j ∈ Finset.range m, (n - mu) ^ (j + 1) / (n - 1) ^ j ↔ mu ≤ lam :=
+  (zetaExcess_tsum_remainder_strictAntiOn hn m).le_iff_ge ⟨hl, hl'⟩ ⟨hm, hm'⟩
+
 end YauFirstEigenvalue.ZetaNoncommutative

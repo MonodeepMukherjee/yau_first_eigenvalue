@@ -745,6 +745,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 520: `zetaExcess_tsum_remainder_strictAntiOn` and `zetaExcess_tsum_remainder_lt_iff`
   (proved, n > 2): R_m is `StrictAntiOn [n/2, n]`, and R_m(λ) < R_m(μ) ⇔ μ < λ there. Numerics
   check all pairs of a hypothetical rational λ grid only. Elementary; it does not prove Yau.
+  Iteration 521: `zetaExcess_tsum_remainder_le_iff` (proved, n > 2): R_m(λ) ≤ R_m(μ) ⇔ μ ≤ λ on
+  [n/2, n]; `commutator_zeta_remainder_lt_iff` transfers the strict version to Connes eigendata.
+  Numerics check a hypothetical rational λ grid only. Elementary; it does not prove Yau.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

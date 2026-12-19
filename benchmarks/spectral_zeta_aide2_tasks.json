@@ -652,5 +652,11 @@
     "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
     "goal": "n > 2, on [n/2, n]: R_m StrictAntiOn; R_m(lam) < R_m(mu) <=> mu < lam",
     "status": "done (iteration 520: zetaExcess_tsum_remainder_strictAntiOn, zetaExcess_tsum_remainder_lt_iff)"
+  },
+  {
+    "id": "ncg-521",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "n > 2, on [n/2, n]: R_m(lam) <= R_m(mu) <=> mu <= lam; Connes lt_iff",
+    "status": "done (iteration 521: zetaExcess_tsum_remainder_le_iff, commutator_zeta_remainder_lt_iff)"
   }
 ]
