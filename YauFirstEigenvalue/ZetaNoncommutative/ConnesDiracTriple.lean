@@ -1408,4 +1408,21 @@ theorem commutator_zeta_remainder_mem_Ioo {n : ℕ} (E : ConnesEigenData n) (hn 
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_mem_Ioo hn' hE hE' m
 
+/-! ### Iteration 533: commutator remainder attains its minimum exactly at the Yau point -/
+
+/-- For eigendata `E` with `n > 2` and `λ₁(E) ∈ [n/2, n]`, the all-order remainder of
+`q_E = ‖[D,u]‖²/‖u‖²` equals its value at the Yau point `n` iff `λ₁ = n`. This is a
+reformulation, not a proof: deciding the remainder equality is equivalent to Yau.
+Elementary; it does not prove Yau. -/
+theorem commutator_zeta_remainder_eq_right_iff {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (hE : (n : ℝ) / 2 ≤ E.lam1) (m : ℕ) :
+    ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j
+      = ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (n : ℝ) n k
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - n) ^ (j + 1) / ((n : ℝ) - 1) ^ j
+      ↔ E.lam1 = (n : ℝ) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_eq_right_iff hn' hE E.h_takahashi m
+
 end YauFirstEigenvalue.ZetaNoncommutative
