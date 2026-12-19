@@ -921,4 +921,17 @@ theorem commutator_zeta_tsum_gap_bounds {n : ℕ} (E : ConnesEigenData n) (hn : 
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_gap_bounds hn' h_half E.h_takahashi
 
+/-! ### Iteration 491: conditional rigidity from vanishing summed commutator excess -/
+
+/-- **Conditional** (hypotheses `n/2 ≤ λ₁` and `∑_k δ_q(k) = 0`, `q = ‖[D,u]‖²/‖u‖²`):
+then `λ₁ = n`. The vanishing hypothesis is exactly the missing analytic input; proves
+nothing about Yau unconditionally. -/
+theorem commutator_zeta_tsum_zero_closes_gap {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1)
+    (h_zero : ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k = 0) :
+    E.lam1 = n := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient] at h_zero
+  exact (zetaExcess_tsum_eq_zero_iff hn' h_half).1 h_zero
+
 end YauFirstEigenvalue.ZetaNoncommutative

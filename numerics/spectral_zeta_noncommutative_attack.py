@@ -1790,6 +1790,23 @@ def zeta_tsum_gap_checks():
     return out
 
 
+def zeta_tsum_rigidity_checks():
+    """Iteration 491: Lean `zetaExcess_tsum_eq_zero_iff` / `zetaExcess_tsum_strictAnti`:
+    n > 2, lam >= n/2 => sum_k delta(k) = 0 iff lam = n, strictly decreasing in lam.
+    EXACT CLOSED FORM on a HYPOTHETICAL lam grid (incl. lam > n). Not a Yau test."""
+    out = []
+    for n in range(3, 11):
+        lams = np.linspace(0.5 * n, 1.5 * n, 101)
+        t = 1.0 / (lams - 1) - 1.0 / (n - 1)
+        zero_ok = all((abs(v) < 1e-14) == (abs(l - n) < 1e-12) for l, v in zip(lams, t))
+        out.append({"family": "zeta_tsum_rigidity", "n": n, "lam_over_n_range": [0.5, 1.5],
+                    "method": "EXACT CLOSED FORM (HYPOTHETICAL lam)",
+                    "zero_iff_lam_eq_n": bool(zero_ok),
+                    "strictly_decreasing": bool(np.all(np.diff(t) < 0)),
+                    "holds": bool(zero_ok and np.all(np.diff(t) < 0))})
+    return out
+
+
 def zeta_decay_checks():
     """Iteration 488: Lean `zetaExcess_tendsto_zero` / `commutator_zeta_tendsto_zero`:
     n > 2, n/2 <= lam <= n => delta(k) -> 0. EXACT CLOSED FORM on a HYPOTHETICAL lam grid;
@@ -1870,12 +1887,13 @@ def main():
     r488 = zeta_decay_checks()
     r489 = zeta_tsum_checks()
     r490 = zeta_tsum_gap_checks()
+    r491 = zeta_tsum_rigidity_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
             + r36 + r37 + r38 + r39 + r40 + r41 + r42 + r43 + r44 + r45 + r46 + r47
             + r48 + r49 + r50 + r51 + r52 + r53 + r54 + r487 + r488 + r489
-            + r490)
+            + r490 + r491)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -2156,6 +2174,11 @@ def main():
                  "<= 2(n-lam1)/((n-2)(n-1))",
          "status": "done (iteration 490: zetaExcess_tsum_eq_gap, zetaExcess_tsum_gap_bounds, "
                    "commutator_zeta_tsum_gap_bounds)"},
+        {"id": "ncg-491", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "n > 2, n/2 <= lam1 => (sum_k delta(k) = 0 iff lam1 = n); "
+                 "sum strictly decreasing in lam1",
+         "status": "done (iteration 491: zetaExcess_tsum_eq_zero_iff, "
+                   "zetaExcess_tsum_strictAnti, commutator_zeta_tsum_zero_closes_gap)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -2694,6 +2717,11 @@ def main():
              f"form, HYPOTHETICAL lam/n in [0.5, 1], n = 3..10): all hold = "
              f"{all(r['holds'] for r in r490)}; lower bound tight only at lam = n, upper "
              f"at lam = n/2. Algebra; not a Yau test.")
+    L.append("\n## Iteration 491: sum_k delta(k) = 0 iff lam = n; strictly decreasing\n")
+    L.append(f"- `zetaExcess_tsum_eq_zero_iff` + `zetaExcess_tsum_strictAnti` (EXACT closed "
+             f"form, HYPOTHETICAL lam/n in [0.5, 1.5], n = 3..10): all hold = "
+             f"{all(r['holds'] for r in r491)}. `commutator_zeta_tsum_zero_closes_gap` "
+             f"takes the vanishing as a HYPOTHESIS. Algebra; not a Yau test.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

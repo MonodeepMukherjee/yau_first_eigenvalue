@@ -1772,4 +1772,28 @@ theorem zetaExcess_tsum_gap_bounds {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 �
     exact div_le_div_of_nonneg_left hg (by positivity)
       (mul_le_mul_of_nonneg_right (by linarith) hn1.le)
 
+/-! ### Iteration 491: vanishing and strict monotonicity of the summed excess -/
+
+/-- Rigidity of the summed excess: for `n > 2`, `λ₁ ≥ n/2`, `∑_k δ(k) = 0 ↔ λ₁ = n`.
+Elementary; the analytic input `∑_k δ(k) = 0` is NOT established here. -/
+theorem zetaExcess_tsum_eq_zero_iff {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ lam1) :
+    ∑' k : ℕ, zetaExcess lam1 n k = 0 ↔ lam1 = n := by
+  rw [zetaExcess_tsum_eq_gap hn h_half]
+  have hl : 0 < lam1 - 1 := by linarith
+  have hn1 : 0 < n - 1 := by linarith
+  rw [div_eq_zero_iff]
+  constructor
+  · rintro (h | h)
+    · linarith
+    · exact absurd h (mul_pos hl hn1).ne'
+  · intro h; left; linarith
+
+/-- The summed excess is strictly decreasing in `λ₁` on `[n/2, ∞)`. -/
+theorem zetaExcess_tsum_strictAnti {a b n : ℝ} (hn : 2 < n) (ha : n / 2 ≤ a) (hab : a < b) :
+    ∑' k : ℕ, zetaExcess b n k < ∑' k : ℕ, zetaExcess a n k := by
+  rw [(zetaExcess_hasSum hn (ha.trans hab.le)).tsum_eq, (zetaExcess_hasSum hn ha).tsum_eq]
+  have hl : 0 < a - 1 := by linarith
+  have : 1 / (b - 1) < 1 / (a - 1) := one_div_lt_one_div_of_lt hl (by linarith)
+  linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative
