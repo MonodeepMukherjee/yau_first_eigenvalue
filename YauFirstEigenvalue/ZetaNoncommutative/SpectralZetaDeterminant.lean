@@ -2383,4 +2383,29 @@ theorem zetaExcess_tsum_remainder_antitone {lam mu n : ℝ} (hn : 2 < n)
     (by positivity)
   exact mul_le_mul_of_nonneg_left (by linarith) hp.le
 
+/-! ### Iteration 518: strict antitonicity of the remainder in `λ₁` on the window -/
+
+/-- For `n > 2` and `n/2 ≤ λ < μ ≤ n`, the all-order remainder satisfies `R_m(μ) < R_m(λ)`.
+Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_strictAnti_lam {lam mu n : ℝ} (hn : 2 < n)
+    (h_half : n / 2 ≤ lam) (hlm : lam < mu) (hmu : mu ≤ n) (m : ℕ) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess mu n k
+        - ∑ j ∈ Finset.range m, (n - mu) ^ (j + 1) / (n - 1) ^ j
+      < (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j := by
+  rw [zetaExcess_tsum_allorder_remainder hn (h_half.trans hlm.le) m,
+    zetaExcess_tsum_allorder_remainder hn h_half m]
+  have hl : 0 < lam - 1 := by linarith
+  have hn1 : 0 < n - 1 := by linarith
+  have hp : 0 < (n - 1) ^ m := pow_pos hn1 m
+  have hg : (n - mu) ^ (m + 1) < (n - lam) ^ (m + 1) :=
+    pow_lt_pow_left₀ (by linarith) (by linarith) (by omega)
+  have hc : 0 ≤ (n - mu) ^ (m + 1) := pow_nonneg (by linarith) _
+  calc (n - 1) * (n - mu) ^ (m + 1) / ((n - 1) ^ m * (mu - 1))
+      ≤ (n - 1) * (n - mu) ^ (m + 1) / ((n - 1) ^ m * (lam - 1)) :=
+        div_le_div_of_nonneg_left (mul_nonneg hn1.le hc) (by positivity)
+          (mul_le_mul_of_nonneg_left (by linarith) hp.le)
+    _ < (n - 1) * (n - lam) ^ (m + 1) / ((n - 1) ^ m * (lam - 1)) :=
+        div_lt_div_of_pos_right (mul_lt_mul_of_pos_left hg hn1) (by positivity)
+
 end YauFirstEigenvalue.ZetaNoncommutative

@@ -493,3 +493,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 517: remainder antitone in lam on [n/2, n]
 
 - `zetaExcess_tsum_remainder_antitone` (EXACT rational closed form, m = 0..12, HYPOTHETICAL lam grid in [n/2, n], n = 3..10): R_m non-increasing in lam: holds = True. Not a Yau test.
+
+## Iteration 518: remainder strictly antitone in lam on [n/2, n]
+
+- `zetaExcess_tsum_remainder_strictAnti_lam` (EXACT rational closed form, m = 0..12, HYPOTHETICAL lam grid in [n/2, n], n = 3..10): lam < mu => R_m(mu) < R_m(lam): holds = True. Not a Yau test.
