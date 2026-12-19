@@ -1796,4 +1796,19 @@ theorem zetaExcess_tsum_strictAnti {a b n : ℝ} (hn : 2 < n) (ha : n / 2 ≤ a)
   have : 1 / (b - 1) < 1 / (a - 1) := one_div_lt_one_div_of_lt hl (by linarith)
   linarith
 
+/-! ### Iteration 492: the summed excess determines `λ₁` -/
+
+/-- Inversion: for `n > 2`, `λ₁ ≥ n/2`, with `S = ∑_k δ(k)`,
+`λ₁ = 1 + (n - 1) / (1 + (n - 1) S)`. Elementary; gives no information on `S` itself. -/
+theorem zetaExcess_tsum_inversion {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ lam1) :
+    lam1 = 1 + (n - 1) / (1 + (n - 1) * ∑' k : ℕ, zetaExcess lam1 n k) := by
+  rw [(zetaExcess_hasSum hn h_half).tsum_eq]
+  have hl : lam1 - 1 ≠ 0 := by linarith
+  have hn1 : n - 1 ≠ 0 := by linarith
+  have h : 1 + (n - 1) * (1 / (lam1 - 1) - 1 / (n - 1)) = (n - 1) / (lam1 - 1) := by
+    field_simp; ring
+  rw [h, div_div_eq_mul_div, mul_div_assoc]
+  field_simp
+  ring
+
 end YauFirstEigenvalue.ZetaNoncommutative

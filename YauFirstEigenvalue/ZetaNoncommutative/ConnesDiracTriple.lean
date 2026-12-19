@@ -934,4 +934,16 @@ theorem commutator_zeta_tsum_zero_closes_gap {n : ℕ} (E : ConnesEigenData n) (
   rw [commutator_rayleigh_quotient] at h_zero
   exact (zetaExcess_tsum_eq_zero_iff hn' h_half).1 h_zero
 
+/-! ### Iteration 492: commutator data recovers `λ₁` from the summed excess -/
+
+/-- With `q = ‖[D,u]‖²/‖u‖²` and `S = ∑_k δ_q(k)` (hypotheses `n > 2`, `λ₁ ≥ n/2`):
+`λ₁ = 1 + (n-1)/(1 + (n-1) S)`. Bookkeeping only; does not close the gap. -/
+theorem commutator_zeta_tsum_inversion {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) :
+    E.lam1 = 1 + ((n : ℝ) - 1) /
+      (1 + ((n : ℝ) - 1) * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_inversion hn' h_half
+
 end YauFirstEigenvalue.ZetaNoncommutative

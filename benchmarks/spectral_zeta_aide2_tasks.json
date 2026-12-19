@@ -478,5 +478,11 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "n > 2, n/2 <= lam1 => (sum_k delta(k) = 0 iff lam1 = n); sum strictly decreasing in lam1",
     "status": "done (iteration 491: zetaExcess_tsum_eq_zero_iff, zetaExcess_tsum_strictAnti, commutator_zeta_tsum_zero_closes_gap)"
+  },
+  {
+    "id": "ncg-492",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n > 2, n/2 <= lam1 => lam1 = 1 + (n-1)/(1 + (n-1) sum_k delta(k))",
+    "status": "done (iteration 492: zetaExcess_tsum_inversion, commutator_zeta_tsum_inversion)"
   }
 ]
