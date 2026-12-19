@@ -2495,4 +2495,26 @@ theorem zetaExcess_tsum_remainder_lt_half {lam n : ℝ} (hn : 2 < n)
         - ∑ j ∈ Finset.range m, (n - n / 2) ^ (j + 1) / (n - 1) ^ j :=
   (zetaExcess_tsum_remainder_lt_iff hn hl.le hl' le_rfl (by linarith) m).2 hl
 
+/-! ### Iteration 525: the remainder is minimal at the window's right endpoint `n` -/
+
+/-- For `n > 2` and `λ ∈ [n/2, n]`, `R_m(n) ≤ R_m(λ)`: the Yau value `λ₁ = n` minimizes the
+all-order remainder on the window. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_ge_right {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hl' : lam ≤ n) (m : ℕ) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess n n k
+        - ∑ j ∈ Finset.range m, (n - n) ^ (j + 1) / (n - 1) ^ j
+      ≤ (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j :=
+  (zetaExcess_tsum_remainder_le_iff hn (by linarith) le_rfl hl hl' m).2 hl'
+
+/-- For `n > 2` and `λ ∈ [n/2, n)`, `R_m(n) < R_m(λ)`: `λ₁ = n` is the unique minimizer of the
+all-order remainder on the window. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_gt_right {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hl' : lam < n) (m : ℕ) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess n n k
+        - ∑ j ∈ Finset.range m, (n - n) ^ (j + 1) / (n - 1) ^ j
+      < (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j :=
+  (zetaExcess_tsum_remainder_lt_iff hn (by linarith) le_rfl hl hl'.le m).2 hl'
+
 end YauFirstEigenvalue.ZetaNoncommutative
