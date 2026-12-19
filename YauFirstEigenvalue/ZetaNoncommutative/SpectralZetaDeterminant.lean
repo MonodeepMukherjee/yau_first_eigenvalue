@@ -2169,4 +2169,25 @@ theorem zetaExcess_tsum_remainder_step {lam1 n : ℝ} (hn : 2 < n)
   have hn1 : n - 1 ≠ 0 := by linarith
   field_simp; ring
 
+/-! ### Iteration 508: strict decrease of the order-m remainder -/
+
+/-- On `n/2 ≤ λ₁ < n`, `n > 2`, the remainder
+`R_m = (n-1)² ∑_k δ(k) - ∑_{j<m} g^{j+1}/(n-1)^j` strictly decreases: `R_{m+1} < R_m`.
+Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_strict_decrease {lam1 n : ℝ} (hn : 2 < n)
+    (h_half : n / 2 ≤ lam1) (h_lt : lam1 < n) (m : ℕ) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k
+        - ∑ j ∈ Finset.range (m + 1), (n - lam1) ^ (j + 1) / (n - 1) ^ j
+      < (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k
+          - ∑ j ∈ Finset.range m, (n - lam1) ^ (j + 1) / (n - 1) ^ j := by
+  rw [zetaExcess_tsum_remainder_step hn h_half m, zetaExcess_tsum_allorder_remainder hn h_half m]
+  have hg : 0 < n - lam1 := by linarith
+  have hl : 0 < lam1 - 1 := by linarith
+  have hn1 : 0 < n - 1 := by linarith
+  have hR : 0 < (n - 1) * (n - lam1) ^ (m + 1) / ((n - 1) ^ m * (lam1 - 1)) := by positivity
+  have hr : (n - lam1) / (n - 1) < 1 := by rw [div_lt_one hn1]; linarith
+  calc _ < (n - 1) * (n - lam1) ^ (m + 1) / ((n - 1) ^ m * (lam1 - 1)) * 1 :=
+        mul_lt_mul_of_pos_left hr hR
+    _ = _ := mul_one _
+
 end YauFirstEigenvalue.ZetaNoncommutative

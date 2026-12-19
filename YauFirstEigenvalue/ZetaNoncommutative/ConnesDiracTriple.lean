@@ -1130,4 +1130,18 @@ theorem commutator_zeta_remainder_step {n : ℕ} (E : ConnesEigenData n)
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_step hn' h_half m
 
+/-! ### Iteration 508: commutator form of strict remainder decrease -/
+
+/-- With `q = ‖[D,u]‖²/‖u‖²`, `n > 2`, `n/2 ≤ λ₁ < n`: `R_{m+1} < R_m`.
+Elementary; it does not prove Yau. -/
+theorem commutator_zeta_remainder_strict_decrease {n : ℕ} (E : ConnesEigenData n)
+    (hn : 2 < n) (h_half : (n : ℝ) / 2 ≤ E.lam1) (h_lt : E.lam1 < n) (m : ℕ) :
+    ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+        - ∑ j ∈ Finset.range (m + 1), ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j
+      < ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+          - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_strict_decrease hn' h_half h_lt m
+
 end YauFirstEigenvalue.ZetaNoncommutative

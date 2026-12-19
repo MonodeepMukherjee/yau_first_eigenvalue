@@ -1879,6 +1879,25 @@ def zeta_tsum_remainder_step_checks():
     return out
 
 
+def zeta_tsum_remainder_strict_decrease_checks():
+    """Iteration 508: Lean `zetaExcess_tsum_remainder_strict_decrease`: R_(m+1) < R_m on
+    n/2 <= lam < n. Remainders from the CLOSED FORM (n-1) g^(m+1) / ((n-1)^m (lam-1)) of
+    `zetaExcess_tsum_allorder_remainder` (avoids truncation cancellation); HYPOTHETICAL lam
+    grid. Not a Yau test."""
+    out = []
+    for n in range(3, 11):
+        max_ratio = 0.0
+        for lam in np.linspace(0.5 * n, n - 1e-3, 40):
+            g = n - lam
+            rem = [(n - 1) * g ** (m + 1) / ((n - 1.0) ** m * (lam - 1)) for m in range(10)]
+            for m in range(9):
+                max_ratio = max(max_ratio, rem[m + 1] / rem[m])
+        out.append({"family": "zeta_tsum_remainder_strict_decrease", "n": n,
+                    "method": "CLOSED FORM remainder, m=0..9 (HYPOTHETICAL lam grid)",
+                    "max_ratio_R_next_over_R": max_ratio, "holds": bool(max_ratio < 1.0)})
+    return out
+
+
 def zeta_tsum_allorder_rigidity_checks():
     """Iteration 505: Lean `zetaExcess_tsum_allorder_rigidity`: on n/2 <= lam <= n the
     order-m remainder (n-1)^2 S - sum_{j<m} g^{j+1}/(n-1)^j is > 0 for lam < n, so saturation
@@ -2268,13 +2287,15 @@ def main():
     r505 = zeta_tsum_allorder_rigidity_checks()
     r506 = zeta_tsum_remainder_decay_checks()
     r507 = zeta_tsum_remainder_step_checks()
+    r508 = zeta_tsum_remainder_strict_decrease_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
             + r36 + r37 + r38 + r39 + r40 + r41 + r42 + r43 + r44 + r45 + r46 + r47
             + r48 + r49 + r50 + r51 + r52 + r53 + r54 + r487 + r488 + r489
             + r490 + r491 + r492 + r493 + r494 + r495 + r496 + r497
-            + r498 + r499 + r500 + r501 + r502 + r503 + r504 + r505 + r506 + r507)
+            + r498 + r499 + r500 + r501 + r502 + r503 + r504 + r505 + r506 + r507
+            + r508)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -2631,6 +2652,10 @@ def main():
          "goal": "n > 2, n/2 <= lam1 => R_{m+1} = R_m * (n-lam1)/(n-1)",
          "status": "done (iteration 507: zetaExcess_tsum_remainder_step, "
                    "commutator_zeta_remainder_step)"},
+        {"id": "ncg-508", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "n > 2, n/2 <= lam1 < n => R_{m+1} < R_m",
+         "status": "done (iteration 508: zetaExcess_tsum_remainder_strict_decrease, "
+                   "commutator_zeta_remainder_strict_decrease)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -3259,6 +3284,11 @@ def main():
              f"HYPOTHETICAL lam grid, n = 3..10): R_(m+1) = R_m (n-lam)/(n-1) holds = "
              f"{all(r['holds'] for r in r507)}, max rel error "
              f"{max(r['max_err_over_R0'] for r in r507):.2e}. Not a Yau test.")
+    L.append("\n## Iteration 508: strict remainder decrease\n")
+    L.append(f"- `zetaExcess_tsum_remainder_strict_decrease` (CLOSED-FORM remainder, m = 0..9, "
+             f"HYPOTHETICAL lam grid in [n/2, n), n = 3..10): R_(m+1) < R_m holds = "
+             f"{all(r['holds'] for r in r508)}, max R_(m+1)/R_m "
+             f"{max(r['max_ratio_R_next_over_R'] for r in r508):.3f}. Not a Yau test.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 
