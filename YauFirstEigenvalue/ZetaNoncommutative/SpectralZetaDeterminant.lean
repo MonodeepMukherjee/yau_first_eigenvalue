@@ -2361,4 +2361,26 @@ theorem zetaExcess_tsum_remainder_eq_uniform_iff {lam1 n : ℝ} (hn : 2 < n)
     · rw [h]; ring
     · rw [h, sub_self, zero_pow (by omega)]; ring
 
+/-! ### Iteration 517: the all-order remainder is antitone in `λ₁` on the window -/
+
+/-- For `n > 2` and `n/2 ≤ λ ≤ μ ≤ n`, the all-order remainder satisfies `R_m(μ) ≤ R_m(λ)`:
+moving `λ₁` towards `n` can only shrink it. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_antitone {lam mu n : ℝ} (hn : 2 < n)
+    (h_half : n / 2 ≤ lam) (hlm : lam ≤ mu) (hmu : mu ≤ n) (m : ℕ) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess mu n k
+        - ∑ j ∈ Finset.range m, (n - mu) ^ (j + 1) / (n - 1) ^ j
+      ≤ (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j := by
+  rw [zetaExcess_tsum_allorder_remainder hn (h_half.trans hlm) m,
+    zetaExcess_tsum_allorder_remainder hn h_half m]
+  have hl : 0 < lam - 1 := by linarith
+  have hn1 : 0 < n - 1 := by linarith
+  have hp : 0 < (n - 1) ^ m := pow_pos hn1 m
+  have hg : (n - mu) ^ (m + 1) ≤ (n - lam) ^ (m + 1) :=
+    pow_le_pow_left₀ (by linarith) (by linarith) _
+  have hc : 0 ≤ (n - lam) ^ (m + 1) := pow_nonneg (by linarith) _
+  apply div_le_div₀ (mul_nonneg hn1.le hc) (mul_le_mul_of_nonneg_left hg hn1.le)
+    (by positivity)
+  exact mul_le_mul_of_nonneg_left (by linarith) hp.le
+
 end YauFirstEigenvalue.ZetaNoncommutative

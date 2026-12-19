@@ -1251,4 +1251,19 @@ theorem commutator_zeta_remainder_eq_uniform_iff {n : ℕ} (E : ConnesEigenData 
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_eq_uniform_iff hn' h_half m
 
+/-! ### Iteration 517: commutator form of remainder antitonicity -/
+
+/-- For two eigendata `E, F` with `n > 2` and `n/2 ≤ λ₁(E) ≤ λ₁(F) ≤ n`, the all-order
+remainder of `q_F = ‖[D,u]‖²/‖u‖²` is at most that of `q_E`. Elementary; it does not prove Yau. -/
+theorem commutator_zeta_remainder_antitone {n : ℕ} (E F : ConnesEigenData n)
+    (hn : 2 < n) (h_half : (n : ℝ) / 2 ≤ E.lam1) (hEF : E.lam1 ≤ F.lam1) (hF : F.lam1 ≤ n)
+    (m : ℕ) :
+    ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (F.commEnergyU / F.massU) n k
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - F.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j
+      ≤ ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient, commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_antitone hn' h_half hEF hF m
+
 end YauFirstEigenvalue.ZetaNoncommutative
