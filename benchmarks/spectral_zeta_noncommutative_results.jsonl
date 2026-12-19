@@ -4420,3 +4420,11 @@
 {"family": "zeta_tsum_remainder_mul_eq_of_add_eq", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true}
 {"family": "zeta_tsum_remainder_mul_eq_of_add_eq", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true}
 {"family": "zeta_tsum_remainder_mul_eq_of_add_eq", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_hasSum", "n": 3, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "max_tail_after_30_terms": 0.0042859701640803535, "holds": true}
+{"family": "zeta_tsum_remainder_hasSum", "n": 4, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "max_tail_after_30_terms": 9.387171091523813e-05, "holds": true}
+{"family": "zeta_tsum_remainder_hasSum", "n": 5, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "max_tail_after_30_terms": 1.3374513502689137e-05, "holds": true}
+{"family": "zeta_tsum_remainder_hasSum", "n": 6, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "max_tail_after_30_terms": 4.14513599476375e-06, "holds": true}
+{"family": "zeta_tsum_remainder_hasSum", "n": 7, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "max_tail_after_30_terms": 1.914231007242124e-06, "holds": true}
+{"family": "zeta_tsum_remainder_hasSum", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "max_tail_after_30_terms": 1.113966424869925e-06, "holds": true}
+{"family": "zeta_tsum_remainder_hasSum", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "max_tail_after_30_terms": 7.497771529545703e-07, "holds": true}
+{"family": "zeta_tsum_remainder_hasSum", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "max_tail_after_30_terms": 5.561089535913151e-07, "holds": true}

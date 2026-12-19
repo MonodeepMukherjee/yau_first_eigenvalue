@@ -694,5 +694,11 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "n > 2, lam >= n/2, a+b = c+d: R_a R_b = R_c R_d; Connes version for q_E",
     "status": "done (iteration 539: zetaExcess_tsum_remainder_mul_eq_of_add_eq, commutator_zeta_remainder_mul_eq_of_add_eq)"
+  },
+  {
+    "id": "ncg-540",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n > 2, n/2 <= lam <= n: HasSum R_m ((n-1)^2 (n-lam)/(lam-1)^2); Connes q_E",
+    "status": "done (iteration 540: zetaExcess_tsum_remainder_hasSum, commutator_zeta_remainder_hasSum)"
   }
 ]

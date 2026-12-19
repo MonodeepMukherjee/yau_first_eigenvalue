@@ -1515,4 +1515,18 @@ theorem commutator_zeta_remainder_mul_eq_of_add_eq {n : ℕ} (E : ConnesEigenDat
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_mul_eq_of_add_eq hn' hE h
 
+/-! ### Iteration 540: summable commutator remainders -/
+
+/-- For eigendata `E` with `n > 2` and `n/2 ≤ λ₁(E)` (hypotheses; `λ₁ ≤ n` is the structure
+field `h_takahashi`), the remainders of `q_E = ‖[D,u]‖²/‖u‖²` sum to
+`(n-1)²(n-λ₁)/(λ₁-1)²`. It does not prove Yau. -/
+theorem commutator_zeta_remainder_hasSum {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (hE : (n : ℝ) / 2 ≤ E.lam1) :
+    HasSum (fun m : ℕ => ((n : ℝ) - 1) ^ 2 * ∑' i : ℕ, zetaExcess (E.commEnergyU / E.massU) n i
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j)
+      (((n : ℝ) - 1) ^ 2 * ((n : ℝ) - E.lam1) / (E.lam1 - 1) ^ 2) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_hasSum hn' hE E.h_takahashi
+
 end YauFirstEigenvalue.ZetaNoncommutative

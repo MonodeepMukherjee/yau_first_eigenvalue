@@ -2721,4 +2721,33 @@ theorem zetaExcess_tsum_remainder_mul_eq_of_add_eq {lam n : ℝ} (hn : 2 < n)
       = (n - 1) ^ a * (n - 1) ^ b * (lam - 1) ^ 2 by ring, e1, e2]
   ring
 
+/-! ### Iteration 540: the remainders `R_m` are summable, with closed-form total -/
+
+/-- For `n > 2` and `n/2 ≤ λ ≤ n`, the all-order remainders `R_m` form a geometric series
+with ratio `(n-λ)/(n-1) ∈ [0,1)`, and `∑ₘ R_m = (n-1)²(n-λ)/(λ-1)²`.
+Elementary algebra; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_hasSum {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hle : lam ≤ n) :
+    HasSum (fun m : ℕ => (n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j)
+      ((n - 1) ^ 2 * (n - lam) / (lam - 1) ^ 2) := by
+  have hl1 : 0 < lam - 1 := by linarith
+  have hn1 : 0 < n - 1 := by linarith
+  set q := (n - lam) / (n - 1) with hq
+  have hq0 : 0 ≤ q := div_nonneg (by linarith) hn1.le
+  have hq1 : q < 1 := by rw [hq, div_lt_one hn1]; linarith
+  have hfun : (fun m : ℕ => (n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j)
+      = fun m : ℕ => (n - 1) * (n - lam) / (lam - 1) * q ^ m := by
+    funext m
+    rw [zetaExcess_tsum_allorder_remainder hn hl m, hq, div_pow]
+    field_simp
+    ring
+  rw [hfun]
+  have h := (hasSum_geometric_of_lt_one hq0 hq1).mul_left ((n - 1) * (n - lam) / (lam - 1))
+  convert h using 1
+  have h1q : 1 - q = (lam - 1) / (n - 1) := by rw [hq]; field_simp; ring
+  rw [h1q, inv_div]
+  field_simp
+
 end YauFirstEigenvalue.ZetaNoncommutative
