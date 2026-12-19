@@ -2576,4 +2576,28 @@ theorem zetaExcess_tsum_remainder_mapsTo_Ioo {n : ℝ} (hn : 2 < n) (m : ℕ) :
           - ∑ j ∈ Finset.range m, (n - n / 2) ^ (j + 1) / (n - 1) ^ j)) :=
   fun _ h => zetaExcess_tsum_remainder_mem_Ioo hn h.1 h.2 m
 
+/-! ### Iteration 529: remainder rigidity at the Yau point -/
+
+/-- For `n > 2` and `λ ∈ [n/2, n]`, `R_m(λ) = R_m(n) ↔ λ = n`: the all-order remainder attains
+its minimum value only at the Yau point. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_eq_right_iff {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hl' : lam ≤ n) (m : ℕ) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j
+      = (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess n n k
+          - ∑ j ∈ Finset.range m, (n - n) ^ (j + 1) / (n - 1) ^ j ↔ lam = n := by
+  refine ⟨fun h => zetaExcess_tsum_remainder_injOn hn m ⟨hl, hl'⟩ ⟨by linarith, le_rfl⟩ h,
+    fun h => by rw [h]⟩
+
+/-- For `n > 2` and `λ ∈ [n/2, n]`, `R_m(λ) = R_m(n/2) ↔ λ = n/2`: the maximum value of the
+all-order remainder is attained only at the left endpoint. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_eq_half_iff {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hl' : lam ≤ n) (m : ℕ) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j
+      = (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess (n / 2) n k
+          - ∑ j ∈ Finset.range m, (n - n / 2) ^ (j + 1) / (n - 1) ^ j ↔ lam = n / 2 := by
+  refine ⟨fun h => zetaExcess_tsum_remainder_injOn hn m ⟨hl, hl'⟩ ⟨le_rfl, by linarith⟩ h,
+    fun h => by rw [h]⟩
+
 end YauFirstEigenvalue.ZetaNoncommutative
