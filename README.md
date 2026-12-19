@@ -852,6 +852,10 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   `commutator_zeta_remainder_tsum_gt_quadratic` (proved; hypotheses n/2 ≤ λ₁ < n): the
   iteration-554 quadratic bound is strict, with exact gap d³(3(n−1) − 2d)/((n−1)(λ₁−1)²),
   d = n − λ₁; exact-rational numerics check it. Not Yau.
+  Iteration 556: `zetaExcess_tsum_remainder_tsum_ge_cubic` and
+  `commutator_zeta_remainder_tsum_ge_cubic` (proved; hypotheses n/2 ≤ λ₁ ≤ n):
+  d + 2d²/(n−1) + 3d³/(n−1)² ≤ total remainder, d = n − λ₁, with exact gap
+  d⁴(4(n−1) − 3d)/((n−1)²(λ₁−1)²); exact-rational numerics check it. Not Yau.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

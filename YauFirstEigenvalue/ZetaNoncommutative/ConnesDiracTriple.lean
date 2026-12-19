@@ -1762,4 +1762,19 @@ theorem commutator_zeta_remainder_tsum_gt_quadratic {n : ℕ} (E : ConnesEigenDa
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_tsum_gt_quadratic hn' hE hlt
 
+/-! ### Iteration 556: cubic lower bound for the total commutator remainder -/
+
+/-- For eigendata with `n > 2` and `n/2 ≤ E.λ₁ ≤ n` (hypotheses), the total commutator
+remainder dominates `(n-λ₁) + 2(n-λ₁)²/(n-1) + 3(n-λ₁)³/(n-1)²`. Conditional on the
+`ConnesEigenData` fields; not Yau. -/
+theorem commutator_zeta_remainder_tsum_ge_cubic {n : ℕ} (E : ConnesEigenData n)
+    (hn : 2 < n) (hE : (n : ℝ) / 2 ≤ E.lam1) (hle : E.lam1 ≤ n) :
+    ((n : ℝ) - E.lam1) + 2 * ((n : ℝ) - E.lam1) ^ 2 / ((n : ℝ) - 1)
+        + 3 * ((n : ℝ) - E.lam1) ^ 3 / ((n : ℝ) - 1) ^ 2
+      ≤ ∑' m : ℕ, (((n : ℝ) - 1) ^ 2 * ∑' i : ℕ, zetaExcess (E.commEnergyU / E.massU) n i
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_tsum_ge_cubic hn' hE hle
+
 end YauFirstEigenvalue.ZetaNoncommutative

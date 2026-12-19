@@ -3165,4 +3165,28 @@ theorem zetaExcess_tsum_remainder_tsum_gt_quadratic {lam n : ℝ} (hn : 2 < n)
   have h3 : 0 < 3 * (n - 1) - 2 * (n - lam) := by linarith
   nlinarith [mul_pos (mul_pos hd (pow_pos hd 2)) h3]
 
+/-! ### Iteration 556: cubic lower bound for the total remainder -/
+
+/-- For `n > 2` and `n/2 ≤ λ ≤ n`, the total remainder `T(λ)` dominates the cubic
+`(n-λ) + 2(n-λ)²/(n-1) + 3(n-λ)³/(n-1)²`, since with `a = n-1`, `d = n-λ` the gap times
+`a²(λ-1)²` is `d⁴(4a-3d) ≥ 0`. Refines `zetaExcess_tsum_remainder_tsum_ge_quadratic`.
+Elementary; not Yau. -/
+theorem zetaExcess_tsum_remainder_tsum_ge_cubic {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hle : lam ≤ n) :
+    (n - lam) + 2 * (n - lam) ^ 2 / (n - 1) + 3 * (n - lam) ^ 3 / (n - 1) ^ 2
+      ≤ ∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j) := by
+  rw [(zetaExcess_tsum_remainder_hasSum hn hl hle).tsum_eq]
+  have hl1 : 0 < lam - 1 := by linarith
+  have hn1 : 0 < n - 1 := by linarith
+  have key : ((n - lam) + 2 * (n - lam) ^ 2 / (n - 1) + 3 * (n - lam) ^ 3 / (n - 1) ^ 2)
+        * (lam - 1) ^ 2
+      = (n - lam) * ((n - 1) ^ 2 + 2 * (n - lam) * (n - 1) + 3 * (n - lam) ^ 2)
+        * (lam - 1) ^ 2 / (n - 1) ^ 2 := by
+    field_simp
+  rw [le_div_iff₀ (pow_pos hl1 2), key, div_le_iff₀ (pow_pos hn1 2)]
+  have hd : 0 ≤ n - lam := by linarith
+  have h4 : 0 ≤ 4 * (n - 1) - 3 * (n - lam) := by linarith
+  nlinarith [mul_nonneg (pow_nonneg hd 4) h4]
+
 end YauFirstEigenvalue.ZetaNoncommutative
