@@ -2200,4 +2200,27 @@ theorem zetaExcess_tsum_remainder_strictAnti {lam1 n : ℝ} (hn : 2 < n)
         - ∑ j ∈ Finset.range m, (n - lam1) ^ (j + 1) / (n - 1) ^ j :=
   strictAnti_nat_of_succ_lt fun m => zetaExcess_tsum_remainder_strict_decrease hn h_half h_lt m
 
+/-! ### Iteration 510: the order-m remainder tends to zero -/
+
+/-- On `n/2 ≤ λ₁ ≤ n`, `n > 2`: `R_m → 0` as `m → ∞`, where
+`R_m = (n-1)² ∑_k δ(k) - ∑_{j<m} g^{j+1}/(n-1)^j`. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_tendsto_zero {lam1 n : ℝ} (hn : 2 < n)
+    (h_half : n / 2 ≤ lam1) (h_le : lam1 ≤ n) :
+    Filter.Tendsto (fun m : ℕ => (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k
+        - ∑ j ∈ Finset.range m, (n - lam1) ^ (j + 1) / (n - 1) ^ j)
+      Filter.atTop (nhds 0) := by
+  have hl : 0 < lam1 - 1 := by linarith
+  have hn1 : 0 < n - 1 := by linarith
+  have e : ∀ m : ℕ, (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k
+        - ∑ j ∈ Finset.range m, (n - lam1) ^ (j + 1) / (n - 1) ^ j
+      = (n - 1) * (n - lam1) / (lam1 - 1) * ((n - lam1) / (n - 1)) ^ m := by
+    intro m
+    rw [zetaExcess_tsum_allorder_remainder hn h_half m, div_pow]
+    field_simp; ring
+  simp_rw [e]
+  have hr0 : 0 ≤ (n - lam1) / (n - 1) := div_nonneg (by linarith) hn1.le
+  have hr1 : (n - lam1) / (n - 1) < 1 := by rw [div_lt_one hn1]; linarith
+  simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hr0 hr1).const_mul
+    ((n - 1) * (n - lam1) / (lam1 - 1))
+
 end YauFirstEigenvalue.ZetaNoncommutative

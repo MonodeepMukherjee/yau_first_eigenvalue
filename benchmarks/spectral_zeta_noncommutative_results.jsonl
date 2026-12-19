@@ -4276,3 +4276,11 @@
 {"family": "zeta_tsum_remainder_strictAnti", "n": 8, "method": "CLOSED FORM remainder, all pairs m<m' in 0..20 (HYPOTHETICAL lam grid)", "pairs_checked": 8400, "holds": true}
 {"family": "zeta_tsum_remainder_strictAnti", "n": 9, "method": "CLOSED FORM remainder, all pairs m<m' in 0..20 (HYPOTHETICAL lam grid)", "pairs_checked": 8400, "holds": true}
 {"family": "zeta_tsum_remainder_strictAnti", "n": 10, "method": "CLOSED FORM remainder, all pairs m<m' in 0..20 (HYPOTHETICAL lam grid)", "pairs_checked": 8400, "holds": true}
+{"family": "zeta_tsum_remainder_tendsto_zero", "n": 3, "method": "DIRECT partial sums to m = 80 vs closed-form tsum (HYPOTHETICAL lam grid, float64)", "max_rel_R80": 1.0113524832415048e-10, "holds": true}
+{"family": "zeta_tsum_remainder_tendsto_zero", "n": 4, "method": "DIRECT partial sums to m = 80 vs closed-form tsum (HYPOTHETICAL lam grid, float64)", "max_rel_R80": 8.289665250534503e-15, "holds": true}
+{"family": "zeta_tsum_remainder_tendsto_zero", "n": 5, "method": "DIRECT partial sums to m = 80 vs closed-form tsum (HYPOTHETICAL lam grid, float64)", "max_rel_R80": 6.490534605500915e-16, "holds": true}
+{"family": "zeta_tsum_remainder_tendsto_zero", "n": 6, "method": "DIRECT partial sums to m = 80 vs closed-form tsum (HYPOTHETICAL lam grid, float64)", "max_rel_R80": 7.248971344623245e-16, "holds": true}
+{"family": "zeta_tsum_remainder_tendsto_zero", "n": 7, "method": "DIRECT partial sums to m = 80 vs closed-form tsum (HYPOTHETICAL lam grid, float64)", "max_rel_R80": 9.57387127728706e-16, "holds": true}
+{"family": "zeta_tsum_remainder_tendsto_zero", "n": 8, "method": "DIRECT partial sums to m = 80 vs closed-form tsum (HYPOTHETICAL lam grid, float64)", "max_rel_R80": 1.2102650993715989e-15, "holds": true}
+{"family": "zeta_tsum_remainder_tendsto_zero", "n": 9, "method": "DIRECT partial sums to m = 80 vs closed-form tsum (HYPOTHETICAL lam grid, float64)", "max_rel_R80": 6.143234069592533e-16, "holds": true}
+{"family": "zeta_tsum_remainder_tendsto_zero", "n": 10, "method": "DIRECT partial sums to m = 80 vs closed-form tsum (HYPOTHETICAL lam grid, float64)", "max_rel_R80": 8.350395398890066e-16, "holds": true}

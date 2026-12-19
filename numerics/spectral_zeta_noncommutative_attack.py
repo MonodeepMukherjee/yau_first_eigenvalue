@@ -1879,6 +1879,28 @@ def zeta_tsum_remainder_step_checks():
     return out
 
 
+def zeta_tsum_remainder_tendsto_zero_checks():
+    """Iteration 510: Lean `zetaExcess_tsum_remainder_tendsto_zero`: R_m -> 0 on
+    n/2 <= lam <= n. R_m = (n-1)^2 T - sum_{j<m} g^(j+1)/(n-1)^j computed by DIRECT partial
+    sums, with T = g/((lam-1)(n-1)) the closed-form tsum; HYPOTHETICAL lam grid incl. lam = n.
+    Reports max |R_80|/R_0 (expected <= (n/(2(n-1)))^80). Not a Yau test."""
+    out = []
+    for n in range(3, 11):
+        worst = 0.0
+        for lam in np.linspace(0.5 * n, n, 41):
+            g = n - lam
+            T = g / ((lam - 1) * (n - 1))
+            R0 = (n - 1) ** 2 * T
+            part = sum(g ** (j + 1) / (n - 1.0) ** j for j in range(80))
+            if R0 > 0:
+                worst = max(worst, abs(R0 - part) / R0)
+        out.append({"family": "zeta_tsum_remainder_tendsto_zero", "n": n,
+                    "method": "DIRECT partial sums to m = 80 vs closed-form tsum "
+                              "(HYPOTHETICAL lam grid, float64)",
+                    "max_rel_R80": worst, "holds": bool(worst < 1e-9)})
+    return out
+
+
 def zeta_tsum_remainder_strictAnti_checks():
     """Iteration 509: Lean `zetaExcess_tsum_remainder_strictAnti`: m -> R_m strictly antitone
     on n/2 <= lam < n. Checks R_m' < R_m for ALL pairs m < m' in 0..20, using the CLOSED FORM
@@ -2310,6 +2332,7 @@ def main():
     r507 = zeta_tsum_remainder_step_checks()
     r508 = zeta_tsum_remainder_strict_decrease_checks()
     r509 = zeta_tsum_remainder_strictAnti_checks()
+    r510 = zeta_tsum_remainder_tendsto_zero_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
@@ -2317,7 +2340,7 @@ def main():
             + r48 + r49 + r50 + r51 + r52 + r53 + r54 + r487 + r488 + r489
             + r490 + r491 + r492 + r493 + r494 + r495 + r496 + r497
             + r498 + r499 + r500 + r501 + r502 + r503 + r504 + r505 + r506 + r507
-            + r508 + r509)
+            + r508 + r509 + r510)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -2682,6 +2705,10 @@ def main():
          "goal": "n > 2, n/2 <= lam1 < n => StrictAnti (m => R_m)",
          "status": "done (iteration 509: zetaExcess_tsum_remainder_strictAnti, "
                    "commutator_zeta_remainder_strictAnti)"},
+        {"id": "ncg-510", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "n > 2, n/2 <= lam1 <= n => R_m -> 0",
+         "status": "done (iteration 510: zetaExcess_tsum_remainder_tendsto_zero, "
+                   "commutator_zeta_remainder_tendsto_zero)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -3320,6 +3347,11 @@ def main():
              f"m < m' in 0..20, HYPOTHETICAL lam grid in [n/2, n), n = 3..10): holds = "
              f"{all(r['holds'] for r in r509)}, pairs checked "
              f"{sum(r['pairs_checked'] for r in r509)}. Not a Yau test.")
+    L.append("\n## Iteration 510: the remainder tends to zero\n")
+    L.append(f"- `zetaExcess_tsum_remainder_tendsto_zero` (DIRECT partial sums to m = 80, "
+             f"HYPOTHETICAL lam grid in [n/2, n], n = 3..10): holds = "
+             f"{all(r['holds'] for r in r510)}, max |R_80|/R_0 = "
+             f"{max(r['max_rel_R80'] for r in r510):.2e}. Not a Yau test.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

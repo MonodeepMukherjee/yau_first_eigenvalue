@@ -461,3 +461,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 509: strict antitonicity of the remainder
 
 - `zetaExcess_tsum_remainder_strictAnti` (CLOSED-FORM remainder, all pairs m < m' in 0..20, HYPOTHETICAL lam grid in [n/2, n), n = 3..10): holds = True, pairs checked 67200. Not a Yau test.
+
+## Iteration 510: the remainder tends to zero
+
+- `zetaExcess_tsum_remainder_tendsto_zero` (DIRECT partial sums to m = 80, HYPOTHETICAL lam grid in [n/2, n], n = 3..10): holds = True, max |R_80|/R_0 = 1.01e-10. Not a Yau test.

@@ -1155,4 +1155,18 @@ theorem commutator_zeta_remainder_strictAnti {n : ℕ} (E : ConnesEigenData n)
         - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j :=
   strictAnti_nat_of_succ_lt fun m => commutator_zeta_remainder_strict_decrease E hn h_half h_lt m
 
+/-! ### Iteration 510: commutator form of remainder convergence -/
+
+/-- With `q = ‖[D,u]‖²/‖u‖²`, `n > 2`, `n/2 ≤ λ₁ ≤ n`: `R_m → 0`.
+Elementary; it does not prove Yau. -/
+theorem commutator_zeta_remainder_tendsto_zero {n : ℕ} (E : ConnesEigenData n)
+    (hn : 2 < n) (h_half : (n : ℝ) / 2 ≤ E.lam1) (h_le : E.lam1 ≤ n) :
+    Filter.Tendsto (fun m : ℕ =>
+      ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j)
+      Filter.atTop (nhds 0) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_tendsto_zero hn' h_half h_le
+
 end YauFirstEigenvalue.ZetaNoncommutative
