@@ -4532,3 +4532,11 @@
 {"family": "zeta_total_remainder_strict_chord", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_interior_gap": 0.8769511726259132, "endpoint_equality": true, "holds": true}
 {"family": "zeta_total_remainder_strict_chord", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_interior_gap": 0.9372992674701419, "endpoint_equality": true, "holds": true}
 {"family": "zeta_total_remainder_strict_chord", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_interior_gap": 1.0011352040816326, "endpoint_equality": true, "holds": true}
+{"family": "zeta_total_remainder_quadratic_lower", "n": 3, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_interior_gap": 0.00033300303592511386, "equality_at_n": true, "holds": true}
+{"family": "zeta_total_remainder_quadratic_lower", "n": 4, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_interior_gap": 0.00034879112168053906, "equality_at_n": true, "holds": true}
+{"family": "zeta_total_remainder_quadratic_lower", "n": 5, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_interior_gap": 0.00038208896982310094, "equality_at_n": true, "holds": true}
+{"family": "zeta_total_remainder_quadratic_lower", "n": 6, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_interior_gap": 0.00042183016261026677, "equality_at_n": true, "holds": true}
+{"family": "zeta_total_remainder_quadratic_lower", "n": 7, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_interior_gap": 0.000464639092019869, "equality_at_n": true, "holds": true}
+{"family": "zeta_total_remainder_quadratic_lower", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_interior_gap": 0.00050914483440435, "equality_at_n": true, "holds": true}
+{"family": "zeta_total_remainder_quadratic_lower", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_interior_gap": 0.0005546866114907828, "equality_at_n": true, "holds": true}
+{"family": "zeta_total_remainder_quadratic_lower", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_interior_gap": 0.000600907029478458, "equality_at_n": true, "holds": true}
