@@ -2424,4 +2424,30 @@ theorem zetaExcess_tsum_remainder_inj_lam {lam mu n : ℝ} (hn : 2 < n)
   · exact heq
   · exact absurd h (zetaExcess_tsum_remainder_strictAnti_lam hn hm hgt hl' m).ne
 
+/-! ### Iteration 520: the remainder is strictly antitone on the window -/
+
+/-- For `n > 2`, `λ ↦ R_m(λ)` is `StrictAntiOn` the window `[n/2, n]`. Elementary; it does not
+prove Yau. -/
+theorem zetaExcess_tsum_remainder_strictAntiOn {n : ℝ} (hn : 2 < n) (m : ℕ) :
+    StrictAntiOn (fun lam : ℝ => (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j) (Set.Icc (n / 2) n) :=
+  fun _ ha _ hb hab => zetaExcess_tsum_remainder_strictAnti_lam hn ha.1 hab hb.2 m
+
+/-- For `n > 2` and `λ, μ ∈ [n/2, n]`, `R_m(λ) < R_m(μ) ↔ μ < λ`: the remainder order reflects
+the eigenvalue order. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_lt_iff {lam mu n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hl' : lam ≤ n) (hm : n / 2 ≤ mu) (hm' : mu ≤ n) (m : ℕ) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j
+      < (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess mu n k
+        - ∑ j ∈ Finset.range m, (n - mu) ^ (j + 1) / (n - 1) ^ j ↔ mu < lam := by
+  constructor
+  · intro h
+    by_contra hle
+    rcases (not_lt.mp hle).lt_or_eq with hlt | heq
+    · exact absurd h (zetaExcess_tsum_remainder_strictAnti_lam hn hl hlt hm' m).not_gt
+    · subst heq; exact lt_irrefl _ h
+  · intro h
+    exact zetaExcess_tsum_remainder_strictAnti_lam hn hm h hl' m
+
 end YauFirstEigenvalue.ZetaNoncommutative
