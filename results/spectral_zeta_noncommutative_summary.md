@@ -570,3 +570,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 549: total remainder is midpoint-convex in lam
 
 - `zetaExcess_tsum_remainder_tsum_midpoint_convex`, `commutator_zeta_remainder_tsum_midpoint_convex` (EXACT rational, HYPOTHETICAL 21-pt lam grid, n = 3..10; R((lam+mu)/2) <= (R(lam)+R(mu))/2): holds = True. Not a Yau test.
+
+## Iteration 550: total remainder is convex in lam
+
+- `zetaExcess_tsum_remainder_tsum_convex`, `commutator_zeta_remainder_tsum_convex` (EXACT rational, HYPOTHETICAL 11-pt lam grid x 11 t values, n = 3..10; R(t lam + (1-t) mu) <= t R(lam) + (1-t) R(mu)): holds = True. Not a Yau test.

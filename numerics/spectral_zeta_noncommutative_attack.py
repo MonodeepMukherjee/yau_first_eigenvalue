@@ -2648,6 +2648,28 @@ def zeta_tsum_remainder_tsum_zero_iff_checks():
     return out
 
 
+def zeta_total_remainder_convex_checks():
+    """Iteration 550: Lean `zetaExcess_tsum_remainder_tsum_convex` and
+    `commutator_zeta_remainder_tsum_convex`. EXACT Fractions on a HYPOTHETICAL 11-point rational
+    lam grid in [n/2, n] and t in {0, 1/10, ..., 1}: T(t a + (1-t) b) <= t T(a) + (1-t) T(b),
+    T(x) = (n-1)^2 (n-x)/(x-1)^2. Not a Yau test."""
+    from fractions import Fraction as Fr
+    out = []
+    for n in range(3, 11):
+        half = Fr(n, 2)
+        grid = [half + half * Fr(i, 10) for i in range(0, 11)]
+        ts = [Fr(k, 10) for k in range(0, 11)]
+
+        def T(x):
+            return Fr(n - 1) ** 2 * (n - x) / (x - 1) ** 2
+        gaps = [t * T(a) + (1 - t) * T(b) - T(t * a + (1 - t) * b)
+                for a in grid for b in grid for t in ts]
+        out.append({"family": "zeta_total_remainder_convex", "n": n,
+                    "method": "EXACT rational closed form (HYPOTHETICAL lam, t grid)",
+                    "min_jensen_gap": float(min(gaps)), "holds": all(g >= 0 for g in gaps)})
+    return out
+
+
 def zeta_total_remainder_midpoint_convex_checks():
     """Iteration 549: Lean `zetaExcess_tsum_remainder_tsum_midpoint_convex` and
     `commutator_zeta_remainder_tsum_midpoint_convex`. EXACT Fractions on a HYPOTHETICAL 21-point
@@ -2917,6 +2939,7 @@ def main():
     r547 = zeta_total_remainder_sub_ge_checks()
     r548 = zeta_total_remainder_sub_le_checks()
     r549 = zeta_total_remainder_midpoint_convex_checks()
+    r550 = zeta_total_remainder_convex_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
@@ -2927,7 +2950,7 @@ def main():
             + r508 + r509 + r510 + r511 + r512 + r513 + r514 + r515
             + r516 + r517 + r518 + r519 + r520 + r521 + r522 + r523 + r524 + r537
             + r538 + r539 + r540 + r541 + r542 + r543 + r544 + r545 + r546 + r547
-            + r548 + r549)
+            + r548 + r549 + r550)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -3406,6 +3429,11 @@ def main():
          "goal": "n > 2, lam, mu in [n/2, n]: R((lam+mu)/2) <= (R(lam)+R(mu))/2; Connes",
          "status": "done (iteration 549: zetaExcess_tsum_remainder_tsum_midpoint_convex, "
                    "commutator_zeta_remainder_tsum_midpoint_convex)"},
+        {"id": "ncg-550", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "n > 2, lam, mu in [n/2, n], t in [0,1]: "
+                 "R(t lam + (1-t) mu) <= t R(lam) + (1-t) R(mu); Connes",
+         "status": "done (iteration 550: zetaExcess_tsum_remainder_tsum_convex, "
+                   "commutator_zeta_remainder_tsum_convex)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -4183,6 +4211,12 @@ def main():
              f"(EXACT rational, HYPOTHETICAL 21-pt lam grid, n = 3..10; "
              f"R((lam+mu)/2) <= (R(lam)+R(mu))/2): "
              f"holds = {all(r['holds'] for r in r549)}. Not a Yau test.")
+    L.append("\n## Iteration 550: total remainder is convex in lam\n")
+    L.append(f"- `zetaExcess_tsum_remainder_tsum_convex`, "
+             f"`commutator_zeta_remainder_tsum_convex` "
+             f"(EXACT rational, HYPOTHETICAL 11-pt lam grid x 11 t values, n = 3..10; "
+             f"R(t lam + (1-t) mu) <= t R(lam) + (1-t) R(mu)): "
+             f"holds = {all(r['holds'] for r in r550)}. Not a Yau test.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

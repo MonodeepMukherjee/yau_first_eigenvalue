@@ -3020,4 +3020,55 @@ theorem zetaExcess_tsum_remainder_tsum_midpoint_convex {lam mu n : ℝ} (hn : 2 
     _ = ((n - 1) ^ 2 * (n - lam) / (lam - 1) ^ 2
         + (n - 1) ^ 2 * (n - mu) / (mu - 1) ^ 2) / 2 := by ring
 
+/-! ### Iteration 550: the total remainder is convex in `λ` on `[n/2, n]` -/
+
+/-- For `n > 2`, `λ, μ ∈ [n/2, n]` and `t ∈ [0, 1]`, with `x = tλ + (1-t)μ`, the total
+remainder satisfies `T(x) ≤ t T(λ) + (1-t) T(μ)` (weighted Jensen). Elementary; not Yau. -/
+theorem zetaExcess_tsum_remainder_tsum_convex {lam mu n t : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hle : lam ≤ n) (hm : n / 2 ≤ mu) (hme : mu ≤ n)
+    (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    (∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess (t * lam + (1 - t) * mu) n i
+        - ∑ j ∈ Finset.range m, (n - (t * lam + (1 - t) * mu)) ^ (j + 1) / (n - 1) ^ j))
+      ≤ t * (∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+          - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j))
+        + (1 - t) * ∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess mu n i
+          - ∑ j ∈ Finset.range m, (n - mu) ^ (j + 1) / (n - 1) ^ j) := by
+  have hx1 : n / 2 ≤ t * lam + (1 - t) * mu := by nlinarith
+  have hx2 : t * lam + (1 - t) * mu ≤ n := by nlinarith
+  rw [(zetaExcess_tsum_remainder_hasSum hn hx1 hx2).tsum_eq,
+    (zetaExcess_tsum_remainder_hasSum hn hl hle).tsum_eq,
+    (zetaExcess_tsum_remainder_hasSum hn hm hme).tsum_eq]
+  set c := t * lam + (1 - t) * mu - 1 with hc
+  have hc0 : 0 < c := by rw [hc]; linarith
+  have t1 := remainder_core_tangent (N := n - 1) (by linarith : 0 < lam - 1) hc0
+    (by linarith : lam - 1 ≤ n - 1)
+  have t2 := remainder_core_tangent (N := n - 1) (by linarith : 0 < mu - 1) hc0
+    (by linarith : mu - 1 ≤ n - 1)
+  have e1 : n - 1 - (lam - 1) = n - lam := by ring
+  have e2 : n - 1 - (mu - 1) = n - mu := by ring
+  have e3 : n - 1 - c = n - (t * lam + (1 - t) * mu) := by rw [hc]; ring
+  rw [e1, e3] at t1
+  rw [e2, e3] at t2
+  have hsum : t * ((2 * (n - 1) - c) * (lam - 1 - c) / c ^ 3)
+      + (1 - t) * ((2 * (n - 1) - c) * (mu - 1 - c) / c ^ 3) = 0 := by
+    have : t * (lam - 1 - c) + (1 - t) * (mu - 1 - c) = 0 := by rw [hc]; ring
+    have h : t * ((2 * (n - 1) - c) * (lam - 1 - c) / c ^ 3)
+        + (1 - t) * ((2 * (n - 1) - c) * (mu - 1 - c) / c ^ 3)
+        = (2 * (n - 1) - c) * (t * (lam - 1 - c) + (1 - t) * (mu - 1 - c)) / c ^ 3 := by ring
+    rw [h, this]; simp
+  have m1 := mul_le_mul_of_nonneg_left t1 ht0
+  have m2 := mul_le_mul_of_nonneg_left t2 (by linarith : 0 ≤ 1 - t)
+  have hconv : (n - (t * lam + (1 - t) * mu)) / c ^ 2
+      ≤ t * ((n - lam) / (lam - 1) ^ 2) + (1 - t) * ((n - mu) / (mu - 1) ^ 2) := by
+    nlinarith
+  rw [hc] at hconv
+  have := mul_le_mul_of_nonneg_left hconv (sq_nonneg (n - 1))
+  calc (n - 1) ^ 2 * (n - (t * lam + (1 - t) * mu)) / (t * lam + (1 - t) * mu - 1) ^ 2
+      = (n - 1) ^ 2 * ((n - (t * lam + (1 - t) * mu)) / (t * lam + (1 - t) * mu - 1) ^ 2) := by
+        ring
+    _ ≤ (n - 1) ^ 2 * (t * ((n - lam) / (lam - 1) ^ 2)
+        + (1 - t) * ((n - mu) / (mu - 1) ^ 2)) := this
+    _ = t * ((n - 1) ^ 2 * (n - lam) / (lam - 1) ^ 2)
+        + (1 - t) * ((n - 1) ^ 2 * (n - mu) / (mu - 1) ^ 2) := by ring
+
 end YauFirstEigenvalue.ZetaNoncommutative
