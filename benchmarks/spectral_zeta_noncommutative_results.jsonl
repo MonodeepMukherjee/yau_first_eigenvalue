@@ -4556,3 +4556,11 @@
 {"family": "zeta_total_remainder_cubic_lower", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true, "quartic_identity": true}
 {"family": "zeta_total_remainder_cubic_lower", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true, "quartic_identity": true}
 {"family": "zeta_total_remainder_cubic_lower", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true, "quartic_identity": true}
+{"family": "zeta_total_remainder_quartic_lower", "n": 3, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true, "quintic_identity": true}
+{"family": "zeta_total_remainder_quartic_lower", "n": 4, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true, "quintic_identity": true}
+{"family": "zeta_total_remainder_quartic_lower", "n": 5, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true, "quintic_identity": true}
+{"family": "zeta_total_remainder_quartic_lower", "n": 6, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true, "quintic_identity": true}
+{"family": "zeta_total_remainder_quartic_lower", "n": 7, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true, "quintic_identity": true}
+{"family": "zeta_total_remainder_quartic_lower", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true, "quintic_identity": true}
+{"family": "zeta_total_remainder_quartic_lower", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true, "quintic_identity": true}
+{"family": "zeta_total_remainder_quartic_lower", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true, "quintic_identity": true}
