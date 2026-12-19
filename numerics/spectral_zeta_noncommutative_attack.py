@@ -1754,6 +1754,22 @@ def zeta_abs_geom_bound_checks():
     return out
 
 
+def zeta_tsum_checks():
+    """Iteration 489: Lean `zetaExcess_hasSum` / `commutator_zeta_hasSum`: for n > 2,
+    n/2 <= lam <= n, sum_k delta(k) = 1/(lam-1) - 1/(n-1). Compares a TRUNCATED sum
+    (k < 400) with the closed form on a HYPOTHETICAL lam grid. Not a Yau test."""
+    out = []
+    for n in range(3, 11):
+        err = 0.0
+        for lam in np.linspace(0.5 * n, float(n), 51):
+            part = sum(lam ** -k - float(n) ** -k for k in range(400))
+            err = max(err, abs(part - (1 / (lam - 1) - 1 / (n - 1))))
+        out.append({"family": "zeta_tsum", "n": n, "lam_over_n_range": [0.5, 1.0],
+                    "method": "TRUNCATED SUM k<400 vs CLOSED FORM (HYPOTHETICAL lam)",
+                    "max_abs_err": float(err), "holds": bool(err < 1e-9)})
+    return out
+
+
 def zeta_decay_checks():
     """Iteration 488: Lean `zetaExcess_tendsto_zero` / `commutator_zeta_tendsto_zero`:
     n > 2, n/2 <= lam <= n => delta(k) -> 0. EXACT CLOSED FORM on a HYPOTHETICAL lam grid;
@@ -1832,11 +1848,12 @@ def main():
     r54 = zeta_succ_lower_window_checks()
     r487 = zeta_abs_geom_bound_checks()
     r488 = zeta_decay_checks()
+    r489 = zeta_tsum_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
             + r36 + r37 + r38 + r39 + r40 + r41 + r42 + r43 + r44 + r45 + r46 + r47
-            + r48 + r49 + r50 + r51 + r52 + r53 + r54 + r487 + r488)
+            + r48 + r49 + r50 + r51 + r52 + r53 + r54 + r487 + r488 + r489)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -2108,6 +2125,10 @@ def main():
          "goal": "n > 2, n/2 <= lam1 <= n => delta(k) -> 0 as k -> infinity",
          "status": "done (iteration 488: zetaExcess_tendsto_zero, "
                    "commutator_zeta_tendsto_zero)"},
+        {"id": "ncg-489", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "n > 2, n/2 <= lam1 => sum_k delta(k) = 1/(lam1-1) - 1/(n-1); > 0 iff lam1 < n",
+         "status": "done (iteration 489: zetaExcess_hasSum, zetaExcess_tsum_pos_iff, "
+                   "commutator_zeta_hasSum)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -2636,6 +2657,11 @@ def main():
              f"lam/n in [0.5, 1], n = 3..10): all hold = {all(r['holds'] for r in r488)}; "
              f"max sup_lam delta(80) = {max(r['sup_delta']['80'] for r in r488):.2e}. "
              f"Fails for n = 2 (lam = 1). Algebra; not a Yau test.")
+    L.append("\n## Iteration 489: summed excess sum_k delta(k) = 1/(lam-1) - 1/(n-1)\n")
+    L.append(f"- `zetaExcess_hasSum` + `commutator_zeta_hasSum` (TRUNCATED k<400 vs closed "
+             f"form, HYPOTHETICAL lam/n in [0.5, 1], n = 3..10): all hold = "
+             f"{all(r['holds'] for r in r489)}; max err = "
+             f"{max(r['max_abs_err'] for r in r489):.2e}. Algebra; not a Yau test.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

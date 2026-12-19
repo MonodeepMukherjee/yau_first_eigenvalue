@@ -893,4 +893,17 @@ theorem commutator_zeta_tendsto_zero {n : ℕ} (E : ConnesEigenData n) (hn : 2 <
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tendsto_zero hn' h_half E.h_takahashi
 
+/-! ### Iteration 489: summed commutator excess -/
+
+/-- **Conditional** (`n/2 ≤ λ₁` hypothesis): for `n > 2`, with `q = ‖[D,u]‖²/‖u‖²`,
+`∑_k δ_q(k) = 1/(q-1) - 1/(n-1)`, and it is `> 0` iff `λ₁ < n`. Proves nothing about Yau. -/
+theorem commutator_zeta_hasSum {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) :
+    HasSum (fun k : ℕ => zetaExcess (E.commEnergyU / E.massU) n k)
+        (1 / (E.lam1 - 1) - 1 / ((n : ℝ) - 1))
+      ∧ (0 < ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k ↔ E.lam1 < n) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact ⟨zetaExcess_hasSum hn' h_half, zetaExcess_tsum_pos_iff hn' h_half⟩
+
 end YauFirstEigenvalue.ZetaNoncommutative

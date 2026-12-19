@@ -1712,4 +1712,33 @@ theorem zetaExcess_tendsto_zero {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ 
       simp only [Nat.add_sub_cancel, pow_succ]; field_simp
     simpa [e] using hb
 
+/-! ### Iteration 489: the summed excess `∑_k δ(k)` -/
+
+/-- For `n > 2` and `λ₁ ∈ [n/2, n]`, `∑_{k ≥ 0} δ(k) = 1/(λ₁-1) - 1/(n-1)` (geometric series;
+the `k = 0` term vanishes). Elementary; proves nothing about Yau. -/
+theorem zetaExcess_hasSum {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ lam1) :
+    HasSum (fun k : ℕ => zetaExcess lam1 n k) (1 / (lam1 - 1) - 1 / (n - 1)) := by
+  have hn0 : 0 < n := by linarith
+  have hl1 : 1 < lam1 := by linarith
+  have h1 : 0 < lam1 := by linarith
+  have hgl := hasSum_geometric_of_lt_one (inv_nonneg.2 h1.le) (inv_lt_one_of_one_lt₀ hl1)
+  have hgn := hasSum_geometric_of_lt_one (inv_nonneg.2 hn0.le)
+    (inv_lt_one_of_one_lt₀ (by linarith : (1 : ℝ) < n))
+  have e : 1 / (lam1 - 1) - 1 / (n - 1) = (1 - lam1⁻¹)⁻¹ - (1 - n⁻¹)⁻¹ := by
+    have : lam1 - 1 ≠ 0 := by linarith
+    have : n - 1 ≠ 0 := by linarith
+    field_simp
+    ring
+  rw [e]
+  simpa only [zetaExcess_natCast h1 hn0] using hgl.sub hgn
+
+/-- The summed excess is strictly positive iff `λ₁ < n` (for `n > 2`, `λ₁ ∈ [n/2, n]`). -/
+theorem zetaExcess_tsum_pos_iff {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ lam1) :
+    0 < ∑' k : ℕ, zetaExcess lam1 n k ↔ lam1 < n := by
+  rw [(zetaExcess_hasSum hn h_half).tsum_eq, sub_pos]
+  have hl : 0 < lam1 - 1 := by linarith
+  have hn1 : 0 < n - 1 := by linarith
+  rw [one_div_lt_one_div hn1 hl]
+  constructor <;> intro h <;> linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

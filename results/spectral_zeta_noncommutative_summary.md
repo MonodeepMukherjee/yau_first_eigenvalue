@@ -377,3 +377,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 488: decay delta(k) -> 0 for n > 2 on [n/2, n]
 
 - `zetaExcess_tendsto_zero` + `commutator_zeta_tendsto_zero` (HYPOTHETICAL lam/n in [0.5, 1], n = 3..10): all hold = True; max sup_lam delta(80) = 8.18e-15. Fails for n = 2 (lam = 1). Algebra; not a Yau test.
+
+## Iteration 489: summed excess sum_k delta(k) = 1/(lam-1) - 1/(n-1)
+
+- `zetaExcess_hasSum` + `commutator_zeta_hasSum` (TRUNCATED k<400 vs closed form, HYPOTHETICAL lam/n in [0.5, 1], n = 3..10): all hold = True; max err = 8.88e-16. Algebra; not a Yau test.
