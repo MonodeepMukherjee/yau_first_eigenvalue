@@ -473,3 +473,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 512: lambda-uniform remainder bound
 
 - `zetaExcess_tsum_remainder_uniform_bound` (EXACT rational closed form, m = 0..12, HYPOTHETICAL lam grid in [n/2, n), n = 3..10): R_m <= 2(n-1)g^(m+1)/((n-1)^m(n-2)) holds = True, max R_m/bound 1.000 (equality at lam = n/2). Not a Yau test.
+
+## Iteration 513: matching remainder lower bound
+
+- `zetaExcess_tsum_remainder_lower_bound` (EXACT rational closed form, m = 0..12, HYPOTHETICAL lam grid in [n/2, n], n = 3..10): g^(m+1)/(n-1)^m <= R_m holds = True, min R_m/lower 1.029 (tends to 1 as lam -> n). Not a Yau test.

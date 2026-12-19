@@ -604,5 +604,11 @@
     "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
     "goal": "n > 2, n/2 <= lam1 <= n => R_m <= 2(n-1)(n-lam1)^(m+1)/((n-1)^m (n-2))",
     "status": "done (iteration 512: zetaExcess_tsum_remainder_uniform_bound, commutator_zeta_remainder_uniform_bound)"
+  },
+  {
+    "id": "ncg-513",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "n > 2, n/2 <= lam1 <= n => (n-lam1)^(m+1)/(n-1)^m <= R_m",
+    "status": "done (iteration 513: zetaExcess_tsum_remainder_lower_bound, commutator_zeta_remainder_lower_bound)"
   }
 ]

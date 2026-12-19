@@ -4300,3 +4300,11 @@
 {"family": "zeta_tsum_remainder_uniform_bound", "n": 8, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "max_R_over_bound": 1.0, "holds": true}
 {"family": "zeta_tsum_remainder_uniform_bound", "n": 9, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "max_R_over_bound": 1.0, "holds": true}
 {"family": "zeta_tsum_remainder_uniform_bound", "n": 10, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "max_R_over_bound": 1.0, "holds": true}
+{"family": "zeta_tsum_remainder_lower_bound", "n": 3, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "min_R_over_lower": 1.0389610389610389, "holds": true}
+{"family": "zeta_tsum_remainder_lower_bound", "n": 4, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "min_R_over_lower": 1.0344827586206897, "holds": true}
+{"family": "zeta_tsum_remainder_lower_bound", "n": 5, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "min_R_over_lower": 1.032258064516129, "holds": true}
+{"family": "zeta_tsum_remainder_lower_bound", "n": 6, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "min_R_over_lower": 1.0309278350515463, "holds": true}
+{"family": "zeta_tsum_remainder_lower_bound", "n": 7, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "min_R_over_lower": 1.0300429184549356, "holds": true}
+{"family": "zeta_tsum_remainder_lower_bound", "n": 8, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "min_R_over_lower": 1.0294117647058822, "holds": true}
+{"family": "zeta_tsum_remainder_lower_bound", "n": 9, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "min_R_over_lower": 1.0289389067524115, "holds": true}
+{"family": "zeta_tsum_remainder_lower_bound", "n": 10, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "min_R_over_lower": 1.0285714285714285, "holds": true}
