@@ -2050,4 +2050,38 @@ theorem zetaExcess_tsum_quintic_lower {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 
     · rw [pow_succ]; exact mul_le_mul_of_nonneg_left (by linarith) (pow_nonneg (by linarith) 3)
   linarith
 
+/-! ### Iteration 503: all-order geometric remainder and all-order lower bound -/
+
+/-- All-order exact remainder on `λ₁ ≥ n/2`, `n > 2`, with `g = n - λ₁`, for every `m`:
+`(n-1)² ∑_k δ(k) - ∑_{j<m} g^{j+1}/(n-1)^j = (n-1) g^{m+1} / ((n-1)^m (λ₁-1))`.
+Subsumes the quadratic..quintic remainders. Elementary algebra; not Yau. -/
+theorem zetaExcess_tsum_allorder_remainder {lam1 n : ℝ} (hn : 2 < n)
+    (h_half : n / 2 ≤ lam1) (m : ℕ) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k
+        - ∑ j ∈ Finset.range m, (n - lam1) ^ (j + 1) / (n - 1) ^ j
+      = (n - 1) * (n - lam1) ^ (m + 1) / ((n - 1) ^ m * (lam1 - 1)) := by
+  have hl : lam1 - 1 ≠ 0 := by linarith
+  have hn1 : n - 1 ≠ 0 := by linarith
+  induction m with
+  | zero =>
+    rw [zetaExcess_tsum_eq_gap hn h_half]
+    simp only [Finset.range_zero, Finset.sum_empty, pow_zero, one_mul, zero_add, pow_one]
+    field_simp; ring
+  | succ m ih =>
+    rw [Finset.sum_range_succ, ← sub_sub, ih]
+    field_simp; ring
+
+/-- All-order lower bound on `n/2 ≤ λ₁ ≤ n`, `n > 2`, with `g = n - λ₁`, for every `m`:
+`∑_{j<m} g^{j+1}/(n-1)^j ≤ (n-1)² ∑_k δ(k)`. Bookkeeping only; it does not prove Yau. -/
+theorem zetaExcess_tsum_allorder_lower {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ lam1)
+    (h_le : lam1 ≤ n) (m : ℕ) :
+    ∑ j ∈ Finset.range m, (n - lam1) ^ (j + 1) / (n - 1) ^ j
+      ≤ (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k := by
+  have key := zetaExcess_tsum_allorder_remainder hn h_half m
+  have h0 : 0 ≤ (n - 1) * (n - lam1) ^ (m + 1) / ((n - 1) ^ m * (lam1 - 1)) := by
+    apply div_nonneg
+    · exact mul_nonneg (by linarith) (pow_nonneg (by linarith) _)
+    · exact mul_nonneg (pow_nonneg (by linarith) _) (by linarith)
+  linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

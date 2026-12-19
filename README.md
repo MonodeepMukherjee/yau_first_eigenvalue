@@ -678,6 +678,12 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   the g⁴/(n−1)³ term equals g⁵/((n−1)³(λ₁−1)); `zetaExcess_tsum_quintic_lower` and
   `commutator_zeta_tsum_quintic_lower` (proved, n/2 ≤ λ₁ ≤ n) add g⁵/(n−1)⁴. Bookkeeping only;
   numerics are truncated sums on a hypothetical λ grid. The conjecture is not proved.
+  Iteration 503: `zetaExcess_tsum_allorder_remainder` (proved, n > 2, λ₁ ≥ n/2, every m):
+  (n−1)²Σδ − Σ_{j<m} g^{j+1}/(n−1)^j = (n−1)g^{m+1}/((n−1)^m(λ₁−1)), subsuming the
+  order-2..5 remainders; `zetaExcess_tsum_allorder_lower` and
+  `commutator_zeta_tsum_allorder_lower` (proved, n/2 ≤ λ₁ ≤ n) give the lower bound at every
+  order. Bookkeeping only; numerics (m = 0..12) are truncated sums on a hypothetical λ grid.
+  The conjecture is not proved.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

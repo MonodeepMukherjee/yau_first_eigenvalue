@@ -1831,6 +1831,33 @@ def zeta_tsum_cubic_rigidity_checks():
     return out
 
 
+def zeta_tsum_allorder_lower_checks():
+    """Iteration 503: Lean `zetaExcess_tsum_allorder_remainder` / `_allorder_lower`:
+    (n-1)^2 S - sum_{j<m} g^{j+1}/(n-1)^j = (n-1) g^{m+1}/((n-1)^m (lam-1)), g = n-lam,
+    lam >= n/2, every m; on n/2 <= lam <= n the remainder is >= 0. m = 0..12 tested.
+    S from TRUNCATED SUM (K terms); HYPOTHETICAL lam grid. Not a Yau test."""
+    out = []
+    K = 4000
+    k = np.arange(K, dtype=float)
+    for n in range(3, 11):
+        id_err, min_rem = 0.0, np.inf
+        for lam in np.linspace(0.5 * n, 1.5 * n, 41):
+            S = float(np.sum(lam ** (-k) - float(n) ** (-k)))
+            g = n - lam
+            for m in range(13):
+                part = sum(g ** (j + 1) / (n - 1) ** j for j in range(m))
+                rem = (n - 1) ** 2 * S - part
+                exact = (n - 1) * g ** (m + 1) / ((n - 1) ** m * (lam - 1))
+                id_err = max(id_err, abs(rem - exact) / max(1.0, abs(exact)))
+                if lam <= n + 1e-12:
+                    min_rem = min(min_rem, rem)
+        out.append({"family": "zeta_tsum_allorder_lower", "n": n, "orders": "m=0..12",
+                    "method": f"TRUNCATED SUM K={K} (HYPOTHETICAL lam)",
+                    "remainder_identity_rel_error": id_err, "min_remainder": min_rem,
+                    "holds": bool(id_err < 1e-8 and min_rem >= -1e-9)})
+    return out
+
+
 def zeta_tsum_quintic_lower_checks():
     """Iteration 502: Lean `zetaExcess_tsum_quintic_remainder` / `_quintic_lower`:
     (n-1)^2 S - g - g^2/(n-1) - g^3/(n-1)^2 - g^4/(n-1)^3 = g^5/((n-1)^3(lam-1)),
@@ -2140,13 +2167,14 @@ def main():
     r500 = zeta_tsum_cubic_rigidity_checks()
     r501 = zeta_tsum_quartic_lower_checks()
     r502 = zeta_tsum_quintic_lower_checks()
+    r503 = zeta_tsum_allorder_lower_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
             + r36 + r37 + r38 + r39 + r40 + r41 + r42 + r43 + r44 + r45 + r46 + r47
             + r48 + r49 + r50 + r51 + r52 + r53 + r54 + r487 + r488 + r489
             + r490 + r491 + r492 + r493 + r494 + r495 + r496 + r497
-            + r498 + r499 + r500 + r501 + r502)
+            + r498 + r499 + r500 + r501 + r502 + r503)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -2480,6 +2508,11 @@ def main():
                  "<= (n-1)^2 sum delta, g = n-lam1",
          "status": "done (iteration 502: zetaExcess_tsum_quintic_remainder, "
                    "zetaExcess_tsum_quintic_lower, commutator_zeta_tsum_quintic_lower)"},
+        {"id": "ncg-503", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "n > 2, n/2 <= lam1 <= n, all m => sum_{j<m} g^{j+1}/(n-1)^j "
+                 "<= (n-1)^2 sum delta, g = n-lam1",
+         "status": "done (iteration 503: zetaExcess_tsum_allorder_remainder, "
+                   "zetaExcess_tsum_allorder_lower, commutator_zeta_tsum_allorder_lower)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -3081,6 +3114,12 @@ def main():
              f"remainder-identity error "
              f"{max(r['remainder_identity_error'] for r in r502):.2e}, min slack "
              f"{min(r['min_slack'] for r in r502):.2e}. Not a Yau test.")
+    L.append("\n## Iteration 503: all-order geometric remainder and lower bound\n")
+    L.append(f"- `zetaExcess_tsum_allorder_lower` (TRUNCATED sum K=4000, HYPOTHETICAL "
+             f"lam/n in [0.5, 1.5], n = 3..10, m = 0..12): all hold = "
+             f"{all(r['holds'] for r in r503)}, max relative identity error "
+             f"{max(r['remainder_identity_rel_error'] for r in r503):.2e}, min remainder "
+             f"(lam <= n) {min(r['min_remainder'] for r in r503):.2e}. Not a Yau test.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

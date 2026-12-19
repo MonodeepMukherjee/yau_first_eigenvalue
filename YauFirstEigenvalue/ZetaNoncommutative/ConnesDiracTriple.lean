@@ -1063,4 +1063,16 @@ theorem commutator_zeta_tsum_quintic_lower {n : ℕ} (E : ConnesEigenData n) (hn
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_quintic_lower hn' h_half h_le
 
+/-! ### Iteration 503: commutator form of the all-order lower bound -/
+
+/-- With `q = ‖[D,u]‖²/‖u‖²`, `n > 2`, `n/2 ≤ λ₁ ≤ n`, `g = n - λ₁`, for every `m`:
+`∑_{j<m} g^{j+1}/(n-1)^j ≤ (n-1)² ∑_k δ_q(k)`. Bookkeeping only; does not close the gap. -/
+theorem commutator_zeta_tsum_allorder_lower {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) (h_le : E.lam1 ≤ n) (m : ℕ) :
+    ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j
+      ≤ ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_allorder_lower hn' h_half h_le m
+
 end YauFirstEigenvalue.ZetaNoncommutative

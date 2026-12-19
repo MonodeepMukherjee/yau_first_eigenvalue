@@ -4220,3 +4220,11 @@
 {"family": "zeta_tsum_quintic_lower", "n": 8, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "remainder_identity_error": 9.992007221626409e-16, "min_slack": 0.0, "holds": true}
 {"family": "zeta_tsum_quintic_lower", "n": 9, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "remainder_identity_error": 1.7440476146601824e-15, "min_slack": 0.0, "holds": true}
 {"family": "zeta_tsum_quintic_lower", "n": 10, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "remainder_identity_error": 2.220446049250313e-15, "min_slack": 0.0, "holds": true}
+{"family": "zeta_tsum_allorder_lower", "n": 3, "orders": "m=0..12", "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "remainder_identity_rel_error": 1.2212453270876722e-15, "min_remainder": 0.0, "holds": true}
+{"family": "zeta_tsum_allorder_lower", "n": 4, "orders": "m=0..12", "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "remainder_identity_rel_error": 2.9698465908722937e-15, "min_remainder": -1.3877787807814457e-17, "holds": true}
+{"family": "zeta_tsum_allorder_lower", "n": 5, "orders": "m=0..12", "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "remainder_identity_rel_error": 1.2351231148954867e-15, "min_remainder": -2.7755575615628914e-16, "holds": true}
+{"family": "zeta_tsum_allorder_lower", "n": 6, "orders": "m=0..12", "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "remainder_identity_rel_error": 2.147587663259287e-15, "min_remainder": 0.0, "holds": true}
+{"family": "zeta_tsum_allorder_lower", "n": 7, "orders": "m=0..12", "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "remainder_identity_rel_error": 2.409530908131785e-15, "min_remainder": 0.0, "holds": true}
+{"family": "zeta_tsum_allorder_lower", "n": 8, "orders": "m=0..12", "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "remainder_identity_rel_error": 2.0886070650760757e-15, "min_remainder": -2.220446049250313e-16, "holds": true}
+{"family": "zeta_tsum_allorder_lower", "n": 9, "orders": "m=0..12", "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "remainder_identity_rel_error": 2.0122792321330962e-15, "min_remainder": 0.0, "holds": true}
+{"family": "zeta_tsum_allorder_lower", "n": 10, "orders": "m=0..12", "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "remainder_identity_rel_error": 4.106090467637102e-15, "min_remainder": -6.661338147750939e-16, "holds": true}
