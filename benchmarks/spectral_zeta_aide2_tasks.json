@@ -448,5 +448,11 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "lam1, n > 0, k >= 1 => ((k+1)/(k n)) delta(k) <= delta(k+1)",
     "status": "done (iteration 54: zetaExcess_natCast, bernoulli_homogeneous, zetaExcess_succ_lower_window, commutator_zeta_succ_lower_window)"
+  },
+  {
+    "id": "ncg-487",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n/2 <= lam1 <= n => 0 <= delta(k) <= k (2/n)^(k-1) / n, all natural k",
+    "status": "done (iteration 487: zetaExcess_one_le_inv, zetaExcess_abs_geom_bound, commutator_zeta_geom_window)"
   }
 ]

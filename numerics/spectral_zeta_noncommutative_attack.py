@@ -1732,6 +1732,28 @@ def zeta_succ_lower_window_checks(seed: int = 54):
     return out
 
 
+def zeta_abs_geom_bound_checks():
+    """Iteration 487: Lean `zetaExcess_abs_geom_bound` / `commutator_zeta_geom_window`:
+    n/2 <= lam <= n => 0 <= delta(k) <= k (2/n)^(k-1) / n. EXACT CLOSED FORM on a
+    HYPOTHETICAL lam grid in [n/2, n], k = 0..25; reports max ratio delta(k)/bound.
+    Not a Yau test."""
+    out = []
+    for n in range(2, 11):
+        ok, max_ratio = True, 0.0
+        for k in range(0, 26):
+            bound = k * (2.0 / n) ** max(k - 1, 0) / n
+            for lam in np.linspace(0.5 * n, float(n), 101):
+                dk = lam ** -k - float(n) ** -k
+                ok = ok and -1e-14 <= dk <= bound * (1 + 1e-12) + 1e-300
+                if bound > 0:
+                    max_ratio = max(max_ratio, dk / bound)
+        out.append({"family": "zeta_abs_geom_bound", "n": n, "k_range": [0, 25],
+                    "lam_over_n_range": [0.5, 1.0],
+                    "method": "EXACT CLOSED FORM (HYPOTHETICAL lam)",
+                    "max_ratio_to_bound": float(max_ratio), "holds": bool(ok)})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -1792,11 +1814,12 @@ def main():
     r52 = zeta_ten_nine_window_checks()
     r53 = zeta_eleven_ten_window_checks()
     r54 = zeta_succ_lower_window_checks()
+    r487 = zeta_abs_geom_bound_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
             + r36 + r37 + r38 + r39 + r40 + r41 + r42 + r43 + r44 + r45 + r46 + r47
-            + r48 + r49 + r50 + r51 + r52 + r53 + r54)
+            + r48 + r49 + r50 + r51 + r52 + r53 + r54 + r487)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -2060,6 +2083,10 @@ def main():
          "goal": "lam1, n > 0, k >= 1 => ((k+1)/(k n)) delta(k) <= delta(k+1)",
          "status": "done (iteration 54: zetaExcess_natCast, bernoulli_homogeneous, "
                    "zetaExcess_succ_lower_window, commutator_zeta_succ_lower_window)"},
+        {"id": "ncg-487", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "n/2 <= lam1 <= n => 0 <= delta(k) <= k (2/n)^(k-1) / n, all natural k",
+         "status": "done (iteration 487: zetaExcess_one_le_inv, zetaExcess_abs_geom_bound, "
+                   "commutator_zeta_geom_window)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -2577,6 +2604,12 @@ def main():
              f"{all(r['holds'] for r in r54)}; min relative slack "
              f"{min(r['min_rel_slack'] for r in r54):.1e}. Lean proof via Bernoulli; needs only "
              f"lam, n > 0. Subsumes lower halves of iterations 40-53. Algebra; not a Yau test.")
+    L.append("\n## Iteration 487: absolute bound 0 <= delta(k) <= k (2/n)^(k-1)/n\n")
+    L.append(f"- `zetaExcess_abs_geom_bound` + `commutator_zeta_geom_window` (HYPOTHETICAL "
+             f"lam/n in [0.5, 1], k = 0..25): {len(r487)} cases, all hold = "
+             f"{all(r['holds'] for r in r487)}; max ratio delta/bound "
+             f"{max(r['max_ratio_to_bound'] for r in r487):.4f} (1 = tight at lam = n/2, k = 1). "
+             f"Algebra; not a Yau test.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

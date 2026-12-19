@@ -862,4 +862,23 @@ theorem commutator_zeta_succ_lower_window {n : ℕ} (E : ConnesEigenData n) (hn 
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_succ_lower_window h1 hn' hk
 
+/-! ### Iteration 487: commutator geometric window and absolute bound -/
+
+/-- **Conditional** (`n/2 ≤ λ₁` is a hypothesis; `λ₁ ≤ n` is the Takahashi field): with
+`q = ‖[D,u]‖²/‖u‖²`, for every natural `k`,
+`k n^{-(k-1)} δ_q(1) ≤ δ_q(k) ≤ k (2/n)^(k-1) δ_q(1)` and `δ_q(k) ≤ k (2/n)^(k-1)/n`.
+Algebra; proves nothing about Yau. -/
+theorem commutator_zeta_geom_window {n : ℕ} (E : ConnesEigenData n) (hn : 0 < n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) (k : ℕ) :
+    ((k : ℝ) * (n : ℝ)⁻¹ ^ (k - 1) * zetaExcess (E.commEnergyU / E.massU) n 1
+        ≤ zetaExcess (E.commEnergyU / E.massU) n k
+      ∧ zetaExcess (E.commEnergyU / E.massU) n k
+        ≤ (k : ℝ) * (2 / (n : ℝ)) ^ (k - 1) * zetaExcess (E.commEnergyU / E.massU) n 1)
+    ∧ zetaExcess (E.commEnergyU / E.massU) n k
+        ≤ (k : ℝ) * (2 / (n : ℝ)) ^ (k - 1) * (n : ℝ)⁻¹ := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact ⟨zetaExcess_geom_window hn' h_half E.h_takahashi k,
+    (zetaExcess_abs_geom_bound hn' h_half E.h_takahashi k).2⟩
+
 end YauFirstEigenvalue.ZetaNoncommutative

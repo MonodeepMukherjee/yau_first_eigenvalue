@@ -4091,3 +4091,12 @@
 {"family": "zeta_succ_lower_window", "n": 8, "k_range": [1, 30], "lam_over_n_range": [0.2, 3.0], "method": "EXACT CLOSED FORM (HYPOTHETICAL lam), BERNOULLI CHECK", "min_rel_slack": 7.342097641205639e-06, "holds": true}
 {"family": "zeta_succ_lower_window", "n": 9, "k_range": [1, 30], "lam_over_n_range": [0.2, 3.0], "method": "EXACT CLOSED FORM (HYPOTHETICAL lam), BERNOULLI CHECK", "min_rel_slack": 2.4053413621959276e-05, "holds": true}
 {"family": "zeta_succ_lower_window", "n": 10, "k_range": [1, 30], "lam_over_n_range": [0.2, 3.0], "method": "EXACT CLOSED FORM (HYPOTHETICAL lam), BERNOULLI CHECK", "min_rel_slack": 1.2394998430318326e-05, "holds": true}
+{"family": "zeta_abs_geom_bound", "n": 2, "k_range": [0, 25], "lam_over_n_range": [0.5, 1.0], "method": "EXACT CLOSED FORM (HYPOTHETICAL lam)", "max_ratio_to_bound": 1.0, "holds": true}
+{"family": "zeta_abs_geom_bound", "n": 3, "k_range": [0, 25], "lam_over_n_range": [0.5, 1.0], "method": "EXACT CLOSED FORM (HYPOTHETICAL lam)", "max_ratio_to_bound": 1.0, "holds": true}
+{"family": "zeta_abs_geom_bound", "n": 4, "k_range": [0, 25], "lam_over_n_range": [0.5, 1.0], "method": "EXACT CLOSED FORM (HYPOTHETICAL lam)", "max_ratio_to_bound": 1.0, "holds": true}
+{"family": "zeta_abs_geom_bound", "n": 5, "k_range": [0, 25], "lam_over_n_range": [0.5, 1.0], "method": "EXACT CLOSED FORM (HYPOTHETICAL lam)", "max_ratio_to_bound": 1.0, "holds": true}
+{"family": "zeta_abs_geom_bound", "n": 6, "k_range": [0, 25], "lam_over_n_range": [0.5, 1.0], "method": "EXACT CLOSED FORM (HYPOTHETICAL lam)", "max_ratio_to_bound": 1.0, "holds": true}
+{"family": "zeta_abs_geom_bound", "n": 7, "k_range": [0, 25], "lam_over_n_range": [0.5, 1.0], "method": "EXACT CLOSED FORM (HYPOTHETICAL lam)", "max_ratio_to_bound": 1.0, "holds": true}
+{"family": "zeta_abs_geom_bound", "n": 8, "k_range": [0, 25], "lam_over_n_range": [0.5, 1.0], "method": "EXACT CLOSED FORM (HYPOTHETICAL lam)", "max_ratio_to_bound": 1.0, "holds": true}
+{"family": "zeta_abs_geom_bound", "n": 9, "k_range": [0, 25], "lam_over_n_range": [0.5, 1.0], "method": "EXACT CLOSED FORM (HYPOTHETICAL lam)", "max_ratio_to_bound": 1.0, "holds": true}
+{"family": "zeta_abs_geom_bound", "n": 10, "k_range": [0, 25], "lam_over_n_range": [0.5, 1.0], "method": "EXACT CLOSED FORM (HYPOTHETICAL lam)", "max_ratio_to_bound": 1.0, "holds": true}

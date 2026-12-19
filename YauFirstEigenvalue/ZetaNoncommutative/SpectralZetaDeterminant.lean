@@ -1659,4 +1659,31 @@ theorem zetaExcess_geom_window {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 ≤ l
   · nlinarith [mul_le_mul_of_nonneg_left sl hδ1]
   · nlinarith [mul_le_mul_of_nonneg_left sh hδ1]
 
+/-! ### Iteration 487: absolute excess bound on `[n/2, n]` -/
+
+/-- On `[n/2, n]`, `0 ≤ δ(1) ≤ 1/n`. Elementary; Yau's conjecture remains open. -/
+theorem zetaExcess_one_le_inv {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 ≤ lam1)
+    (h_le : lam1 ≤ n) : 0 ≤ zetaExcess lam1 n 1 ∧ zetaExcess lam1 n 1 ≤ n⁻¹ := by
+  have h1 : 0 < lam1 := by linarith
+  have e : (1 : ℝ) = ((1 : ℕ) : ℝ) := by norm_num
+  rw [e, zetaExcess_natCast h1 hn]; simp only [pow_one]
+  have hab : n⁻¹ ≤ lam1⁻¹ := inv_anti₀ h1 h_le
+  have ha2 : lam1⁻¹ ≤ 2 / n := by
+    rw [inv_eq_one_div, div_le_div_iff₀ h1 hn]; linarith
+  have h2n : 2 / n = 2 * n⁻¹ := by rw [div_eq_mul_inv]
+  constructor <;> linarith
+
+/-- **Absolute geometric bound**: on `[n/2, n]`, for every natural `k`,
+`0 ≤ δ(k) ≤ k (2/n)^(k-1) / n`. Uniform in `λ₁`; elementary, proves nothing about Yau. -/
+theorem zetaExcess_abs_geom_bound {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 ≤ lam1)
+    (h_le : lam1 ≤ n) (k : ℕ) :
+    0 ≤ zetaExcess lam1 n k ∧ zetaExcess lam1 n k ≤ (k : ℝ) * (2 / n) ^ (k - 1) * n⁻¹ := by
+  obtain ⟨hlo, hhi⟩ := zetaExcess_geom_window hn h_half h_le k
+  obtain ⟨h0, h1⟩ := zetaExcess_one_le_inv hn h_half h_le
+  have hc : 0 ≤ (k : ℝ) * (2 / n) ^ (k - 1) := by positivity
+  have hc' : 0 ≤ (k : ℝ) * n⁻¹ ^ (k - 1) := by
+    have : 0 ≤ n⁻¹ := (inv_pos.mpr hn).le; positivity
+  exact ⟨le_trans (mul_nonneg hc' h0) hlo,
+    le_trans hhi (mul_le_mul_of_nonneg_left h1 hc)⟩
+
 end YauFirstEigenvalue.ZetaNoncommutative

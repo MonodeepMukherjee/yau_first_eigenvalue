@@ -369,3 +369,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 54: all-k lower window delta(k+1) >= ((k+1)/(k n)) delta(k)
 
 - `zetaExcess_succ_lower_window` + `commutator_zeta_succ_lower_window` (HYPOTHETICAL lam/n in [0.2, 3], k = 1..30): 9 cases, all hold = True; min relative slack 1.7e-08. Lean proof via Bernoulli; needs only lam, n > 0. Subsumes lower halves of iterations 40-53. Algebra; not a Yau test.
+
+## Iteration 487: absolute bound 0 <= delta(k) <= k (2/n)^(k-1)/n
+
+- `zetaExcess_abs_geom_bound` + `commutator_zeta_geom_window` (HYPOTHETICAL lam/n in [0.5, 1], k = 0..25): 9 cases, all hold = True; max ratio delta/bound 1.0000 (1 = tight at lam = n/2, k = 1). Algebra; not a Yau test.
