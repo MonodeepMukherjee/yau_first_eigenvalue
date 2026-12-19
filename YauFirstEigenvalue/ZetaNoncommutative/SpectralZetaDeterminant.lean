@@ -2223,4 +2223,25 @@ theorem zetaExcess_tsum_remainder_tendsto_zero {lam1 n : ℝ} (hn : 2 < n)
   simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hr0 hr1).const_mul
     ((n - 1) * (n - lam1) / (lam1 - 1))
 
+/-! ### Iteration 511: vanishing of the order-m remainder is rigidity -/
+
+/-- On `n/2 ≤ λ₁ ≤ n`, `n > 2`, for every `m`: `R_m = 0 ↔ λ₁ = n`, where
+`R_m = (n-1)² ∑_k δ(k) - ∑_{j<m} g^{j+1}/(n-1)^j`. Elementary; it does not prove Yau:
+showing `R_m = 0` for an actual minimal hypersurface is the open analytic input. -/
+theorem zetaExcess_tsum_remainder_eq_zero_iff {lam1 n : ℝ} (hn : 2 < n)
+    (h_half : n / 2 ≤ lam1) (h_le : lam1 ≤ n) (m : ℕ) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k
+        - ∑ j ∈ Finset.range m, (n - lam1) ^ (j + 1) / (n - 1) ^ j = 0 ↔ lam1 = n := by
+  rw [zetaExcess_tsum_allorder_remainder hn h_half m]
+  have hl : 0 < lam1 - 1 := by linarith
+  have hn1 : 0 < n - 1 := by linarith
+  constructor
+  · intro h
+    rcases (div_eq_zero_iff.mp h) with h | h
+    · rcases mul_eq_zero.mp h with h | h
+      · linarith
+      · linarith [pow_eq_zero_iff (n := m + 1) (Nat.succ_ne_zero m) |>.mp h]
+    · exfalso; exact (by positivity : (n - 1) ^ m * (lam1 - 1) ≠ 0) h
+  · intro h; subst h; simp
+
 end YauFirstEigenvalue.ZetaNoncommutative

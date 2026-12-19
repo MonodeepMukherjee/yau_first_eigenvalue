@@ -1169,4 +1169,17 @@ theorem commutator_zeta_remainder_tendsto_zero {n : ℕ} (E : ConnesEigenData n)
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_tendsto_zero hn' h_half h_le
 
+/-! ### Iteration 511: commutator form of remainder rigidity -/
+
+/-- With `q = ‖[D,u]‖²/‖u‖²`, `n > 2`, `n/2 ≤ λ₁ ≤ n`: `R_m = 0 ↔ λ₁ = n`.
+Elementary; it does not prove Yau. -/
+theorem commutator_zeta_remainder_eq_zero_iff {n : ℕ} (E : ConnesEigenData n)
+    (hn : 2 < n) (h_half : (n : ℝ) / 2 ≤ E.lam1) (h_le : E.lam1 ≤ n) (m : ℕ) :
+    ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j = 0
+      ↔ E.lam1 = n := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_eq_zero_iff hn' h_half h_le m
+
 end YauFirstEigenvalue.ZetaNoncommutative

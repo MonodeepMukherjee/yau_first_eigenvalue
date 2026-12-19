@@ -592,5 +592,11 @@
     "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
     "goal": "n > 2, n/2 <= lam1 <= n => R_m -> 0",
     "status": "done (iteration 510: zetaExcess_tsum_remainder_tendsto_zero, commutator_zeta_remainder_tendsto_zero)"
+  },
+  {
+    "id": "ncg-511",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "n > 2, n/2 <= lam1 <= n => (R_m = 0 <-> lam1 = n)",
+    "status": "done (iteration 511: zetaExcess_tsum_remainder_eq_zero_iff, commutator_zeta_remainder_eq_zero_iff)"
   }
 ]

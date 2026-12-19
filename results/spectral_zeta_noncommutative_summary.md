@@ -465,3 +465,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 510: the remainder tends to zero
 
 - `zetaExcess_tsum_remainder_tendsto_zero` (DIRECT partial sums to m = 80, HYPOTHETICAL lam grid in [n/2, n], n = 3..10): holds = True, max |R_80|/R_0 = 1.01e-10. Not a Yau test.
+
+## Iteration 511: vanishing remainder is rigidity
+
+- `zetaExcess_tsum_remainder_eq_zero_iff` (EXACT rational closed form, m = 0..12, HYPOTHETICAL lam grid in [n/2, n], n = 3..10): holds = True, cases 2184. Not a Yau test.

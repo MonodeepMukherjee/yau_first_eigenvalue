@@ -4284,3 +4284,11 @@
 {"family": "zeta_tsum_remainder_tendsto_zero", "n": 8, "method": "DIRECT partial sums to m = 80 vs closed-form tsum (HYPOTHETICAL lam grid, float64)", "max_rel_R80": 1.2102650993715989e-15, "holds": true}
 {"family": "zeta_tsum_remainder_tendsto_zero", "n": 9, "method": "DIRECT partial sums to m = 80 vs closed-form tsum (HYPOTHETICAL lam grid, float64)", "max_rel_R80": 6.143234069592533e-16, "holds": true}
 {"family": "zeta_tsum_remainder_tendsto_zero", "n": 10, "method": "DIRECT partial sums to m = 80 vs closed-form tsum (HYPOTHETICAL lam grid, float64)", "max_rel_R80": 8.350395398890066e-16, "holds": true}
+{"family": "zeta_tsum_remainder_eq_zero_iff", "n": 3, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "cases": 273, "holds": true}
+{"family": "zeta_tsum_remainder_eq_zero_iff", "n": 4, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "cases": 273, "holds": true}
+{"family": "zeta_tsum_remainder_eq_zero_iff", "n": 5, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "cases": 273, "holds": true}
+{"family": "zeta_tsum_remainder_eq_zero_iff", "n": 6, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "cases": 273, "holds": true}
+{"family": "zeta_tsum_remainder_eq_zero_iff", "n": 7, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "cases": 273, "holds": true}
+{"family": "zeta_tsum_remainder_eq_zero_iff", "n": 8, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "cases": 273, "holds": true}
+{"family": "zeta_tsum_remainder_eq_zero_iff", "n": 9, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "cases": 273, "holds": true}
+{"family": "zeta_tsum_remainder_eq_zero_iff", "n": 10, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "cases": 273, "holds": true}

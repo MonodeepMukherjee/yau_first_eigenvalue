@@ -711,6 +711,10 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   `commutator_zeta_remainder_tendsto_zero` (proved, n > 2, n/2 ≤ λ₁ ≤ n): R_m → 0 as
   m → ∞. Elementary; numerics compare direct partial sums (m = 80) with the closed-form
   tsum on a hypothetical λ grid. The conjecture is not proved.
+  Iteration 511: `zetaExcess_tsum_remainder_eq_zero_iff` and
+  `commutator_zeta_remainder_eq_zero_iff` (proved, n > 2, n/2 ≤ λ₁ ≤ n): for every m,
+  R_m = 0 ↔ λ₁ = n. Elementary; showing R_m = 0 for a real minimal hypersurface is the open
+  analytic input. Numerics check the exact rational closed form on a hypothetical λ grid.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
