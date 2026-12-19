@@ -2563,6 +2563,26 @@ def zeta_tsum_remainder_shift_checks():
     return out
 
 
+def zeta_tsum_remainder_mul_eq_of_add_eq_checks():
+    """Iteration 539: Lean `zetaExcess_tsum_remainder_mul_eq_of_add_eq` and
+    `commutator_zeta_remainder_mul_eq_of_add_eq`. EXACT Fractions on a HYPOTHETICAL 41-point
+    rational lam grid in [n/2, n], a,b,c in 0..6: a+b=c+d => R_a R_b = R_c R_d. Not a Yau test."""
+    from fractions import Fraction as Fr
+    out = []
+    for n in range(3, 11):
+        half = Fr(n, 2)
+        grid = [half + half * Fr(i, 40) for i in range(0, 41)]
+
+        def R(x, m):
+            return (n - 1) * (n - x) ** (m + 1) / (Fr(n - 1) ** m * (x - 1))
+        ok = all(R(x, a) * R(x, b) == R(x, c) * R(x, a + b - c)
+                 for x in grid for a in range(7) for b in range(7) for c in range(a + b + 1))
+        out.append({"family": "zeta_tsum_remainder_mul_eq_of_add_eq", "n": n,
+                    "method": "EXACT rational closed form (HYPOTHETICAL lam grid)",
+                    "holds": bool(ok)})
+    return out
+
+
 def zeta_tsum_remainder_inj_checks():
     """Iteration 519: Lean `zetaExcess_tsum_remainder_inj_lam`: R_m(lam) = R_m(mu) on [n/2, n]
     forces lam = mu. EXACT Fractions: distinct grid points give distinct remainders, m = 0..12.
@@ -2681,6 +2701,7 @@ def main():
     r524 = zeta_tsum_remainder_lt_half_checks()
     r537 = zeta_tsum_remainder_sq_eq_mul_checks()
     r538 = zeta_tsum_remainder_shift_checks()
+    r539 = zeta_tsum_remainder_mul_eq_of_add_eq_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
@@ -2690,7 +2711,7 @@ def main():
             + r498 + r499 + r500 + r501 + r502 + r503 + r504 + r505 + r506 + r507
             + r508 + r509 + r510 + r511 + r512 + r513 + r514 + r515
             + r516 + r517 + r518 + r519 + r520 + r521 + r522 + r523 + r524 + r537
-            + r538)
+            + r538 + r539)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -3124,6 +3145,10 @@ def main():
          "goal": "n > 2, lam >= n/2: (n-1)^k R_{m+k} = (n-lam)^k R_m; Connes version for q_E",
          "status": "done (iteration 538: zetaExcess_tsum_remainder_shift, "
                    "commutator_zeta_remainder_shift)"},
+        {"id": "ncg-539", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "n > 2, lam >= n/2, a+b = c+d: R_a R_b = R_c R_d; Connes version for q_E",
+         "status": "done (iteration 539: zetaExcess_tsum_remainder_mul_eq_of_add_eq, "
+                   "commutator_zeta_remainder_mul_eq_of_add_eq)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -3845,6 +3870,11 @@ def main():
              f"(EXACT rational closed form, m, k = 0..8, HYPOTHETICAL 41-pt lam grid in "
              f"[n/2, n], n = 3..10): (n-1)^k R_(m+k) = (n-lam)^k R_m: "
              f"holds = {all(r['holds'] for r in r538)}. Not a Yau test.")
+    L.append("\n## Iteration 539: product law R_a R_b = R_c R_d for a + b = c + d\n")
+    L.append(f"- `zetaExcess_tsum_remainder_mul_eq_of_add_eq`, "
+             f"`commutator_zeta_remainder_mul_eq_of_add_eq` (EXACT rational closed form, "
+             f"a, b = 0..6, HYPOTHETICAL 41-pt lam grid in [n/2, n], n = 3..10): "
+             f"holds = {all(r['holds'] for r in r539)}. Not a Yau test.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

@@ -796,6 +796,10 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 538: `zetaExcess_tsum_remainder_shift` and `commutator_zeta_remainder_shift`
   (proved, n > 2, λ₁ ≥ n/2 a hypothesis): (n−1)^k·R_{m+k} = (n−λ₁)^k·R_m (k-step shift);
   exact-rational numerics check it on a hypothetical λ grid. Elementary; it does not prove Yau.
+  Iteration 539: `zetaExcess_tsum_remainder_mul_eq_of_add_eq` and
+  `commutator_zeta_remainder_mul_eq_of_add_eq` (proved, n > 2, λ₁ ≥ n/2 a hypothesis):
+  a + b = c + d ⇒ R_a·R_b = R_c·R_d; exact-rational numerics check it on a hypothetical λ grid.
+  Elementary; it does not prove Yau.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

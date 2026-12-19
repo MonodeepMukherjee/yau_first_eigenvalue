@@ -1497,4 +1497,22 @@ theorem commutator_zeta_remainder_shift {n : ℕ} (E : ConnesEigenData n) (hn : 
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_shift hn' hE m k
 
+/-! ### Iteration 539: product law for commutator remainders -/
+
+/-- For eigendata `E` with `n > 2` and `n/2 ≤ λ₁(E)` (hypotheses), the remainders of
+`q_E = ‖[D,u]‖²/‖u‖²` satisfy `R_a R_b = R_c R_d` when `a + b = c + d`. It does not prove Yau. -/
+theorem commutator_zeta_remainder_mul_eq_of_add_eq {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (hE : (n : ℝ) / 2 ≤ E.lam1) {a b c d : ℕ} (h : a + b = c + d) :
+    (((n : ℝ) - 1) ^ 2 * ∑' i : ℕ, zetaExcess (E.commEnergyU / E.massU) n i
+        - ∑ j ∈ Finset.range a, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j)
+      * (((n : ℝ) - 1) ^ 2 * ∑' i : ℕ, zetaExcess (E.commEnergyU / E.massU) n i
+        - ∑ j ∈ Finset.range b, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j)
+      = (((n : ℝ) - 1) ^ 2 * ∑' i : ℕ, zetaExcess (E.commEnergyU / E.massU) n i
+        - ∑ j ∈ Finset.range c, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j)
+      * (((n : ℝ) - 1) ^ 2 * ∑' i : ℕ, zetaExcess (E.commEnergyU / E.massU) n i
+        - ∑ j ∈ Finset.range d, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_mul_eq_of_add_eq hn' hE h
+
 end YauFirstEigenvalue.ZetaNoncommutative

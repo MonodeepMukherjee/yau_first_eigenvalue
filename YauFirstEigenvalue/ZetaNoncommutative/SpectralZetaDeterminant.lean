@@ -2691,4 +2691,34 @@ theorem zetaExcess_tsum_remainder_shift {lam n : ℝ} (hn : 2 < n)
   field_simp
   ring
 
+/-! ### Iteration 539: product law for remainders with equal index sums -/
+
+/-- For `n > 2` and `n/2 ≤ λ`, if `a + b = c + d` then `R_a R_b = R_c R_d`
+(generalizing `R_{m+1}^2 = R_m R_{m+2}`). Elementary algebra; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_mul_eq_of_add_eq {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) {a b c d : ℕ} (h : a + b = c + d) :
+    ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range a, (n - lam) ^ (j + 1) / (n - 1) ^ j)
+      * ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range b, (n - lam) ^ (j + 1) / (n - 1) ^ j)
+      = ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range c, (n - lam) ^ (j + 1) / (n - 1) ^ j)
+      * ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range d, (n - lam) ^ (j + 1) / (n - 1) ^ j) := by
+  rw [zetaExcess_tsum_allorder_remainder hn hl a, zetaExcess_tsum_allorder_remainder hn hl b,
+    zetaExcess_tsum_allorder_remainder hn hl c, zetaExcess_tsum_allorder_remainder hn hl d]
+  have hl1 : lam - 1 ≠ 0 := by linarith
+  have hn1 : n - 1 ≠ 0 := by linarith
+  have e1 : (n - lam) ^ (a + 1) * (n - lam) ^ (b + 1)
+      = (n - lam) ^ (c + 1) * (n - lam) ^ (d + 1) := by
+    rw [← pow_add, ← pow_add]; congr 1; omega
+  have e2 : (n - 1) ^ a * (n - 1) ^ b = (n - 1) ^ c * (n - 1) ^ d := by
+    rw [← pow_add, ← pow_add, h]
+  rw [div_mul_div_comm, div_mul_div_comm]
+  rw [show (n - 1) * (n - lam) ^ (a + 1) * ((n - 1) * (n - lam) ^ (b + 1))
+      = (n - 1) ^ 2 * ((n - lam) ^ (a + 1) * (n - lam) ^ (b + 1)) by ring,
+    show (n - 1) ^ a * (lam - 1) * ((n - 1) ^ b * (lam - 1))
+      = (n - 1) ^ a * (n - 1) ^ b * (lam - 1) ^ 2 by ring, e1, e2]
+  ring
+
 end YauFirstEigenvalue.ZetaNoncommutative
