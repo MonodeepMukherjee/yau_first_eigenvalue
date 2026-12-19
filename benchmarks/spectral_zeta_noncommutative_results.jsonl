@@ -4140,3 +4140,11 @@
 {"family": "zeta_tsum_inversion", "n": 8, "lam_over_n_range": [0.5, 1.5], "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_recovery_error": 1.7763568394002505e-15, "holds": true}
 {"family": "zeta_tsum_inversion", "n": 9, "lam_over_n_range": [0.5, 1.5], "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_recovery_error": 1.7763568394002505e-15, "holds": true}
 {"family": "zeta_tsum_inversion", "n": 10, "lam_over_n_range": [0.5, 1.5], "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_recovery_error": 3.552713678800501e-15, "holds": true}
+{"family": "zeta_tsum_gap_formula", "n": 3, "lam_over_n_range": [0.5, 1.5], "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_gap_error": 6.661338147750939e-16, "holds": true}
+{"family": "zeta_tsum_gap_formula", "n": 4, "lam_over_n_range": [0.5, 1.5], "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_gap_error": 4.440892098500626e-16, "holds": true}
+{"family": "zeta_tsum_gap_formula", "n": 5, "lam_over_n_range": [0.5, 1.5], "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_gap_error": 1.1102230246251565e-15, "holds": true}
+{"family": "zeta_tsum_gap_formula", "n": 6, "lam_over_n_range": [0.5, 1.5], "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_gap_error": 1.3322676295501878e-15, "holds": true}
+{"family": "zeta_tsum_gap_formula", "n": 7, "lam_over_n_range": [0.5, 1.5], "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_gap_error": 1.7763568394002505e-15, "holds": true}
+{"family": "zeta_tsum_gap_formula", "n": 8, "lam_over_n_range": [0.5, 1.5], "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_gap_error": 8.881784197001252e-16, "holds": true}
+{"family": "zeta_tsum_gap_formula", "n": 9, "lam_over_n_range": [0.5, 1.5], "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_gap_error": 1.7763568394002505e-15, "holds": true}
+{"family": "zeta_tsum_gap_formula", "n": 10, "lam_over_n_range": [0.5, 1.5], "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_gap_error": 2.6645352591003757e-15, "holds": true}

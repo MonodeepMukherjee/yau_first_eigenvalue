@@ -1811,4 +1811,20 @@ theorem zetaExcess_tsum_inversion {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 �
   field_simp
   ring
 
+/-! ### Iteration 493: exact gap formula from the summed excess -/
+
+/-- Exact gap: for `n > 2`, `λ₁ ≥ n/2`, with `S = ∑_k δ(k)`,
+`n - λ₁ = (n - 1)² S / (1 + (n - 1) S)`. Elementary; no bound on `S` is proved. -/
+theorem zetaExcess_tsum_gap_formula {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ lam1) :
+    n - lam1 = (n - 1) ^ 2 * (∑' k : ℕ, zetaExcess lam1 n k)
+      / (1 + (n - 1) * ∑' k : ℕ, zetaExcess lam1 n k) := by
+  rw [(zetaExcess_hasSum hn h_half).tsum_eq]
+  have hl : lam1 - 1 ≠ 0 := by linarith
+  have hn1 : n - 1 ≠ 0 := by linarith
+  have h : 1 + (n - 1) * (1 / (lam1 - 1) - 1 / (n - 1)) = (n - 1) / (lam1 - 1) := by
+    field_simp; ring
+  rw [h]
+  field_simp
+  ring
+
 end YauFirstEigenvalue.ZetaNoncommutative

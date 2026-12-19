@@ -484,5 +484,11 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "n > 2, n/2 <= lam1 => lam1 = 1 + (n-1)/(1 + (n-1) sum_k delta(k))",
     "status": "done (iteration 492: zetaExcess_tsum_inversion, commutator_zeta_tsum_inversion)"
+  },
+  {
+    "id": "ncg-493",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n > 2, n/2 <= lam1 => n - lam1 = (n-1)^2 S / (1 + (n-1) S)",
+    "status": "done (iteration 493: zetaExcess_tsum_gap_formula, commutator_zeta_tsum_gap_formula)"
   }
 ]
