@@ -2825,4 +2825,22 @@ theorem zetaExcess_tsum_remainder_tsum_ge_gap {lam n : ℝ} (hn : 2 < n)
   have hsq : (lam - 1) ^ 2 ≤ (n - 1) ^ 2 := by nlinarith
   nlinarith [mul_le_mul_of_nonneg_left hsq (by linarith : (0 : ℝ) ≤ n - lam)]
 
+/-! ### Iteration 545: the total remainder is at most `4(n-1)²/(n-2)²` times the gap -/
+
+/-- For `n > 2` and `n/2 ≤ λ ≤ n`, the total remainder is at most `4(n-1)²(n-λ)/(n-2)²`
+(since `(λ-1)² ≥ (n-2)²/4`); with the iteration-544 lower bound this sandwiches it between
+constant multiples of `n - λ`. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_tsum_le_gap {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hle : lam ≤ n) :
+    ∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j)
+      ≤ 4 * (n - 1) ^ 2 * (n - lam) / (n - 2) ^ 2 := by
+  rw [(zetaExcess_tsum_remainder_hasSum hn hl hle).tsum_eq]
+  have hl1 : 0 < lam - 1 := by linarith
+  have hn2 : 0 < n - 2 := by linarith
+  rw [div_le_div_iff₀ (pow_pos hl1 2) (pow_pos hn2 2)]
+  have hsq : (n - 2) ^ 2 ≤ 4 * (lam - 1) ^ 2 := by nlinarith
+  have hc : 0 ≤ (n - 1) ^ 2 * (n - lam) := mul_nonneg (sq_nonneg _) (by linarith)
+  nlinarith [mul_le_mul_of_nonneg_left hsq hc]
+
 end YauFirstEigenvalue.ZetaNoncommutative

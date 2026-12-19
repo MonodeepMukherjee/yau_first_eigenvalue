@@ -550,3 +550,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 544: total remainder dominates the gap n - lam
 
 - `zetaExcess_tsum_remainder_tsum_ge_gap`, `commutator_zeta_remainder_tsum_ge_gap` (EXACT rational, HYPOTHETICAL 41-pt lam grid, n = 3..10; equality at lam = n): holds = True. Not a Yau test.
+
+## Iteration 545: total remainder is O(n - lam) on [n/2, n]
+
+- `zetaExcess_tsum_remainder_tsum_le_gap`, `commutator_zeta_remainder_tsum_le_gap` (EXACT rational, HYPOTHETICAL 41-pt lam grid, n = 3..10; constant 4(n-1)^2/(n-2)^2, sharp at lam = n/2): holds = True. Not a Yau test.
