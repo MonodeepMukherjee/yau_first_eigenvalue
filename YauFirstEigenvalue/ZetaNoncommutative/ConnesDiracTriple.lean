@@ -1373,4 +1373,21 @@ theorem commutator_zeta_remainder_eq_half_iff {n : ℕ} (E : ConnesEigenData n) 
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_eq_half_iff hn' hE E.h_takahashi m
 
+/-! ### Iteration 531: commutator remainder bracketed by its endpoint values -/
+
+/-- For eigendata `E` with `n > 2` and `λ₁(E) ∈ [n/2, n]`, the all-order remainder of
+`q_E = ‖[D,u]‖²/‖u‖²` lies in `[R_m(n), R_m(n/2)]`. Elementary; it does not prove Yau. -/
+theorem commutator_zeta_remainder_mem_Icc {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (hE : (n : ℝ) / 2 ≤ E.lam1) (m : ℕ) :
+    ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j
+      ∈ Set.Icc
+        (((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (n : ℝ) n k
+          - ∑ j ∈ Finset.range m, ((n : ℝ) - n) ^ (j + 1) / ((n : ℝ) - 1) ^ j)
+        (((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess ((n : ℝ) / 2) n k
+          - ∑ j ∈ Finset.range m, ((n : ℝ) - n / 2) ^ (j + 1) / ((n : ℝ) - 1) ^ j) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_mem_Icc hn' hE E.h_takahashi m
+
 end YauFirstEigenvalue.ZetaNoncommutative

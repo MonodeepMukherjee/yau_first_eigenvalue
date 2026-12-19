@@ -773,6 +773,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 530: `commutator_zeta_remainder_eq_half_iff` (proved, n > 2): for Connes eigendata
   with λ₁ ∈ [n/2, n], the remainder of q = ‖[D,u]‖²/‖u‖² equals R_m(n/2) ↔ λ₁ = n/2.
   Elementary; it does not prove Yau.
+  Iteration 531: `commutator_zeta_remainder_mem_Icc` (proved, n > 2): for Connes eigendata
+  with λ₁ ∈ [n/2, n], the remainder of q lies in [R_m(n), R_m(n/2)]. Elementary; it does not
+  prove Yau.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
