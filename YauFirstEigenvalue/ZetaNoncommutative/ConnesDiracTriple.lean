@@ -1032,4 +1032,19 @@ theorem commutator_zeta_tsum_cubic_rigidity {n : ℕ} (E : ConnesEigenData n) (h
   rw [commutator_rayleigh_quotient] at h_sat
   exact zetaExcess_tsum_cubic_rigidity hn' h_half h_sat
 
+/-! ### Iteration 501: commutator form of the quartic lower bound -/
+
+/-- With `q = ‖[D,u]‖²/‖u‖²`, `n > 2`, `n/2 ≤ λ₁ ≤ n`, `g = n - λ₁`:
+`g + g²/(n-1) + g³/(n-1)² + g⁴/(n-1)³ ≤ (n-1)² ∑_k δ_q(k)`.
+Bookkeeping only; does not close the gap. -/
+theorem commutator_zeta_tsum_quartic_lower {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) (h_le : E.lam1 ≤ n) :
+    ((n : ℝ) - E.lam1) + ((n : ℝ) - E.lam1) ^ 2 / ((n : ℝ) - 1)
+        + ((n : ℝ) - E.lam1) ^ 3 / ((n : ℝ) - 1) ^ 2
+        + ((n : ℝ) - E.lam1) ^ 4 / ((n : ℝ) - 1) ^ 3
+      ≤ ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_quartic_lower hn' h_half h_le
+
 end YauFirstEigenvalue.ZetaNoncommutative

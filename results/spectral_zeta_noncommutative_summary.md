@@ -425,3 +425,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 500: cubic-saturation rigidity
 
 - `zetaExcess_tsum_cubic_rigidity` (TRUNCATED sum K=4000, HYPOTHETICAL lam/n in [0.5, 1.5], n = 3..10): deficit = -g^4/((n-1)^2(lam-1)), all hold = True, identity error 1.78e-15, max deficit 0.00e+00 (zero only at lam = n). Not a Yau test.
+
+## Iteration 501: exact quartic remainder and quartic lower bound
+
+- `zetaExcess_tsum_quartic_lower` (TRUNCATED sum K=4000, HYPOTHETICAL lam/n in [0.5, 1], n = 3..10): all hold = True, remainder-identity error 2.22e-15, min slack 0.00e+00. Not a Yau test.

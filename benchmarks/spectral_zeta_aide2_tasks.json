@@ -532,5 +532,11 @@
     "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
     "goal": "n > 2, lam1 >= n/2, (n-1)^2 sum delta <= g + g^2/(n-1) + g^3/(n-1)^2 (hypothesis) => lam1 = n",
     "status": "done (iteration 500: zetaExcess_tsum_cubic_rigidity, commutator_zeta_tsum_cubic_lower, commutator_zeta_tsum_cubic_rigidity)"
+  },
+  {
+    "id": "ncg-501",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "n > 2, n/2 <= lam1 <= n => g + g^2/(n-1) + g^3/(n-1)^2 + g^4/(n-1)^3 <= (n-1)^2 sum delta, g = n-lam1",
+    "status": "done (iteration 501: zetaExcess_tsum_quartic_remainder, zetaExcess_tsum_quartic_lower, commutator_zeta_tsum_quartic_lower)"
   }
 ]

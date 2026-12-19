@@ -669,6 +669,11 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   −g⁴/((n−1)²(λ₁−1))). Commutator forms `commutator_zeta_tsum_cubic_lower` /
   `_cubic_rigidity` (proved, given `ConnesEigenData`). The saturation hypothesis is not
   verified for any minimal surface; numerics are truncated sums on a hypothetical λ grid.
+  Iteration 501: `zetaExcess_tsum_quartic_remainder` (proved, n > 2, λ₁ ≥ n/2):
+  (n−1)²∑ₖ δ(k) − g − g²/(n−1) − g³/(n−1)² = g⁴/((n−1)²(λ₁−1)); `zetaExcess_tsum_quartic_lower`
+  and `commutator_zeta_tsum_quartic_lower` (proved, n/2 ≤ λ₁ ≤ n): adds g⁴/(n−1)³ to the cubic
+  lower bound. Fourth-order bookkeeping only; numerics are truncated sums on a hypothetical λ
+  grid. The conjecture is not proved.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

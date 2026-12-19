@@ -1988,4 +1988,35 @@ theorem zetaExcess_tsum_cubic_rigidity {lam1 n : ℝ} (hn : 2 < n) (h_half : n /
   have := pow_eq_zero_iff (n := 4) (by norm_num) |>.mp h4
   linarith
 
+/-! ### Iteration 501: exact quartic remainder and quartic lower bound -/
+
+/-- Exact quartic remainder on `λ₁ ≥ n/2`, `n > 2`, with `g = n - λ₁`:
+`(n-1)² ∑_k δ(k) - g - g²/(n-1) - g³/(n-1)² = g⁴ / ((n-1)²(λ₁-1))`.
+Elementary algebra; not Yau. -/
+theorem zetaExcess_tsum_quartic_remainder {lam1 n : ℝ} (hn : 2 < n)
+    (h_half : n / 2 ≤ lam1) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k - (n - lam1) - (n - lam1) ^ 2 / (n - 1)
+        - (n - lam1) ^ 3 / (n - 1) ^ 2
+      = (n - lam1) ^ 4 / ((n - 1) ^ 2 * (lam1 - 1)) := by
+  rw [zetaExcess_tsum_eq_gap hn h_half]
+  have hl : lam1 - 1 ≠ 0 := by linarith
+  have hn1 : n - 1 ≠ 0 := by linarith
+  field_simp; ring
+
+/-- Quartic lower bound on `n/2 ≤ λ₁ ≤ n`, `n > 2`, with `g = n - λ₁`:
+`g + g²/(n-1) + g³/(n-1)² + g⁴/(n-1)³ ≤ (n-1)² ∑_k δ(k)`.
+Fourth-order bookkeeping; it does not prove Yau. -/
+theorem zetaExcess_tsum_quartic_lower {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ lam1)
+    (h_le : lam1 ≤ n) :
+    (n - lam1) + (n - lam1) ^ 2 / (n - 1) + (n - lam1) ^ 3 / (n - 1) ^ 2
+        + (n - lam1) ^ 4 / (n - 1) ^ 3
+      ≤ (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k := by
+  have key := zetaExcess_tsum_quartic_remainder hn h_half
+  have hg : 0 ≤ (n - lam1) ^ 4 := pow_nonneg (by linarith) 4
+  have hle : (n - lam1) ^ 4 / (n - 1) ^ 3 ≤ (n - lam1) ^ 4 / ((n - 1) ^ 2 * (lam1 - 1)) := by
+    apply div_le_div_of_nonneg_left hg
+    · exact mul_pos (by nlinarith) (by linarith)
+    · rw [pow_succ]; exact mul_le_mul_of_nonneg_left (by linarith) (sq_nonneg _)
+  linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative
