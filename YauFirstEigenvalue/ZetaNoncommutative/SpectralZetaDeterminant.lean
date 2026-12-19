@@ -2408,4 +2408,20 @@ theorem zetaExcess_tsum_remainder_strictAnti_lam {lam mu n : ℝ} (hn : 2 < n)
     _ < (n - 1) * (n - lam) ^ (m + 1) / ((n - 1) ^ m * (lam - 1)) :=
         div_lt_div_of_pos_right (mul_lt_mul_of_pos_left hg hn1) (by positivity)
 
+/-! ### Iteration 519: the remainder determines `λ₁` on the window -/
+
+/-- For `n > 2` and `λ, μ ∈ [n/2, n]`, equal all-order remainders `R_m(λ) = R_m(μ)` force
+`λ = μ`. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_inj_lam {lam mu n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hl' : lam ≤ n) (hm : n / 2 ≤ mu) (hm' : mu ≤ n) (m : ℕ)
+    (h : (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j
+      = (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess mu n k
+        - ∑ j ∈ Finset.range m, (n - mu) ^ (j + 1) / (n - 1) ^ j) :
+    lam = mu := by
+  rcases lt_trichotomy lam mu with hlt | heq | hgt
+  · exact absurd h (zetaExcess_tsum_remainder_strictAnti_lam hn hl hlt hm' m).ne'
+  · exact heq
+  · exact absurd h (zetaExcess_tsum_remainder_strictAnti_lam hn hm hgt hl' m).ne
+
 end YauFirstEigenvalue.ZetaNoncommutative

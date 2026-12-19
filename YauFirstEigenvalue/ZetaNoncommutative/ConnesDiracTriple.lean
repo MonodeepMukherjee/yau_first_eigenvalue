@@ -1281,4 +1281,20 @@ theorem commutator_zeta_remainder_strictAnti_lam {n : ℕ} (E F : ConnesEigenDat
   rw [commutator_rayleigh_quotient, commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_strictAnti_lam hn' h_half hEF hF m
 
+/-! ### Iteration 519: commutator remainder determines `λ₁` -/
+
+/-- For eigendata `E, F` with `n > 2` and `λ₁(E), λ₁(F) ∈ [n/2, n]`, equal all-order remainders
+of the commutator quotients force `λ₁(E) = λ₁(F)`. Elementary; it does not prove Yau. -/
+theorem commutator_zeta_remainder_inj_lam {n : ℕ} (E F : ConnesEigenData n) (hn : 2 < n)
+    (hE : (n : ℝ) / 2 ≤ E.lam1) (hE' : E.lam1 ≤ n) (hF : (n : ℝ) / 2 ≤ F.lam1)
+    (hF' : F.lam1 ≤ n) (m : ℕ)
+    (h : ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j
+      = ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (F.commEnergyU / F.massU) n k
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - F.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j) :
+    E.lam1 = F.lam1 := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient, commutator_rayleigh_quotient] at h
+  exact zetaExcess_tsum_remainder_inj_lam hn' hE hE' hF hF' m h
+
 end YauFirstEigenvalue.ZetaNoncommutative
