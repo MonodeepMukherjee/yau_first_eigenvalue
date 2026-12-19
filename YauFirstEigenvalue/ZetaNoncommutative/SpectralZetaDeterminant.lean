@@ -2600,4 +2600,22 @@ theorem zetaExcess_tsum_remainder_eq_half_iff {lam n : ℝ} (hn : 2 < n)
   refine ⟨fun h => zetaExcess_tsum_remainder_injOn hn m ⟨hl, hl'⟩ ⟨le_rfl, by linarith⟩ h,
     fun h => by rw [h]⟩
 
+/-! ### Iteration 534: the Yau-point remainder vanishes; strict positivity off it -/
+
+/-- The all-order remainder at the Yau point is zero: `R_m(n) = 0` for every `m`, since
+`δ_n(k) = 0` and `(n - n)^{j+1} = 0`. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_at_right (n : ℝ) (m : ℕ) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess n n k
+        - ∑ j ∈ Finset.range m, (n - n) ^ (j + 1) / (n - 1) ^ j = 0 := by
+  simp [zeta_excess_eq_zero_of_eq]
+
+/-- For `n > 2` and `λ ∈ [n/2, n)`, `0 < R_m(λ)`: the remainder is strictly positive away
+from the Yau point. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_pos {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hl' : lam < n) (m : ℕ) :
+    0 < (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j := by
+  have h := zetaExcess_tsum_remainder_gt_right hn hl hl' m
+  rwa [zetaExcess_tsum_remainder_at_right] at h
+
 end YauFirstEigenvalue.ZetaNoncommutative

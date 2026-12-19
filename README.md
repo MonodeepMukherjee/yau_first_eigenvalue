@@ -781,6 +781,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   does not prove Yau.
   Iteration 533: `commutator_zeta_remainder_eq_right_iff` (proved, n > 2): if λ₁ ∈ [n/2, n],
   the remainder of q equals R_m(n) iff λ₁ = n. A reformulation only; it does not prove Yau.
+  Iteration 534: `zetaExcess_tsum_remainder_at_right` (proved): R_m(n) = 0; `zetaExcess_tsum_remainder_pos`
+  and `commutator_zeta_remainder_pos` (proved, n > 2): if λ₁ ∈ [n/2, n) (strictness is a
+  hypothesis), R_m > 0. Elementary; it does not prove Yau.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

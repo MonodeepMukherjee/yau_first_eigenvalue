@@ -1425,4 +1425,17 @@ theorem commutator_zeta_remainder_eq_right_iff {n : ℕ} (E : ConnesEigenData n)
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_eq_right_iff hn' hE E.h_takahashi m
 
+/-! ### Iteration 534: the commutator remainder is strictly positive off the Yau point -/
+
+/-- For eigendata `E` with `n > 2` and `λ₁(E) ∈ [n/2, n)` (strictness is a hypothesis), the
+all-order remainder of `q_E = ‖[D,u]‖²/‖u‖²` is strictly positive. Elementary; it does not
+prove Yau. -/
+theorem commutator_zeta_remainder_pos {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (hE : (n : ℝ) / 2 ≤ E.lam1) (hlt : E.lam1 < n) (m : ℕ) :
+    0 < ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_pos hn' hE hlt m
+
 end YauFirstEigenvalue.ZetaNoncommutative
