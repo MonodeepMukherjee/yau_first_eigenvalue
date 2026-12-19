@@ -4252,3 +4252,11 @@
 {"family": "zeta_tsum_remainder_decay", "n": 8, "rate": 0.5714285714285714, "method": "TRUNCATED SUM K=4000, m=0..8 (HYPOTHETICAL lam grid)", "max_remainder_over_bound": 1.0000000000000182, "holds": true}
 {"family": "zeta_tsum_remainder_decay", "n": 9, "rate": 0.5625, "method": "TRUNCATED SUM K=4000, m=0..8 (HYPOTHETICAL lam grid)", "max_remainder_over_bound": 1.0, "holds": true}
 {"family": "zeta_tsum_remainder_decay", "n": 10, "rate": 0.5555555555555556, "method": "TRUNCATED SUM K=4000, m=0..8 (HYPOTHETICAL lam grid)", "max_remainder_over_bound": 1.0000000000000373, "holds": true}
+{"family": "zeta_tsum_remainder_step", "n": 3, "method": "TRUNCATED SUM K=4000, m=0..7 (HYPOTHETICAL lam grid)", "max_err_over_R0": 1.43679265415884e-13, "holds": true}
+{"family": "zeta_tsum_remainder_step", "n": 4, "method": "TRUNCATED SUM K=4000, m=0..7 (HYPOTHETICAL lam grid)", "max_err_over_R0": 2.06179061765288e-13, "holds": true}
+{"family": "zeta_tsum_remainder_step", "n": 5, "method": "TRUNCATED SUM K=4000, m=0..7 (HYPOTHETICAL lam grid)", "max_err_over_R0": 3.459084353587464e-13, "holds": true}
+{"family": "zeta_tsum_remainder_step", "n": 6, "method": "TRUNCATED SUM K=4000, m=0..7 (HYPOTHETICAL lam grid)", "max_err_over_R0": 2.9955362306955285e-13, "holds": true}
+{"family": "zeta_tsum_remainder_step", "n": 7, "method": "TRUNCATED SUM K=4000, m=0..7 (HYPOTHETICAL lam grid)", "max_err_over_R0": 7.713567253094227e-13, "holds": true}
+{"family": "zeta_tsum_remainder_step", "n": 8, "method": "TRUNCATED SUM K=4000, m=0..7 (HYPOTHETICAL lam grid)", "max_err_over_R0": 1.0753925626530802e-13, "holds": true}
+{"family": "zeta_tsum_remainder_step", "n": 9, "method": "TRUNCATED SUM K=4000, m=0..7 (HYPOTHETICAL lam grid)", "max_err_over_R0": 1.2248421869383665e-13, "holds": true}
+{"family": "zeta_tsum_remainder_step", "n": 10, "method": "TRUNCATED SUM K=4000, m=0..7 (HYPOTHETICAL lam grid)", "max_err_over_R0": 4.835575428921411e-13, "holds": true}

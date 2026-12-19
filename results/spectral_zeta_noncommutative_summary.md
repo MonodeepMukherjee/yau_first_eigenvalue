@@ -449,3 +449,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 506: geometric remainder decay
 
 - `zetaExcess_tsum_remainder_geometric_decay` (TRUNCATED sum K=4000, m = 0..8, HYPOTHETICAL lam grid, n = 3..10): R_m <= R_0 (n/(2(n-1)))^m holds = True, max R_m/bound 1.000. Not a Yau test.
+
+## Iteration 507: one-step remainder recursion
+
+- `zetaExcess_tsum_remainder_step` (TRUNCATED sum K=4000, m = 0..7, error relative to R_0, HYPOTHETICAL lam grid, n = 3..10): R_(m+1) = R_m (n-lam)/(n-1) holds = True, max rel error 7.71e-13. Not a Yau test.

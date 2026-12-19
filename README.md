@@ -696,6 +696,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   `commutator_zeta_remainder_geometric_decay` (proved, n > 2, n/2 ≤ λ₁ ≤ n): the order-m
   remainder is ≤ (n−1)²Σδ·(n/(2(n−1)))^m. Elementary; numerics are truncated sums on a
   hypothetical λ grid. The conjecture is not proved.
+  Iteration 507: `zetaExcess_tsum_remainder_step` and `commutator_zeta_remainder_step`
+  (proved, n > 2, λ₁ ≥ n/2): exact recursion R_{m+1} = R_m·(n−λ₁)/(n−1). Elementary;
+  numerics are truncated sums on a hypothetical λ grid. The conjecture is not proved.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

@@ -1115,4 +1115,19 @@ theorem commutator_zeta_remainder_geometric_decay {n : ℕ} (E : ConnesEigenData
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_geometric_decay hn' h_half h_le m
 
+/-! ### Iteration 507: commutator form of the one-step remainder recursion -/
+
+/-- With `q = ‖[D,u]‖²/‖u‖²`, `n > 2`, `n/2 ≤ λ₁`: `R_{m+1} = R_m · (n - λ₁)/(n - 1)`.
+Elementary; it does not prove Yau. -/
+theorem commutator_zeta_remainder_step {n : ℕ} (E : ConnesEigenData n)
+    (hn : 2 < n) (h_half : (n : ℝ) / 2 ≤ E.lam1) (m : ℕ) :
+    ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+        - ∑ j ∈ Finset.range (m + 1), ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j
+      = (((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+          - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j)
+        * (((n : ℝ) - E.lam1) / ((n : ℝ) - 1)) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_step hn' h_half m
+
 end YauFirstEigenvalue.ZetaNoncommutative

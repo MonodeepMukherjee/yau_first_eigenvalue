@@ -2152,4 +2152,21 @@ theorem zetaExcess_tsum_remainder_geometric_decay {lam1 n : ℝ} (hn : 2 < n)
   rw [div_le_div_iff₀ hn1 (by linarith)]
   nlinarith
 
+/-! ### Iteration 507: exact one-step remainder recursion -/
+
+/-- On `λ₁ ≥ n/2`, `n > 2`, with `R_m = (n-1)² ∑_k δ(k) - ∑_{j<m} g^{j+1}/(n-1)^j`:
+`R_{m+1} = R_m · (n - λ₁)/(n - 1)` exactly. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_step {lam1 n : ℝ} (hn : 2 < n)
+    (h_half : n / 2 ≤ lam1) (m : ℕ) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k
+        - ∑ j ∈ Finset.range (m + 1), (n - lam1) ^ (j + 1) / (n - 1) ^ j
+      = ((n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k
+          - ∑ j ∈ Finset.range m, (n - lam1) ^ (j + 1) / (n - 1) ^ j)
+        * ((n - lam1) / (n - 1)) := by
+  rw [zetaExcess_tsum_allorder_remainder hn h_half (m + 1),
+    zetaExcess_tsum_allorder_remainder hn h_half m]
+  have hl : lam1 - 1 ≠ 0 := by linarith
+  have hn1 : n - 1 ≠ 0 := by linarith
+  field_simp; ring
+
 end YauFirstEigenvalue.ZetaNoncommutative

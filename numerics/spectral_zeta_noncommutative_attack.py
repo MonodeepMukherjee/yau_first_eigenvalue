@@ -1857,6 +1857,28 @@ def zeta_tsum_remainder_decay_checks():
     return out
 
 
+def zeta_tsum_remainder_step_checks():
+    """Iteration 507: Lean `zetaExcess_tsum_remainder_step`: R_{m+1} = R_m (n-lam)/(n-1).
+    S from TRUNCATED SUM (K terms); HYPOTHETICAL lam grid. Not a Yau test."""
+    out = []
+    K = 4000
+    k = np.arange(K, dtype=float)
+    for n in range(3, 11):
+        max_err = 0.0
+        for lam in np.linspace(0.5 * n, n - 1e-3, 40):
+            S = float(np.sum(lam ** (-k) - float(n) ** (-k)))
+            g = n - lam
+            rem = [(n - 1) ** 2 * S - sum(g ** (j + 1) / (n - 1.0) ** j for j in range(m))
+                   for m in range(0, 9)]
+            for m in range(8):
+                scale = max(abs(rem[0]), 1e-300)
+                max_err = max(max_err, abs(rem[m + 1] - rem[m] * g / (n - 1)) / scale)
+        out.append({"family": "zeta_tsum_remainder_step", "n": n,
+                    "method": f"TRUNCATED SUM K={K}, m=0..7 (HYPOTHETICAL lam grid)",
+                    "max_err_over_R0": max_err, "holds": bool(max_err <= 1e-10)})
+    return out
+
+
 def zeta_tsum_allorder_rigidity_checks():
     """Iteration 505: Lean `zetaExcess_tsum_allorder_rigidity`: on n/2 <= lam <= n the
     order-m remainder (n-1)^2 S - sum_{j<m} g^{j+1}/(n-1)^j is > 0 for lam < n, so saturation
@@ -2245,13 +2267,14 @@ def main():
     r504 = zeta_tsum_geometric_hasSum_checks()
     r505 = zeta_tsum_allorder_rigidity_checks()
     r506 = zeta_tsum_remainder_decay_checks()
+    r507 = zeta_tsum_remainder_step_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
             + r36 + r37 + r38 + r39 + r40 + r41 + r42 + r43 + r44 + r45 + r46 + r47
             + r48 + r49 + r50 + r51 + r52 + r53 + r54 + r487 + r488 + r489
             + r490 + r491 + r492 + r493 + r494 + r495 + r496 + r497
-            + r498 + r499 + r500 + r501 + r502 + r503 + r504 + r505 + r506)
+            + r498 + r499 + r500 + r501 + r502 + r503 + r504 + r505 + r506 + r507)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -2604,6 +2627,10 @@ def main():
          "goal": "n > 2, n/2 <= lam1 <= n => R_m <= (n-1)^2 sum delta * (n/(2(n-1)))^m",
          "status": "done (iteration 506: zetaExcess_tsum_remainder_geometric_decay, "
                    "commutator_zeta_remainder_geometric_decay)"},
+        {"id": "ncg-507", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "n > 2, n/2 <= lam1 => R_{m+1} = R_m * (n-lam1)/(n-1)",
+         "status": "done (iteration 507: zetaExcess_tsum_remainder_step, "
+                   "commutator_zeta_remainder_step)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -3227,6 +3254,11 @@ def main():
              f"HYPOTHETICAL lam grid, n = 3..10): R_m <= R_0 (n/(2(n-1)))^m holds = "
              f"{all(r['holds'] for r in r506)}, max R_m/bound "
              f"{max(r['max_remainder_over_bound'] for r in r506):.3f}. Not a Yau test.")
+    L.append("\n## Iteration 507: one-step remainder recursion\n")
+    L.append(f"- `zetaExcess_tsum_remainder_step` (TRUNCATED sum K=4000, m = 0..7, error relative to R_0, "
+             f"HYPOTHETICAL lam grid, n = 3..10): R_(m+1) = R_m (n-lam)/(n-1) holds = "
+             f"{all(r['holds'] for r in r507)}, max rel error "
+             f"{max(r['max_err_over_R0'] for r in r507):.2e}. Not a Yau test.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

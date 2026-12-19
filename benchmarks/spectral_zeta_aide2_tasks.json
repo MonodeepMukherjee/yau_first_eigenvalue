@@ -568,5 +568,11 @@
     "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
     "goal": "n > 2, n/2 <= lam1 <= n => R_m <= (n-1)^2 sum delta * (n/(2(n-1)))^m",
     "status": "done (iteration 506: zetaExcess_tsum_remainder_geometric_decay, commutator_zeta_remainder_geometric_decay)"
+  },
+  {
+    "id": "ncg-507",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "n > 2, n/2 <= lam1 => R_{m+1} = R_m * (n-lam1)/(n-1)",
+    "status": "done (iteration 507: zetaExcess_tsum_remainder_step, commutator_zeta_remainder_step)"
   }
 ]
