@@ -2769,4 +2769,25 @@ theorem zetaExcess_tsum_remainder_tsum_eq_zero_iff {lam n : ℝ} (hn : 2 < n)
     · exact absurd h hl1
   · intro h; left; right; linarith
 
+/-! ### Iteration 542: uniform upper bound for the total remainder on `[n/2, n]` -/
+
+/-- For `n > 2` and `n/2 ≤ λ ≤ n`, `∑' m, R_m ≤ 2n(n-1)²/(n-2)²`, the value at `λ = n/2`.
+Elementary algebra on the geometric total; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_tsum_le {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hle : lam ≤ n) :
+    (∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j))
+      ≤ 2 * n * (n - 1) ^ 2 / (n - 2) ^ 2 := by
+  rw [(zetaExcess_tsum_remainder_hasSum hn hl hle).tsum_eq]
+  have hl1 : 0 < (lam - 1) ^ 2 := pow_pos (by linarith) 2
+  have hn2 : 0 < (n - 2) ^ 2 := pow_pos (by linarith) 2
+  rw [div_le_div_iff₀ hl1 hn2]
+  have hsq : (n - 2) ^ 2 ≤ 4 * (lam - 1) ^ 2 := by nlinarith
+  have key : (n - lam) * (n - 2) ^ 2 ≤ 2 * n * (lam - 1) ^ 2 := by
+    have h1 : (n - lam) * (n - 2) ^ 2 ≤ (n / 2) * (n - 2) ^ 2 :=
+      mul_le_mul_of_nonneg_right (by linarith) hn2.le
+    nlinarith
+  have hn1 : 0 ≤ (n - 1) ^ 2 := sq_nonneg _
+  nlinarith [mul_le_mul_of_nonneg_left key hn1]
+
 end YauFirstEigenvalue.ZetaNoncommutative

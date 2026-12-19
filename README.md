@@ -806,6 +806,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 541: `zetaExcess_tsum_remainder_tsum_eq_zero_iff` and
   `commutator_zeta_remainder_tsum_eq_zero_iff` (proved; same hypotheses): ∑ₘ R_m = 0 ⇔ λ₁ = n;
   exact-rational numerics check it on a hypothetical λ grid. Elementary; it does not prove Yau.
+  Iteration 542: `zetaExcess_tsum_remainder_tsum_le` and `commutator_zeta_remainder_tsum_le`
+  (proved; same hypotheses): ∑ₘ R_m ≤ 2n(n-1)²/(n-2)², equality at λ₁ = n/2;
+  exact-rational numerics check it on a hypothetical λ grid. Elementary; it does not prove Yau.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

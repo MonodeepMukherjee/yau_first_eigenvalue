@@ -1543,4 +1543,18 @@ theorem commutator_zeta_remainder_tsum_eq_zero_iff {n : ℕ} (E : ConnesEigenDat
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_tsum_eq_zero_iff hn' hE E.h_takahashi
 
+/-! ### Iteration 542: uniform bound on the total commutator remainder -/
+
+/-- For eigendata `E` with `n > 2` and `n/2 ≤ λ₁(E)` (hypotheses), the total of the
+remainders of `q_E = ‖[D,u]‖²/‖u‖²` is at most `2n(n-1)²/(n-2)²`. Conditional on the
+`ConnesEigenData` fields; it does not prove Yau. -/
+theorem commutator_zeta_remainder_tsum_le {n : ℕ} (E : ConnesEigenData n)
+    (hn : 2 < n) (hE : (n : ℝ) / 2 ≤ E.lam1) :
+    (∑' m : ℕ, (((n : ℝ) - 1) ^ 2 * ∑' i : ℕ, zetaExcess (E.commEnergyU / E.massU) n i
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j))
+      ≤ 2 * (n : ℝ) * ((n : ℝ) - 1) ^ 2 / ((n : ℝ) - 2) ^ 2 := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_tsum_le hn' hE E.h_takahashi
+
 end YauFirstEigenvalue.ZetaNoncommutative

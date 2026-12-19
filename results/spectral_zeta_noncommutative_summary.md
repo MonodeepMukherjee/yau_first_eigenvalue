@@ -538,3 +538,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 541: total remainder vanishes iff lam = n
 
 - `zetaExcess_tsum_remainder_tsum_eq_zero_iff`, `commutator_zeta_remainder_tsum_eq_zero_iff` (EXACT rational, HYPOTHETICAL 41-pt lam grid in [n/2, n], n = 3..10): holds = True. Not a Yau test.
+
+## Iteration 542: total remainder <= 2n(n-1)^2/(n-2)^2
+
+- `zetaExcess_tsum_remainder_tsum_le`, `commutator_zeta_remainder_tsum_le` (EXACT rational, HYPOTHETICAL 41-pt lam grid in [n/2, n], n = 3..10; equality at lam = n/2): holds = True. Not a Yau test.
