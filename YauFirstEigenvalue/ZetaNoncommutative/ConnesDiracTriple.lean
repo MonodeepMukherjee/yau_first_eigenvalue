@@ -1329,4 +1329,18 @@ theorem commutator_zeta_remainder_le_iff {n : ℕ} (E F : ConnesEigenData n) (hn
   rw [commutator_rayleigh_quotient, commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_le_iff hn' hE hE' hF hF' m
 
+/-! ### Iteration 523: commutator remainder bounded by its value at `λ₁ = n/2` -/
+
+/-- For eigendata `E` with `n > 2` and `λ₁(E) ∈ [n/2, n]`, the all-order remainder of `q_E` is at
+most the remainder at the window endpoint `n/2`. Elementary; it does not prove Yau. -/
+theorem commutator_zeta_remainder_le_half {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (hE : (n : ℝ) / 2 ≤ E.lam1) (hE' : E.lam1 ≤ n) (m : ℕ) :
+    ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j
+      ≤ ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess ((n : ℝ) / 2) n k
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - n / 2) ^ (j + 1) / ((n : ℝ) - 1) ^ j := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_le_half hn' hE hE' m
+
 end YauFirstEigenvalue.ZetaNoncommutative
