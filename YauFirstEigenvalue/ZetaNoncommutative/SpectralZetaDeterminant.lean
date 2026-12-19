@@ -2533,4 +2533,21 @@ theorem zetaExcess_tsum_remainder_mem_Icc {lam n : ℝ} (hn : 2 < n)
           - ∑ j ∈ Finset.range m, (n - n / 2) ^ (j + 1) / (n - 1) ^ j) :=
   ⟨zetaExcess_tsum_remainder_ge_right hn hl hl' m, zetaExcess_tsum_remainder_le_half hn hl hl' m⟩
 
+/-! ### Iteration 527: strict bracketing on the open window -/
+
+/-- For `n > 2` and `λ ∈ (n/2, n)`, `R_m(λ) ∈ (R_m(n), R_m(n/2))`: on the open window the
+all-order remainder lies strictly between its endpoint values.
+Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_mem_Ioo {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 < lam) (hl' : lam < n) (m : ℕ) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j
+      ∈ Set.Ioo
+        ((n - 1) ^ 2 * ∑' k : ℕ, zetaExcess n n k
+          - ∑ j ∈ Finset.range m, (n - n) ^ (j + 1) / (n - 1) ^ j)
+        ((n - 1) ^ 2 * ∑' k : ℕ, zetaExcess (n / 2) n k
+          - ∑ j ∈ Finset.range m, (n - n / 2) ^ (j + 1) / (n - 1) ^ j) :=
+  ⟨zetaExcess_tsum_remainder_gt_right hn hl.le hl' m,
+    zetaExcess_tsum_remainder_lt_half hn hl hl'.le m⟩
+
 end YauFirstEigenvalue.ZetaNoncommutative
