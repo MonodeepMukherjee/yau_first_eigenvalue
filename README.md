@@ -818,6 +818,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 545: `zetaExcess_tsum_remainder_tsum_le_gap` and
   `commutator_zeta_remainder_tsum_le_gap` (proved; same hypotheses): ∑ₘ R_m ≤
   4(n−1)²(n−λ₁)/(n−2)², sharp at λ₁ = n/2; exact-rational numerics check it. Not a proof of Yau.
+  Iteration 546: `zetaExcess_tsum_remainder_tsum_strictAnti`, `..._injective` and
+  `commutator_zeta_remainder_tsum_injective` (proved; same hypotheses): ∑ₘ R_m is strictly
+  decreasing on [n/2, n], so it determines λ₁; exact-rational numerics check it. Not a proof of Yau.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

@@ -2843,4 +2843,40 @@ theorem zetaExcess_tsum_remainder_tsum_le_gap {lam n : ℝ} (hn : 2 < n)
   have hc : 0 ≤ (n - 1) ^ 2 * (n - lam) := mul_nonneg (sq_nonneg _) (by linarith)
   nlinarith [mul_le_mul_of_nonneg_left hsq hc]
 
+/-! ### Iteration 546: the total remainder is strictly antitone, hence injective in `λ` -/
+
+/-- For `n > 2` and `n/2 ≤ λ < μ ≤ n`, the total remainder at `μ` is strictly below that at `λ`.
+Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_tsum_strictAnti {lam mu n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hlm : lam < mu) (hmu : mu ≤ n) :
+    (∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess mu n i
+        - ∑ j ∈ Finset.range m, (n - mu) ^ (j + 1) / (n - 1) ^ j))
+      < ∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j) := by
+  rw [(zetaExcess_tsum_remainder_hasSum hn (hl.trans hlm.le) hmu).tsum_eq,
+    (zetaExcess_tsum_remainder_hasSum hn hl (hlm.le.trans hmu)).tsum_eq]
+  have hl1 : 0 < lam - 1 := by linarith
+  have hm1 : 0 < (mu - 1) ^ 2 := pow_pos (by linarith) 2
+  rw [div_lt_div_iff₀ hm1 (pow_pos hl1 2)]
+  have hsq : (lam - 1) ^ 2 ≤ (mu - 1) ^ 2 := by nlinarith
+  have k1 : (n - mu) * (lam - 1) ^ 2 ≤ (n - mu) * (mu - 1) ^ 2 :=
+    mul_le_mul_of_nonneg_left hsq (by linarith)
+  have k2 : (n - mu) * (mu - 1) ^ 2 < (n - lam) * (mu - 1) ^ 2 :=
+    mul_lt_mul_of_pos_right (by linarith) hm1
+  have hn1 : 0 < (n - 1) ^ 2 := pow_pos (by linarith) 2
+  nlinarith [mul_lt_mul_of_pos_left (k1.trans_lt k2) hn1]
+
+/-- The total remainder determines `λ` on `[n/2, n]` (`n > 2`): equal totals force `λ = μ`.
+Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_tsum_injective {lam mu n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hle : lam ≤ n) (hm : n / 2 ≤ mu) (hmu : mu ≤ n)
+    (h : (∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j))
+      = ∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess mu n i
+        - ∑ j ∈ Finset.range m, (n - mu) ^ (j + 1) / (n - 1) ^ j)) : lam = mu := by
+  rcases lt_trichotomy lam mu with hlt | heq | hgt
+  · exact absurd h (zetaExcess_tsum_remainder_tsum_strictAnti hn hl hlt hmu).ne'
+  · exact heq
+  · exact absurd h (zetaExcess_tsum_remainder_tsum_strictAnti hn hm hgt hle).ne
+
 end YauFirstEigenvalue.ZetaNoncommutative

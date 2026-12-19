@@ -1599,4 +1599,21 @@ theorem commutator_zeta_remainder_tsum_le_gap {n : ℕ} (E : ConnesEigenData n)
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_tsum_le_gap hn' hE E.h_takahashi
 
+/-! ### Iteration 546: the total commutator remainder determines `λ₁` -/
+
+/-- Two eigendata with `n > 2`, `n/2 ≤ λ₁` (hypotheses) and equal total commutator remainders
+have equal `λ₁`. Conditional on the `ConnesEigenData` fields; it does not prove Yau. -/
+theorem commutator_zeta_remainder_tsum_injective {n : ℕ} (E E' : ConnesEigenData n)
+    (hn : 2 < n) (hE : (n : ℝ) / 2 ≤ E.lam1) (hE' : (n : ℝ) / 2 ≤ E'.lam1)
+    (h : (∑' m : ℕ, (((n : ℝ) - 1) ^ 2
+        * ∑' i : ℕ, zetaExcess (E.commEnergyU / E.massU) n i
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j))
+      = ∑' m : ℕ, (((n : ℝ) - 1) ^ 2
+        * ∑' i : ℕ, zetaExcess (E'.commEnergyU / E'.massU) n i
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E'.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j)) :
+    E.lam1 = E'.lam1 := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient, commutator_rayleigh_quotient] at h
+  exact zetaExcess_tsum_remainder_tsum_injective hn' hE E.h_takahashi hE' E'.h_takahashi h
+
 end YauFirstEigenvalue.ZetaNoncommutative

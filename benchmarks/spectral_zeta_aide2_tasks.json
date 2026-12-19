@@ -730,5 +730,11 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "n > 2, n/2 <= lam <= n: total R(lam) <= 4(n-1)^2 (n-lam)/(n-2)^2; Connes",
     "status": "done (iteration 545: zetaExcess_tsum_remainder_tsum_le_gap, commutator_zeta_remainder_tsum_le_gap)"
+  },
+  {
+    "id": "ncg-546",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n > 2, n/2 <= lam < mu <= n: total R strictly antitone, injective; Connes",
+    "status": "done (iteration 546: zetaExcess_tsum_remainder_tsum_strictAnti, zetaExcess_tsum_remainder_tsum_injective, commutator_zeta_remainder_tsum_injective)"
   }
 ]
