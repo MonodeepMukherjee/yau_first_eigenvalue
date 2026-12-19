@@ -1557,4 +1557,19 @@ theorem commutator_zeta_remainder_tsum_le {n : ℕ} (E : ConnesEigenData n)
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_tsum_le hn' hE E.h_takahashi
 
+/-! ### Iteration 543: comparison of total commutator remainders -/
+
+/-- For eigendata `E, E'` with `n > 2` and `n/2 ≤ λ₁(E) ≤ λ₁(E')` (hypotheses), the total
+remainder of `q_{E'}` is at most that of `q_E`. Conditional on the `ConnesEigenData` fields;
+it does not prove Yau. -/
+theorem commutator_zeta_remainder_tsum_antitone {n : ℕ} (E E' : ConnesEigenData n)
+    (hn : 2 < n) (hE : (n : ℝ) / 2 ≤ E.lam1) (hEE' : E.lam1 ≤ E'.lam1) :
+    (∑' m : ℕ, (((n : ℝ) - 1) ^ 2 * ∑' i : ℕ, zetaExcess (E'.commEnergyU / E'.massU) n i
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E'.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j))
+      ≤ ∑' m : ℕ, (((n : ℝ) - 1) ^ 2 * ∑' i : ℕ, zetaExcess (E.commEnergyU / E.massU) n i
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient, commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_tsum_antitone hn' hE hEE' E'.h_takahashi
+
 end YauFirstEigenvalue.ZetaNoncommutative

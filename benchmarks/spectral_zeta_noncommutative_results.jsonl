@@ -4444,3 +4444,11 @@
 {"family": "zeta_tsum_remainder_tsum_le", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "bound": 21.77777777777778, "max_total": 21.77777777777778, "holds": true}
 {"family": "zeta_tsum_remainder_tsum_le", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "bound": 23.510204081632654, "max_total": 23.510204081632654, "holds": true}
 {"family": "zeta_tsum_remainder_tsum_le", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "bound": 25.3125, "max_total": 25.3125, "holds": true}
+{"family": "zeta_total_remainder_antitone", "n": 3, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "total_at_half": 24.0, "total_at_n": 0.0, "holds": true}
+{"family": "zeta_total_remainder_antitone", "n": 4, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "total_at_half": 18.0, "total_at_n": 0.0, "holds": true}
+{"family": "zeta_total_remainder_antitone", "n": 5, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "total_at_half": 17.77777777777778, "total_at_n": 0.0, "holds": true}
+{"family": "zeta_total_remainder_antitone", "n": 6, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "total_at_half": 18.75, "total_at_n": 0.0, "holds": true}
+{"family": "zeta_total_remainder_antitone", "n": 7, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "total_at_half": 20.16, "total_at_n": 0.0, "holds": true}
+{"family": "zeta_total_remainder_antitone", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "total_at_half": 21.77777777777778, "total_at_n": 0.0, "holds": true}
+{"family": "zeta_total_remainder_antitone", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "total_at_half": 23.510204081632654, "total_at_n": 0.0, "holds": true}
+{"family": "zeta_total_remainder_antitone", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "total_at_half": 25.3125, "total_at_n": 0.0, "holds": true}

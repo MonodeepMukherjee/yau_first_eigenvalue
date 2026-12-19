@@ -2790,4 +2790,25 @@ theorem zetaExcess_tsum_remainder_tsum_le {lam n : ℝ} (hn : 2 < n)
   have hn1 : 0 ≤ (n - 1) ^ 2 := sq_nonneg _
   nlinarith [mul_le_mul_of_nonneg_left key hn1]
 
+/-! ### Iteration 543: the total remainder is antitone in `λ` on `[n/2, n]` -/
+
+/-- For `n > 2` and `n/2 ≤ λ ≤ μ ≤ n`, the total remainder at `μ` is at most the total at `λ`:
+`(n-1)²(n-μ)/(μ-1)² ≤ (n-1)²(n-λ)/(λ-1)²`. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_tsum_antitone {lam mu n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hlm : lam ≤ mu) (hmu : mu ≤ n) :
+    (∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess mu n i
+        - ∑ j ∈ Finset.range m, (n - mu) ^ (j + 1) / (n - 1) ^ j))
+      ≤ ∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j) := by
+  rw [(zetaExcess_tsum_remainder_hasSum hn (hl.trans hlm) hmu).tsum_eq,
+    (zetaExcess_tsum_remainder_hasSum hn hl (hlm.trans hmu)).tsum_eq]
+  have hl1 : 0 < lam - 1 := by linarith
+  have hm1 : 0 < (mu - 1) ^ 2 := pow_pos (by linarith) 2
+  rw [div_le_div_iff₀ hm1 (pow_pos hl1 2)]
+  have hsq : (lam - 1) ^ 2 ≤ (mu - 1) ^ 2 := by nlinarith
+  have key : (n - mu) * (lam - 1) ^ 2 ≤ (n - lam) * (mu - 1) ^ 2 :=
+    mul_le_mul (by linarith) hsq (sq_nonneg _) (by linarith)
+  have hn1 : 0 ≤ (n - 1) ^ 2 := sq_nonneg _
+  nlinarith [mul_le_mul_of_nonneg_left key hn1]
+
 end YauFirstEigenvalue.ZetaNoncommutative
