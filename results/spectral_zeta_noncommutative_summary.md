@@ -373,3 +373,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 487: absolute bound 0 <= delta(k) <= k (2/n)^(k-1)/n
 
 - `zetaExcess_abs_geom_bound` + `commutator_zeta_geom_window` (HYPOTHETICAL lam/n in [0.5, 1], k = 0..25): 9 cases, all hold = True; max ratio delta/bound 1.0000 (1 = tight at lam = n/2, k = 1). Algebra; not a Yau test.
+
+## Iteration 488: decay delta(k) -> 0 for n > 2 on [n/2, n]
+
+- `zetaExcess_tendsto_zero` + `commutator_zeta_tendsto_zero` (HYPOTHETICAL lam/n in [0.5, 1], n = 3..10): all hold = True; max sup_lam delta(80) = 8.18e-15. Fails for n = 2 (lam = 1). Algebra; not a Yau test.

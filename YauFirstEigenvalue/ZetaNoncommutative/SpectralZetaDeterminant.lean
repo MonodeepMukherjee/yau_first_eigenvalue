@@ -3,6 +3,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Tactic.Linarith
+public import Mathlib.Analysis.SpecificLimits.Normed
 
 @[expose] public section
 
@@ -1685,5 +1686,30 @@ theorem zetaExcess_abs_geom_bound {lam1 n : ℝ} (hn : 0 < n) (h_half : n / 2 �
     have : 0 ≤ n⁻¹ := (inv_pos.mpr hn).le; positivity
   exact ⟨le_trans (mul_nonneg hc' h0) hlo,
     le_trans hhi (mul_le_mul_of_nonneg_left h1 hc)⟩
+
+/-! ### Iteration 488: decay of the excess for `n > 2` -/
+
+/-- For `n > 2` and `λ₁ ∈ [n/2, n]`, `δ(k) = λ₁^{-k} - n^{-k} → 0` as `k → ∞`, uniformly
+controlled by `k (2/n)^(k-1)/n`. Elementary; proves nothing about Yau. -/
+theorem zetaExcess_tendsto_zero {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ lam1)
+    (h_le : lam1 ≤ n) :
+    Filter.Tendsto (fun k : ℕ => zetaExcess lam1 n k) Filter.atTop (nhds 0) := by
+  have hn0 : 0 < n := by linarith
+  set r : ℝ := 2 / n with hr
+  have hr0 : 0 < r := by positivity
+  have hr1 : |r| < 1 := by
+    rw [abs_of_pos hr0, hr, div_lt_one hn0]; exact hn
+  have hg : Filter.Tendsto (fun k : ℕ => (k : ℝ) * r ^ k * (r⁻¹ * n⁻¹)) Filter.atTop
+      (nhds 0) := by
+    simpa using (tendsto_self_mul_const_pow_of_abs_lt_one hr1).mul_const (r⁻¹ * n⁻¹)
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hg
+    (fun k => (zetaExcess_abs_geom_bound hn0 h_half h_le k).1) (fun k => ?_)
+  have hb := (zetaExcess_abs_geom_bound hn0 h_half h_le k).2
+  rcases Nat.eq_zero_or_pos k with rfl | hk
+  · simpa using hb
+  · have e : (k : ℝ) * r ^ k * (r⁻¹ * n⁻¹) = (k : ℝ) * r ^ (k - 1) * n⁻¹ := by
+      obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+      simp only [Nat.add_sub_cancel, pow_succ]; field_simp
+    simpa [e] using hb
 
 end YauFirstEigenvalue.ZetaNoncommutative

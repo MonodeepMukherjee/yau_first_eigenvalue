@@ -454,5 +454,11 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "n/2 <= lam1 <= n => 0 <= delta(k) <= k (2/n)^(k-1) / n, all natural k",
     "status": "done (iteration 487: zetaExcess_one_le_inv, zetaExcess_abs_geom_bound, commutator_zeta_geom_window)"
+  },
+  {
+    "id": "ncg-488",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n > 2, n/2 <= lam1 <= n => delta(k) -> 0 as k -> infinity",
+    "status": "done (iteration 488: zetaExcess_tendsto_zero, commutator_zeta_tendsto_zero)"
   }
 ]

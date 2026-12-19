@@ -625,6 +625,8 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   `commutator_zeta_geom_window` (proved, all k, on [n/2, n]): 0 ≤ δ(k) ≤ k(2/n)ᵏ⁻¹/n,
   uniform in λ₁. Elementary algebra; does not close the gap. Numerics: k = 0..25, n = 2..10
   (hypothetical λ₁ grid), bound tight at λ₁ = n/2, k = 1.
+  Iteration 488: `zetaExcess_tendsto_zero` / `commutator_zeta_tendsto_zero` (proved, n > 2,
+  on [n/2, n]): δ(k) → 0 as k → ∞. Elementary; does not close the gap. Numerics: n = 3..10.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

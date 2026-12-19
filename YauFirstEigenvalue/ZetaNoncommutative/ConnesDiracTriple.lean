@@ -881,4 +881,16 @@ theorem commutator_zeta_geom_window {n : ℕ} (E : ConnesEigenData n) (hn : 0 < 
   exact ⟨zetaExcess_geom_window hn' h_half E.h_takahashi k,
     (zetaExcess_abs_geom_bound hn' h_half E.h_takahashi k).2⟩
 
+/-! ### Iteration 488: decay of the commutator excess -/
+
+/-- **Conditional** (`n/2 ≤ λ₁` is a hypothesis; `λ₁ ≤ n` is the Takahashi field): for
+`n > 2`, with `q = ‖[D,u]‖²/‖u‖²`, `δ_q(k) → 0` as `k → ∞`. Proves nothing about Yau. -/
+theorem commutator_zeta_tendsto_zero {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) :
+    Filter.Tendsto (fun k : ℕ => zetaExcess (E.commEnergyU / E.massU) n k) Filter.atTop
+      (nhds 0) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tendsto_zero hn' h_half E.h_takahashi
+
 end YauFirstEigenvalue.ZetaNoncommutative

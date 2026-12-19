@@ -1754,6 +1754,22 @@ def zeta_abs_geom_bound_checks():
     return out
 
 
+def zeta_decay_checks():
+    """Iteration 488: Lean `zetaExcess_tendsto_zero` / `commutator_zeta_tendsto_zero`:
+    n > 2, n/2 <= lam <= n => delta(k) -> 0. EXACT CLOSED FORM on a HYPOTHETICAL lam grid;
+    reports max_lam delta(k) at k = 10, 40, 80 (n = 2 excluded: lam = 1 gives delta -> 1).
+    Not a Yau test."""
+    out = []
+    for n in range(3, 11):
+        lams = np.linspace(0.5 * n, float(n), 101)
+        sup = {k: float(max(lam ** -k - float(n) ** -k for lam in lams)) for k in (10, 40, 80)}
+        ok = sup[80] <= 80 * (2.0 / n) ** 79 / n * (1 + 1e-12) and sup[80] < sup[10]
+        out.append({"family": "zeta_decay", "n": n, "lam_over_n_range": [0.5, 1.0],
+                    "method": "EXACT CLOSED FORM (HYPOTHETICAL lam)",
+                    "sup_delta": {str(k): v for k, v in sup.items()}, "holds": bool(ok)})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -1815,11 +1831,12 @@ def main():
     r53 = zeta_eleven_ten_window_checks()
     r54 = zeta_succ_lower_window_checks()
     r487 = zeta_abs_geom_bound_checks()
+    r488 = zeta_decay_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
             + r36 + r37 + r38 + r39 + r40 + r41 + r42 + r43 + r44 + r45 + r46 + r47
-            + r48 + r49 + r50 + r51 + r52 + r53 + r54 + r487)
+            + r48 + r49 + r50 + r51 + r52 + r53 + r54 + r487 + r488)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -2087,6 +2104,10 @@ def main():
          "goal": "n/2 <= lam1 <= n => 0 <= delta(k) <= k (2/n)^(k-1) / n, all natural k",
          "status": "done (iteration 487: zetaExcess_one_le_inv, zetaExcess_abs_geom_bound, "
                    "commutator_zeta_geom_window)"},
+        {"id": "ncg-488", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "n > 2, n/2 <= lam1 <= n => delta(k) -> 0 as k -> infinity",
+         "status": "done (iteration 488: zetaExcess_tendsto_zero, "
+                   "commutator_zeta_tendsto_zero)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -2610,6 +2631,11 @@ def main():
              f"{all(r['holds'] for r in r487)}; max ratio delta/bound "
              f"{max(r['max_ratio_to_bound'] for r in r487):.4f} (1 = tight at lam = n/2, k = 1). "
              f"Algebra; not a Yau test.")
+    L.append("\n## Iteration 488: decay delta(k) -> 0 for n > 2 on [n/2, n]\n")
+    L.append(f"- `zetaExcess_tendsto_zero` + `commutator_zeta_tendsto_zero` (HYPOTHETICAL "
+             f"lam/n in [0.5, 1], n = 3..10): all hold = {all(r['holds'] for r in r488)}; "
+             f"max sup_lam delta(80) = {max(r['sup_delta']['80'] for r in r488):.2e}. "
+             f"Fails for n = 2 (lam = 1). Algebra; not a Yau test.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 
