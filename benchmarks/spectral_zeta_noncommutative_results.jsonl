@@ -4172,3 +4172,11 @@
 {"family": "zeta_tsum_quadratic_upper", "n": 8, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": -1.7763568394002505e-15, "equality_error_half": 1.7763568394002505e-15, "holds": true}
 {"family": "zeta_tsum_quadratic_upper", "n": 9, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": 0.0, "equality_error_half": 0.0, "holds": true}
 {"family": "zeta_tsum_quadratic_upper", "n": 10, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": 0.0, "equality_error_half": 0.0, "holds": true}
+{"family": "zeta_tsum_quadratic_rigidity", "n": 3, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "saturation_points": [3.0], "holds": true}
+{"family": "zeta_tsum_quadratic_rigidity", "n": 4, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "saturation_points": [4.0], "holds": true}
+{"family": "zeta_tsum_quadratic_rigidity", "n": 5, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "saturation_points": [5.0], "holds": true}
+{"family": "zeta_tsum_quadratic_rigidity", "n": 6, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "saturation_points": [6.0], "holds": true}
+{"family": "zeta_tsum_quadratic_rigidity", "n": 7, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "saturation_points": [7.0], "holds": true}
+{"family": "zeta_tsum_quadratic_rigidity", "n": 8, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "saturation_points": [8.0], "holds": true}
+{"family": "zeta_tsum_quadratic_rigidity", "n": 9, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "saturation_points": [9.0], "holds": true}
+{"family": "zeta_tsum_quadratic_rigidity", "n": 10, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "saturation_points": [10.0], "holds": true}

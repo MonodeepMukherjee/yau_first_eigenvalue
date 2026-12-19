@@ -1807,6 +1807,28 @@ def zeta_tsum_rigidity_checks():
     return out
 
 
+def zeta_tsum_quadratic_rigidity_checks():
+    """Iteration 497: Lean `zetaExcess_tsum_quadratic_rigidity`: n > 2, lam > n/2, quadratic
+    bound saturated => lam = n. Checks the saturation defect
+    (n-lam) + 2(n-lam)^2/(n-2) - (n-1)^2 S vanishes on (n/2, 1.5n] only at lam = n.
+    S from TRUNCATED SUM (K terms); HYPOTHETICAL lam grid. Not a Yau test."""
+    out = []
+    K = 4000
+    k = np.arange(K, dtype=float)
+    for n in range(3, 11):
+        zeros = []
+        for lam in np.linspace(0.5 * n, 1.5 * n, 41)[1:]:
+            S = float(np.sum(lam ** (-k) - float(n) ** (-k)))
+            defect = (n - lam) + 2 * (n - lam) ** 2 / (n - 2) - (n - 1) ** 2 * S
+            if abs(defect) < 1e-9:
+                zeros.append(float(lam))
+        out.append({"family": "zeta_tsum_quadratic_rigidity", "n": n,
+                    "method": f"TRUNCATED SUM K={K} (HYPOTHETICAL lam)",
+                    "saturation_points": zeros,
+                    "holds": bool(all(abs(z - n) < 1e-9 for z in zeros))})
+    return out
+
+
 def zeta_tsum_quadratic_upper_checks():
     """Iteration 496: Lean `zetaExcess_tsum_quadratic_upper`: n > 2, lam >= n/2 =>
     (n-1)^2 S <= (n-lam) + 2(n-lam)^2/(n-2), equality at lam = n/2 (and lam = n).
@@ -1992,12 +2014,13 @@ def main():
     r494 = zeta_tsum_le_half_window_checks()
     r495 = zeta_tsum_linear_gap_checks()
     r496 = zeta_tsum_quadratic_upper_checks()
+    r497 = zeta_tsum_quadratic_rigidity_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
             + r36 + r37 + r38 + r39 + r40 + r41 + r42 + r43 + r44 + r45 + r46 + r47
             + r48 + r49 + r50 + r51 + r52 + r53 + r54 + r487 + r488 + r489
-            + r490 + r491 + r492 + r493 + r494 + r495 + r496)
+            + r490 + r491 + r492 + r493 + r494 + r495 + r496 + r497)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -2303,6 +2326,10 @@ def main():
          "goal": "n > 2, n/2 <= lam1 => (n-1)^2 sum_k delta(k) <= (n-lam1) + 2(n-lam1)^2/(n-2)",
          "status": "done (iteration 496: zetaExcess_tsum_quadratic_upper, "
                    "commutator_zeta_tsum_quadratic_upper)"},
+        {"id": "ncg-497", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "n > 2, n/2 < lam1, quadratic upper bound saturated (HYPOTHESIS) => lam1 = n",
+         "status": "done (iteration 497: zetaExcess_tsum_quadratic_rigidity, "
+                   "commutator_zeta_tsum_quadratic_rigidity)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -2869,6 +2896,10 @@ def main():
              f"in [0.5, 1.5], n = 3..10): all hold = {all(r['holds'] for r in r496)}, min "
              f"slack {min(r['min_slack'] for r in r496):.2e}, equality error at lam = n/2 "
              f"{max(r['equality_error_half'] for r in r496):.2e}. Not a Yau test.")
+    L.append("\n## Iteration 497: rigidity from saturating the quadratic bound\n")
+    L.append(f"- `zetaExcess_tsum_quadratic_rigidity` (TRUNCATED sum K=4000, HYPOTHETICAL "
+             f"lam/n in (0.5, 1.5], n = 3..10): saturation only at lam = n: "
+             f"{all(r['holds'] for r in r497)}. Saturation is a HYPOTHESIS; not a Yau test.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

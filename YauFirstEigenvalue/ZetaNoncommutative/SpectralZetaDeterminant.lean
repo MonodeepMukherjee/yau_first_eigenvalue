@@ -1878,4 +1878,33 @@ theorem zetaExcess_tsum_quadratic_upper {lam1 n : ℝ} (hn : 2 < n) (h_half : n 
     div_le_div_of_nonneg_left (by positivity) (by linarith) (by linarith)
   linarith
 
+/-! ### Iteration 497: rigidity from saturating the quadratic upper bound -/
+
+/-- If `n > 2`, `λ₁ > n/2` and the quadratic upper bound of `zetaExcess_tsum_quadratic_upper` is
+saturated (the reverse inequality is an explicit **hypothesis**), then `λ₁ = n`. The saturation
+hypothesis is not known for minimal hypersurfaces; this does not prove Yau. -/
+theorem zetaExcess_tsum_quadratic_rigidity {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 < lam1)
+    (h_sat : (n - lam1) + 2 * (n - lam1) ^ 2 / (n - 2)
+      ≤ (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k) :
+    lam1 = n := by
+  rw [(zetaExcess_hasSum hn h_half.le).tsum_eq] at h_sat
+  have hl : 0 < lam1 - 1 := by linarith
+  have hn2 : 0 < n - 2 := by linarith
+  have hn1 : n - 1 ≠ 0 := by linarith
+  have key : (n - 1) ^ 2 * (1 / (lam1 - 1) - 1 / (n - 1)) - (n - lam1)
+      = (n - lam1) ^ 2 / (lam1 - 1) := by
+    field_simp; ring
+  have h1 : 2 * (n - lam1) ^ 2 / (n - 2) ≤ (n - lam1) ^ 2 / (lam1 - 1) := by linarith
+  rw [div_le_div_iff₀ hn2 hl] at h1
+  have h2 : (n - lam1) ^ 2 * (2 * (lam1 - 1) - (n - 2)) ≤ 0 := by nlinarith
+  have h3 : 0 < 2 * (lam1 - 1) - (n - 2) := by linarith
+  have h4 : (n - lam1) ^ 2 = 0 := by
+    have h5 : (n - lam1) ^ 2 ≤ 0 := by
+      by_contra hc
+      push_neg at hc
+      linarith [mul_pos hc h3]
+    exact le_antisymm h5 (sq_nonneg _)
+  have := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h4
+  linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

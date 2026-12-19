@@ -652,6 +652,10 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 496: `zetaExcess_tsum_quadratic_upper` / `commutator_zeta_tsum_quadratic_upper`
   (proved, n > 2, λ₁ ≥ n/2): (n−1)²∑ₖ δ(k) ≤ (n−λ₁) + 2(n−λ₁)²/(n−2), equality at λ₁ = n/2.
   Two-sided a priori control only; the conjecture is not proved.
+  Iteration 497: `zetaExcess_tsum_quadratic_rigidity` / `commutator_zeta_tsum_quadratic_rigidity`
+  (proved, conditional): n > 2, λ₁ > n/2 and saturation of the iteration-496 bound (an explicit
+  HYPOTHESIS, not known for minimal hypersurfaces) imply λ₁ = n. Numerics: truncated-sum check
+  on a hypothetical λ grid. The conjecture is not proved.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

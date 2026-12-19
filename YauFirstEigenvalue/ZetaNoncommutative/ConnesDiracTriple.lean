@@ -994,4 +994,17 @@ theorem commutator_zeta_tsum_quadratic_upper {n : ℕ} (E : ConnesEigenData n) (
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_quadratic_upper hn' h_half
 
+/-! ### Iteration 497: commutator form of the quadratic-saturation rigidity -/
+
+/-- With `q = ‖[D,u]‖²/‖u‖²`, `n > 2`, `λ₁ > n/2`: if the quadratic upper bound is saturated
+(an explicit **hypothesis**), then `λ₁ = n`. Conditional only; does not prove Yau. -/
+theorem commutator_zeta_tsum_quadratic_rigidity {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (h_half : (n : ℝ) / 2 < E.lam1)
+    (h_sat : ((n : ℝ) - E.lam1) + 2 * ((n : ℝ) - E.lam1) ^ 2 / ((n : ℝ) - 2)
+      ≤ ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k) :
+    E.lam1 = n := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient] at h_sat
+  exact zetaExcess_tsum_quadratic_rigidity hn' h_half h_sat
+
 end YauFirstEigenvalue.ZetaNoncommutative

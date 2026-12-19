@@ -508,5 +508,11 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "n > 2, n/2 <= lam1 => (n-1)^2 sum_k delta(k) <= (n-lam1) + 2(n-lam1)^2/(n-2)",
     "status": "done (iteration 496: zetaExcess_tsum_quadratic_upper, commutator_zeta_tsum_quadratic_upper)"
+  },
+  {
+    "id": "ncg-497",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n > 2, n/2 < lam1, quadratic upper bound saturated (HYPOTHESIS) => lam1 = n",
+    "status": "done (iteration 497: zetaExcess_tsum_quadratic_rigidity, commutator_zeta_tsum_quadratic_rigidity)"
   }
 ]
