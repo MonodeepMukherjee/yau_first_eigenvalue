@@ -502,5 +502,11 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "n > 2, n/2 <= lam1 => n - lam1 <= (n-1)^2 sum_k delta(k)",
     "status": "done (iteration 495: zetaExcess_tsum_linear_gap, commutator_zeta_tsum_linear_gap)"
+  },
+  {
+    "id": "ncg-496",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n > 2, n/2 <= lam1 => (n-1)^2 sum_k delta(k) <= (n-lam1) + 2(n-lam1)^2/(n-2)",
+    "status": "done (iteration 496: zetaExcess_tsum_quadratic_upper, commutator_zeta_tsum_quadratic_upper)"
   }
 ]

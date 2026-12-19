@@ -405,3 +405,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 495: linear gap control by the summed excess
 
 - `zetaExcess_tsum_linear_gap` (TRUNCATED sum K=4000, HYPOTHETICAL lam/n in [0.5, 1.5], n = 3..10): all hold = True, min slack 0.00e+00, slack-identity error 1.78e-15. Not a Yau test.
+
+## Iteration 496: quadratic upper control by the summed excess
+
+- `zetaExcess_tsum_quadratic_upper` (TRUNCATED sum K=4000, HYPOTHETICAL lam/n in [0.5, 1.5], n = 3..10): all hold = True, min slack -1.78e-15, equality error at lam = n/2 1.78e-15. Not a Yau test.

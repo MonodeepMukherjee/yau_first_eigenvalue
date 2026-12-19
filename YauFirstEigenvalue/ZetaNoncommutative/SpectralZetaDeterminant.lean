@@ -1858,4 +1858,24 @@ theorem zetaExcess_tsum_linear_gap {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 �
   have : 0 ≤ (n - lam1) ^ 2 / (lam1 - 1) := by positivity
   linarith
 
+/-! ### Iteration 496: quadratic upper control by the summed excess -/
+
+/-- On `λ₁ ≥ n/2`, `n > 2`: `(n - 1)² ∑_k δ(k) ≤ (n - λ₁) + 2(n - λ₁)²/(n - 2)`, the reverse of
+`zetaExcess_tsum_linear_gap` up to a quadratic term. A priori bookkeeping only; it does not
+prove Yau. -/
+theorem zetaExcess_tsum_quadratic_upper {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ lam1) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k
+      ≤ (n - lam1) + 2 * (n - lam1) ^ 2 / (n - 2) := by
+  rw [(zetaExcess_hasSum hn h_half).tsum_eq]
+  have hl : 0 < lam1 - 1 := by linarith
+  have hn1 : n - 1 ≠ 0 := by linarith
+  have key : (n - 1) ^ 2 * (1 / (lam1 - 1) - 1 / (n - 1)) - (n - lam1)
+      = (n - lam1) ^ 2 / (lam1 - 1) := by
+    field_simp; ring
+  have h2 : 2 * (n - lam1) ^ 2 / (n - 2) = (n - lam1) ^ 2 / ((n - 2) / 2) := by
+    field_simp
+  have hle : (n - lam1) ^ 2 / (lam1 - 1) ≤ (n - lam1) ^ 2 / ((n - 2) / 2) :=
+    div_le_div_of_nonneg_left (by positivity) (by linarith) (by linarith)
+  linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

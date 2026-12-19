@@ -4164,3 +4164,11 @@
 {"family": "zeta_tsum_linear_gap", "n": 8, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": 0.0, "max_slack_identity_error": 8.881784197001252e-16, "holds": true}
 {"family": "zeta_tsum_linear_gap", "n": 9, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": 0.0, "max_slack_identity_error": 1.7208456881689926e-15, "holds": true}
 {"family": "zeta_tsum_linear_gap", "n": 10, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": 0.0, "max_slack_identity_error": 1.7763568394002505e-15, "holds": true}
+{"family": "zeta_tsum_quadratic_upper", "n": 3, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": 0.0, "equality_error_half": 8.881784197001252e-16, "holds": true}
+{"family": "zeta_tsum_quadratic_upper", "n": 4, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": -8.881784197001252e-16, "equality_error_half": 8.881784197001252e-16, "holds": true}
+{"family": "zeta_tsum_quadratic_upper", "n": 5, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": 0.0, "equality_error_half": 0.0, "holds": true}
+{"family": "zeta_tsum_quadratic_upper", "n": 6, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": 0.0, "equality_error_half": 0.0, "holds": true}
+{"family": "zeta_tsum_quadratic_upper", "n": 7, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": 0.0, "equality_error_half": 1.7763568394002505e-15, "holds": true}
+{"family": "zeta_tsum_quadratic_upper", "n": 8, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": -1.7763568394002505e-15, "equality_error_half": 1.7763568394002505e-15, "holds": true}
+{"family": "zeta_tsum_quadratic_upper", "n": 9, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": 0.0, "equality_error_half": 0.0, "holds": true}
+{"family": "zeta_tsum_quadratic_upper", "n": 10, "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "min_slack": 0.0, "equality_error_half": 0.0, "holds": true}

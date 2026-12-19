@@ -982,4 +982,16 @@ theorem commutator_zeta_tsum_linear_gap {n : ℕ} (E : ConnesEigenData n) (hn : 
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_linear_gap hn' h_half
 
+/-! ### Iteration 496: quadratic upper control from commutator data -/
+
+/-- With `q = ‖[D,u]‖²/‖u‖²`, `n > 2`, `λ₁ ≥ n/2`:
+`(n-1)² ∑_k δ_q(k) ≤ (n - λ₁) + 2(n - λ₁)²/(n - 2)`. Bookkeeping only; does not close the gap. -/
+theorem commutator_zeta_tsum_quadratic_upper {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) :
+    ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+      ≤ ((n : ℝ) - E.lam1) + 2 * ((n : ℝ) - E.lam1) ^ 2 / ((n : ℝ) - 2) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_quadratic_upper hn' h_half
+
 end YauFirstEigenvalue.ZetaNoncommutative
