@@ -2750,4 +2750,23 @@ theorem zetaExcess_tsum_remainder_hasSum {lam n : ℝ} (hn : 2 < n)
   rw [h1q, inv_div]
   field_simp
 
+/-! ### Iteration 541: total remainder mass vanishes exactly at `λ = n` -/
+
+/-- For `n > 2` and `n/2 ≤ λ ≤ n`, `∑' m, R_m = (n-1)²(n-λ)/(λ-1)²`, and this total is `0`
+iff `λ = n`. Elementary algebra on the geometric total; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_tsum_eq_zero_iff {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hle : lam ≤ n) :
+    (∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j)) = 0 ↔ lam = n := by
+  rw [(zetaExcess_tsum_remainder_hasSum hn hl hle).tsum_eq]
+  have hl1 : (lam - 1) ^ 2 ≠ 0 := pow_ne_zero _ (by linarith)
+  have hn1 : (n - 1) ^ 2 ≠ 0 := pow_ne_zero _ (by linarith)
+  rw [div_eq_zero_iff, mul_eq_zero]
+  constructor
+  · rintro ((h | h) | h)
+    · exact absurd h hn1
+    · linarith
+    · exact absurd h hl1
+  · intro h; left; right; linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

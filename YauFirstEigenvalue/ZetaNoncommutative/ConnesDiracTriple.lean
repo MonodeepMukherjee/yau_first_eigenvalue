@@ -1529,4 +1529,18 @@ theorem commutator_zeta_remainder_hasSum {n : ℕ} (E : ConnesEigenData n) (hn :
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_hasSum hn' hE E.h_takahashi
 
+/-! ### Iteration 541: vanishing total commutator remainder characterises `λ₁ = n` -/
+
+/-- For eigendata `E` with `n > 2` and `n/2 ≤ λ₁(E)` (hypotheses), the total of the
+remainders of `q_E = ‖[D,u]‖²/‖u‖²` vanishes iff `λ₁(E) = n`. Conditional on the
+`ConnesEigenData` fields; it does not prove Yau. -/
+theorem commutator_zeta_remainder_tsum_eq_zero_iff {n : ℕ} (E : ConnesEigenData n)
+    (hn : 2 < n) (hE : (n : ℝ) / 2 ≤ E.lam1) :
+    (∑' m : ℕ, (((n : ℝ) - 1) ^ 2 * ∑' i : ℕ, zetaExcess (E.commEnergyU / E.massU) n i
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j)) = 0
+      ↔ E.lam1 = n := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_tsum_eq_zero_iff hn' hE E.h_takahashi
+
 end YauFirstEigenvalue.ZetaNoncommutative

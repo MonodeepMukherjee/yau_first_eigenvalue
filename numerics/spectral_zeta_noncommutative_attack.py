@@ -2627,6 +2627,27 @@ def zeta_tsum_remainder_hasSum_checks():
     return out
 
 
+def zeta_tsum_remainder_tsum_zero_iff_checks():
+    """Iteration 541: Lean `zetaExcess_tsum_remainder_tsum_eq_zero_iff` and
+    `commutator_zeta_remainder_tsum_eq_zero_iff`. EXACT Fractions on a HYPOTHETICAL 41-point
+    rational lam grid in [n/2, n]: total (n-1)^2 (n-lam)/(lam-1)^2 is 0 iff lam = n, and > 0
+    otherwise. Not a Yau test."""
+    from fractions import Fraction as Fr
+    out = []
+    for n in range(3, 11):
+        half = Fr(n, 2)
+        grid = [half + half * Fr(i, 40) for i in range(0, 41)]
+        ok, zeros = True, 0
+        for x in grid:
+            total = Fr(n - 1) ** 2 * (n - x) / (x - 1) ** 2
+            ok &= (total == 0) == (x == n) and total >= 0
+            zeros += total == 0
+        out.append({"family": "zeta_tsum_remainder_tsum_zero_iff", "n": n,
+                    "method": "EXACT rational closed form (HYPOTHETICAL lam grid)",
+                    "zero_count": zeros, "holds": bool(ok and zeros == 1)})
+    return out
+
+
 def main():
     BENCH.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -2729,6 +2750,7 @@ def main():
     r538 = zeta_tsum_remainder_shift_checks()
     r539 = zeta_tsum_remainder_mul_eq_of_add_eq_checks()
     r540 = zeta_tsum_remainder_hasSum_checks()
+    r541 = zeta_tsum_remainder_tsum_zero_iff_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
@@ -2738,7 +2760,7 @@ def main():
             + r498 + r499 + r500 + r501 + r502 + r503 + r504 + r505 + r506 + r507
             + r508 + r509 + r510 + r511 + r512 + r513 + r514 + r515
             + r516 + r517 + r518 + r519 + r520 + r521 + r522 + r523 + r524 + r537
-            + r538 + r539 + r540)
+            + r538 + r539 + r540 + r541)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -3180,6 +3202,10 @@ def main():
          "goal": "n > 2, n/2 <= lam <= n: HasSum R_m ((n-1)^2 (n-lam)/(lam-1)^2); Connes q_E",
          "status": "done (iteration 540: zetaExcess_tsum_remainder_hasSum, "
                    "commutator_zeta_remainder_hasSum)"},
+        {"id": "ncg-541", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "n > 2, n/2 <= lam <= n: tsum R_m = 0 iff lam = n; Connes q_E version",
+         "status": "done (iteration 541: zetaExcess_tsum_remainder_tsum_eq_zero_iff, "
+                   "commutator_zeta_remainder_tsum_eq_zero_iff)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -3911,6 +3937,11 @@ def main():
              f"(EXACT rational tails, M = 1..30, HYPOTHETICAL 41-pt lam grid in [n/2, n], "
              f"n = 3..10): holds = {all(r['holds'] for r in r540)}; max tail after 30 terms = "
              f"{max(r['max_tail_after_30_terms'] for r in r540):.3e}. Not a Yau test.")
+    L.append("\n## Iteration 541: total remainder vanishes iff lam = n\n")
+    L.append(f"- `zetaExcess_tsum_remainder_tsum_eq_zero_iff`, "
+             f"`commutator_zeta_remainder_tsum_eq_zero_iff` (EXACT rational, HYPOTHETICAL "
+             f"41-pt lam grid in [n/2, n], n = 3..10): holds = "
+             f"{all(r['holds'] for r in r541)}. Not a Yau test.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

@@ -700,5 +700,11 @@
     "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
     "goal": "n > 2, n/2 <= lam <= n: HasSum R_m ((n-1)^2 (n-lam)/(lam-1)^2); Connes q_E",
     "status": "done (iteration 540: zetaExcess_tsum_remainder_hasSum, commutator_zeta_remainder_hasSum)"
+  },
+  {
+    "id": "ncg-541",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n > 2, n/2 <= lam <= n: tsum R_m = 0 iff lam = n; Connes q_E version",
+    "status": "done (iteration 541: zetaExcess_tsum_remainder_tsum_eq_zero_iff, commutator_zeta_remainder_tsum_eq_zero_iff)"
   }
 ]
