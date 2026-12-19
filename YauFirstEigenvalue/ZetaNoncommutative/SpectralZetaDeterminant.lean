@@ -2084,4 +2084,24 @@ theorem zetaExcess_tsum_allorder_lower {lam1 n : ℝ} (hn : 2 < n) (h_half : n /
     · exact mul_nonneg (pow_nonneg (by linarith) _) (by linarith)
   linarith
 
+/-! ### Iteration 504: the all-order series sums exactly (geometric HasSum) -/
+
+/-- On `n/2 ≤ λ₁ ≤ n`, `n > 2`, with `g = n - λ₁`, the full series converges and
+`∑_{j≥0} g^{j+1}/(n-1)^j = (n-1)² ∑_k δ(k)`: the all-order remainder vanishes in the limit.
+Elementary geometric series; it does not prove Yau. -/
+theorem zetaExcess_tsum_geometric_hasSum {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ lam1)
+    (h_le : lam1 ≤ n) :
+    HasSum (fun j : ℕ => (n - lam1) ^ (j + 1) / (n - 1) ^ j)
+      ((n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k) := by
+  have hl : lam1 - 1 ≠ 0 := by linarith
+  have hn1 : n - 1 ≠ 0 := by linarith
+  have hr0 : 0 ≤ (n - lam1) / (n - 1) := div_nonneg (by linarith) (by linarith)
+  have hr1 : (n - lam1) / (n - 1) < 1 := by rw [div_lt_one (by linarith)]; linarith
+  have h := (hasSum_geometric_of_lt_one hr0 hr1).mul_left (n - lam1)
+  convert h using 1
+  · funext j; rw [div_pow, pow_succ]; ring
+  · rw [zetaExcess_tsum_eq_gap hn h_half]
+    have hd : 1 - (n - lam1) / (n - 1) = (lam1 - 1) / (n - 1) := by field_simp; ring
+    rw [hd]; field_simp
+
 end YauFirstEigenvalue.ZetaNoncommutative

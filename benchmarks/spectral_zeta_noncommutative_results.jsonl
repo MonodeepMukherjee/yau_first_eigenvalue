@@ -4228,3 +4228,11 @@
 {"family": "zeta_tsum_allorder_lower", "n": 8, "orders": "m=0..12", "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "remainder_identity_rel_error": 2.0886070650760757e-15, "min_remainder": -2.220446049250313e-16, "holds": true}
 {"family": "zeta_tsum_allorder_lower", "n": 9, "orders": "m=0..12", "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "remainder_identity_rel_error": 2.0122792321330962e-15, "min_remainder": 0.0, "holds": true}
 {"family": "zeta_tsum_allorder_lower", "n": 10, "orders": "m=0..12", "method": "TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "remainder_identity_rel_error": 4.106090467637102e-15, "min_remainder": -6.661338147750939e-16, "holds": true}
+{"family": "zeta_tsum_geometric_hasSum", "n": 3, "method": "TRUNCATED SERIES J=400, TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_rel_error": 4.331240441747524e-16, "holds": true}
+{"family": "zeta_tsum_geometric_hasSum", "n": 4, "method": "TRUNCATED SERIES J=400, TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_rel_error": 5.616422359868441e-16, "holds": true}
+{"family": "zeta_tsum_geometric_hasSum", "n": 5, "method": "TRUNCATED SERIES J=400, TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_rel_error": 4.604160190357268e-16, "holds": true}
+{"family": "zeta_tsum_geometric_hasSum", "n": 6, "method": "TRUNCATED SERIES J=400, TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_rel_error": 5.551115123125783e-16, "holds": true}
+{"family": "zeta_tsum_geometric_hasSum", "n": 7, "method": "TRUNCATED SERIES J=400, TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_rel_error": 7.771561172376096e-16, "holds": true}
+{"family": "zeta_tsum_geometric_hasSum", "n": 8, "method": "TRUNCATED SERIES J=400, TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_rel_error": 7.216449660063518e-16, "holds": true}
+{"family": "zeta_tsum_geometric_hasSum", "n": 9, "method": "TRUNCATED SERIES J=400, TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_rel_error": 1.0937752761121904e-15, "holds": true}
+{"family": "zeta_tsum_geometric_hasSum", "n": 10, "method": "TRUNCATED SERIES J=400, TRUNCATED SUM K=4000 (HYPOTHETICAL lam)", "max_rel_error": 9.992007221626409e-16, "holds": true}

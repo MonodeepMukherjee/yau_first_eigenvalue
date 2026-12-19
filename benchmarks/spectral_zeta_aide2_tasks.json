@@ -550,5 +550,11 @@
     "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
     "goal": "n > 2, n/2 <= lam1 <= n, all m => sum_{j<m} g^{j+1}/(n-1)^j <= (n-1)^2 sum delta, g = n-lam1",
     "status": "done (iteration 503: zetaExcess_tsum_allorder_remainder, zetaExcess_tsum_allorder_lower, commutator_zeta_tsum_allorder_lower)"
+  },
+  {
+    "id": "ncg-504",
+    "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+    "goal": "n > 2, n/2 <= lam1 <= n => HasSum (j => g^{j+1}/(n-1)^j) ((n-1)^2 sum delta), g = n-lam1",
+    "status": "done (iteration 504: zetaExcess_tsum_geometric_hasSum, commutator_zeta_geometric_hasSum)"
   }
 ]

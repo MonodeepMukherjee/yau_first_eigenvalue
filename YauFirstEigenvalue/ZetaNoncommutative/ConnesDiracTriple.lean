@@ -1075,4 +1075,16 @@ theorem commutator_zeta_tsum_allorder_lower {n : ℕ} (E : ConnesEigenData n) (h
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_allorder_lower hn' h_half h_le m
 
+/-! ### Iteration 504: commutator form of the exact geometric series -/
+
+/-- With `q = ‖[D,u]‖²/‖u‖²`, `n > 2`, `n/2 ≤ λ₁ ≤ n`, `g = n - λ₁`:
+`∑_{j≥0} g^{j+1}/(n-1)^j = (n-1)² ∑_k δ_q(k)` (HasSum). Bookkeeping only; not Yau. -/
+theorem commutator_zeta_geometric_hasSum {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) (h_le : E.lam1 ≤ n) :
+    HasSum (fun j : ℕ => ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j)
+      (((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_geometric_hasSum hn' h_half h_le
+
 end YauFirstEigenvalue.ZetaNoncommutative

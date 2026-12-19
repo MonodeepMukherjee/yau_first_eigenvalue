@@ -1831,6 +1831,28 @@ def zeta_tsum_cubic_rigidity_checks():
     return out
 
 
+def zeta_tsum_geometric_hasSum_checks():
+    """Iteration 504: Lean `zetaExcess_tsum_geometric_hasSum`: on n/2 <= lam <= n,
+    sum_{j>=0} g^{j+1}/(n-1)^j = (n-1)^2 S, g = n-lam. Series truncated at J = 400 terms;
+    S from TRUNCATED SUM (K terms); HYPOTHETICAL lam grid. Not a Yau test."""
+    out = []
+    K, J = 4000, 400
+    k = np.arange(K, dtype=float)
+    j = np.arange(J, dtype=float)
+    for n in range(3, 11):
+        max_err = 0.0
+        for lam in np.linspace(0.5 * n, float(n), 41):
+            S = float(np.sum(lam ** (-k) - float(n) ** (-k)))
+            g = n - lam
+            series = float(np.sum(g * (g / (n - 1.0)) ** j))
+            target = (n - 1) ** 2 * S
+            max_err = max(max_err, abs(series - target) / max(1.0, abs(target)))
+        out.append({"family": "zeta_tsum_geometric_hasSum", "n": n,
+                    "method": f"TRUNCATED SERIES J={J}, TRUNCATED SUM K={K} (HYPOTHETICAL lam)",
+                    "max_rel_error": max_err, "holds": bool(max_err < 1e-8)})
+    return out
+
+
 def zeta_tsum_allorder_lower_checks():
     """Iteration 503: Lean `zetaExcess_tsum_allorder_remainder` / `_allorder_lower`:
     (n-1)^2 S - sum_{j<m} g^{j+1}/(n-1)^j = (n-1) g^{m+1}/((n-1)^m (lam-1)), g = n-lam,
@@ -2168,13 +2190,14 @@ def main():
     r501 = zeta_tsum_quartic_lower_checks()
     r502 = zeta_tsum_quintic_lower_checks()
     r503 = zeta_tsum_allorder_lower_checks()
+    r504 = zeta_tsum_geometric_hasSum_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
             + r36 + r37 + r38 + r39 + r40 + r41 + r42 + r43 + r44 + r45 + r46 + r47
             + r48 + r49 + r50 + r51 + r52 + r53 + r54 + r487 + r488 + r489
             + r490 + r491 + r492 + r493 + r494 + r495 + r496 + r497
-            + r498 + r499 + r500 + r501 + r502 + r503)
+            + r498 + r499 + r500 + r501 + r502 + r503 + r504)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -2513,6 +2536,11 @@ def main():
                  "<= (n-1)^2 sum delta, g = n-lam1",
          "status": "done (iteration 503: zetaExcess_tsum_allorder_remainder, "
                    "zetaExcess_tsum_allorder_lower, commutator_zeta_tsum_allorder_lower)"},
+        {"id": "ncg-504", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "n > 2, n/2 <= lam1 <= n => HasSum (j => g^{j+1}/(n-1)^j) "
+                 "((n-1)^2 sum delta), g = n-lam1",
+         "status": "done (iteration 504: zetaExcess_tsum_geometric_hasSum, "
+                   "commutator_zeta_geometric_hasSum)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -3120,6 +3148,11 @@ def main():
              f"{all(r['holds'] for r in r503)}, max relative identity error "
              f"{max(r['remainder_identity_rel_error'] for r in r503):.2e}, min remainder "
              f"(lam <= n) {min(r['min_remainder'] for r in r503):.2e}. Not a Yau test.")
+    L.append("\n## Iteration 504: all-order series sums exactly\n")
+    L.append(f"- `zetaExcess_tsum_geometric_hasSum` (TRUNCATED series J=400, TRUNCATED sum "
+             f"K=4000, HYPOTHETICAL lam/n in [0.5, 1], n = 3..10): all hold = "
+             f"{all(r['holds'] for r in r504)}, max relative error "
+             f"{max(r['max_rel_error'] for r in r504):.2e}. Not a Yau test.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 
