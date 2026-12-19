@@ -4116,3 +4116,11 @@
 {"family": "zeta_tsum", "n": 8, "lam_over_n_range": [0.5, 1.0], "method": "TRUNCATED SUM k<400 vs CLOSED FORM (HYPOTHETICAL lam)", "max_abs_err": 8.326672684688674e-17, "holds": true}
 {"family": "zeta_tsum", "n": 9, "lam_over_n_range": [0.5, 1.0], "method": "TRUNCATED SUM k<400 vs CLOSED FORM (HYPOTHETICAL lam)", "max_abs_err": 5.551115123125783e-17, "holds": true}
 {"family": "zeta_tsum", "n": 10, "lam_over_n_range": [0.5, 1.0], "method": "TRUNCATED SUM k<400 vs CLOSED FORM (HYPOTHETICAL lam)", "max_abs_err": 8.326672684688674e-17, "holds": true}
+{"family": "zeta_tsum_gap", "n": 3, "lam_over_n_range": [0.5, 1.0], "method": "EXACT CLOSED FORM (HYPOTHETICAL lam)", "min_lower_slack": 0.00011421319796954543, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_tsum_gap", "n": 4, "lam_over_n_range": [0.5, 1.0], "method": "EXACT CLOSED FORM (HYPOTHETICAL lam)", "min_lower_slack": 6.0060060060060025e-05, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_tsum_gap", "n": 5, "lam_over_n_range": [0.5, 1.0], "method": "EXACT CLOSED FORM (HYPOTHETICAL lam)", "min_lower_slack": 3.955696202531623e-05, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_tsum_gap", "n": 6, "lam_over_n_range": [0.5, 1.0], "method": "EXACT CLOSED FORM (HYPOTHETICAL lam)", "min_lower_slack": 2.914979757085096e-05, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_tsum_gap", "n": 7, "lam_over_n_range": [0.5, 1.0], "method": "EXACT CLOSED FORM (HYPOTHETICAL lam)", "min_lower_slack": 2.295296983323967e-05, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_tsum_gap", "n": 8, "lam_over_n_range": [0.5, 1.0], "method": "EXACT CLOSED FORM (HYPOTHETICAL lam)", "min_lower_slack": 1.887460186386701e-05, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_tsum_gap", "n": 9, "lam_over_n_range": [0.5, 1.0], "method": "EXACT CLOSED FORM (HYPOTHETICAL lam)", "min_lower_slack": 1.6000316055625637e-05, "min_upper_slack": 0.0, "holds": true}
+{"family": "zeta_tsum_gap", "n": 10, "lam_over_n_range": [0.5, 1.0], "method": "EXACT CLOSED FORM (HYPOTHETICAL lam)", "min_lower_slack": 1.3871549452073619e-05, "min_upper_slack": 0.0, "holds": true}

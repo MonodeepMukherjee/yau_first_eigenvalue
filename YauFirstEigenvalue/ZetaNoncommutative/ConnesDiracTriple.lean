@@ -906,4 +906,19 @@ theorem commutator_zeta_hasSum {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
   rw [commutator_rayleigh_quotient]
   exact ⟨zetaExcess_hasSum hn' h_half, zetaExcess_tsum_pos_iff hn' h_half⟩
 
+/-! ### Iteration 490: summed commutator excess vs. the gap -/
+
+/-- **Conditional** (`n/2 ≤ λ₁` hypothesis, `λ₁ ≤ n` from `ConnesEigenData`): with
+`q = ‖[D,u]‖²/‖u‖²`, `(n-λ₁)/(n-1)² ≤ ∑_k δ_q(k) ≤ 2(n-λ₁)/((n-2)(n-1))`. Proves nothing
+about Yau. -/
+theorem commutator_zeta_tsum_gap_bounds {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) :
+    ((n : ℝ) - E.lam1) / ((n : ℝ) - 1) ^ 2
+        ≤ ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+      ∧ ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+        ≤ 2 * ((n : ℝ) - E.lam1) / (((n : ℝ) - 2) * ((n : ℝ) - 1)) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_gap_bounds hn' h_half E.h_takahashi
+
 end YauFirstEigenvalue.ZetaNoncommutative

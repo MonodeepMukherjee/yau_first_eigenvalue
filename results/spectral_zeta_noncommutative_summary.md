@@ -381,3 +381,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 489: summed excess sum_k delta(k) = 1/(lam-1) - 1/(n-1)
 
 - `zetaExcess_hasSum` + `commutator_zeta_hasSum` (TRUNCATED k<400 vs closed form, HYPOTHETICAL lam/n in [0.5, 1], n = 3..10): all hold = True; max err = 8.88e-16. Algebra; not a Yau test.
+
+## Iteration 490: sum_k delta(k) is comparable to the gap n - lam
+
+- `zetaExcess_tsum_gap_bounds` + `commutator_zeta_tsum_gap_bounds` (EXACT closed form, HYPOTHETICAL lam/n in [0.5, 1], n = 3..10): all hold = True; lower bound tight only at lam = n, upper at lam = n/2. Algebra; not a Yau test.

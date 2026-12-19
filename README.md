@@ -630,6 +630,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 489: `zetaExcess_hasSum` / `commutator_zeta_hasSum` (proved, n > 2, λ₁ ≥ n/2
   as hypothesis): ∑ₖ δ(k) = 1/(λ₁-1) - 1/(n-1), > 0 iff λ₁ < n. Elementary; does not close
   the gap. Numerics: truncated-sum check, n = 3..10.
+  Iteration 490: `zetaExcess_tsum_gap_bounds` / `commutator_zeta_tsum_gap_bounds` (proved,
+  n > 2, λ₁ ≥ n/2 as hypothesis): (n-λ₁)/(n-1)² ≤ ∑ₖ δ(k) ≤ 2(n-λ₁)/((n-2)(n-1)), so the
+  summed excess is comparable to the gap n - λ₁. Elementary; does not close the gap.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

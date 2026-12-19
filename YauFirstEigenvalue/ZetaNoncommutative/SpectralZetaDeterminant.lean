@@ -1741,4 +1741,35 @@ theorem zetaExcess_tsum_pos_iff {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ 
   rw [one_div_lt_one_div hn1 hl]
   constructor <;> intro h <;> linarith
 
+/-! ### Iteration 490: the summed excess is comparable to the gap `n - λ₁` -/
+
+/-- Closed form: `∑_k δ(k) = (n - λ₁) / ((λ₁ - 1)(n - 1))` for `n > 2`, `λ₁ ≥ n/2`. -/
+theorem zetaExcess_tsum_eq_gap {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ lam1) :
+    ∑' k : ℕ, zetaExcess lam1 n k = (n - lam1) / ((lam1 - 1) * (n - 1)) := by
+  rw [(zetaExcess_hasSum hn h_half).tsum_eq]
+  have : lam1 - 1 ≠ 0 := by linarith
+  have : n - 1 ≠ 0 := by linarith
+  field_simp
+  ring
+
+/-- Two-sided linear control by the spectral gap on `[n/2, n]`, `n > 2`:
+`(n-λ₁)/(n-1)² ≤ ∑_k δ(k) ≤ 2(n-λ₁)/((n-2)(n-1))`. Elementary; proves nothing about Yau. -/
+theorem zetaExcess_tsum_gap_bounds {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ lam1)
+    (h_le : lam1 ≤ n) :
+    (n - lam1) / (n - 1) ^ 2 ≤ ∑' k : ℕ, zetaExcess lam1 n k
+      ∧ ∑' k : ℕ, zetaExcess lam1 n k ≤ 2 * (n - lam1) / ((n - 2) * (n - 1)) := by
+  rw [zetaExcess_tsum_eq_gap hn h_half]
+  have hg : 0 ≤ n - lam1 := by linarith
+  have hl : 0 < lam1 - 1 := by linarith
+  have hn1 : 0 < n - 1 := by linarith
+  have hn2 : 0 < n - 2 := by linarith
+  constructor
+  · rw [sq]
+    exact div_le_div_of_nonneg_left hg (by positivity)
+      (mul_le_mul_of_nonneg_right (by linarith) hn1.le)
+  · rw [show 2 * (n - lam1) / ((n - 2) * (n - 1))
+        = (n - lam1) / ((n - 2) / 2 * (n - 1)) by field_simp]
+    exact div_le_div_of_nonneg_left hg (by positivity)
+      (mul_le_mul_of_nonneg_right (by linarith) hn1.le)
+
 end YauFirstEigenvalue.ZetaNoncommutative
