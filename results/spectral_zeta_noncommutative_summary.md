@@ -441,3 +441,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 504: all-order series sums exactly
 
 - `zetaExcess_tsum_geometric_hasSum` (TRUNCATED series J=400, TRUNCATED sum K=4000, HYPOTHETICAL lam/n in [0.5, 1], n = 3..10): all hold = True, max relative error 1.09e-15. Not a Yau test.
+
+## Iteration 505: all-order rigidity
+
+- `zetaExcess_tsum_allorder_rigidity` (TRUNCATED sum K=4000, m = 0..8, HYPOTHETICAL lam < n, n = 3..10): order-m remainder positive = True, min remainder 2.32e-35, max identity error 9.65e-16. Not a Yau test.

@@ -2104,4 +2104,28 @@ theorem zetaExcess_tsum_geometric_hasSum {lam1 n : ℝ} (hn : 2 < n) (h_half : n
     have hd : 1 - (n - lam1) / (n - 1) = (lam1 - 1) / (n - 1) := by field_simp; ring
     rw [hd]; field_simp
 
+/-! ### Iteration 505: all-order rigidity (saturating any truncation forces λ₁ = n) -/
+
+/-- On `n/2 ≤ λ₁ ≤ n`, `n > 2`, `g = n - λ₁`: if for some `m` the truncation
+`∑_{j<m} g^{j+1}/(n-1)^j` already reaches `(n-1)² ∑_k δ(k)`, then `λ₁ = n`.
+Conditional on the saturation hypothesis `h_sat`; it does not prove Yau. -/
+theorem zetaExcess_tsum_allorder_rigidity {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ lam1)
+    (h_le : lam1 ≤ n) (m : ℕ)
+    (h_sat : (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k
+      ≤ ∑ j ∈ Finset.range m, (n - lam1) ^ (j + 1) / (n - 1) ^ j) :
+    lam1 = n := by
+  have key := zetaExcess_tsum_allorder_remainder hn h_half m
+  have hl : 0 < lam1 - 1 := by linarith
+  have hd : 0 < (n - 1) ^ m * (lam1 - 1) := mul_pos (pow_pos (by linarith) _) hl
+  have hr : (n - 1) * (n - lam1) ^ (m + 1) / ((n - 1) ^ m * (lam1 - 1)) ≤ 0 := by linarith
+  rw [div_nonpos_iff] at hr
+  rcases hr with ⟨_, h2⟩ | ⟨h1, _⟩
+  · linarith
+  · have hp : (n - lam1) ^ (m + 1) ≤ 0 := by
+      by_contra hc; push_neg at hc; nlinarith [mul_pos (by linarith : (0:ℝ) < n - 1) hc]
+    have h0 : (n - lam1) ^ (m + 1) = 0 :=
+      le_antisymm hp (pow_nonneg (by linarith) _)
+    have := pow_eq_zero_iff (n := m + 1) (by omega) |>.mp h0
+    linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

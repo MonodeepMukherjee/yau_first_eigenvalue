@@ -688,6 +688,10 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   (proved, n > 2, n/2 ≤ λ₁ ≤ n): the full series Σ_{j≥0} g^{j+1}/(n−1)^j converges to
   (n−1)²Σδ, i.e. the all-order remainder tends to 0. Elementary geometric series; numerics are
   truncated series/sums on a hypothetical λ grid. The conjecture is not proved.
+  Iteration 505: `zetaExcess_tsum_allorder_rigidity` and `commutator_zeta_allorder_rigidity`
+  (proved, n > 2, n/2 ≤ λ₁ ≤ n): if any order-m truncation Σ_{j<m} g^{j+1}/(n−1)^j reaches
+  (n−1)²Σδ, then λ₁ = n. The saturation is an explicit hypothesis, not proved; numerics check
+  the closed-form remainder on a hypothetical λ grid. The conjecture is not proved.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
