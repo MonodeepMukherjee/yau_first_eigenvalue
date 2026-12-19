@@ -2618,4 +2618,26 @@ theorem zetaExcess_tsum_remainder_pos {lam n : ℝ} (hn : 2 < n)
   have h := zetaExcess_tsum_remainder_gt_right hn hl hl' m
   rwa [zetaExcess_tsum_remainder_at_right] at h
 
+/-! ### Iteration 535: nonnegativity and a positivity criterion for the remainder -/
+
+/-- For `n > 2` and `λ ∈ [n/2, n]`, `0 ≤ R_m(λ)`. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_nonneg {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hl' : lam ≤ n) (m : ℕ) :
+    0 ≤ (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j := by
+  have h := zetaExcess_tsum_remainder_ge_right hn hl hl' m
+  rwa [zetaExcess_tsum_remainder_at_right] at h
+
+/-- For `n > 2` and `λ ∈ [n/2, n]`, `0 < R_m(λ) ↔ λ < n`: positivity of the remainder detects
+exactly the Yau gap. Restates the gap; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_pos_iff {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hl' : lam ≤ n) (m : ℕ) :
+    0 < (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j ↔ lam < n := by
+  refine ⟨fun h => lt_of_le_of_ne hl' fun he => ?_,
+    fun h => zetaExcess_tsum_remainder_pos hn hl h m⟩
+  subst he
+  rw [zetaExcess_tsum_remainder_at_right] at h
+  exact lt_irrefl _ h
+
 end YauFirstEigenvalue.ZetaNoncommutative

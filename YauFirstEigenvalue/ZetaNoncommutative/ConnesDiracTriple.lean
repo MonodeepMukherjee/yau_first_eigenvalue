@@ -1438,4 +1438,17 @@ theorem commutator_zeta_remainder_pos {n : ℕ} (E : ConnesEigenData n) (hn : 2 
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_pos hn' hE hlt m
 
+/-! ### Iteration 535: commutator remainder positivity criterion -/
+
+/-- For eigendata `E` with `n > 2` and `λ₁(E) ≥ n/2` (a hypothesis), the all-order remainder of
+`q_E = ‖[D,u]‖²/‖u‖²` is positive iff `λ₁(E) < n`. Restates the gap; it does not prove Yau. -/
+theorem commutator_zeta_remainder_pos_iff {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (hE : (n : ℝ) / 2 ≤ E.lam1) (m : ℕ) :
+    0 < ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j
+      ↔ E.lam1 < n := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_pos_iff hn' hE E.h_takahashi m
+
 end YauFirstEigenvalue.ZetaNoncommutative
