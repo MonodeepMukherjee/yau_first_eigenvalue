@@ -764,6 +764,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   R_m(n/2)] for λ ∈ [n/2, n]. Elementary; it does not prove Yau.
   Iteration 527: `zetaExcess_tsum_remainder_mem_Ioo` (proved, n > 2): R_m(λ) ∈ (R_m(n),
   R_m(n/2)) for λ ∈ (n/2, n). Elementary; it does not prove Yau.
+  Iteration 528: `zetaExcess_tsum_remainder_mapsTo_Icc` / `_mapsTo_Ioo` (proved, n > 2):
+  λ ↦ R_m(λ) maps [n/2, n] into [R_m(n), R_m(n/2)] (open window into open interval).
+  Elementary; it does not prove Yau.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

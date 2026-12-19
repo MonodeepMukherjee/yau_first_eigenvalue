@@ -2550,4 +2550,30 @@ theorem zetaExcess_tsum_remainder_mem_Ioo {lam n : ℝ} (hn : 2 < n)
   ⟨zetaExcess_tsum_remainder_gt_right hn hl.le hl' m,
     zetaExcess_tsum_remainder_lt_half hn hl hl'.le m⟩
 
+/-! ### Iteration 528: the remainder maps the window into its endpoint interval -/
+
+/-- For `n > 2`, `λ ↦ R_m(λ)` maps `[n/2, n]` into `[R_m(n), R_m(n/2)]`.
+Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_mapsTo_Icc {n : ℝ} (hn : 2 < n) (m : ℕ) :
+    Set.MapsTo (fun lam : ℝ => (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j)
+      (Set.Icc (n / 2) n) (Set.Icc
+        ((n - 1) ^ 2 * ∑' k : ℕ, zetaExcess n n k
+          - ∑ j ∈ Finset.range m, (n - n) ^ (j + 1) / (n - 1) ^ j)
+        ((n - 1) ^ 2 * ∑' k : ℕ, zetaExcess (n / 2) n k
+          - ∑ j ∈ Finset.range m, (n - n / 2) ^ (j + 1) / (n - 1) ^ j)) :=
+  fun _ h => zetaExcess_tsum_remainder_mem_Icc hn h.1 h.2 m
+
+/-- For `n > 2`, `λ ↦ R_m(λ)` maps `(n/2, n)` into `(R_m(n), R_m(n/2))`.
+Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_mapsTo_Ioo {n : ℝ} (hn : 2 < n) (m : ℕ) :
+    Set.MapsTo (fun lam : ℝ => (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j)
+      (Set.Ioo (n / 2) n) (Set.Ioo
+        ((n - 1) ^ 2 * ∑' k : ℕ, zetaExcess n n k
+          - ∑ j ∈ Finset.range m, (n - n) ^ (j + 1) / (n - 1) ^ j)
+        ((n - 1) ^ 2 * ∑' k : ℕ, zetaExcess (n / 2) n k
+          - ∑ j ∈ Finset.range m, (n - n / 2) ^ (j + 1) / (n - 1) ^ j)) :=
+  fun _ h => zetaExcess_tsum_remainder_mem_Ioo hn h.1 h.2 m
+
 end YauFirstEigenvalue.ZetaNoncommutative
