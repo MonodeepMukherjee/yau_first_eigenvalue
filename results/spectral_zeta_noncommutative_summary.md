@@ -481,3 +481,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 514: exact remainder ratio
 
 - `zetaExcess_tsum_remainder_ratio` (EXACT rational closed form, m = 0..12, HYPOTHETICAL lam grid in [n/2, n], n = 3..10): (lam-1) R_m = (n-1) g^(m+1)/(n-1)^m holds = True; R_m/lower = (n-1)/(lam-1), at most 4.000 (lam = n/2). Not a Yau test.
+
+## Iteration 515: remainder lower bound attained iff lam = n
+
+- `zetaExcess_tsum_remainder_eq_lower_iff` (EXACT rational closed form, m = 0..12, HYPOTHETICAL lam grid in [n/2, n], n = 3..10): (lam-1)(R_m - L_m) = (n-lam) L_m and R_m = L_m iff lam = n: holds = True. Not a Yau test.

@@ -4316,3 +4316,11 @@
 {"family": "zeta_tsum_remainder_ratio", "n": 8, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "ratio_at_half": 2.3333333333333335, "holds": true}
 {"family": "zeta_tsum_remainder_ratio", "n": 9, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "ratio_at_half": 2.2857142857142856, "holds": true}
 {"family": "zeta_tsum_remainder_ratio", "n": 10, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "ratio_at_half": 2.25, "holds": true}
+{"family": "zeta_tsum_remainder_eq_lower", "n": 3, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_eq_lower", "n": 4, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_eq_lower", "n": 5, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_eq_lower", "n": 6, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_eq_lower", "n": 7, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_eq_lower", "n": 8, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_eq_lower", "n": 9, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_eq_lower", "n": 10, "method": "EXACT rational closed-form remainder (HYPOTHETICAL lam grid)", "holds": true}

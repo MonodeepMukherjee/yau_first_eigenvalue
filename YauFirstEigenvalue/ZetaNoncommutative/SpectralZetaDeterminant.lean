@@ -2298,4 +2298,37 @@ theorem zetaExcess_tsum_remainder_ratio {lam1 n : ℝ} (hn : 2 < n)
   have hp : (n - 1) ^ m ≠ 0 := pow_ne_zero _ (by linarith)
   field_simp
 
+/-! ### Iteration 515: exact remainder-minus-lower-bound gap -/
+
+/-- With `L_m = (n-λ₁)^{m+1}/(n-1)^m`: `(λ₁-1)(R_m - L_m) = (n-λ₁) L_m` for `λ₁ ≥ n/2`, `n > 2`.
+Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_sub_lower {lam1 n : ℝ} (hn : 2 < n)
+    (h_half : n / 2 ≤ lam1) (m : ℕ) :
+    (lam1 - 1) * ((n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k
+        - ∑ j ∈ Finset.range m, (n - lam1) ^ (j + 1) / (n - 1) ^ j
+        - (n - lam1) ^ (m + 1) / (n - 1) ^ m)
+      = (n - lam1) * ((n - lam1) ^ (m + 1) / (n - 1) ^ m) := by
+  linear_combination zetaExcess_tsum_remainder_ratio hn h_half m
+
+/-- The lower bound `L_m ≤ R_m` is attained iff `λ₁ = n`. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_eq_lower_iff {lam1 n : ℝ} (hn : 2 < n)
+    (h_half : n / 2 ≤ lam1) (m : ℕ) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k
+        - ∑ j ∈ Finset.range m, (n - lam1) ^ (j + 1) / (n - 1) ^ j
+        = (n - lam1) ^ (m + 1) / (n - 1) ^ m ↔ lam1 = n := by
+  have h := zetaExcess_tsum_remainder_sub_lower hn h_half m
+  constructor
+  · intro he
+    rw [he, sub_self, mul_zero] at h
+    have hp : (n - 1) ^ m ≠ 0 := pow_ne_zero _ (by linarith)
+    have : (n - lam1) ^ (m + 2) = 0 := by
+      field_simp at h
+      linear_combination -h
+    linarith [pow_eq_zero_iff (n := m + 2) (a := n - lam1) (by omega) |>.mp this]
+  · rintro rfl
+    have hl : lam1 - 1 ≠ 0 := by linarith
+    rw [sub_self] at h ⊢
+    rw [zero_mul] at h
+    linarith [(mul_eq_zero.mp h).resolve_left hl]
+
 end YauFirstEigenvalue.ZetaNoncommutative
