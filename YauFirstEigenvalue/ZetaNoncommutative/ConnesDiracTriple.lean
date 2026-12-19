@@ -1007,4 +1007,29 @@ theorem commutator_zeta_tsum_quadratic_rigidity {n : ℕ} (E : ConnesEigenData n
   rw [commutator_rayleigh_quotient] at h_sat
   exact zetaExcess_tsum_quadratic_rigidity hn' h_half h_sat
 
+/-! ### Iteration 500: commutator form of the cubic lower bound and cubic rigidity -/
+
+/-- With `q = ‖[D,u]‖²/‖u‖²`, `n > 2`, `n/2 ≤ λ₁ ≤ n`, `g = n - λ₁`:
+`g + g²/(n-1) + g³/(n-1)² ≤ (n-1)² ∑_k δ_q(k)`. Bookkeeping only; does not close the gap. -/
+theorem commutator_zeta_tsum_cubic_lower {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1) (h_le : E.lam1 ≤ n) :
+    ((n : ℝ) - E.lam1) + ((n : ℝ) - E.lam1) ^ 2 / ((n : ℝ) - 1)
+        + ((n : ℝ) - E.lam1) ^ 3 / ((n : ℝ) - 1) ^ 2
+      ≤ ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_cubic_lower hn' h_half h_le
+
+/-- With `q = ‖[D,u]‖²/‖u‖²`, `n > 2`, `λ₁ ≥ n/2`: if the cubic lower bound is saturated
+(an explicit **hypothesis**), then `λ₁ = n`. Conditional only; does not prove Yau. -/
+theorem commutator_zeta_tsum_cubic_rigidity {n : ℕ} (E : ConnesEigenData n) (hn : 2 < n)
+    (h_half : (n : ℝ) / 2 ≤ E.lam1)
+    (h_sat : ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+      ≤ ((n : ℝ) - E.lam1) + ((n : ℝ) - E.lam1) ^ 2 / ((n : ℝ) - 1)
+        + ((n : ℝ) - E.lam1) ^ 3 / ((n : ℝ) - 1) ^ 2) :
+    E.lam1 = n := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient] at h_sat
+  exact zetaExcess_tsum_cubic_rigidity hn' h_half h_sat
+
 end YauFirstEigenvalue.ZetaNoncommutative

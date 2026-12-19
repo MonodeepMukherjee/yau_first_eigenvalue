@@ -664,6 +664,11 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   (n−1)²∑ₖ δ(k) − g − g²/(n−1) = g³/((n−1)(λ₁−1)); `zetaExcess_tsum_cubic_lower` (proved,
   n/2 ≤ λ₁ ≤ n): g + g²/(n−1) + g³/(n−1)² ≤ (n−1)²∑ₖ δ(k). Third-order bookkeeping only;
   numerics are truncated-sum checks on a hypothetical λ grid. The conjecture is not proved.
+  Iteration 500: `zetaExcess_tsum_cubic_rigidity` (proved, conditional): for n > 2, λ₁ ≥ n/2,
+  the **hypothesis** (n−1)²∑ₖ δ(k) ≤ g + g²/(n−1) + g³/(n−1)² forces λ₁ = n (the deficit is
+  −g⁴/((n−1)²(λ₁−1))). Commutator forms `commutator_zeta_tsum_cubic_lower` /
+  `_cubic_rigidity` (proved, given `ConnesEigenData`). The saturation hypothesis is not
+  verified for any minimal surface; numerics are truncated sums on a hypothetical λ grid.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

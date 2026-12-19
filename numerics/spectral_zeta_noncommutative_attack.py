@@ -1807,6 +1807,30 @@ def zeta_tsum_rigidity_checks():
     return out
 
 
+def zeta_tsum_cubic_rigidity_checks():
+    """Iteration 500: Lean `zetaExcess_tsum_cubic_rigidity`: on lam >= n/2, the deficit
+    g + g^2/(n-1) + g^3/(n-1)^2 - (n-1)^2 S = -g^4/((n-1)^2 (lam-1)) <= 0, zero iff lam = n.
+    S from TRUNCATED SUM (K terms); HYPOTHETICAL lam grid. Not a Yau test."""
+    out = []
+    K = 4000
+    k = np.arange(K, dtype=float)
+    for n in range(3, 11):
+        id_err, max_def, zero_only_at_n = 0.0, -np.inf, True
+        for lam in np.linspace(0.5 * n, 1.5 * n, 41):
+            S = float(np.sum(lam ** (-k) - float(n) ** (-k)))
+            g = n - lam
+            d = g + g ** 2 / (n - 1) + g ** 3 / (n - 1) ** 2 - (n - 1) ** 2 * S
+            id_err = max(id_err, abs(d + g ** 4 / ((n - 1) ** 2 * (lam - 1))))
+            max_def = max(max_def, d)
+            if abs(g) > 1e-9 and d >= -1e-12:
+                zero_only_at_n = False
+        out.append({"family": "zeta_tsum_cubic_rigidity", "n": n,
+                    "method": f"TRUNCATED SUM K={K} (HYPOTHETICAL lam)",
+                    "deficit_identity_error": id_err, "max_deficit": max_def,
+                    "holds": bool(id_err < 1e-8 and max_def <= 1e-9 and zero_only_at_n)})
+    return out
+
+
 def zeta_tsum_cubic_lower_checks():
     """Iteration 499: Lean `zetaExcess_tsum_cubic_remainder` / `_cubic_lower`:
     (n-1)^2 S - g - g^2/(n-1) = g^3/((n-1)(lam-1)), g = n-lam, lam >= n/2, and on
@@ -2064,13 +2088,14 @@ def main():
     r497 = zeta_tsum_quadratic_rigidity_checks()
     r498 = zeta_tsum_quadratic_lower_checks()
     r499 = zeta_tsum_cubic_lower_checks()
+    r500 = zeta_tsum_cubic_rigidity_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
             + r36 + r37 + r38 + r39 + r40 + r41 + r42 + r43 + r44 + r45 + r46 + r47
             + r48 + r49 + r50 + r51 + r52 + r53 + r54 + r487 + r488 + r489
             + r490 + r491 + r492 + r493 + r494 + r495 + r496 + r497
-            + r498 + r499)
+            + r498 + r499 + r500)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -2389,6 +2414,11 @@ def main():
                  "delta, g = n-lam1",
          "status": "done (iteration 499: zetaExcess_tsum_cubic_remainder, "
                    "zetaExcess_tsum_cubic_lower)"},
+        {"id": "ncg-500", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "n > 2, lam1 >= n/2, (n-1)^2 sum delta <= g + g^2/(n-1) + g^3/(n-1)^2 "
+                 "(hypothesis) => lam1 = n",
+         "status": "done (iteration 500: zetaExcess_tsum_cubic_rigidity, "
+                   "commutator_zeta_tsum_cubic_lower, commutator_zeta_tsum_cubic_rigidity)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -2971,6 +3001,13 @@ def main():
              f"remainder-identity error "
              f"{max(r['remainder_identity_error'] for r in r499):.2e}, min slack "
              f"{min(r['min_slack'] for r in r499):.2e}. Not a Yau test.")
+    L.append("\n## Iteration 500: cubic-saturation rigidity\n")
+    L.append(f"- `zetaExcess_tsum_cubic_rigidity` (TRUNCATED sum K=4000, HYPOTHETICAL "
+             f"lam/n in [0.5, 1.5], n = 3..10): deficit = -g^4/((n-1)^2(lam-1)), "
+             f"all hold = {all(r['holds'] for r in r500)}, identity error "
+             f"{max(r['deficit_identity_error'] for r in r500):.2e}, max deficit "
+             f"{max(r['max_deficit'] for r in r500):.2e} (zero only at lam = n). "
+             f"Not a Yau test.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

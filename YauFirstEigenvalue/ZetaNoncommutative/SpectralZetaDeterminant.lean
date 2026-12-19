@@ -1964,4 +1964,28 @@ theorem zetaExcess_tsum_cubic_lower {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 
     · rw [sq]; exact mul_le_mul_of_nonneg_left (by linarith) (by linarith)
   linarith
 
+/-! ### Iteration 500: cubic-saturation rigidity -/
+
+/-- Cubic-saturation rigidity on `λ₁ ≥ n/2`, `n > 2`: if the cubic Taylor polynomial dominates
+`(n-1)² ∑_k δ(k)` (an explicit **hypothesis**), then `λ₁ = n`. The remainder identity forces
+`(n-λ₁)⁴ ≤ 0`. Conditional bookkeeping; it does not prove Yau. -/
+theorem zetaExcess_tsum_cubic_rigidity {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ lam1)
+    (h_sat : (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k
+      ≤ (n - lam1) + (n - lam1) ^ 2 / (n - 1) + (n - lam1) ^ 3 / (n - 1) ^ 2) :
+    lam1 = n := by
+  have key := zetaExcess_tsum_cubic_remainder hn h_half
+  have hl : 0 < lam1 - 1 := by linarith
+  have hn1 : 0 < n - 1 := by linarith
+  have h1 : (n - lam1) ^ 3 / ((n - 1) * (lam1 - 1)) ≤ (n - lam1) ^ 3 / (n - 1) ^ 2 := by
+    linarith
+  rw [div_le_div_iff₀ (mul_pos hn1 hl) (by positivity)] at h1
+  have h2 : (n - lam1) ^ 4 * (n - 1) ≤ 0 := by nlinarith
+  have h3 : (n - lam1) ^ 4 ≤ 0 := by
+    by_contra hc
+    push Not at hc
+    linarith [mul_pos hc hn1]
+  have h4 : (n - lam1) ^ 4 = 0 := le_antisymm h3 (by positivity)
+  have := pow_eq_zero_iff (n := 4) (by norm_num) |>.mp h4
+  linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative
