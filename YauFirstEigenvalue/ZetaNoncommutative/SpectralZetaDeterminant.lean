@@ -2019,4 +2019,35 @@ theorem zetaExcess_tsum_quartic_lower {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 
     · rw [pow_succ]; exact mul_le_mul_of_nonneg_left (by linarith) (sq_nonneg _)
   linarith
 
+/-! ### Iteration 502: exact quintic remainder and quintic lower bound -/
+
+/-- Exact quintic remainder on `λ₁ ≥ n/2`, `n > 2`, with `g = n - λ₁`:
+`(n-1)² ∑_k δ(k) - g - g²/(n-1) - g³/(n-1)² - g⁴/(n-1)³ = g⁵ / ((n-1)³(λ₁-1))`.
+Elementary algebra; not Yau. -/
+theorem zetaExcess_tsum_quintic_remainder {lam1 n : ℝ} (hn : 2 < n)
+    (h_half : n / 2 ≤ lam1) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k - (n - lam1) - (n - lam1) ^ 2 / (n - 1)
+        - (n - lam1) ^ 3 / (n - 1) ^ 2 - (n - lam1) ^ 4 / (n - 1) ^ 3
+      = (n - lam1) ^ 5 / ((n - 1) ^ 3 * (lam1 - 1)) := by
+  rw [zetaExcess_tsum_eq_gap hn h_half]
+  have hl : lam1 - 1 ≠ 0 := by linarith
+  have hn1 : n - 1 ≠ 0 := by linarith
+  field_simp; ring
+
+/-- Quintic lower bound on `n/2 ≤ λ₁ ≤ n`, `n > 2`, with `g = n - λ₁`:
+`g + g²/(n-1) + g³/(n-1)² + g⁴/(n-1)³ + g⁵/(n-1)⁴ ≤ (n-1)² ∑_k δ(k)`.
+Fifth-order bookkeeping; it does not prove Yau. -/
+theorem zetaExcess_tsum_quintic_lower {lam1 n : ℝ} (hn : 2 < n) (h_half : n / 2 ≤ lam1)
+    (h_le : lam1 ≤ n) :
+    (n - lam1) + (n - lam1) ^ 2 / (n - 1) + (n - lam1) ^ 3 / (n - 1) ^ 2
+        + (n - lam1) ^ 4 / (n - 1) ^ 3 + (n - lam1) ^ 5 / (n - 1) ^ 4
+      ≤ (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k := by
+  have key := zetaExcess_tsum_quintic_remainder hn h_half
+  have hg : 0 ≤ (n - lam1) ^ 5 := pow_nonneg (by linarith) 5
+  have hle : (n - lam1) ^ 5 / (n - 1) ^ 4 ≤ (n - lam1) ^ 5 / ((n - 1) ^ 3 * (lam1 - 1)) := by
+    apply div_le_div_of_nonneg_left hg
+    · exact mul_pos (pow_pos (by linarith) 3) (by linarith)
+    · rw [pow_succ]; exact mul_le_mul_of_nonneg_left (by linarith) (pow_nonneg (by linarith) 3)
+  linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative

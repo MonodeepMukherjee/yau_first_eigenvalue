@@ -674,6 +674,10 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   and `commutator_zeta_tsum_quartic_lower` (proved, n/2 ≤ λ₁ ≤ n): adds g⁴/(n−1)³ to the cubic
   lower bound. Fourth-order bookkeeping only; numerics are truncated sums on a hypothetical λ
   grid. The conjecture is not proved.
+  Iteration 502: `zetaExcess_tsum_quintic_remainder` (proved, n > 2, λ₁ ≥ n/2): remainder after
+  the g⁴/(n−1)³ term equals g⁵/((n−1)³(λ₁−1)); `zetaExcess_tsum_quintic_lower` and
+  `commutator_zeta_tsum_quintic_lower` (proved, n/2 ≤ λ₁ ≤ n) add g⁵/(n−1)⁴. Bookkeeping only;
+  numerics are truncated sums on a hypothetical λ grid. The conjecture is not proved.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
