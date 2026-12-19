@@ -1209,4 +1209,17 @@ theorem commutator_zeta_remainder_lower_bound {n : ℕ} (E : ConnesEigenData n)
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_lower_bound hn' h_half h_le m
 
+/-! ### Iteration 514: commutator form of the exact remainder ratio -/
+
+/-- With `q = ‖[D,u]‖²/‖u‖²`, `n > 2`, `λ₁ ≥ n/2`: `(λ₁-1) R_m = (n-1)(n-λ₁)^{m+1}/(n-1)^m`.
+Elementary; it does not prove Yau. -/
+theorem commutator_zeta_remainder_ratio {n : ℕ} (E : ConnesEigenData n)
+    (hn : 2 < n) (h_half : (n : ℝ) / 2 ≤ E.lam1) (m : ℕ) :
+    (E.lam1 - 1) * (((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j)
+      = ((n : ℝ) - 1) * (((n : ℝ) - E.lam1) ^ (m + 1) / ((n : ℝ) - 1) ^ m) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_ratio hn' h_half m
+
 end YauFirstEigenvalue.ZetaNoncommutative

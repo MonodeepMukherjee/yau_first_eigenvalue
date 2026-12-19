@@ -723,6 +723,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   `commutator_zeta_remainder_lower_bound` (proved, n > 2, n/2 ≤ λ₁ ≤ n):
   (n−λ₁)^{m+1}/(n−1)^m ≤ R_m, sandwiching R_m with iteration 512. Elementary; it does not
   prove Yau. Numerics check the exact rational closed form on a hypothetical λ grid.
+  Iteration 514: `zetaExcess_tsum_remainder_ratio` and `commutator_zeta_remainder_ratio`
+  (proved, n > 2, λ₁ ≥ n/2): (λ₁−1)R_m = (n−1)(n−λ₁)^{m+1}/(n−1)^m, so the iteration-513
+  lower bound is off by exactly (n−1)/(λ₁−1). Elementary; it does not prove Yau.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

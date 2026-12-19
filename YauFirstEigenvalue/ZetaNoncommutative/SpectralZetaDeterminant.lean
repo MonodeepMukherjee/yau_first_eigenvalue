@@ -2284,4 +2284,18 @@ theorem zetaExcess_tsum_remainder_lower_bound {lam1 n : ℝ} (hn : 2 < n)
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (by linarith) hp.le) hg
   nlinarith [this]
 
+/-! ### Iteration 514: exact remainder-to-lower-bound ratio -/
+
+/-- On `λ₁ ≥ n/2`, `n > 2`: `(λ₁ - 1) R_m = (n - 1) (n-λ₁)^{m+1}/(n-1)^m`, so
+`R_m / lower = (n-1)/(λ₁-1)`, independent of `m`. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_ratio {lam1 n : ℝ} (hn : 2 < n)
+    (h_half : n / 2 ≤ lam1) (m : ℕ) :
+    (lam1 - 1) * ((n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k
+        - ∑ j ∈ Finset.range m, (n - lam1) ^ (j + 1) / (n - 1) ^ j)
+      = (n - 1) * ((n - lam1) ^ (m + 1) / (n - 1) ^ m) := by
+  rw [zetaExcess_tsum_allorder_remainder hn h_half m]
+  have hl : lam1 - 1 ≠ 0 := by linarith
+  have hp : (n - 1) ^ m ≠ 0 := pow_ne_zero _ (by linarith)
+  field_simp
+
 end YauFirstEigenvalue.ZetaNoncommutative
