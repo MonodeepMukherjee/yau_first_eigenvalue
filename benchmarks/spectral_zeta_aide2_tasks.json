@@ -658,5 +658,11 @@
     "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
     "goal": "n > 2, on [n/2, n]: R_m(lam) <= R_m(mu) <=> mu <= lam; Connes lt_iff",
     "status": "done (iteration 521: zetaExcess_tsum_remainder_le_iff, commutator_zeta_remainder_lt_iff)"
+  },
+  {
+    "id": "ncg-522",
+    "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+    "goal": "n > 2, on [n/2, n]: R_m InjOn; Connes R_m(q_E) <= R_m(q_F) <=> lam_F <= lam_E",
+    "status": "done (iteration 522: zetaExcess_tsum_remainder_injOn, commutator_zeta_remainder_le_iff)"
   }
 ]

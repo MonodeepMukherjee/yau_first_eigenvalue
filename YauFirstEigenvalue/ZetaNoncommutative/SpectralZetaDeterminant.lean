@@ -2462,4 +2462,13 @@ theorem zetaExcess_tsum_remainder_le_iff {lam mu n : ℝ} (hn : 2 < n)
         - ∑ j ∈ Finset.range m, (n - mu) ^ (j + 1) / (n - 1) ^ j ↔ mu ≤ lam :=
   (zetaExcess_tsum_remainder_strictAntiOn hn m).le_iff_ge ⟨hl, hl'⟩ ⟨hm, hm'⟩
 
+/-! ### Iteration 522: the remainder is injective on the window -/
+
+/-- For `n > 2`, `λ ↦ R_m(λ)` is `Set.InjOn` the window `[n/2, n]`. Elementary; it does not
+prove Yau. -/
+theorem zetaExcess_tsum_remainder_injOn {n : ℝ} (hn : 2 < n) (m : ℕ) :
+    Set.InjOn (fun lam : ℝ => (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j) (Set.Icc (n / 2) n) :=
+  (zetaExcess_tsum_remainder_strictAntiOn hn m).injOn
+
 end YauFirstEigenvalue.ZetaNoncommutative

@@ -1313,4 +1313,20 @@ theorem commutator_zeta_remainder_lt_iff {n : ℕ} (E F : ConnesEigenData n) (hn
   rw [commutator_rayleigh_quotient, commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_lt_iff hn' hE hE' hF hF' m
 
+/-! ### Iteration 522: non-strict commutator remainder order reflects `λ₁` order -/
+
+/-- For eigendata `E, F` with `n > 2` and `λ₁(E), λ₁(F) ∈ [n/2, n]`, the all-order remainder of
+`q_E` is at most that of `q_F` iff `λ₁(F) ≤ λ₁(E)`. Elementary; it does not prove Yau. -/
+theorem commutator_zeta_remainder_le_iff {n : ℕ} (E F : ConnesEigenData n) (hn : 2 < n)
+    (hE : (n : ℝ) / 2 ≤ E.lam1) (hE' : E.lam1 ≤ n) (hF : (n : ℝ) / 2 ≤ F.lam1)
+    (hF' : F.lam1 ≤ n) (m : ℕ) :
+    ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j
+      ≤ ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (F.commEnergyU / F.massU) n k
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - F.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j
+      ↔ F.lam1 ≤ E.lam1 := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient, commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_le_iff hn' hE hE' hF hF' m
+
 end YauFirstEigenvalue.ZetaNoncommutative

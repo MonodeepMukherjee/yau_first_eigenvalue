@@ -506,3 +506,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 
 - `zetaExcess_tsum_remainder_lt_iff` (EXACT rational closed form, m = 0..12, all pairs of a HYPOTHETICAL lam grid in [n/2, n], n = 3..10): R_m(lam) < R_m(mu) <=> mu < lam: holds = True. Not a Yau test.
 - `zetaExcess_tsum_remainder_le_iff` (EXACT rational closed form, m = 0..12, all pairs of a HYPOTHETICAL lam grid in [n/2, n], n = 3..10): R_m(lam) <= R_m(mu) <=> mu <= lam: holds = True. Not a Yau test.
+
+## Iteration 522: Connes non-strict order reflection; InjOn on [n/2, n]
+
+- `commutator_zeta_remainder_le_iff`, `zetaExcess_tsum_remainder_injOn` (EXACT rational closed form, m = 0..12, HYPOTHETICAL eigendata C = lam*M on a 41-pt grid, n = 3..10): order reflection and injectivity: holds = True. Not a Yau test.
