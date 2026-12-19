@@ -2502,6 +2502,26 @@ def zeta_tsum_remainder_le_half_checks():
     return out
 
 
+def zeta_tsum_remainder_lt_half_checks():
+    """Iteration 524: Lean `zetaExcess_tsum_remainder_lt_half` and
+    `commutator_zeta_remainder_lt_half`. EXACT Fractions on a HYPOTHETICAL 40-point rational
+    lam grid in (n/2, n], m = 0..12: R_m(lam) < R_m(n/2) strictly. Not a Yau test."""
+    from fractions import Fraction as Fr
+    out = []
+    for n in range(3, 11):
+        ok = True
+        half = Fr(n, 2)
+        grid = [half + half * Fr(i, 40) for i in range(1, 41)]
+        for m in range(13):
+            def R(x):
+                return (n - 1) * (n - x) ** (m + 1) / (Fr(n - 1) ** m * (x - 1))
+            ok &= all(R(x) < R(half) for x in grid)
+        out.append({"family": "zeta_tsum_remainder_lt_half", "n": n,
+                    "method": "EXACT rational closed form (HYPOTHETICAL lam grid)",
+                    "holds": bool(ok)})
+    return out
+
+
 def zeta_tsum_remainder_inj_checks():
     """Iteration 519: Lean `zetaExcess_tsum_remainder_inj_lam`: R_m(lam) = R_m(mu) on [n/2, n]
     forces lam = mu. EXACT Fractions: distinct grid points give distinct remainders, m = 0..12.
@@ -2617,6 +2637,7 @@ def main():
     r521 = zeta_tsum_remainder_le_iff_checks()
     r522 = zeta_tsum_remainder_connes_le_iff_checks()
     r523 = zeta_tsum_remainder_le_half_checks()
+    r524 = zeta_tsum_remainder_lt_half_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
@@ -2625,7 +2646,7 @@ def main():
             + r490 + r491 + r492 + r493 + r494 + r495 + r496 + r497
             + r498 + r499 + r500 + r501 + r502 + r503 + r504 + r505 + r506 + r507
             + r508 + r509 + r510 + r511 + r512 + r513 + r514 + r515
-            + r516 + r517 + r518 + r519 + r520 + r521 + r522 + r523)
+            + r516 + r517 + r518 + r519 + r520 + r521 + r522 + r523 + r524)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -3047,6 +3068,10 @@ def main():
          "goal": "n > 2, lam in [n/2, n]: R_m(lam) <= R_m(n/2); Connes version for q_E",
          "status": "done (iteration 523: zetaExcess_tsum_remainder_le_half, "
                    "commutator_zeta_remainder_le_half)"},
+        {"id": "ncg-524", "lean_module": "ZetaNoncommutative.ConnesDiracTriple",
+         "goal": "n > 2, lam in (n/2, n]: R_m(lam) < R_m(n/2); Connes version for q_E",
+         "status": "done (iteration 524: zetaExcess_tsum_remainder_lt_half, "
+                   "commutator_zeta_remainder_lt_half)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -3753,6 +3778,11 @@ def main():
              f"rational closed form, m = 0..12, HYPOTHETICAL 41-pt lam grid, n = 3..10): "
              f"R_m(lam) <= R_m(n/2), strict off n/2: "
              f"holds = {all(r['holds'] for r in r523)}. Not a Yau test.")
+    L.append("\n## Iteration 524: strict maximality of the remainder at lam = n/2\n")
+    L.append(f"- `zetaExcess_tsum_remainder_lt_half`, `commutator_zeta_remainder_lt_half` (EXACT "
+             f"rational closed form, m = 0..12, HYPOTHETICAL 40-pt lam grid in (n/2, n], "
+             f"n = 3..10): R_m(lam) < R_m(n/2): "
+             f"holds = {all(r['holds'] for r in r524)}. Not a Yau test.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

@@ -2483,4 +2483,16 @@ theorem zetaExcess_tsum_remainder_le_half {lam n : ℝ} (hn : 2 < n)
         - ∑ j ∈ Finset.range m, (n - n / 2) ^ (j + 1) / (n - 1) ^ j :=
   (zetaExcess_tsum_remainder_le_iff hn hl hl' le_rfl (by linarith) m).2 hl
 
+/-! ### Iteration 524: strict maximality of the remainder at `n/2` -/
+
+/-- For `n > 2` and `λ ∈ (n/2, n]`, `R_m(λ) < R_m(n/2)`: the left endpoint is the unique
+maximizer of the all-order remainder on the window. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_lt_half {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 < lam) (hl' : lam ≤ n) (m : ℕ) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam n k
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j
+      < (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess (n / 2) n k
+        - ∑ j ∈ Finset.range m, (n - n / 2) ^ (j + 1) / (n - 1) ^ j :=
+  (zetaExcess_tsum_remainder_lt_iff hn hl.le hl' le_rfl (by linarith) m).2 hl
+
 end YauFirstEigenvalue.ZetaNoncommutative

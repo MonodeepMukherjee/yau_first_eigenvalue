@@ -754,6 +754,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 523: `zetaExcess_tsum_remainder_le_half` (proved, n > 2): R_m(λ) ≤ R_m(n/2) on
   [n/2, n]; `commutator_zeta_remainder_le_half` is the Connes-eigendata version. Numerics check
   a hypothetical rational λ grid only. Elementary; it does not prove Yau.
+  Iteration 524: `zetaExcess_tsum_remainder_lt_half` (proved, n > 2): R_m(λ) < R_m(n/2) for
+  λ ∈ (n/2, n]; `commutator_zeta_remainder_lt_half` is the Connes-eigendata version. Numerics
+  check a hypothetical rational λ grid only. Elementary; it does not prove Yau.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

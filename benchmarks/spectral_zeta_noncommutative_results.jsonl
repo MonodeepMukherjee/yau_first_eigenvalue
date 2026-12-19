@@ -4388,3 +4388,11 @@
 {"family": "zeta_tsum_remainder_le_half", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true}
 {"family": "zeta_tsum_remainder_le_half", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true}
 {"family": "zeta_tsum_remainder_le_half", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_lt_half", "n": 3, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_lt_half", "n": 4, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_lt_half", "n": 5, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_lt_half", "n": 6, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_lt_half", "n": 7, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_lt_half", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_lt_half", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true}
+{"family": "zeta_tsum_remainder_lt_half", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "holds": true}
