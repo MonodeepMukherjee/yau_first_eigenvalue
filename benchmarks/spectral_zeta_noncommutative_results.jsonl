@@ -4524,3 +4524,11 @@
 {"family": "zeta_total_remainder_gap_lower", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_gap": 0.0, "equality_at_n": true, "holds": true}
 {"family": "zeta_total_remainder_gap_lower", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_gap": 0.0, "equality_at_n": true, "holds": true}
 {"family": "zeta_total_remainder_gap_lower", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_gap": 0.0, "equality_at_n": true, "holds": true}
+{"family": "zeta_total_remainder_strict_chord", "n": 3, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_interior_gap": 1.1190419969640748, "endpoint_equality": true, "holds": true}
+{"family": "zeta_total_remainder_strict_chord", "n": 4, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_interior_gap": 0.7929845422116528, "endpoint_equality": true, "holds": true}
+{"family": "zeta_total_remainder_strict_chord", "n": 5, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_interior_gap": 0.7556942999190658, "endpoint_equality": true, "holds": true}
+{"family": "zeta_total_remainder_strict_chord", "n": 6, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_interior_gap": 0.7780781698373898, "endpoint_equality": true, "holds": true}
+{"family": "zeta_total_remainder_strict_chord", "n": 7, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_interior_gap": 0.8223270275746468, "endpoint_equality": true, "holds": true}
+{"family": "zeta_total_remainder_strict_chord", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_interior_gap": 0.8769511726259132, "endpoint_equality": true, "holds": true}
+{"family": "zeta_total_remainder_strict_chord", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_interior_gap": 0.9372992674701419, "endpoint_equality": true, "holds": true}
+{"family": "zeta_total_remainder_strict_chord", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_interior_gap": 1.0011352040816326, "endpoint_equality": true, "holds": true}

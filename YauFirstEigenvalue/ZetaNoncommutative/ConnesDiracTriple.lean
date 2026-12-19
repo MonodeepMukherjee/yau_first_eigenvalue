@@ -1721,4 +1721,18 @@ theorem commutator_zeta_remainder_tsum_gt_gap {n : ℕ} (E : ConnesEigenData n)
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_tsum_gt_gap hn' hE hlt
 
+/-! ### Iteration 553: strict chord bound for the total commutator remainder -/
+
+/-- For eigendata with `n > 2` and `n/2 < E.λ₁ < n` (hypotheses), the total commutator remainder
+is strictly below the chord `4(n-1)²(n-λ₁)/(n-2)²`. Conditional on the `ConnesEigenData`
+fields; not Yau. -/
+theorem commutator_zeta_remainder_tsum_lt_chord {n : ℕ} (E : ConnesEigenData n)
+    (hn : 2 < n) (hE : (n : ℝ) / 2 < E.lam1) (hlt : E.lam1 < n) :
+    (∑' m : ℕ, (((n : ℝ) - 1) ^ 2 * ∑' i : ℕ, zetaExcess (E.commEnergyU / E.massU) n i
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j))
+      < 4 * ((n : ℝ) - 1) ^ 2 * ((n : ℝ) - E.lam1) / ((n : ℝ) - 2) ^ 2 := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_tsum_lt_chord hn' hE hlt
+
 end YauFirstEigenvalue.ZetaNoncommutative

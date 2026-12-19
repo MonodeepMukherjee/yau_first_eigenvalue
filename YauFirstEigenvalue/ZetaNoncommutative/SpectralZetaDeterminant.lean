@@ -3104,4 +3104,23 @@ theorem zetaExcess_tsum_remainder_tsum_gt_gap {lam n : ℝ} (hn : 2 < n)
   have hsq : (lam - 1) ^ 2 < (n - 1) ^ 2 := by nlinarith
   nlinarith [mul_lt_mul_of_pos_left hsq (by linarith : (0 : ℝ) < n - lam)]
 
+/-! ### Iteration 553: strict chord bound for the total remainder on `(n/2, n)` -/
+
+/-- For `n > 2` and `n/2 < λ < n`, the total remainder lies strictly below the chord:
+`T(λ) < 4(n-1)²(n-λ)/(n-2)²`, since `(n-2)² < 4(λ-1)²`. Strict refinement of
+`zetaExcess_tsum_remainder_tsum_le_chord`. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_tsum_lt_chord {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 < lam) (hlt : lam < n) :
+    (∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j))
+      < 4 * (n - 1) ^ 2 * (n - lam) / (n - 2) ^ 2 := by
+  rw [(zetaExcess_tsum_remainder_hasSum hn hl.le hlt.le).tsum_eq]
+  have h1 : 0 < n - 2 := by linarith
+  have h2 : n - 2 < 2 * (lam - 1) := by linarith
+  have hsq : (n - 2) ^ 2 < 4 * (lam - 1) ^ 2 := by nlinarith
+  have hA : 0 < (n - 1) ^ 2 * (n - lam) :=
+    mul_pos (pow_pos (by linarith) 2) (by linarith)
+  rw [div_lt_div_iff₀ (by nlinarith) (by positivity)]
+  nlinarith [mul_lt_mul_of_pos_left hsq hA]
+
 end YauFirstEigenvalue.ZetaNoncommutative
