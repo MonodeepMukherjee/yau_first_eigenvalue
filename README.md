@@ -703,6 +703,10 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   `commutator_zeta_remainder_strict_decrease` (proved, n > 2, n/2 ≤ λ₁ < n): R_{m+1} < R_m.
   Elementary; numerics use the closed-form remainder on a hypothetical λ grid. The conjecture
   is not proved.
+  Iteration 509: `zetaExcess_tsum_remainder_strictAnti` and
+  `commutator_zeta_remainder_strictAnti` (proved, n > 2, n/2 ≤ λ₁ < n): m ↦ R_m is
+  `StrictAnti`. Elementary; numerics check all pairs m < m′ ≤ 20 with the closed-form
+  remainder on a hypothetical λ grid. The conjecture is not proved.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

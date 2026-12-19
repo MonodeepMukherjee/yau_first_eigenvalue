@@ -4268,3 +4268,11 @@
 {"family": "zeta_tsum_remainder_strict_decrease", "n": 8, "method": "CLOSED FORM remainder, m=0..9 (HYPOTHETICAL lam grid)", "max_ratio_R_next_over_R": 0.5714285714285715, "holds": true}
 {"family": "zeta_tsum_remainder_strict_decrease", "n": 9, "method": "CLOSED FORM remainder, m=0..9 (HYPOTHETICAL lam grid)", "max_ratio_R_next_over_R": 0.5625000000000001, "holds": true}
 {"family": "zeta_tsum_remainder_strict_decrease", "n": 10, "method": "CLOSED FORM remainder, m=0..9 (HYPOTHETICAL lam grid)", "max_ratio_R_next_over_R": 0.5555555555555556, "holds": true}
+{"family": "zeta_tsum_remainder_strictAnti", "n": 3, "method": "CLOSED FORM remainder, all pairs m<m' in 0..20 (HYPOTHETICAL lam grid)", "pairs_checked": 8400, "holds": true}
+{"family": "zeta_tsum_remainder_strictAnti", "n": 4, "method": "CLOSED FORM remainder, all pairs m<m' in 0..20 (HYPOTHETICAL lam grid)", "pairs_checked": 8400, "holds": true}
+{"family": "zeta_tsum_remainder_strictAnti", "n": 5, "method": "CLOSED FORM remainder, all pairs m<m' in 0..20 (HYPOTHETICAL lam grid)", "pairs_checked": 8400, "holds": true}
+{"family": "zeta_tsum_remainder_strictAnti", "n": 6, "method": "CLOSED FORM remainder, all pairs m<m' in 0..20 (HYPOTHETICAL lam grid)", "pairs_checked": 8400, "holds": true}
+{"family": "zeta_tsum_remainder_strictAnti", "n": 7, "method": "CLOSED FORM remainder, all pairs m<m' in 0..20 (HYPOTHETICAL lam grid)", "pairs_checked": 8400, "holds": true}
+{"family": "zeta_tsum_remainder_strictAnti", "n": 8, "method": "CLOSED FORM remainder, all pairs m<m' in 0..20 (HYPOTHETICAL lam grid)", "pairs_checked": 8400, "holds": true}
+{"family": "zeta_tsum_remainder_strictAnti", "n": 9, "method": "CLOSED FORM remainder, all pairs m<m' in 0..20 (HYPOTHETICAL lam grid)", "pairs_checked": 8400, "holds": true}
+{"family": "zeta_tsum_remainder_strictAnti", "n": 10, "method": "CLOSED FORM remainder, all pairs m<m' in 0..20 (HYPOTHETICAL lam grid)", "pairs_checked": 8400, "holds": true}

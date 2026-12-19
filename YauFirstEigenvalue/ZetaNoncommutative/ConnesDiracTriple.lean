@@ -1144,4 +1144,15 @@ theorem commutator_zeta_remainder_strict_decrease {n : ℕ} (E : ConnesEigenData
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_strict_decrease hn' h_half h_lt m
 
+/-! ### Iteration 509: commutator form of strict antitonicity -/
+
+/-- With `q = ‖[D,u]‖²/‖u‖²`, `n > 2`, `n/2 ≤ λ₁ < n`: `m ↦ R_m` is `StrictAnti`.
+Elementary; it does not prove Yau. -/
+theorem commutator_zeta_remainder_strictAnti {n : ℕ} (E : ConnesEigenData n)
+    (hn : 2 < n) (h_half : (n : ℝ) / 2 ≤ E.lam1) (h_lt : E.lam1 < n) :
+    StrictAnti fun m : ℕ =>
+      ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j :=
+  strictAnti_nat_of_succ_lt fun m => commutator_zeta_remainder_strict_decrease E hn h_half h_lt m
+
 end YauFirstEigenvalue.ZetaNoncommutative

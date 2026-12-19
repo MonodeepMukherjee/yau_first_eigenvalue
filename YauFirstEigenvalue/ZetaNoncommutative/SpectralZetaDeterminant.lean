@@ -2190,4 +2190,14 @@ theorem zetaExcess_tsum_remainder_strict_decrease {lam1 n : ℝ} (hn : 2 < n)
         mul_lt_mul_of_pos_left hr hR
     _ = _ := mul_one _
 
+/-! ### Iteration 509: the order-m remainder is strictly antitone in m -/
+
+/-- On `n/2 ≤ λ₁ < n`, `n > 2`, `m ↦ R_m` is `StrictAnti`, where
+`R_m = (n-1)² ∑_k δ(k) - ∑_{j<m} g^{j+1}/(n-1)^j`. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_strictAnti {lam1 n : ℝ} (hn : 2 < n)
+    (h_half : n / 2 ≤ lam1) (h_lt : lam1 < n) :
+    StrictAnti fun m : ℕ => (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k
+        - ∑ j ∈ Finset.range m, (n - lam1) ^ (j + 1) / (n - 1) ^ j :=
+  strictAnti_nat_of_succ_lt fun m => zetaExcess_tsum_remainder_strict_decrease hn h_half h_lt m
+
 end YauFirstEigenvalue.ZetaNoncommutative

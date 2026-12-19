@@ -1879,6 +1879,27 @@ def zeta_tsum_remainder_step_checks():
     return out
 
 
+def zeta_tsum_remainder_strictAnti_checks():
+    """Iteration 509: Lean `zetaExcess_tsum_remainder_strictAnti`: m -> R_m strictly antitone
+    on n/2 <= lam < n. Checks R_m' < R_m for ALL pairs m < m' in 0..20, using the CLOSED FORM
+    (n-1) g^(m+1) / ((n-1)^m (lam-1)); HYPOTHETICAL lam grid. Not a Yau test."""
+    out = []
+    for n in range(3, 11):
+        ok, pairs = True, 0
+        for lam in np.linspace(0.5 * n, n - 1e-3, 40):
+            g = n - lam
+            rem = [(n - 1) * g ** (m + 1) / ((n - 1.0) ** m * (lam - 1)) for m in range(21)]
+            for m in range(21):
+                for mp in range(m + 1, 21):
+                    pairs += 1
+                    ok = ok and rem[mp] < rem[m]
+        out.append({"family": "zeta_tsum_remainder_strictAnti", "n": n,
+                    "method": "CLOSED FORM remainder, all pairs m<m' in 0..20 "
+                              "(HYPOTHETICAL lam grid)",
+                    "pairs_checked": pairs, "holds": bool(ok)})
+    return out
+
+
 def zeta_tsum_remainder_strict_decrease_checks():
     """Iteration 508: Lean `zetaExcess_tsum_remainder_strict_decrease`: R_(m+1) < R_m on
     n/2 <= lam < n. Remainders from the CLOSED FORM (n-1) g^(m+1) / ((n-1)^m (lam-1)) of
@@ -2288,6 +2309,7 @@ def main():
     r506 = zeta_tsum_remainder_decay_checks()
     r507 = zeta_tsum_remainder_step_checks()
     r508 = zeta_tsum_remainder_strict_decrease_checks()
+    r509 = zeta_tsum_remainder_strictAnti_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
@@ -2295,7 +2317,7 @@ def main():
             + r48 + r49 + r50 + r51 + r52 + r53 + r54 + r487 + r488 + r489
             + r490 + r491 + r492 + r493 + r494 + r495 + r496 + r497
             + r498 + r499 + r500 + r501 + r502 + r503 + r504 + r505 + r506 + r507
-            + r508)
+            + r508 + r509)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -2656,6 +2678,10 @@ def main():
          "goal": "n > 2, n/2 <= lam1 < n => R_{m+1} < R_m",
          "status": "done (iteration 508: zetaExcess_tsum_remainder_strict_decrease, "
                    "commutator_zeta_remainder_strict_decrease)"},
+        {"id": "ncg-509", "lean_module": "ZetaNoncommutative.SpectralZetaDeterminant",
+         "goal": "n > 2, n/2 <= lam1 < n => StrictAnti (m => R_m)",
+         "status": "done (iteration 509: zetaExcess_tsum_remainder_strictAnti, "
+                   "commutator_zeta_remainder_strictAnti)"},
     ]
     (BENCH / "spectral_zeta_aide2_tasks.json").write_text(json.dumps(tasks, indent=2) + "\n")
 
@@ -3289,6 +3315,11 @@ def main():
              f"HYPOTHETICAL lam grid in [n/2, n), n = 3..10): R_(m+1) < R_m holds = "
              f"{all(r['holds'] for r in r508)}, max R_(m+1)/R_m "
              f"{max(r['max_ratio_R_next_over_R'] for r in r508):.3f}. Not a Yau test.")
+    L.append("\n## Iteration 509: strict antitonicity of the remainder\n")
+    L.append(f"- `zetaExcess_tsum_remainder_strictAnti` (CLOSED-FORM remainder, all pairs "
+             f"m < m' in 0..20, HYPOTHETICAL lam grid in [n/2, n), n = 3..10): holds = "
+             f"{all(r['holds'] for r in r509)}, pairs checked "
+             f"{sum(r['pairs_checked'] for r in r509)}. Not a Yau test.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 
