@@ -2904,4 +2904,67 @@ theorem zetaExcess_tsum_remainder_tsum_sub_ge {lam mu n : ℝ} (hn : 2 < n)
     nlinarith [mul_le_mul_of_nonneg_left this (sub_nonneg.mpr hlm)]
   linarith
 
+
+/-! ### Iteration 548: the total remainder drop is Lipschitz in `λ` on `[n/2, n]` -/
+
+/-- Algebraic core: for `0 < c ≤ a ≤ b ≤ N`, `(N-a)/a² - (N-b)/b² ≤ (b-a)(2N-c)/c³`. -/
+theorem remainder_core_lipschitz {a b c N : ℝ} (hc : 0 < c) (hca : c ≤ a) (hab : a ≤ b)
+    (hbN : b ≤ N) :
+    (N - a) / a ^ 2 - (N - b) / b ^ 2 ≤ (b - a) * (2 * N - c) / c ^ 3 := by
+  have ha : 0 < a := hc.trans_le hca
+  have hb : 0 < b := ha.trans_le hab
+  have hkey : (N - a) / a ^ 2 - (N - b) / b ^ 2
+      = (b - a) * (N * (a + b) - a * b) / (a ^ 2 * b ^ 2) := by
+    field_simp; ring
+  rw [hkey, div_le_div_iff₀ (by positivity) (by positivity)]
+  have h1 : (N * (a + b) - a * b) * c ^ 2 ≤ (N * (c + b) - c * b) * a ^ 2 := by
+    have : 0 ≤ (a - c) * (N * a * c + b * (N * (a + c) - a * c)) := by
+      apply mul_nonneg (by linarith)
+      have h0 : 0 ≤ N * (a + c) - a * c := by nlinarith
+      have hN : 0 ≤ N := by linarith
+      exact add_nonneg (mul_nonneg (mul_nonneg hN ha.le) hc.le) (mul_nonneg hb.le h0)
+    nlinarith
+  have h2 : (N * (c + b) - c * b) * c ≤ (2 * N - c) * b ^ 2 := by
+    have : 0 ≤ (b - c) * (N * (2 * b + c) - c * b) := by
+      apply mul_nonneg (by linarith); nlinarith
+    nlinarith
+  have h3 : (N * (a + b) - a * b) * c ^ 3 ≤ (2 * N - c) * (a ^ 2 * b ^ 2) := by
+    have e1 := mul_le_mul_of_nonneg_right h1 hc.le
+    have e2 := mul_le_mul_of_nonneg_right h2 (sq_nonneg a)
+    nlinarith
+  have hba : 0 ≤ b - a := by linarith
+  nlinarith [mul_le_mul_of_nonneg_left h3 hba]
+
+/-- For `n > 2` and `n/2 ≤ λ ≤ μ ≤ n`, the drop of the total remainder from `λ` to `μ` is at
+most `4(n-1)²(3n-2)(μ-λ)/(n-2)³` (sharp Lipschitz constant, attained as `λ, μ → n/2`). With
+iteration 547 this sandwiches the drop between constant multiples of `μ - λ`.
+Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_tsum_sub_le {lam mu n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hlm : lam ≤ mu) (hmu : mu ≤ n) :
+    (∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j))
+      - ∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess mu n i
+        - ∑ j ∈ Finset.range m, (n - mu) ^ (j + 1) / (n - 1) ^ j)
+      ≤ 4 * (n - 1) ^ 2 * (3 * n - 2) * (mu - lam) / (n - 2) ^ 3 := by
+  rw [(zetaExcess_tsum_remainder_hasSum hn (hl.trans hlm) hmu).tsum_eq,
+    (zetaExcess_tsum_remainder_hasSum hn hl (hlm.trans hmu)).tsum_eq]
+  have hc : 0 < (n - 2) / 2 := by linarith
+  have hcore := remainder_core_lipschitz (N := n - 1) hc (by linarith : (n - 2) / 2 ≤ lam - 1)
+    (by linarith : lam - 1 ≤ mu - 1) (by linarith : mu - 1 ≤ n - 1)
+  have e1 : n - 1 - (lam - 1) = n - lam := by ring
+  have e2 : n - 1 - (mu - 1) = n - mu := by ring
+  have e3 : mu - 1 - (lam - 1) = mu - lam := by ring
+  rw [e1, e2, e3] at hcore
+  have hn2 : (n - 2) ^ 3 ≠ 0 := pow_ne_zero 3 (by linarith)
+  have e4 : (mu - lam) * (2 * (n - 1) - (n - 2) / 2) / ((n - 2) / 2) ^ 3
+      = 4 * (3 * n - 2) * (mu - lam) / (n - 2) ^ 3 := by
+    field_simp; ring
+  rw [e4] at hcore
+  have hsplit : (n - 1) ^ 2 * (n - lam) / (lam - 1) ^ 2 - (n - 1) ^ 2 * (n - mu) / (mu - 1) ^ 2
+      = (n - 1) ^ 2 * ((n - lam) / (lam - 1) ^ 2 - (n - mu) / (mu - 1) ^ 2) := by ring
+  have hfin : 4 * (n - 1) ^ 2 * (3 * n - 2) * (mu - lam) / (n - 2) ^ 3
+      = (n - 1) ^ 2 * (4 * (3 * n - 2) * (mu - lam) / (n - 2) ^ 3) := by ring
+  rw [hsplit, hfin]
+  exact mul_le_mul_of_nonneg_left hcore (sq_nonneg _)
+
 end YauFirstEigenvalue.ZetaNoncommutative

@@ -4484,3 +4484,11 @@
 {"family": "zeta_total_remainder_sub_ge", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_slope_ratio": 1.0596885813148789, "holds": true}
 {"family": "zeta_total_remainder_sub_ge", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_slope_ratio": 1.058715273828848, "holds": true}
 {"family": "zeta_total_remainder_sub_ge", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_slope_ratio": 1.0579591836734694, "holds": true}
+{"family": "zeta_total_remainder_sub_le", "n": 3, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "max_slope_over_L": 0.8047529030515798, "holds": true}
+{"family": "zeta_total_remainder_sub_le", "n": 4, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "max_slope_over_L": 0.859504132231405, "holds": true}
+{"family": "zeta_total_remainder_sub_le", "n": 5, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "max_slope_over_L": 0.8793809740555303, "holds": true}
+{"family": "zeta_total_remainder_sub_le", "n": 6, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "max_slope_over_L": 0.8896700919415901, "holds": true}
+{"family": "zeta_total_remainder_sub_le", "n": 7, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "max_slope_over_L": 0.8959642533707839, "holds": true}
+{"family": "zeta_total_remainder_sub_le", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "max_slope_over_L": 0.9002130681818182, "holds": true}
+{"family": "zeta_total_remainder_sub_le", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "max_slope_over_L": 0.903274627269042, "holds": true}
+{"family": "zeta_total_remainder_sub_le", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "max_slope_over_L": 0.9055857637172516, "holds": true}

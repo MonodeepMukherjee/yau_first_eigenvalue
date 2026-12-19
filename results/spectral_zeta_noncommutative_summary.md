@@ -562,3 +562,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 547: total remainder separates lam linearly
 
 - `zetaExcess_tsum_remainder_tsum_sub_ge`, `commutator_zeta_remainder_tsum_sub_ge` (EXACT rational, HYPOTHETICAL 21-pt lam grid, n = 3..10; R(lam) - R(mu) >= mu - lam): holds = True. Not a Yau test.
+
+## Iteration 548: total remainder drop is Lipschitz in lam
+
+- `zetaExcess_tsum_remainder_tsum_sub_le`, `commutator_zeta_remainder_tsum_sub_le` (EXACT rational, HYPOTHETICAL 21-pt lam grid, n = 3..10; R(lam) - R(mu) <= 4(n-1)^2(3n-2)(mu-lam)/(n-2)^3): holds = True, max slope/L = 0.9056. Not a Yau test.
