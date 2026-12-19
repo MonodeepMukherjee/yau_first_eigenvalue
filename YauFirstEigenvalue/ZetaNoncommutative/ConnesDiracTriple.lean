@@ -1101,4 +1101,18 @@ theorem commutator_zeta_allorder_rigidity {n : ℕ} (E : ConnesEigenData n) (hn 
   rw [commutator_rayleigh_quotient] at h_sat
   exact zetaExcess_tsum_allorder_rigidity hn' h_half h_le m h_sat
 
+/-! ### Iteration 506: commutator form of geometric remainder decay -/
+
+/-- With `q = ‖[D,u]‖²/‖u‖²`, `n > 2`, `n/2 ≤ λ₁ ≤ n`: the order-`m` remainder decays at
+rate `(n/(2(n-1)))^m`. Elementary; it does not prove Yau. -/
+theorem commutator_zeta_remainder_geometric_decay {n : ℕ} (E : ConnesEigenData n)
+    (hn : 2 < n) (h_half : (n : ℝ) / 2 ≤ E.lam1) (h_le : E.lam1 ≤ n) (m : ℕ) :
+    ((n : ℝ) - 1) ^ 2 * ∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j
+      ≤ ((n : ℝ) - 1) ^ 2 * (∑' k : ℕ, zetaExcess (E.commEnergyU / E.massU) n k)
+          * ((n : ℝ) / (2 * ((n : ℝ) - 1))) ^ m := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_geometric_decay hn' h_half h_le m
+
 end YauFirstEigenvalue.ZetaNoncommutative

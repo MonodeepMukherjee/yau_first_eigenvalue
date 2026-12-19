@@ -692,6 +692,10 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   (proved, n > 2, n/2 ≤ λ₁ ≤ n): if any order-m truncation Σ_{j<m} g^{j+1}/(n−1)^j reaches
   (n−1)²Σδ, then λ₁ = n. The saturation is an explicit hypothesis, not proved; numerics check
   the closed-form remainder on a hypothetical λ grid. The conjecture is not proved.
+  Iteration 506: `zetaExcess_tsum_remainder_geometric_decay` and
+  `commutator_zeta_remainder_geometric_decay` (proved, n > 2, n/2 ≤ λ₁ ≤ n): the order-m
+  remainder is ≤ (n−1)²Σδ·(n/(2(n−1)))^m. Elementary; numerics are truncated sums on a
+  hypothetical λ grid. The conjecture is not proved.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

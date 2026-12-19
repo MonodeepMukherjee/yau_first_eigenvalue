@@ -4244,3 +4244,11 @@
 {"family": "zeta_tsum_allorder_rigidity", "n": 8, "method": "TRUNCATED SUM K=4000, m=0..8 (HYPOTHETICAL lam < n); sign from exact closed-form remainder", "min_remainder_lam_lt_n": 1.7349131003081326e-34, "max_rel_error": 7.541468245674711e-16, "holds": true}
 {"family": "zeta_tsum_allorder_rigidity", "n": 9, "method": "TRUNCATED SUM K=4000, m=0..8 (HYPOTHETICAL lam < n); sign from exact closed-form remainder", "min_remainder_lam_lt_n": 5.961209628712921e-35, "max_rel_error": 8.950739515826059e-16, "holds": true}
 {"family": "zeta_tsum_allorder_rigidity", "n": 10, "method": "TRUNCATED SUM K=4000, m=0..8 (HYPOTHETICAL lam < n); sign from exact closed-form remainder", "min_remainder_lam_lt_n": 2.3233154586923668e-35, "max_rel_error": 9.645062526431047e-16, "holds": true}
+{"family": "zeta_tsum_remainder_decay", "n": 3, "rate": 0.75, "method": "TRUNCATED SUM K=4000, m=0..8 (HYPOTHETICAL lam grid)", "max_remainder_over_bound": 1.0, "holds": true}
+{"family": "zeta_tsum_remainder_decay", "n": 4, "rate": 0.6666666666666666, "method": "TRUNCATED SUM K=4000, m=0..8 (HYPOTHETICAL lam grid)", "max_remainder_over_bound": 1.0000000000000118, "holds": true}
+{"family": "zeta_tsum_remainder_decay", "n": 5, "rate": 0.625, "method": "TRUNCATED SUM K=4000, m=0..8 (HYPOTHETICAL lam grid)", "max_remainder_over_bound": 1.0000000000000018, "holds": true}
+{"family": "zeta_tsum_remainder_decay", "n": 6, "rate": 0.6, "method": "TRUNCATED SUM K=4000, m=0..8 (HYPOTHETICAL lam grid)", "max_remainder_over_bound": 1.0000000000000107, "holds": true}
+{"family": "zeta_tsum_remainder_decay", "n": 7, "rate": 0.5833333333333334, "method": "TRUNCATED SUM K=4000, m=0..8 (HYPOTHETICAL lam grid)", "max_remainder_over_bound": 1.0, "holds": true}
+{"family": "zeta_tsum_remainder_decay", "n": 8, "rate": 0.5714285714285714, "method": "TRUNCATED SUM K=4000, m=0..8 (HYPOTHETICAL lam grid)", "max_remainder_over_bound": 1.0000000000000182, "holds": true}
+{"family": "zeta_tsum_remainder_decay", "n": 9, "rate": 0.5625, "method": "TRUNCATED SUM K=4000, m=0..8 (HYPOTHETICAL lam grid)", "max_remainder_over_bound": 1.0, "holds": true}
+{"family": "zeta_tsum_remainder_decay", "n": 10, "rate": 0.5555555555555556, "method": "TRUNCATED SUM K=4000, m=0..8 (HYPOTHETICAL lam grid)", "max_remainder_over_bound": 1.0000000000000373, "holds": true}

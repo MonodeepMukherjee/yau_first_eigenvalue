@@ -445,3 +445,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 505: all-order rigidity
 
 - `zetaExcess_tsum_allorder_rigidity` (TRUNCATED sum K=4000, m = 0..8, HYPOTHETICAL lam < n, n = 3..10): order-m remainder positive = True, min remainder 2.32e-35, max identity error 9.65e-16. Not a Yau test.
+
+## Iteration 506: geometric remainder decay
+
+- `zetaExcess_tsum_remainder_geometric_decay` (TRUNCATED sum K=4000, m = 0..8, HYPOTHETICAL lam grid, n = 3..10): R_m <= R_0 (n/(2(n-1)))^m holds = True, max R_m/bound 1.000. Not a Yau test.

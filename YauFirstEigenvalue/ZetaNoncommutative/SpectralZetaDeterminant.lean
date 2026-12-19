@@ -2128,4 +2128,28 @@ theorem zetaExcess_tsum_allorder_rigidity {lam1 n : ℝ} (hn : 2 < n) (h_half : 
     have := pow_eq_zero_iff (n := m + 1) (by omega) |>.mp h0
     linarith
 
+/-! ### Iteration 506: geometric decay of the order-m remainder -/
+
+/-- On `n/2 ≤ λ₁ ≤ n`, `n > 2`: the order-`m` remainder
+`(n-1)² ∑_k δ(k) - ∑_{j<m} g^{j+1}/(n-1)^j` is at most `(n-1)² ∑_k δ(k) · (n/(2(n-1)))^m`,
+a uniform geometric rate. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_geometric_decay {lam1 n : ℝ} (hn : 2 < n)
+    (h_half : n / 2 ≤ lam1) (h_le : lam1 ≤ n) (m : ℕ) :
+    (n - 1) ^ 2 * ∑' k : ℕ, zetaExcess lam1 n k
+        - ∑ j ∈ Finset.range m, (n - lam1) ^ (j + 1) / (n - 1) ^ j
+      ≤ (n - 1) ^ 2 * (∑' k : ℕ, zetaExcess lam1 n k) * (n / (2 * (n - 1))) ^ m := by
+  rw [zetaExcess_tsum_allorder_remainder hn h_half m, zetaExcess_tsum_eq_gap hn h_half]
+  have hl : 0 < lam1 - 1 := by linarith
+  have hn1 : 0 < n - 1 := by linarith
+  have e1 : (n - 1) * (n - lam1) ^ (m + 1) / ((n - 1) ^ m * (lam1 - 1))
+      = (n - 1) * (n - lam1) / (lam1 - 1) * ((n - lam1) / (n - 1)) ^ m := by
+    rw [div_pow]; field_simp; ring
+  have e2 : (n - 1) ^ 2 * ((n - lam1) / ((lam1 - 1) * (n - 1)))
+      = (n - 1) * (n - lam1) / (lam1 - 1) := by field_simp
+  rw [e1, e2]
+  apply mul_le_mul_of_nonneg_left _ (div_nonneg (mul_nonneg hn1.le (by linarith)) hl.le)
+  apply pow_le_pow_left₀ (div_nonneg (by linarith) hn1.le)
+  rw [div_le_div_iff₀ hn1 (by linarith)]
+  nlinarith
+
 end YauFirstEigenvalue.ZetaNoncommutative
