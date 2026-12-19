@@ -4476,3 +4476,11 @@
 {"family": "zeta_total_remainder_strict_anti", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "T_at_half": 21.77777777777778, "holds": true}
 {"family": "zeta_total_remainder_strict_anti", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "T_at_half": 23.510204081632654, "holds": true}
 {"family": "zeta_total_remainder_strict_anti", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "T_at_half": 25.3125, "holds": true}
+{"family": "zeta_total_remainder_sub_ge", "n": 3, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_slope_ratio": 1.0794400404790014, "holds": true}
+{"family": "zeta_total_remainder_sub_ge", "n": 4, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_slope_ratio": 1.070154577883472, "holds": true}
+{"family": "zeta_total_remainder_sub_ge", "n": 5, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_slope_ratio": 1.065556711758585, "holds": true}
+{"family": "zeta_total_remainder_sub_ge", "n": 6, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_slope_ratio": 1.0628122010840684, "holds": true}
+{"family": "zeta_total_remainder_sub_ge", "n": 7, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_slope_ratio": 1.0609884138591612, "holds": true}
+{"family": "zeta_total_remainder_sub_ge", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_slope_ratio": 1.0596885813148789, "holds": true}
+{"family": "zeta_total_remainder_sub_ge", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_slope_ratio": 1.058715273828848, "holds": true}
+{"family": "zeta_total_remainder_sub_ge", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_slope_ratio": 1.0579591836734694, "holds": true}

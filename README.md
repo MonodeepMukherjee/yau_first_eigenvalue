@@ -821,6 +821,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 546: `zetaExcess_tsum_remainder_tsum_strictAnti`, `..._injective` and
   `commutator_zeta_remainder_tsum_injective` (proved; same hypotheses): ∑ₘ R_m is strictly
   decreasing on [n/2, n], so it determines λ₁; exact-rational numerics check it. Not a proof of Yau.
+  Iteration 547: `zetaExcess_tsum_remainder_tsum_sub_ge` and
+  `commutator_zeta_remainder_tsum_sub_ge` (proved; same hypotheses): for λ ≤ μ in [n/2, n],
+  ∑ₘ R_m(λ) − ∑ₘ R_m(μ) ≥ μ − λ; exact-rational numerics check it. Not a proof of Yau.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

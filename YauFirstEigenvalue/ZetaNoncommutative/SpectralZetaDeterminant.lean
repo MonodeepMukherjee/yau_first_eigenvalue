@@ -2879,4 +2879,29 @@ theorem zetaExcess_tsum_remainder_tsum_injective {lam mu n : ℝ} (hn : 2 < n)
   · exact heq
   · exact absurd h (zetaExcess_tsum_remainder_tsum_strictAnti hn hm hgt hle).ne
 
+/-! ### Iteration 547: the total remainder separates `λ` at least linearly -/
+
+/-- For `n > 2` and `n/2 ≤ λ ≤ μ ≤ n`, the drop of the total remainder from `λ` to `μ` is at
+least `μ - λ`. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_tsum_sub_ge {lam mu n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hlm : lam ≤ mu) (hmu : mu ≤ n) :
+    mu - lam ≤ (∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j))
+      - ∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess mu n i
+        - ∑ j ∈ Finset.range m, (n - mu) ^ (j + 1) / (n - 1) ^ j) := by
+  rw [(zetaExcess_tsum_remainder_hasSum hn (hl.trans hlm) hmu).tsum_eq,
+    (zetaExcess_tsum_remainder_hasSum hn hl (hlm.trans hmu)).tsum_eq]
+  have hl1 : 0 < lam - 1 := by linarith
+  have hm1 : 0 < mu - 1 := by linarith
+  have hA : (n - 1) ^ 2 * (n - lam) / (lam - 1) ^ 2
+      ≥ (n - 1) ^ 2 * (n - lam) / (mu - 1) ^ 2 :=
+    div_le_div_of_nonneg_left (by nlinarith) (pow_pos hl1 2) (by nlinarith)
+  have hB : (n - 1) ^ 2 * (n - lam) / (mu - 1) ^ 2 - (n - 1) ^ 2 * (n - mu) / (mu - 1) ^ 2
+      = (n - 1) ^ 2 * (mu - lam) / (mu - 1) ^ 2 := by ring
+  have hC : mu - lam ≤ (n - 1) ^ 2 * (mu - lam) / (mu - 1) ^ 2 := by
+    rw [le_div_iff₀ (pow_pos hm1 2)]
+    have : (mu - 1) ^ 2 ≤ (n - 1) ^ 2 := by nlinarith
+    nlinarith [mul_le_mul_of_nonneg_left this (sub_nonneg.mpr hlm)]
+  linarith
+
 end YauFirstEigenvalue.ZetaNoncommutative
