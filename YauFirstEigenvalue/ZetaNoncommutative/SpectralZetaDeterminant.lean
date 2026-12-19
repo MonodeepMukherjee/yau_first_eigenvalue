@@ -3071,4 +3071,22 @@ theorem zetaExcess_tsum_remainder_tsum_convex {lam mu n t : ℝ} (hn : 2 < n)
     _ = t * ((n - 1) ^ 2 * (n - lam) / (lam - 1) ^ 2)
         + (1 - t) * ((n - 1) ^ 2 * (n - mu) / (mu - 1) ^ 2) := by ring
 
+/-! ### Iteration 551: chord bound for the total remainder on `[n/2, n]` -/
+
+/-- For `n > 2` and `λ ∈ [n/2, n]`, the total remainder lies below the chord through
+`(n, 0)`: `T(λ) ≤ 4(n-1)²(n-λ)/(n-2)²`, with equality at `λ = n/2` and `λ = n`.
+Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_tsum_le_chord {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hle : lam ≤ n) :
+    (∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j))
+      ≤ 4 * (n - 1) ^ 2 * (n - lam) / (n - 2) ^ 2 := by
+  rw [(zetaExcess_tsum_remainder_hasSum hn hl hle).tsum_eq]
+  have h1 : 0 < n - 2 := by linarith
+  have h2 : n - 2 ≤ 2 * (lam - 1) := by linarith
+  have hsq : (n - 2) ^ 2 ≤ 4 * (lam - 1) ^ 2 := by nlinarith
+  have hA : 0 ≤ (n - 1) ^ 2 * (n - lam) := mul_nonneg (sq_nonneg _) (by linarith)
+  rw [div_le_div_iff₀ (by nlinarith) (by positivity)]
+  nlinarith [mul_le_mul_of_nonneg_left hsq hA]
+
 end YauFirstEigenvalue.ZetaNoncommutative

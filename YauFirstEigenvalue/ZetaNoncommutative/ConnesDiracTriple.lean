@@ -1695,4 +1695,17 @@ theorem commutator_zeta_remainder_tsum_convex {n : ℕ} (E E' : ConnesEigenData 
   rw [commutator_rayleigh_quotient, commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_tsum_convex hn' hE E.h_takahashi hE' E'.h_takahashi ht0 ht1
 
+/-! ### Iteration 551: chord bound for the total commutator remainder -/
+
+/-- For eigendata with `n > 2` and `E.λ₁ ≥ n/2` (hypothesis), the total commutator remainder is
+at most `4(n-1)²(n-λ₁)/(n-2)²`. Conditional on the `ConnesEigenData` fields; not Yau. -/
+theorem commutator_zeta_remainder_tsum_le_chord {n : ℕ} (E : ConnesEigenData n)
+    (hn : 2 < n) (hE : (n : ℝ) / 2 ≤ E.lam1) :
+    (∑' m : ℕ, (((n : ℝ) - 1) ^ 2 * ∑' i : ℕ, zetaExcess (E.commEnergyU / E.massU) n i
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j))
+      ≤ 4 * ((n : ℝ) - 1) ^ 2 * ((n : ℝ) - E.lam1) / ((n : ℝ) - 2) ^ 2 := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_tsum_le_chord hn' hE E.h_takahashi
+
 end YauFirstEigenvalue.ZetaNoncommutative

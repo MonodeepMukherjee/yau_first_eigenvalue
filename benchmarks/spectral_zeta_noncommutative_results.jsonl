@@ -4508,3 +4508,11 @@
 {"family": "zeta_total_remainder_convex", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam, t grid)", "min_jensen_gap": 0.0, "holds": true}
 {"family": "zeta_total_remainder_convex", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam, t grid)", "min_jensen_gap": 0.0, "holds": true}
 {"family": "zeta_total_remainder_convex", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam, t grid)", "min_jensen_gap": 0.0, "holds": true}
+{"family": "zeta_total_remainder_chord", "n": 3, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_chord_gap": 0.0, "endpoint_gap_zero": true, "holds": true}
+{"family": "zeta_total_remainder_chord", "n": 4, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_chord_gap": 0.0, "endpoint_gap_zero": true, "holds": true}
+{"family": "zeta_total_remainder_chord", "n": 5, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_chord_gap": 0.0, "endpoint_gap_zero": true, "holds": true}
+{"family": "zeta_total_remainder_chord", "n": 6, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_chord_gap": 0.0, "endpoint_gap_zero": true, "holds": true}
+{"family": "zeta_total_remainder_chord", "n": 7, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_chord_gap": 0.0, "endpoint_gap_zero": true, "holds": true}
+{"family": "zeta_total_remainder_chord", "n": 8, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_chord_gap": 0.0, "endpoint_gap_zero": true, "holds": true}
+{"family": "zeta_total_remainder_chord", "n": 9, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_chord_gap": 0.0, "endpoint_gap_zero": true, "holds": true}
+{"family": "zeta_total_remainder_chord", "n": 10, "method": "EXACT rational closed form (HYPOTHETICAL lam grid)", "min_chord_gap": 0.0, "endpoint_gap_zero": true, "holds": true}

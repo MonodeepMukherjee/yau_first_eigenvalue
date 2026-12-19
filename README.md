@@ -833,6 +833,9 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 550: `zetaExcess_tsum_remainder_tsum_convex` and
   `commutator_zeta_remainder_tsum_convex` (proved; same hypotheses): the total remainder is
   convex in λ on [n/2, n] (weighted Jensen, t ∈ [0,1]); exact-rational numerics check it. Not Yau.
+  Iteration 551: `zetaExcess_tsum_remainder_tsum_le_chord` and
+  `commutator_zeta_remainder_tsum_le_chord` (proved; same hypotheses): the total remainder is at
+  most the chord 4(n−1)²(n−λ)/(n−2)² on [n/2, n]; exact-rational numerics check it. Not Yau.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
