@@ -578,3 +578,7 @@ Lean `zetaExcess_le_half_window`: n/2 <= lam1 => delta(s) <= (2^s-1) n^-s; equal
 ## Iteration 551: chord bound for the total remainder
 
 - `zetaExcess_tsum_remainder_tsum_le_chord`, `commutator_zeta_remainder_tsum_le_chord` (EXACT rational, HYPOTHETICAL 21-pt lam grid, n = 3..10; R(lam) <= 4(n-1)^2(n-lam)/(n-2)^2, equality at lam = n/2, n): holds = True, endpoint equality = True. Not a Yau test.
+
+## Iteration 552: strict gap lower bound for the total remainder
+
+- `zetaExcess_tsum_remainder_tsum_gt_gap`, `commutator_zeta_remainder_tsum_gt_gap` (EXACT rational, HYPOTHETICAL 21-pt lam grid, n = 3..10; n - lam < R(lam) for lam < n, equality at lam = n): holds = True, equality at n = True. Not a Yau test.

@@ -2648,6 +2648,24 @@ def zeta_tsum_remainder_tsum_zero_iff_checks():
     return out
 
 
+def zeta_total_remainder_gap_lower_checks():
+    """Iteration 552: Lean `zetaExcess_tsum_remainder_tsum_gt_gap` and
+    `commutator_zeta_remainder_tsum_gt_gap`. EXACT Fractions on a HYPOTHETICAL 21-point rational
+    lam grid in [n/2, n]: n - lam < T(lam) for lam < n, T(x) = (n-1)^2 (n-x)/(x-1)^2,
+    equality at lam = n. Not a Yau test."""
+    from fractions import Fraction as Fr
+    out = []
+    for n in range(3, 11):
+        half = Fr(n, 2)
+        grid = [half + half * Fr(i, 20) for i in range(0, 21)]
+        gaps = [Fr(n - 1) ** 2 * (n - x) / (x - 1) ** 2 - (n - x) for x in grid]
+        out.append({"family": "zeta_total_remainder_gap_lower", "n": n,
+                    "method": "EXACT rational closed form (HYPOTHETICAL lam grid)",
+                    "min_gap": float(min(gaps)), "equality_at_n": gaps[-1] == 0,
+                    "holds": all(g > 0 for g in gaps[:-1])})
+    return out
+
+
 def zeta_total_remainder_chord_checks():
     """Iteration 551: Lean `zetaExcess_tsum_remainder_tsum_le_chord` and
     `commutator_zeta_remainder_tsum_le_chord`. EXACT Fractions on a HYPOTHETICAL 21-point rational
@@ -2960,6 +2978,7 @@ def main():
     r549 = zeta_total_remainder_midpoint_convex_checks()
     r550 = zeta_total_remainder_convex_checks()
     r551 = zeta_total_remainder_chord_checks()
+    r552 = zeta_total_remainder_gap_lower_checks()
     recs = (cliff + lawson + cm + fin + exl + sw + rec5 + hw6 + w7 + h8 + h9 + r10 + r11
             + r12 + r13 + r14 + r15 + r16 + r17 + r18 + r19 + r20 + r21 + r22 + r23
             + r25 + r26 + r27 + r28 + r29 + r30 + r31 + r32 + r33 + r34 + r35
@@ -2970,7 +2989,7 @@ def main():
             + r508 + r509 + r510 + r511 + r512 + r513 + r514 + r515
             + r516 + r517 + r518 + r519 + r520 + r521 + r522 + r523 + r524 + r537
             + r538 + r539 + r540 + r541 + r542 + r543 + r544 + r545 + r546 + r547
-            + r548 + r549 + r550 + r551)
+            + r548 + r549 + r550 + r551 + r552)
     with open(BENCH / "spectral_zeta_noncommutative_results.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
@@ -4244,6 +4263,13 @@ def main():
              f"R(lam) <= 4(n-1)^2(n-lam)/(n-2)^2, equality at lam = n/2, n): "
              f"holds = {all(r['holds'] for r in r551)}, endpoint equality = "
              f"{all(r['endpoint_gap_zero'] for r in r551)}. Not a Yau test.")
+    L.append("\n## Iteration 552: strict gap lower bound for the total remainder\n")
+    L.append(f"- `zetaExcess_tsum_remainder_tsum_gt_gap`, "
+             f"`commutator_zeta_remainder_tsum_gt_gap` "
+             f"(EXACT rational, HYPOTHETICAL 21-pt lam grid, n = 3..10; "
+             f"n - lam < R(lam) for lam < n, equality at lam = n): "
+             f"holds = {all(r['holds'] for r in r552)}, equality at n = "
+             f"{all(r['equality_at_n'] for r in r552)}. Not a Yau test.")
     (RESULTS / "spectral_zeta_noncommutative_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
 

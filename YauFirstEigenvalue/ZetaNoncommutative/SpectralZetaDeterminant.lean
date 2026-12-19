@@ -3089,4 +3089,19 @@ theorem zetaExcess_tsum_remainder_tsum_le_chord {lam n : ℝ} (hn : 2 < n)
   rw [div_le_div_iff₀ (by nlinarith) (by positivity)]
   nlinarith [mul_le_mul_of_nonneg_left hsq hA]
 
+/-! ### Iteration 552: strict gap lower bound for the total remainder off `λ = n` -/
+
+/-- For `n > 2` and `n/2 ≤ λ < n`, the total remainder strictly exceeds the gap:
+`n - λ < (n-1)²(n-λ)/(λ-1)²`, since `(λ-1)² < (n-1)²`. Strict refinement of
+`zetaExcess_tsum_remainder_tsum_ge_gap`. Elementary; it does not prove Yau. -/
+theorem zetaExcess_tsum_remainder_tsum_gt_gap {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hlt : lam < n) :
+    n - lam < ∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j) := by
+  rw [(zetaExcess_tsum_remainder_hasSum hn hl hlt.le).tsum_eq]
+  have hl1 : 0 < lam - 1 := by linarith
+  rw [lt_div_iff₀ (pow_pos hl1 2)]
+  have hsq : (lam - 1) ^ 2 < (n - 1) ^ 2 := by nlinarith
+  nlinarith [mul_lt_mul_of_pos_left hsq (by linarith : (0 : ℝ) < n - lam)]
+
 end YauFirstEigenvalue.ZetaNoncommutative

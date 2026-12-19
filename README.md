@@ -836,6 +836,10 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 551: `zetaExcess_tsum_remainder_tsum_le_chord` and
   `commutator_zeta_remainder_tsum_le_chord` (proved; same hypotheses): the total remainder is at
   most the chord 4(n−1)²(n−λ)/(n−2)² on [n/2, n]; exact-rational numerics check it. Not Yau.
+  (This restates iteration 545's `..._le_gap`.)
+  Iteration 552: `zetaExcess_tsum_remainder_tsum_gt_gap` and
+  `commutator_zeta_remainder_tsum_gt_gap` (proved; hypotheses n/2 ≤ λ₁ < n): strict bound
+  n − λ < total remainder, refining iteration 544; exact-rational numerics check it. Not Yau.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas
