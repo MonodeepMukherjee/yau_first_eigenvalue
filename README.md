@@ -6,7 +6,7 @@
 ![Lean](https://img.shields.io/badge/Lean-v4.36.0-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-v4.36.0-blueviolet)
 ![sorry-free](https://img.shields.io/badge/sorry%20%2F%20axiom-0-brightgreen)
-![theorems](https://img.shields.io/badge/theorems-917-orange)
+![theorems](https://img.shields.io/badge/theorems-467-orange)
 
 **Lean 4 formalization, a formal audit of a claimed proof, and large-scale numerics on an open problem from Yau's 1982 list. The work was driven by an AI proof-search loop.**
 
@@ -20,7 +20,7 @@
 
 - **Verifier-grounded result.** A Lean kernel located a concrete gap in a 2025 arXiv claimed proof of a 40-year-old conjecture. [Axiom audit](scripts/audit/Axioms.lean), run in CI: the headline theorems use only `propext`, `Classical.choice` and `Quot.sound`, with no `sorryAx`.
 - **Agent built and evaluated honestly.** AIDE² is a two-loop LLM prover (a strategy LLM over a tactic bandit, with the Lean kernel as the only judge). Its logged runs are small, and the report includes the cases where a no-LLM symbolic baseline beat it.
-- **Scale and rigor.** 917 theorems in 15k lines of Lean, 0 `sorry`, 40+ attack routes, and every unproved input stated as an explicit hypothesis.
+- **Scale and rigor.** 467 theorems in 8.2k lines of Lean, all built in CI with 0 `sorry`. Every unproved input is stated as an explicit hypothesis. 47 speculative modules were [archived](experimental/) rather than padded into the headline count.
 - **Negative results reported.** [What didn't work](docs/LESSONS.md): most of the theorem count only restates the gap, and the writeup says so.
 
 ## Why this matters for AI
@@ -52,7 +52,7 @@ The upper bound $\lambda_1 \le n$ is classical: the ambient coordinates $x_i$ sa
 flowchart LR
     A["Literature<br/>reductions"] --> B["Lean 4 / Mathlib<br/>formalization<br/>(hypotheses explicit)"]
     B --> C{"Lean kernel"}
-    C -- checks --> D["917 theorems<br/>0 sorry · 0 axiom"]
+    C -- checks --> D["467 theorems<br/>0 sorry · 0 axiom"]
     E["AIDE² agent<br/>outer: strategy LLM<br/>inner: tactic bandit"] -->|drafts proofs| C
     C -->|errors| E
     F["Numerics<br/>FEM / DEC / SDP / Lanczos"] -->|cross-check & falsify| B
@@ -112,13 +112,13 @@ Numerics are used adversarially. For example, the four-pillar sheaf check found 
 
 <div align="center">
 
-| 124 Lean files | 15,455 Lean lines | 917 theorems | 0 `sorry` / `axiom` |
+| 47 core Lean files | 8,182 Lean lines | 467 theorems | 0 `sorry` / `axiom` |
 |:-:|:-:|:-:|:-:|
 | **94 Python attack scripts** | **27 benchmark datasets** | **60+ figures** | **268 commits** |
 
 </div>
 
-Over **40 independent mathematical attack routes** were each formalized, tested numerically, or both. They span geometric measure theory (Allard, Brakke flow, calibrated cones), spectral geometry (heat kernels, Selberg trace, spectral zeta and Connes triples), PDE (De Giorgi, Faber–Krahn, Steklov/DtN), complex and Kähler geometry, optimal transport (Bakry–Émery $\Gamma_2$), microlocal analysis, tropical and Berkovich skeleta, SDP and sum-of-squares certificates, and spin$^c$ Dirac operators.
+Over **40 independent mathematical attack routes** were each formalized, tested numerically, or both. The routes that only reformulated the problem were [archived](experimental/) after review; the core library keeps the ones that carry weight. They span geometric measure theory (Allard, Brakke flow, calibrated cones), spectral geometry (heat kernels, Selberg trace, spectral zeta and Connes triples), PDE (De Giorgi, Faber–Krahn, Steklov/DtN), complex and Kähler geometry, optimal transport (Bakry–Émery $\Gamma_2$), microlocal analysis, tropical and Berkovich skeleta, SDP and sum-of-squares certificates, and spin$^c$ Dirac operators.
 
 <p align="center">
   <img src="docs/figures/effort_by_area.png" width="49%" alt="Lean lines and theorems by area">
@@ -135,7 +135,7 @@ Over **40 independent mathematical attack routes** were each formalized, tested 
 | <img src="docs/figures/huisken_mcf_entropy.png" width="280"><br/>Huisken MCF entropy | <img src="docs/figures/perelman_w_entropy.png" width="280"><br/>Perelman $\mathcal W$-entropy | <img src="docs/figures/tropical_berkovich_spectral_bridge_4k.png" width="280"><br/>Tropical / Berkovich skeleton |
 | <img src="docs/figures/frolicher_nijenhuis_gap.png" width="280"><br/>Frölicher–Nijenhuis torsion gap | <img src="docs/figures/friedrich_spinor_dirac.png" width="280"><br/>Friedrich spinor Dirac bound | <img src="docs/figures/allard_epsilon_regularity.png" width="280"><br/>Allard ε-regularity |
 
-More figures are in [`docs/figures/`](docs/figures), [`visuals/`](visuals) and [`visualizations/`](visualizations).
+Some panels show numerics for routes that were later archived. More figures are in [`docs/figures/`](docs/figures), [`visuals/`](visuals) and [`visualizations/`](visualizations).
 
 ## AIDE²: the proof-search agent
 
@@ -157,7 +157,8 @@ lake env lean scripts/audit/Axioms.lean   # axiom audit of headline theorems
 ## Repository map
 
 ```text
-YauFirstEigenvalue/     Lean: ChoiWang, Inequalities, Submanifold, GMT, ZetaNoncommutative, Frontier, …
+YauFirstEigenvalue/     Core Lean library (all built in CI): ChoiWang, Inequalities, Submanifold, GMT, …
+experimental/           47 archived speculative modules (not built; see its README)
 src/  tests/            AIDE² two-loop prover and its tests
 numerics/               Discrete Laplacians, SDP/SOS, Lanczos sweeps, figure generation
 scripts/attacks/        40+ attack scripts (run from repo root)

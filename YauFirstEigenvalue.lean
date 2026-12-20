@@ -1,38 +1,7 @@
 module
-
-public import YauFirstEigenvalue.Submanifold.ONeillSubmersion
-public import YauFirstEigenvalue.Topology.MorsePersistentHomology
-public import YauFirstEigenvalue.Arithmetic.ArithmeticTensorSpectrum
-public import YauFirstEigenvalue.OptimalTransport.WassersteinSpectrum
-public import YauFirstEigenvalue.Spinor.DiracSpinorSpectrum
-public import YauFirstEigenvalue.Hodge.HodgePeriodJacobian
-public import YauFirstEigenvalue.ComplexGeom.ComplexMongeAmpereSpectrum
-public import YauFirstEigenvalue.Isoperimetric.CheegerIsoperimetricSpectrum
-public import YauFirstEigenvalue.RicciFlow.RicciYamabeSpectrum
-public import YauFirstEigenvalue.Selberg.SelbergGeodesicTrace
-public import YauFirstEigenvalue.HeatKernel.HeatKernelTraceSpectrum
-public import YauFirstEigenvalue.MinMax.MinMaxSweepoutSpectrum
 public import YauFirstEigenvalue.Conformal.HerschCenterOfMass
-public import YauFirstEigenvalue.Conformal.ConformalVolumeSpectrum
-public import YauFirstEigenvalue.Spectral.BoundaryFluxTruncation
-public import YauFirstEigenvalue.Spectral.SO4CasimirReilly
-public import YauFirstEigenvalue.Sobolev.AmbientDeGiorgiCoupling
-public import YauFirstEigenvalue.Sobolev.DeGiorgiGenusSurgery
-public import YauFirstEigenvalue.ZetaNoncommutative.SpectralZetaDeterminant
-public import YauFirstEigenvalue.ZetaNoncommutative.ConnesDiracTriple
-public import YauFirstEigenvalue.Sobolev.MinimalFaberKrahn
-public import YauFirstEigenvalue.Kahler.KahlerSurgery
-public import YauFirstEigenvalue.Toric.ToricMomentSpectrum
-public import YauFirstEigenvalue.Tropical.BerkovichMetricGraph
-public import YauFirstEigenvalue.Tropical.MomentPolytopeSpectrum
 public import YauFirstEigenvalue.Reflection.CoxeterNodalDomains
-public import YauFirstEigenvalue.Sobolev.ComplexSobolevTruncation
-public import YauFirstEigenvalue.Sobolev.ImmersedCounterexample
-public import YauFirstEigenvalue.Inequalities.KahlerEinsteinFutaki
-public import YauFirstEigenvalue.Inequalities.PerelmanWEntropy
 public import YauFirstEigenvalue.GMT.AllardRegularity
-public import YauFirstEigenvalue.GMT.HuiskenMcfEntropy
-public import YauFirstEigenvalue.Submanifold.FriedrichSpinorDirac
 public import YauFirstEigenvalue.Inequalities.CartanMunznerHigherOrder
 public import YauFirstEigenvalue.Inequalities.SosSpectralCertificate
 public import YauFirstEigenvalue.CliffordSpectrum
@@ -47,7 +16,6 @@ public import YauFirstEigenvalue.Inequalities.HeintzeKarcherFocal
 public import YauFirstEigenvalue.Inequalities.ChoeSoretInvariance
 public import YauFirstEigenvalue.Inequalities.FaceReflection
 public import YauFirstEigenvalue.Inequalities.HerschBalancing
-public import YauFirstEigenvalue.GMT.CalabiYauStenzelConifold
 public import YauFirstEigenvalue.Inequalities.TangYanIntegral
 public import YauFirstEigenvalue.Inequalities.JacobiIndexCount
 public import YauFirstEigenvalue.Inequalities.HyperkahlerReduction
@@ -72,23 +40,7 @@ public import YauFirstEigenvalue.GMT.BrakkeFlowGeneral
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
-public import YauFirstEigenvalue.Sobolev.AmbientHarmonicTruncation
-import YauFirstEigenvalue.Frobenius.FrobeniusLawsonRigidity
-import YauFirstEigenvalue.Frontier.TenNewAttacks
-import YauFirstEigenvalue.Frontier.ConformalBootstrapSDP
-import YauFirstEigenvalue.Frontier.BarHijaziSpincDirac
-import YauFirstEigenvalue.Frontier.FukayaFloerSpectral
-import YauFirstEigenvalue.Frontier.ComplexAlgebraicTopology
-import YauFirstEigenvalue.Frontier.TopologicalSpectralAttacks
-import YauFirstEigenvalue.Frontier.ReidemeisterFranzTorsion
-import YauFirstEigenvalue.Frontier.AlgebraicHyperbolicTopology
-import YauFirstEigenvalue.Frontier.LanglandsAutomorphicSpectrum
-import YauFirstEigenvalue.Frontier.ConnesSpectralTriple
-import YauFirstEigenvalue.Frontier.MotivicHomotopySpectrum
-import YauFirstEigenvalue.Frontier.RiemannianTopologySpectrum
 import YauFirstEigenvalue.Spectral.ReillySOEquivariant
-import YauFirstEigenvalue.Microlocal.SemiclassicalDefect
-import YauFirstEigenvalue.Microlocal.AmbientEgorovJacobi
 
 
 

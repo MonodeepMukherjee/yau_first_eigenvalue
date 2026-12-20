@@ -22,6 +22,8 @@ custom axioms.
    $\lambda_1^{-1}-n^{-1} = (n\lVert u\rVert^2-\lVert[D,u]\rVert^2)/(n\lVert[D,u]\rVert^2)$). They are
    correct, but none of them closes the gap. **Lesson:** theorem count is a vanity metric. The
    metric that matters is whether a hypothesis was *discharged*.
+   These modules, along with other speculative routes (47 in total), now live in
+   [`experimental/`](../experimental) and are excluded from the build and the headline numbers.
 2. **Conditional routes with false premises.** The four-pillar sheaf numerics showed that the Verdier
    coercivity hypothesis fails on Lawson meshes (flux-pairing rank 2, not 4). **Lesson:** run cheap
    numerical falsification *before* formalizing a conditional route.
