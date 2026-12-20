@@ -1,0 +1,355 @@
+{
+  "A": {
+    "max_abs_gap": 4.8086887103004905e-05,
+    "note": "argmax of lambda_1 over radius coincides with minimal radius; value n"
+  },
+  "B": {
+    "N": 14,
+    "vertices": 196,
+    "lam1_fem": 1.9999999999999716,
+    "lam1_sdp": 2.0000000000928457,
+    "sdp_seconds": 0.526252031326294,
+    "target": 2.0,
+    "area_fem": 19.41010189112585,
+    "area_exact": 19.739208802178716
+  },
+  "C": {
+    "lam1_uniform": 1.9999999999999716,
+    "lam1_optimized": 2.799997370460705,
+    "rho_min": 0.1999993708033609,
+    "rho_max": 1.4002155859731067,
+    "rho_std": 0.5656862697804063,
+    "seconds": 33.80766797065735,
+    "note": "weights are a convex surrogate for conformal deformations; gain measures how far the minimal metric is from lambda_1-extremal in this class"
+  },
+  "D": {
+    "rows": [
+      {
+        "n": 2,
+        "k": 1,
+        "basis": 34,
+        "lam1_ritz_mc": 1.958422153471139,
+        "ratio": 0.9792110767355695,
+        "heldout_rayleigh": 1.985349599707917,
+        "heldout_ratio": 0.9926747998539585
+      },
+      {
+        "n": 3,
+        "k": 1,
+        "basis": 55,
+        "lam1_ritz_mc": 2.892025424090144,
+        "ratio": 0.9640084746967147,
+        "heldout_rayleigh": 2.988074269643248,
+        "heldout_ratio": 0.9960247565477492
+      },
+      {
+        "n": 4,
+        "k": 1,
+        "basis": 83,
+        "lam1_ritz_mc": 3.8801314488992293,
+        "ratio": 0.9700328622248073,
+        "heldout_rayleigh": 4.031991390486591,
+        "heldout_ratio": 1.0079978476216478
+      },
+      {
+        "n": 4,
+        "k": 2,
+        "basis": 83,
+        "lam1_ritz_mc": 3.915549422691209,
+        "ratio": 0.9788873556728023,
+        "heldout_rayleigh": 3.9450799298631636,
+        "heldout_ratio": 0.9862699824657909
+      },
+      {
+        "n": 5,
+        "k": 1,
+        "basis": 119,
+        "lam1_ritz_mc": 4.871024216488308,
+        "ratio": 0.9742048432976617,
+        "heldout_rayleigh": 5.126163629704135,
+        "heldout_ratio": 1.025232725940827
+      },
+      {
+        "n": 5,
+        "k": 2,
+        "basis": 119,
+        "lam1_ritz_mc": 4.8294697864667455,
+        "ratio": 0.9658939572933491,
+        "heldout_rayleigh": 5.019962424432646,
+        "heldout_ratio": 1.0039924848865291
+      },
+      {
+        "n": 6,
+        "k": 1,
+        "basis": 164,
+        "lam1_ritz_mc": 5.777453457157353,
+        "ratio": 0.9629089095262255,
+        "heldout_rayleigh": 6.078237335953758,
+        "heldout_ratio": 1.013039555992293
+      },
+      {
+        "n": 6,
+        "k": 2,
+        "basis": 164,
+        "lam1_ritz_mc": 5.715929964101296,
+        "ratio": 0.9526549940168826,
+        "heldout_rayleigh": 5.976037406437687,
+        "heldout_ratio": 0.9960062344062811
+      },
+      {
+        "n": 6,
+        "k": 3,
+        "basis": 164,
+        "lam1_ritz_mc": 5.773432824941082,
+        "ratio": 0.962238804156847,
+        "heldout_rayleigh": 6.024515253236728,
+        "heldout_ratio": 1.0040858755394546
+      },
+      {
+        "n": 7,
+        "k": 1,
+        "basis": 219,
+        "lam1_ritz_mc": 6.644330994382882,
+        "ratio": 0.9491901420546974,
+        "heldout_rayleigh": 7.1250933227544975,
+        "heldout_ratio": 1.017870474679214
+      },
+      {
+        "n": 7,
+        "k": 2,
+        "basis": 219,
+        "lam1_ritz_mc": 6.748049674713956,
+        "ratio": 0.964007096387708,
+        "heldout_rayleigh": 6.974476701443404,
+        "heldout_ratio": 0.9963538144919148
+      },
+      {
+        "n": 7,
+        "k": 3,
+        "basis": 219,
+        "lam1_ritz_mc": 6.745615492100235,
+        "ratio": 0.9636593560143193,
+        "heldout_rayleigh": 7.0928001842150685,
+        "heldout_ratio": 1.0132571691735812
+      },
+      {
+        "n": 8,
+        "k": 1,
+        "basis": 65,
+        "lam1_ritz_mc": 7.708019968653357,
+        "ratio": 0.9635024960816696,
+        "heldout_rayleigh": 8.068609357500582,
+        "heldout_ratio": 1.0085761696875728
+      },
+      {
+        "n": 8,
+        "k": 2,
+        "basis": 65,
+        "lam1_ritz_mc": 7.716038262563185,
+        "ratio": 0.9645047828203981,
+        "heldout_rayleigh": 8.005950076399797,
+        "heldout_ratio": 1.0007437595499746
+      },
+      {
+        "n": 8,
+        "k": 3,
+        "basis": 65,
+        "lam1_ritz_mc": 7.711774752217767,
+        "ratio": 0.9639718440272209,
+        "heldout_rayleigh": 8.097802376217533,
+        "heldout_ratio": 1.0122252970271917
+      },
+      {
+        "n": 8,
+        "k": 4,
+        "basis": 65,
+        "lam1_ritz_mc": 7.696212275514837,
+        "ratio": 0.9620265344393546,
+        "heldout_rayleigh": 7.96665462531184,
+        "heldout_ratio": 0.99583182816398
+      },
+      {
+        "n": 9,
+        "k": 1,
+        "basis": 77,
+        "lam1_ritz_mc": 8.662827399147844,
+        "ratio": 0.9625363776830937,
+        "heldout_rayleigh": 9.094580954086549,
+        "heldout_ratio": 1.0105089948985055
+      },
+      {
+        "n": 9,
+        "k": 2,
+        "basis": 77,
+        "lam1_ritz_mc": 8.669734992354606,
+        "ratio": 0.9633038880394006,
+        "heldout_rayleigh": 8.992120341809482,
+        "heldout_ratio": 0.9991244824232758
+      },
+      {
+        "n": 9,
+        "k": 3,
+        "basis": 77,
+        "lam1_ritz_mc": 8.556584331473811,
+        "ratio": 0.950731592385979,
+        "heldout_rayleigh": 9.05612718626941,
+        "heldout_ratio": 1.0062363540299346
+      },
+      {
+        "n": 9,
+        "k": 4,
+        "basis": 77,
+        "lam1_ritz_mc": 8.650236171804591,
+        "ratio": 0.9611373524227323,
+        "heldout_rayleigh": 8.951258223959304,
+        "heldout_ratio": 0.9945842471065893
+      },
+      {
+        "n": 10,
+        "k": 1,
+        "basis": 90,
+        "lam1_ritz_mc": 9.586515135639793,
+        "ratio": 0.9586515135639793,
+        "heldout_rayleigh": 10.091729675101819,
+        "heldout_ratio": 1.009172967510182
+      },
+      {
+        "n": 10,
+        "k": 2,
+        "basis": 90,
+        "lam1_ritz_mc": 9.558034972297602,
+        "ratio": 0.9558034972297602,
+        "heldout_rayleigh": 10.03611649957169,
+        "heldout_ratio": 1.003611649957169
+      },
+      {
+        "n": 10,
+        "k": 3,
+        "basis": 90,
+        "lam1_ritz_mc": 9.55912469622973,
+        "ratio": 0.955912469622973,
+        "heldout_rayleigh": 9.995257983885242,
+        "heldout_ratio": 0.9995257983885242
+      },
+      {
+        "n": 10,
+        "k": 4,
+        "basis": 90,
+        "lam1_ritz_mc": 9.457399744204334,
+        "ratio": 0.9457399744204334,
+        "heldout_rayleigh": 10.017775130304699,
+        "heldout_ratio": 1.0017775130304698
+      },
+      {
+        "n": 10,
+        "k": 5,
+        "basis": 90,
+        "lam1_ritz_mc": 9.50169452473282,
+        "ratio": 0.950169452473282,
+        "heldout_rayleigh": 10.033304714523737,
+        "heldout_ratio": 1.0033304714523736
+      },
+      {
+        "n": 11,
+        "k": 1,
+        "basis": 104,
+        "lam1_ritz_mc": 10.55025769993775,
+        "ratio": 0.9591143363579774,
+        "heldout_rayleigh": 11.13502140607884,
+        "heldout_ratio": 1.0122746732798946
+      },
+      {
+        "n": 11,
+        "k": 2,
+        "basis": 104,
+        "lam1_ritz_mc": 10.285445232797922,
+        "ratio": 0.935040475708902,
+        "heldout_rayleigh": 10.93194421043753,
+        "heldout_ratio": 0.9938131100397755
+      },
+      {
+        "n": 11,
+        "k": 3,
+        "basis": 104,
+        "lam1_ritz_mc": 10.514070558240952,
+        "ratio": 0.955824596203723,
+        "heldout_rayleigh": 11.10692359087874,
+        "heldout_ratio": 1.0097203264435217
+      },
+      {
+        "n": 11,
+        "k": 4,
+        "basis": 104,
+        "lam1_ritz_mc": 10.449420557864293,
+        "ratio": 0.9499473234422084,
+        "heldout_rayleigh": 11.11787960223396,
+        "heldout_ratio": 1.0107163274758146
+      },
+      {
+        "n": 11,
+        "k": 5,
+        "basis": 104,
+        "lam1_ritz_mc": 10.500597510755327,
+        "ratio": 0.9545997737050297,
+        "heldout_rayleigh": 10.982261686834045,
+        "heldout_ratio": 0.9983874260758223
+      },
+      {
+        "n": 12,
+        "k": 1,
+        "basis": 119,
+        "lam1_ritz_mc": 11.33969438768351,
+        "ratio": 0.9449745323069592,
+        "heldout_rayleigh": 11.99333958274539,
+        "heldout_ratio": 0.9994449652287826
+      },
+      {
+        "n": 12,
+        "k": 2,
+        "basis": 119,
+        "lam1_ritz_mc": 11.3821648066859,
+        "ratio": 0.9485137338904917,
+        "heldout_rayleigh": 12.077207028773163,
+        "heldout_ratio": 1.0064339190644302
+      },
+      {
+        "n": 12,
+        "k": 3,
+        "basis": 119,
+        "lam1_ritz_mc": 11.422993090225233,
+        "ratio": 0.9519160908521028,
+        "heldout_rayleigh": 11.971140351349975,
+        "heldout_ratio": 0.9975950292791645
+      },
+      {
+        "n": 12,
+        "k": 4,
+        "basis": 119,
+        "lam1_ritz_mc": 11.398536776817899,
+        "ratio": 0.949878064734825,
+        "heldout_rayleigh": 12.071454189100788,
+        "heldout_ratio": 1.005954515758399
+      },
+      {
+        "n": 12,
+        "k": 5,
+        "basis": 119,
+        "lam1_ritz_mc": 11.471189954403826,
+        "ratio": 0.9559324962003188,
+        "heldout_rayleigh": 12.157008575324795,
+        "heldout_ratio": 1.0130840479437329
+      },
+      {
+        "n": 12,
+        "k": 6,
+        "basis": 119,
+        "lam1_ritz_mc": 11.366032428751701,
+        "ratio": 0.9471693690626418,
+        "heldout_rayleigh": 12.285126067573241,
+        "heldout_ratio": 1.0237605056311034
+      }
+    ],
+    "max_rel_err": 0.06495952429109797,
+    "max_heldout_rel_err": 0.025232725940826928
+  }
+}
