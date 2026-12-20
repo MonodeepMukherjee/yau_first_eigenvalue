@@ -7,6 +7,7 @@
 ![Mathlib](https://img.shields.io/badge/Mathlib-v4.36.0-blueviolet)
 ![sorry-free](https://img.shields.io/badge/sorry%20%2F%20axiom-0-brightgreen)
 ![theorems](https://img.shields.io/badge/theorems-467-orange)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Lean 4 formalization, a formal audit of a claimed proof, and large-scale numerics on an open problem from Yau's 1982 list. The work was driven by an AI proof-search loop.**
 
@@ -181,4 +182,4 @@ See [`CITATION.cff`](CITATION.cff).
 
 ## License
 
-No license has been chosen yet; all rights reserved by the author. Issues and pull requests from formalizers and geometers are welcome.
+Released under the [MIT License](LICENSE). Issues and pull requests from formalizers and geometers are welcome.
