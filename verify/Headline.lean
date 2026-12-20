@@ -1,0 +1,88 @@
+/-
+Headline results of the repository, restated in full so a reviewer can read every hypothesis
+without opening the library. Each `example` is closed by the library theorem; the
+`#print axioms` lines must list only `propext`, `Classical.choice` and `Quot.sound`.
+
+Run: `scripts/verify_headline.sh`
+-/
+import YauFirstEigenvalue.Inequalities.ZengAudit
+import YauFirstEigenvalue.CliffordSpectrum
+import YauFirstEigenvalue.ChoiWang
+import YauFirstEigenvalue.Inequalities.CoordinateIntegral
+import YauFirstEigenvalue.Inequalities.JacobiIndexCount
+import YauFirstEigenvalue.Inequalities.SimonsIdentity
+
+open MeasureTheory Filter Topology Module
+
+/-! ### (1) Audit of Zeng, arXiv:2508.06123, §8.2
+
+`ZengInference` is the step "R continuous, `u k → x`, `R (u k) → R x`, hence `inf R = R x`". -/
+
+/-- The inference used to conclude `λ₁ = n` is false. -/
+example : ¬ YauFirstEigenvalue.ZengAudit.ZengInference :=
+  YauFirstEigenvalue.ZengAudit.not_zengInference
+
+/-- What the step does give: `R (u k) → c` implies only `inf R ≤ c` (here `λ₁ ≤ n`). -/
+example {X : Type*} (R : X → ℝ) (hR : BddBelow (Set.range R)) (u : ℕ → X) (c : ℝ)
+    (hu : Tendsto (fun k => R (u k)) atTop (𝓝 c)) : sInf (Set.range R) ≤ c :=
+  YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper R hR u c hu
+
+/-- On the equator `Sⁿ ⊂ Sⁿ⁺¹`: `λ₁ = n`, yet degree 2 has eigenvalue `2(n+1) > n`, which the
+same argument would "prove" to be `λ₁`. -/
+example (n : ℕ) (hn : 1 ≤ n) :
+    IsLeast {μ | ∃ j : ℕ, 1 ≤ j ∧ μ = YauFirstEigenvalue.Clifford.sphereEigenvalue n j 1}
+        (n : ℝ) ∧
+      YauFirstEigenvalue.Clifford.sphereEigenvalue n 2 1 ∈
+        {μ | ∃ j : ℕ, 1 ≤ j ∧ μ = YauFirstEigenvalue.Clifford.sphereEigenvalue n j 1} ∧
+      (n : ℝ) < YauFirstEigenvalue.Clifford.sphereEigenvalue n 2 1 :=
+  YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator n hn
+
+/-! ### (2) Yau's conjecture for every Clifford hypersurface `Sᵏ(√(k/n)) × Sⁿ⁻ᵏ(√((n-k)/n))`
+
+Input: the classical sphere spectrum `j(j+m-1)/r²` (the definition `sphereEigenvalue`). The
+minimization over all `(j, l) ≠ (0, 0)` is proved, with no other hypothesis. -/
+example (n k : ℕ) (hk : 1 ≤ k) (hkn : k < n) :
+    IsLeast {E | ∃ j l : ℕ, (j, l) ≠ (0, 0) ∧
+      E = YauFirstEigenvalue.Clifford.cliffordEigenvalue n k j l} (n : ℝ) :=
+  YauFirstEigenvalue.Clifford.yau_clifford n k hk hkn
+
+/-! ### (3) The coordinate upper bound `λ₁ ≤ n`, with Mathlib integrals
+
+Hypotheses: per-coordinate Rayleigh inequalities, `∑ xᵢ² = 1` and `∑ |∇xᵢ|² = n` pointwise. -/
+example {X ι : Type*} [MeasurableSpace X] [Fintype ι] (μ : Measure X) [IsFiniteMeasure μ]
+    (hvol : μ Set.univ ≠ 0) (n : ℕ) (x g : ι → X → ℝ) (lam : ℝ)
+    (hx : ∀ i, Integrable (fun p => x i p ^ 2) μ) (hg : ∀ i, Integrable (g i) μ)
+    (hray : ∀ i, lam * ∫ p, x i p ^ 2 ∂μ ≤ ∫ p, g i p ∂μ)
+    (hsphere : ∀ p, ∑ i, x i p ^ 2 = 1) (hgrad : ∀ p, ∑ i, g i p = n) : lam ≤ n :=
+  YauFirstEigenvalue.Inequalities.coordinate_upper_bound_integral μ hvol n x g lam hx hg hray
+    hsphere hgrad
+
+/-! ### (4) Choi–Wang `λ₁ ≥ n/2`
+
+`EmbeddedMinimalHypersurface n` bundles the integrated Reilly inequality on the Frankel-selected
+component as a *named field* (`h_reilly_selected`), not an axiom. -/
+example (n : ℕ) (M : YauFirstEigenvalue.EmbeddedMinimalHypersurface n) :
+    (n : ℝ) / 2 ≤ M.lambda1 :=
+  YauFirstEigenvalue.choi_wang_lower_bound n M
+
+/-! ### (5) Any counterexample has Morse index `≥ 6` (abstract Jacobi form) -/
+example {E : Type*} [AddCommGroup E] [Module ℝ E] (D M P : LinearMap.BilinForm ℝ E)
+    (V : Submodule ℝ E) (N : ℕ) (hN : 1 ≤ N)
+    (hRay : ∀ u ∈ V, D u u ≤ 2 * M u u) (hP : ∀ u ∈ V, u ≠ 0 → 0 < P u u)
+    (hdim : finrank ℝ V = 5 + N) :
+    (6 : ℕ∞) ≤ YauFirstEigenvalue.JacobiIndex.morseIndex (D - 2 • M - P) :=
+  YauFirstEigenvalue.JacobiIndex.six_le_index_of_counterexample D M P V N hN hRay hP hdim
+
+/-! ### (6) Simons gap: `|A|² ∈ {0, n}` from the integrated Simons identity -/
+example (n : ℕ) (a g : ℝ) (ha : 0 ≤ a) (hg : 0 ≤ g) (hs : g + ((n : ℝ) - a) * a = 0)
+    (hp : a ≤ n) : a = 0 ∨ a = n :=
+  YauFirstEigenvalue.Inequalities.simons_gap_dichotomy n a g ha hg hs hp
+
+#print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
+#print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
+#print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
+#print axioms YauFirstEigenvalue.Clifford.yau_clifford
+#print axioms YauFirstEigenvalue.Inequalities.coordinate_upper_bound_integral
+#print axioms YauFirstEigenvalue.choi_wang_lower_bound
+#print axioms YauFirstEigenvalue.JacobiIndex.six_le_index_of_counterexample
+#print axioms YauFirstEigenvalue.Inequalities.simons_gap_dichotomy

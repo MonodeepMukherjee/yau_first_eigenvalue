@@ -21,7 +21,7 @@ depends on.
 ## Headline: a formal audit of a claimed proof
 
 [Zeng, arXiv:2508.06123](https://arxiv.org/abs/2508.06123) claims a proof of Yau's conjecture.
-[`Inequalities/ZengAudit.lean`](../YauFirstEigenvalue/Inequalities/ZengAudit.lean) isolates the
+[`Inequalities/ZengAudit.lean`](YauFirstEigenvalue/Inequalities/ZengAudit.lean) isolates the
 decisive step of §8.2 and checks it in Lean, with no `sorry` and no `axiom`.
 
 | Lean theorem | What it shows |
@@ -47,7 +47,7 @@ recheck it with `lake build`.
 | **AIDE² proof search** | Two-loop LLM agent: the outer loop rewrites the strategy, the inner loop is a Lean tactic bandit. Search trees and verified proofs are logged; see [below](#aide-proof-search) |
 
 <p align="center">
-  <img src="figures/roadmap.png" alt="The window n/2 ≤ λ₁ ≤ n and what is formalized" width="900">
+  <img src="docs/figures/roadmap.png" alt="The window n/2 ≤ λ₁ ≤ n and what is formalized" width="900">
 </p>
 
 ## Status
@@ -130,15 +130,15 @@ are in `benchmarks/yau_hyperkahler.json`.
 
 ### Brakke flow (weak MCF) and $\lambda_1$
 
-[`GMT/BrakkeFlow.lean`](../YauFirstEigenvalue/GMT/BrakkeFlow.lean) gives a scalar skeleton of the Brakke-flow route, with zero `sorry` and no global `axiom`. It covers the time-integrated Brakke inequality and mass monotonicity, and shows that stationary varifolds are static Brakke flows. It also includes Huisken Gaussian-density bounds, a White-regularity interface (low entropy ⇒ curvature bounds) and spectral-gap stability lemmas. The deep GMT inputs are structure fields. The step $\lambda_1(M_\infty)\ge n$ is still an **open hypothesis** (`SpectralTracking.lower_semicontinuous_at_limit`). Nothing here proves Yau's conjecture.
+[`GMT/BrakkeFlow.lean`](YauFirstEigenvalue/GMT/BrakkeFlow.lean) gives a scalar skeleton of the Brakke-flow route, with zero `sorry` and no global `axiom`. It covers the time-integrated Brakke inequality and mass monotonicity, and shows that stationary varifolds are static Brakke flows. It also includes Huisken Gaussian-density bounds, a White-regularity interface (low entropy ⇒ curvature bounds) and spectral-gap stability lemmas. The deep GMT inputs are structure fields. The step $\lambda_1(M_\infty)\ge n$ is still an **open hypothesis** (`SpectralTracking.lower_semicontinuous_at_limit`). Nothing here proves Yau's conjecture.
 
-[`numerics/brakke_flow_spectrum.py`](../numerics/brakke_flow_spectrum.py) is a sparse semi-implicit cotan MCF solver on $S^3$. It runs a perturbed Clifford torus and a bumpy great sphere back to the minimal surface, and $\lambda_1$ goes from 1.74→1.998 (torus) and from 1.82→2.000 (sphere). Mass decreases monotonically to $2\pi^2$ and $4\pi$. The run takes about 2 minutes on an M1. Figures: [λ₁ trajectory](../visualizations/brakke_lambda1_trajectory.png) and [Huisken density vs spectrum](../visualizations/huisken_monotonicity_vs_spectrum.png).
+[`numerics/brakke_flow_spectrum.py`](numerics/brakke_flow_spectrum.py) is a sparse semi-implicit cotan MCF solver on $S^3$. It runs a perturbed Clifford torus and a bumpy great sphere back to the minimal surface, and $\lambda_1$ goes from 1.74→1.998 (torus) and from 1.82→2.000 (sphere). Mass decreases monotonically to $2\pi^2$ and $4\pi$. The run takes about 2 minutes on an M1. Figures: [λ₁ trajectory](visualizations/brakke_lambda1_trajectory.png) and [Huisken density vs spectrum](visualizations/huisken_monotonicity_vs_spectrum.png).
 
-![Brakke λ1 trajectory](../visualizations/brakke_lambda1_trajectory.png)
+![Brakke λ1 trajectory](visualizations/brakke_lambda1_trajectory.png)
 
 #### General $S^{n+1}$ vs. $S^3$ stratification
 
-[`GMT/BrakkeFlowGeneral.lean`](../YauFirstEigenvalue/GMT/BrakkeFlowGeneral.lean) has zero `sorry` and no global `axiom`, and it is imported by `YauFirstEigenvalue.lean`.
+[`GMT/BrakkeFlowGeneral.lean`](YauFirstEigenvalue/GMT/BrakkeFlowGeneral.lean) has zero `sorry` and no global `axiom`, and it is imported by `YauFirstEigenvalue.lean`.
 
 | Regime | Lean content | Status |
 |---|---|---|
@@ -147,7 +147,7 @@ are in `benchmarks/yau_hyperkahler.json`.
 | $n\ge 7$ | `SingularSet`: $\dim_H\Sigma\le n-7\le n-2$, so $\Sigma$ has zero capacity. `rayleigh_invariant`: $R_V(u)=\int\lvert\nabla^V u\rvert^2/\int u^2$ does not change when $\Sigma$ is excised. | proved; capacity is a structure field |
 | $n=2$ ($S^3$) | `MultOneS3Limit` (Ilmanen / Bamler–Kleiner multiplicity one, plus the `no_concentration` interface). `liminf_ge_choiWang` gives $\liminf\lambda_1\ge1$. `liminf_ge_two` gives $\liminf\lambda_1\ge2$ **only under the hypothesis $\lambda_1(M_\infty)\ge2$**, which is Yau's conjecture for the limit and is **open** in general. | conditional |
 
-The solver [`numerics/brakke_s3_flow.py`](../numerics/brakke_s3_flow.py) runs an Allen–Cahn phase-field Brakke flow on stereographic $\mathbb R^3$ with the conformal weight $\lambda=2/(1+|y|^2)$. It uses sparse semi-implicit CG and runs on the CPU, taking about 22 min at $96^3$ on an M1. The $\{u=0\}$ level set is extracted by marching tetrahedra and pulled back to $S^3$, and $\lambda_1$ is computed on it with a cotan Laplacian.
+The solver [`numerics/brakke_s3_flow.py`](numerics/brakke_s3_flow.py) runs an Allen–Cahn phase-field Brakke flow on stereographic $\mathbb R^3$ with the conformal weight $\lambda=2/(1+|y|^2)$. It uses sparse semi-implicit CG and runs on the CPU, taking about 22 min at $96^3$ on an M1. The $\{u=0\}$ level set is extracted by marching tetrahedra and pulled back to $S^3$, and $\lambda_1$ is computed on it with a cotan Laplacian.
 
 Results at $96^3$, $\varepsilon=0.12$, $t\in[0,0.6]$:
 
@@ -165,59 +165,59 @@ The genus-2 level set is a proxy, not Lawson's $\xi_{2,1}$ itself, and the flow 
 
 A dumbbell neckpinch shows the failure mode that `no_concentration` excludes. Before the pinch, the global $\lambda_1$ sits at about 0.5–0.57, near the dumbbell's Cheeger value, and it drops to 0 when the surface splits into two components.
 
-![S³ spectral convergence](../visualizations/brakke_s3_spectral_convergence.png)
-![Neckpinch and capacity](../visualizations/brakke_singularity_rayleigh.png)
+![S³ spectral convergence](visualizations/brakke_s3_spectral_convergence.png)
+![Neckpinch and capacity](visualizations/brakke_singularity_rayleigh.png)
 
 ## Visual tour
 
 All figures are generated from the data checked into `benchmarks/` by
-[`numerics/make_figures.py`](../numerics/make_figures.py) (`python3 numerics/make_figures.py`).
+[`numerics/make_figures.py`](numerics/make_figures.py) (`python3 numerics/make_figures.py`).
 
 **What λ₁ = n looks like.** On the Clifford torus (the Lawson surface $\xi_{1,1}$), each ambient
 coordinate of $\mathbb{R}^4$ restricts to an eigenfunction with eigenvalue exactly $n = 2$.
 
-<p align="center"><img src="figures/clifford_torus.png" alt="Clifford torus colored by first eigenfunctions" width="820"></p>
+<p align="center"><img src="docs/figures/clifford_torus.png" alt="Clifford torus colored by first eigenfunctions" width="820"></p>
 
 **Numerical evidence on minimal surfaces in $\mathbb{S}^3$.** Discrete Laplacians on meshes of the
 Lawson surfaces $\xi_{m,k}$ (genus $mk$) and the Karcher–Pinkall–Sterling genus-6 surface. As the
 mesh is refined, $\lambda_1$ settles within about 0.15% of $n = 2$.
 
-<p align="center"><img src="figures/lawson_lambda1.png" alt="Discrete λ₁ of Lawson surfaces vs genus" width="760"></p>
+<p align="center"><img src="docs/figures/lawson_lambda1.png" alt="Discrete λ₁ of Lawson surfaces vs genus" width="760"></p>
 
 **Low spectrum.** No eigenvalue lands in the gap $(0, 2)$; the eigenvalue 2 has multiplicity 4,
 carried by the coordinate functions of $\mathbb{R}^4$.
 
-<p align="center"><img src="figures/lawson_spectrum.png" alt="Low Laplace spectra of Lawson surfaces" width="760"></p>
+<p align="center"><img src="docs/figures/lawson_spectrum.png" alt="Low Laplace spectra of Lawson surfaces" width="760"></p>
 
 **Clifford hypersurfaces (proved in Lean).** On $S^k(\sqrt{k/n})\times S^{n-k}(\sqrt{(n-k)/n})$ the
 spectrum is $\mu_{j,\ell} = \tfrac{n}{k}\,j(j+k-1) + \tfrac{n}{n-k}\,\ell(\ell+n-k-1)$; the minimum
 over $(j,\ell)\ne(0,0)$ is exactly $n$, attained at the degree-one modes (orange boxes).
 
-<p align="center"><img src="figures/clifford_spectrum.png" alt="Clifford spectrum and λ₁ = n" width="900"></p>
+<p align="center"><img src="docs/figures/clifford_spectrum.png" alt="Clifford spectrum and λ₁ = n" width="900"></p>
 
 **Convergence under refinement.** All 52 meshes together: the error $\lvert\lambda_1 - 2\rvert$ shrinks roughly like
 $1/V$ in the number of vertices $V$.
 
-<p align="center"><img src="figures/convergence.png" alt="Discrete λ₁ convergence under mesh refinement" width="900"></p>
+<p align="center"><img src="docs/figures/convergence.png" alt="Discrete λ₁ convergence under mesh refinement" width="900"></p>
 
 **Independent checks.** Heat traces against the Weyl term, $\lambda_1$ read off from heat-flow decay,
 and the focal geometry of $\xi_{m,1}$: each complementary side keeps half-width $\pi/4$ while the
 focal radius shrinks.
 
-<p align="center"><img src="figures/heat_and_focal.png" alt="Heat trace, heat-flow λ₁, and focal width" width="960"></p>
+<p align="center"><img src="docs/figures/heat_and_focal.png" alt="Heat trace, heat-flow λ₁, and focal width" width="960"></p>
 
 **Quaternionic symmetry in $S^7$.** Splitting the low spectrum by $Sp(1)$ spin shows that the
 $\lambda_1=6$ eigenspace consists only of the coordinates (spin $\frac12$). The invariant sector, where
 `counterexample_in_invariant_sector` puts any counterexample, starts at $\lambda=12$.
 
-<p align="center"><img src="figures/hyperkahler_spectrum.png" alt="Sp(1)-isotypic spectrum in S^7" width="860"></p>
+<p align="center"><img src="docs/figures/hyperkahler_spectrum.png" alt="Sp(1)-isotypic spectrum in S^7" width="860"></p>
 
 Through the quaternionic Hopf map $S^7\to S^4$, the invariant FKM hypersurface has zero structure
 angles. A rotated copy does not.
 
-<p align="center"><img src="figures/hyperkahler_hopf_projection.png" alt="Hopf projection colored by structure angles" width="960"></p>
+<p align="center"><img src="docs/figures/hyperkahler_hopf_projection.png" alt="Hopf projection colored by structure angles" width="960"></p>
 
-**Four-pillar sheaf framework.** [`numerics/sheaf_four_pillars.py`](../numerics/sheaf_four_pillars.py)
+**Four-pillar sheaf framework.** [`numerics/sheaf_four_pillars.py`](numerics/sheaf_four_pillars.py)
 (results in `numerics/output/sheaf_four_pillars.json`) on the Clifford torus and coarse Lawson meshes
 $\xi_{2,1},\xi_{3,1}$: (1) the symbol energy $\int\lvert\nabla u_k\rvert^2/\int u_k^2$ of the low modes
 sits at $2=n$ with multiplicity 4; (2) the first eigenfunction has exactly two nodal domains and no
@@ -226,14 +226,14 @@ one of the 8 hemispheres; (4) the flux pairing $\int_\Sigma x_i\nu_j$ is nondege
 Clifford torus but has rank 2 on the coarse Lawson meshes, and the trace-free Hessian defect of the
 coordinates is far from zero there, so the Verdier coercivity hypothesis is **not** satisfied as stated.
 
-<p align="center"><img src="figures/sheaf_four_pillars.png" alt="Four-pillar sheaf cross-checks" width="960"></p>
+<p align="center"><img src="docs/figures/sheaf_four_pillars.png" alt="Four-pillar sheaf cross-checks" width="960"></p>
 
 > The meshes are numerical evidence, not proof: discrete eigenvalues carry discretization error
 > and most Plateau solves are not run to full convergence (`plateau_converged` in the JSONL files).
 
 **Frölicher–Nijenhuis torsion** (`numerics/frolicher_nijenhuis.py`). On Lawson's explicit $\tau_{m,1}$ (only $\tau_{1,1}$, the Clifford torus, is embedded) $\lVert\tfrac12[A,A]\rVert^2$ is exactly $0$ for Clifford and grows with $m$; $[A,H_f]=0$ for the Clifford coordinate eigenfunctions ($\lambda=2$) but not for $\lambda=4$ (value $128$, matching the closed form). Panel (c) only illustrates the hypothetical bound $n-c\hat T$. A mesh estimate on the genus-$m$ Lawson $\xi_{m,1}$ did not converge under refinement and is not shown.
 
-<p align="center"><img src="figures/frolicher_nijenhuis_gap.png" alt="Frölicher–Nijenhuis torsion and conditional gap bound" width="960"></p>
+<p align="center"><img src="docs/figures/frolicher_nijenhuis_gap.png" alt="Frölicher–Nijenhuis torsion and conditional gap bound" width="960"></p>
 
 
 **Kähler–Einstein & Futaki invariant spectral bounds.** Matsushima basic ($q=0$) eigenvalue exclusion above $n=2m+1$ and Futaki invariant vanishing at the Kähler–Einstein locus.
@@ -278,13 +278,13 @@ python3 -m unittest tests.test_aide2
 
 AIDE² is a two-loop agent for writing Lean proofs:
 
-- **Inner loop** ([`src/inner_agent.py`](../src/inner_agent.py)): a bandit over tactic-generation
-  strategies. It drafts Lean, compiles it with [`src/verifier.py`](../src/verifier.py), and repairs the
+- **Inner loop** ([`src/inner_agent.py`](src/inner_agent.py)): a bandit over tactic-generation
+  strategies. It drafts Lean, compiles it with [`src/verifier.py`](src/verifier.py), and repairs the
   errors until the file checks with no `sorry`. Only the Lean kernel decides what counts as proved.
-- **Outer loop** ([`src/run_aide.py`](../src/run_aide.py)): an LLM reads the inner agent's traces,
+- **Outer loop** ([`src/run_aide.py`](src/run_aide.py)): an LLM reads the inner agent's traces,
   writes a diagnosis, and proposes a rewritten strategy. A new strategy is accepted only if it
   improves the benchmark meta-score. Every proposal is logged with its diagnosis in
-  [`plans/agents/outer_tree.json`](../plans/agents/outer_tree.json).
+  [`plans/agents/outer_tree.json`](plans/agents/outer_tree.json).
 
 **Logged runs so far** (small scale, reported as is):
 
@@ -294,8 +294,8 @@ AIDE² is a two-loop agent for writing Lean proofs:
 | Isoparametric (`iso_20261212`) | 3 | 1 | 0 | 0.25 → 0.08 |
 | Hersch / coordinate bounds | 8 | 1 | 0 | 0.13 → 1.00, rejected: lower meta-score |
 
-[`plans/verified/`](../plans/verified) holds 9 verified proof snapshots. A rule-based prover that makes
-no LLM calls ([`src/heuristic_prover.py`](../src/heuristic_prover.py)) closed 5 more Bochner and
+[`plans/verified/`](plans/verified) holds 9 verified proof snapshots. A rule-based prover that makes
+no LLM calls ([`src/heuristic_prover.py`](src/heuristic_prover.py)) closed 5 more Bochner and
 Simons-pinching lemmas in about 8 minutes.
 
 **What the outer loop learned.** The rejected proposals say as much as the accepted one.
@@ -392,8 +392,8 @@ Numerics: `numerics/reilly_so_equivariant_attack.py` → `benchmarks/reilly_so_e
 finite-difference check gives λ₁ = 1.99974 on the Clifford torus. Lawson (g = 1..25) and isoparametric rows
 are literature values, not computed here. Benchmarks: `benchmarks/reilly_so_equivariant.json`.
 
-![Reilly SO bridge](../visuals/reilly_so_equivariant_spectral_bridge_4k.png)
-![Clifford torus harmonic extension](../visuals/so_n2_casimir_harmonic_extension_3d_4k.png)
+![Reilly SO bridge](visuals/reilly_so_equivariant_spectral_bridge_4k.png)
+![Clifford torus harmonic extension](visuals/so_n2_casimir_harmonic_extension_3d_4k.png)
 
 ## Microlocal defect measures & ambient coupling (conditional)
 
@@ -409,7 +409,7 @@ Numerics: `numerics/microlocal_quantum_chaos_attack.py` (Clifford torus only, 50
 R_micro = 2 to 4·10⁻¹⁶ for every mode, so it carries no spectral information. Lawson and
 isoparametric cases were not computed. This does not prove Yau's conjecture.
 
-![Microlocal covariance](../visuals/microlocal_phase_space_scarring_4k.png)
+![Microlocal covariance](visuals/microlocal_phase_space_scarring_4k.png)
 
 ## Spectral zeta determinants & Connes Dirac triple (conditional)
 
@@ -918,8 +918,8 @@ assumes n‖u‖² ≤ ‖[D,u]‖² for the first eigenfunction. Each assumptio
   cases; iteration 23: 9 random injectivity cases and 8 n → n+1 monotonicity cases; all
   satisfied); see the summary file. They do not test the conjecture.
 
-![Spectral zeta landscape](../visuals/spectral_zeta_determinant_landscape_4k.png)
-![Connes Dirac](../visuals/connes_dirac_torsion_minimal_3d_4k.png)
+![Spectral zeta landscape](visuals/spectral_zeta_determinant_landscape_4k.png)
+![Connes Dirac](visuals/connes_dirac_torsion_minimal_3d_4k.png)
 
 ## Tropical / Berkovich skeleta & moment polytopes (conditional)
 
@@ -954,5 +954,5 @@ theorems below take their analytic inputs as explicit structure fields.
   minimal (DH-balanced) slice c = k/n, and λ₁ < n off it, where the product is not minimal.
   Zonal Sturm–Liouville FEM (N = 15000) matches the exact value to 2e-8.
 
-![Tropical spectral bridge](../visuals/tropical_berkovich_spectral_bridge_4k.png)
-![Amoeba and moment polytope](../visuals/amoeba_moment_polytope_minimal_3d_4k.png)
+![Tropical spectral bridge](visuals/tropical_berkovich_spectral_bridge_4k.png)
+![Amoeba and moment polytope](visuals/amoeba_moment_polytope_minimal_3d_4k.png)

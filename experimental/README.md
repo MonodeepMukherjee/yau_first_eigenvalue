@@ -6,4 +6,4 @@ Most of them only **restate** the gap $n/2 \le \lambda_1 \le n$ in new variables
 consequences of assumed structure fields. None of them closes the gap.
 
 They are kept for the record but are **not part of the library build or CI**, and no claims in the
-main README depend on them. See [`docs/LESSONS.md`](../docs/LESSONS.md) for why they were archived.
+main README depend on them. See [`docs/WRITEUP.md`](../docs/WRITEUP.md) for why they were archived.

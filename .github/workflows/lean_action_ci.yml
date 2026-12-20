@@ -15,11 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
-      - name: Axiom audit of headline theorems
-        run: |
-          out=$(lake env lean scripts/audit/Axioms.lean)
-          echo "$out"
-          ! echo "$out" | grep -q sorryAx
+      - name: Statement fidelity + axiom audit of headline theorems
+        run: bash scripts/verify_headline.sh
 
   python-tests:
     runs-on: ubuntu-latest
