@@ -16,6 +16,25 @@
 
 ---
 
+## TL;DR for reviewers (60 seconds)
+
+- **Verifier-grounded result.** A Lean kernel located a concrete gap in a 2025 arXiv claimed proof of a 40-year-old conjecture. [Axiom audit](scripts/audit/Axioms.lean), run in CI: the headline theorems use only `propext`, `Classical.choice` and `Quot.sound`, with no `sorryAx`.
+- **Agent built and evaluated honestly.** AIDE² is a two-loop LLM prover (a strategy LLM over a tactic bandit, with the Lean kernel as the only judge). Its logged runs are small, and the report includes the cases where a no-LLM symbolic baseline beat it.
+- **Scale and rigor.** 917 theorems in 15k lines of Lean, 0 `sorry`, 40+ attack routes, and every unproved input stated as an explicit hypothesis.
+- **Negative results reported.** [What didn't work](docs/LESSONS.md): most of the theorem count only restates the gap, and the writeup says so.
+
+## Why this matters for AI
+
+Frontier reasoning models are increasingly trained and evaluated on mathematics, where the hard problem is **trustworthy verification of long informal arguments**. This repo is a small working example of the stack that problem needs:
+
+| AI problem | Instance here |
+|---|---|
+| Reward hacking / unverifiable rewards | The Lean kernel is the *only* reward signal, and `sorry`/`axiom` are blocked in the harness and audited in CI |
+| Scalable oversight of long arguments | Formalizing *one decisive step* was enough to refute a long informal proof |
+| Agent self-improvement | The outer LLM rewrites the inner agent's strategy, and changes are accepted only when the measured meta-score improves |
+| Honest evaluation | Small-n runs are reported as is, with baselines and failures |
+| Hypothesis falsification | Numerics are run *before* formalization to kill false conditional routes |
+
 ## The problem
 
 > **Conjecture (S.-T. Yau, 1982, Problem 100).** Let $\Sigma^n \subset \mathbb{S}^{n+1}$ be a closed, embedded minimal hypersurface. Then the first nonzero eigenvalue of its Laplacian is
@@ -132,6 +151,7 @@ lake exe cache get && lake build          # all Lean, checked against pinned Mat
 python3 -m unittest tests.test_aide2      # prover harness tests
 python3 numerics/make_figures.py          # regenerate milestone figures from benchmarks/
 python3 numerics/make_readme_figures.py   # regenerate effort and timeline charts
+lake env lean scripts/audit/Axioms.lean   # axiom audit of headline theorems
 ```
 
 ## Repository map
@@ -139,10 +159,13 @@ python3 numerics/make_readme_figures.py   # regenerate effort and timeline chart
 ```text
 YauFirstEigenvalue/     Lean: ChoiWang, Inequalities, Submanifold, GMT, ZetaNoncommutative, Frontier, …
 src/  tests/            AIDE² two-loop prover and its tests
-numerics/  *.py         Discrete Laplacians, SDP/SOS, Lanczos sweeps, attack scripts
+numerics/               Discrete Laplacians, SDP/SOS, Lanczos sweeps, figure generation
+scripts/attacks/        40+ attack scripts (run from repo root)
+scripts/audit/          Axiom audit of headline theorems (runs in CI)
 benchmarks/  results/   Raw numerical outputs (JSON/JSONL)
 plans/                  Outer-loop search trees and verified proof snapshots
 docs/RESEARCH_LOG.md    Full module-by-module status, hypotheses and every attack route
+docs/LESSONS.md         Postmortem: what worked, what didn't, next steps
 ```
 
 ## Honesty statement
@@ -150,6 +173,10 @@ docs/RESEARCH_LOG.md    Full module-by-module status, hypotheses and every attac
 - Yau's conjecture is **open**. Nothing here proves it in general.
 - "Conditional" modules prove implications from named hypotheses. Those hypotheses are listed, not hidden.
 - Mesh computations are evidence, not proof. Not every Plateau solve was run to full convergence; see `plateau_converged` in the JSONL files.
+
+## Citation
+
+See [`CITATION.cff`](CITATION.cff).
 
 ## License
 

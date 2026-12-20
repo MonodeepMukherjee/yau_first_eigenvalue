@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Yau's First Eigenvalue Conjecture: a machine-checked attack"
+authors:
+  - family-names: Mukherjee
+    given-names: Monodeep
+repository-code: "https://github.com/MonodeepMukherjee/yau_first_eigenvalue"
+date-released: 2026-12-20
+keywords: [Lean 4, Mathlib, formal verification, spectral geometry, AI theorem proving]
