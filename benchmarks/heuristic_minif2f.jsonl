@@ -1,0 +1,50 @@
+{"name": "aime_1991_p9", "solved": false, "proof": null}
+{"name": "algebra_absapbon1pabsapbleqsumabsaon1pabsa", "solved": false, "proof": null}
+{"name": "algebra_apbpceq2_abpbcpcaeq1_aleq1on3anbleq1ancleq4on3", "solved": false, "proof": null}
+{"name": "algebra_bleqa_apbon2msqrtableqambsqon8b", "solved": false, "proof": null}
+{"name": "amc12_2000_p20", "solved": false, "proof": null}
+{"name": "amc12_2001_p21", "solved": false, "proof": null}
+{"name": "amc12a_2020_p7", "solved": false, "proof": null}
+{"name": "amc12a_2021_p14", "solved": false, "proof": null}
+{"name": "amc12b_2002_p2", "solved": true, "proof": "intros; linarith"}
+{"name": "amc12b_2002_p7", "solved": false, "proof": null}
+{"name": "amc12b_2021_p1", "solved": false, "proof": null}
+{"name": "amc12b_2021_p9", "solved": false, "proof": null}
+{"name": "imo_1960_p2", "solved": false, "proof": null}
+{"name": "imo_1962_p2", "solved": false, "proof": null}
+{"name": "imo_1968_p5_1", "solved": false, "proof": null}
+{"name": "imo_1983_p6", "solved": false, "proof": null}
+{"name": "imo_1984_p6", "solved": false, "proof": null}
+{"name": "induction_11div10tonmn1ton", "solved": false, "proof": null}
+{"name": "induction_pprime_pdvdapowpma", "solved": false, "proof": null}
+{"name": "mathd_algebra_113", "solved": false, "proof": null}
+{"name": "mathd_algebra_137", "solved": false, "proof": null}
+{"name": "mathd_algebra_141", "solved": true, "proof": "intros; nlinarith"}
+{"name": "mathd_algebra_160", "solved": true, "proof": "intros; linarith"}
+{"name": "mathd_algebra_170", "solved": false, "proof": null}
+{"name": "mathd_algebra_176", "solved": true, "proof": "intros; linarith"}
+{"name": "mathd_algebra_209", "solved": false, "proof": null}
+{"name": "mathd_algebra_215", "solved": false, "proof": null}
+{"name": "mathd_algebra_263", "solved": false, "proof": null}
+{"name": "mathd_algebra_276", "solved": false, "proof": null}
+{"name": "mathd_algebra_302", "solved": false, "proof": null}
+{"name": "mathd_algebra_313", "solved": false, "proof": null}
+{"name": "mathd_algebra_338", "solved": false, "proof": null}
+{"name": "mathd_algebra_362", "solved": false, "proof": null}
+{"name": "mathd_algebra_392", "solved": false, "proof": null}
+{"name": "mathd_algebra_400", "solved": true, "proof": "intros; linarith"}
+{"name": "mathd_algebra_44", "solved": false, "proof": null}
+{"name": "mathd_algebra_80", "solved": false, "proof": null}
+{"name": "mathd_numbertheory_135", "solved": false, "proof": null}
+{"name": "mathd_numbertheory_222", "solved": false, "proof": null}
+{"name": "mathd_numbertheory_239", "solved": false, "proof": null}
+{"name": "mathd_numbertheory_247", "solved": false, "proof": null}
+{"name": "mathd_numbertheory_3", "solved": false, "proof": null}
+{"name": "mathd_numbertheory_328", "solved": false, "proof": null}
+{"name": "mathd_numbertheory_342", "solved": false, "proof": null}
+{"name": "mathd_numbertheory_427", "solved": false, "proof": null}
+{"name": "mathd_numbertheory_430", "solved": false, "proof": null}
+{"name": "mathd_numbertheory_457", "solved": false, "proof": null}
+{"name": "mathd_numbertheory_559", "solved": false, "proof": null}
+{"name": "mathd_numbertheory_618", "solved": false, "proof": null}
+{"name": "mathd_numbertheory_728", "solved": false, "proof": null}

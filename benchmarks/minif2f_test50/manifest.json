@@ -1,0 +1,208 @@
+{
+ "source": "https://github.com/yangky11/miniF2F-lean4",
+ "commit": "5746b7d6c47855ce1294bed87329618ff7f1bc31",
+ "split": "test",
+ "sample_seed": 0,
+ "problems": [
+  {
+   "name": "aime_1991_p9",
+   "elaborates": true
+  },
+  {
+   "name": "algebra_absapbon1pabsapbleqsumabsaon1pabsa",
+   "elaborates": true
+  },
+  {
+   "name": "algebra_apbpceq2_abpbcpcaeq1_aleq1on3anbleq1ancleq4on3",
+   "elaborates": true
+  },
+  {
+   "name": "algebra_bleqa_apbon2msqrtableqambsqon8b",
+   "elaborates": true
+  },
+  {
+   "name": "amc12_2000_p20",
+   "elaborates": true
+  },
+  {
+   "name": "amc12_2001_p21",
+   "elaborates": true
+  },
+  {
+   "name": "amc12a_2020_p7",
+   "elaborates": true
+  },
+  {
+   "name": "amc12a_2021_p14",
+   "elaborates": true
+  },
+  {
+   "name": "amc12b_2002_p2",
+   "elaborates": true
+  },
+  {
+   "name": "amc12b_2002_p7",
+   "elaborates": true
+  },
+  {
+   "name": "amc12b_2021_p1",
+   "elaborates": true
+  },
+  {
+   "name": "amc12b_2021_p9",
+   "elaborates": true
+  },
+  {
+   "name": "imo_1960_p2",
+   "elaborates": true
+  },
+  {
+   "name": "imo_1962_p2",
+   "elaborates": true
+  },
+  {
+   "name": "imo_1968_p5_1",
+   "elaborates": true
+  },
+  {
+   "name": "imo_1983_p6",
+   "elaborates": true
+  },
+  {
+   "name": "imo_1984_p6",
+   "elaborates": true
+  },
+  {
+   "name": "induction_11div10tonmn1ton",
+   "elaborates": true
+  },
+  {
+   "name": "induction_pprime_pdvdapowpma",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_algebra_113",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_algebra_137",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_algebra_141",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_algebra_160",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_algebra_170",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_algebra_176",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_algebra_209",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_algebra_215",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_algebra_263",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_algebra_276",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_algebra_302",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_algebra_313",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_algebra_338",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_algebra_362",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_algebra_392",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_algebra_400",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_algebra_44",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_algebra_80",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_numbertheory_135",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_numbertheory_222",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_numbertheory_239",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_numbertheory_247",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_numbertheory_3",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_numbertheory_328",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_numbertheory_342",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_numbertheory_427",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_numbertheory_430",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_numbertheory_457",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_numbertheory_559",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_numbertheory_618",
+   "elaborates": true
+  },
+  {
+   "name": "mathd_numbertheory_728",
+   "elaborates": true
+  }
+ ]
+}
