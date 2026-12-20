@@ -12,7 +12,7 @@ perpendicularly), and look for symmetric closings:
 Spectrum: modes Y_l1(xi) Y_l2(eta) f(s):  -(W f')'/W + [l1(l1+a-2)/u^2 + l2(l2+b-2)/v^2] f = lam f.
 Embeddedness: the half-curve must be simple and stay on its side of the mirror.
 """
-import json, sys, numpy as np
+import json, os, sys, numpy as np
 from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
 from scipy.linalg import eigh_tridiagonal
@@ -156,7 +156,7 @@ if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'diag':
     res = {}
     for x in sys.argv[2:] or ['2,2', '3,3', '4,4', '5,5']:
         a, b = map(int, x.split(',')); print(f"a=b={a} n={2*a-1}", flush=True); res[x] = run_diag(a, b)
-    json.dump(res, open('benchmarks/hsiang_diagonal_results.json', 'w'), indent=1, default=float)
+    json.dump(res, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'benchmarks', 'hsiang_diagonal_results.json'), 'w'), indent=1, default=float)
     sys.exit()
 
 if __name__ == '__main__':
@@ -164,4 +164,4 @@ if __name__ == '__main__':
     res = []
     for a, b in pairs:
         print(f"a={a} b={b} n={a+b-1}", flush=True); res.append(run(a, b))
-    json.dump(res, open('benchmarks/hsiang_bi_invariant_results.json', 'w'), indent=1, default=float)
+    json.dump(res, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'benchmarks', 'hsiang_bi_invariant_results.json'), 'w'), indent=1, default=float)
