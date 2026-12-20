@@ -3239,4 +3239,71 @@ theorem zetaExcess_tsum_remainder_tsum_gt_quartic {lam n : ℝ} (hn : 2 < n)
   have h5 : 0 < 5 * (n - 1) - 4 * (n - lam) := by linarith
   nlinarith [mul_pos (pow_pos hd 5) h5]
 
+/-! ### Iteration 559: strict quintic lower bound for the total remainder -/
+
+/-- For `n > 2` and `n/2 ≤ λ < n`, `T(λ)` strictly dominates the quintic partial sum
+`d + 2d²/a + 3d³/a² + 4d⁴/a³ + 5d⁵/a⁴` (`a = n-1`, `d = n-λ`): the gap times
+`a⁴(λ-1)²` is `d⁶(6a-5d) > 0`. Refines `zetaExcess_tsum_remainder_tsum_gt_quartic`.
+Elementary; not Yau. -/
+theorem zetaExcess_tsum_remainder_tsum_gt_quintic {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hlt : lam < n) :
+    (n - lam) + 2 * (n - lam) ^ 2 / (n - 1) + 3 * (n - lam) ^ 3 / (n - 1) ^ 2
+        + 4 * (n - lam) ^ 4 / (n - 1) ^ 3 + 5 * (n - lam) ^ 5 / (n - 1) ^ 4
+      < ∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j) := by
+  rw [(zetaExcess_tsum_remainder_hasSum hn hl hlt.le).tsum_eq]
+  have hl1 : 0 < lam - 1 := by linarith
+  have hn1 : 0 < n - 1 := by linarith
+  have key : ((n - lam) + 2 * (n - lam) ^ 2 / (n - 1) + 3 * (n - lam) ^ 3 / (n - 1) ^ 2
+        + 4 * (n - lam) ^ 4 / (n - 1) ^ 3 + 5 * (n - lam) ^ 5 / (n - 1) ^ 4) * (lam - 1) ^ 2
+      = (n - lam) * ((n - 1) ^ 4 + 2 * (n - lam) * (n - 1) ^ 3
+          + 3 * (n - lam) ^ 2 * (n - 1) ^ 2 + 4 * (n - lam) ^ 3 * (n - 1)
+          + 5 * (n - lam) ^ 4) * (lam - 1) ^ 2 / (n - 1) ^ 4 := by
+    field_simp
+  rw [lt_div_iff₀ (pow_pos hl1 2), key, div_lt_iff₀ (pow_pos hn1 4)]
+  have hd : 0 < n - lam := by linarith
+  have h6 : 0 < 6 * (n - 1) - 5 * (n - lam) := by linarith
+  nlinarith [mul_pos (pow_pos hd 6) h6]
+
+/-! ### Iteration 560: strict bound by every partial sum (uniform in the order `K`) -/
+
+/-- For `n > 2`, `n/2 ≤ λ < n` and every `K`, `T(λ)` strictly exceeds the order-`K` partial
+sum `Σ_{k<K} (k+1) dᵏ⁺¹/aᵏ` (`a = n-1`, `d = n-λ`). Indeed `T = d/(1-r)² = d Σ (k+1) rᵏ`
+with `r = d/a ∈ (0,1)`. Subsumes the linear … quintic bounds of iterations 554–559.
+Elementary; not Yau. -/
+theorem zetaExcess_tsum_remainder_tsum_gt_partial {lam n : ℝ} (hn : 2 < n)
+    (hl : n / 2 ≤ lam) (hlt : lam < n) (K : ℕ) :
+    ∑ k ∈ Finset.range K, ((k : ℝ) + 1) * (n - lam) ^ (k + 1) / (n - 1) ^ k
+      < ∑' m : ℕ, ((n - 1) ^ 2 * ∑' i : ℕ, zetaExcess lam n i
+        - ∑ j ∈ Finset.range m, (n - lam) ^ (j + 1) / (n - 1) ^ j) := by
+  rw [(zetaExcess_tsum_remainder_hasSum hn hl hlt.le).tsum_eq]
+  have hl1 : 0 < lam - 1 := by linarith
+  have hn1 : 0 < n - 1 := by linarith
+  have hd : 0 < n - lam := by linarith
+  set r := (n - lam) / (n - 1) with hr
+  have hr0 : 0 < r := div_pos hd hn1
+  have hr1 : r < 1 := (div_lt_one hn1).2 (by linarith)
+  have hg : HasSum (fun k : ℕ => ((k : ℝ) + 1) * r ^ k) (r / (1 - r) ^ 2 + (1 - r)⁻¹) := by
+    have h1 := hasSum_coe_mul_geometric_of_norm_lt_one
+      (show ‖r‖ < 1 by rw [Real.norm_eq_abs, abs_of_pos hr0]; exact hr1)
+    have h2 := hasSum_geometric_of_lt_one hr0.le hr1
+    convert h1.add h2 using 1
+    funext k; ring
+  have hf := hg.mul_left (n - lam)
+  have hterm : ∀ k : ℕ, ((k : ℝ) + 1) * (n - lam) ^ (k + 1) / (n - 1) ^ k
+      = (n - lam) * (((k : ℝ) + 1) * r ^ k) := by
+    intro k; rw [hr, div_pow]; field_simp; ring
+  have hsum : (n - 1) ^ 2 * (n - lam) / (lam - 1) ^ 2
+      = (n - lam) * (r / (1 - r) ^ 2 + (1 - r)⁻¹) := by
+    have h1r : 1 - r = (lam - 1) / (n - 1) := by rw [hr]; field_simp; ring
+    rw [h1r, hr]; field_simp; ring
+  simp_rw [hterm]
+  rw [hsum]
+  have hpos : ∀ k : ℕ, 0 < (n - lam) * (((k : ℝ) + 1) * r ^ k) := fun k =>
+    mul_pos hd (mul_pos (by positivity) (pow_pos hr0 k))
+  calc ∑ k ∈ Finset.range K, (n - lam) * (((k : ℝ) + 1) * r ^ k)
+      < ∑ k ∈ Finset.range (K + 1), (n - lam) * (((k : ℝ) + 1) * r ^ k) := by
+        rw [Finset.sum_range_succ]; linarith [hpos K]
+    _ ≤ _ := sum_le_hasSum _ (fun k _ => (hpos k).le) hf
+
 end YauFirstEigenvalue.ZetaNoncommutative

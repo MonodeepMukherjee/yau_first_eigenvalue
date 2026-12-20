@@ -863,6 +863,15 @@ Yau's conjecture remains **open**; nothing in this section proves it.
   Iteration 558: `zetaExcess_tsum_remainder_tsum_gt_quartic` and
   `commutator_zeta_remainder_tsum_gt_quartic` (proved; hypotheses n/2 ≤ λ₁ < n): the quartic
   bound is strict, since d⁵(5(n−1) − 4d) > 0 for d > 0; exact-rational numerics check it. Not Yau.
+  Iteration 559: `zetaExcess_tsum_remainder_tsum_gt_quintic` and
+  `commutator_zeta_remainder_tsum_gt_quintic` (proved; hypotheses n/2 ≤ λ₁ < n): adds
+  5d⁵/(n−1)⁴ to the strict bound, exact gap d⁶(6(n−1) − 5d)/((n−1)⁴(λ₁−1)²) > 0;
+  exact-rational numerics check it. Not Yau.
+  Iteration 560: `zetaExcess_tsum_remainder_tsum_gt_partial` and
+  `commutator_zeta_remainder_tsum_gt_partial` (proved; hypotheses n/2 ≤ λ₁ < n): for every K the
+  total remainder strictly exceeds Σ_{k<K} (k+1)d^{k+1}/(n−1)^k, since it equals d/(1−r)²,
+  r = d/(n−1); this subsumes the bounds of iterations 554–559. Exact-rational numerics check
+  K ≤ 12. Not Yau.
 
 **Hypotheses, not proved:** the Mellin–heat identity (`zeta_of_mellin_heat` takes it as input);
 the Clifford relation [D,xₐ] = c(∇ᵀxₐ), Σₐ|∇ᵀxₐ|² = n, Lichnerowicz and Gauss formulas

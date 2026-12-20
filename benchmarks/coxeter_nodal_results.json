@@ -1,0 +1,1744 @@
+[
+ {
+  "m": 1,
+  "k": 1,
+  "genus": 1,
+  "tiles": 16,
+  "courant_admissible": [
+   "(1, 1, 1, -1)",
+   "(1, 1, -1, 1)",
+   "(1, -1, 1, 1)",
+   "(-1, 1, 1, 1)"
+  ],
+  "min_nodal": 2
+ },
+ {
+  "m": 2,
+  "k": 1,
+  "genus": 2,
+  "tiles": 24,
+  "courant_admissible": [
+   "(1, 1, 1, -1)",
+   "(1, 1, -1, 1)"
+  ],
+  "min_nodal": 2
+ },
+ {
+  "m": 2,
+  "k": 2,
+  "genus": 4,
+  "tiles": 36,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 3,
+  "k": 1,
+  "genus": 3,
+  "tiles": 32,
+  "courant_admissible": [
+   "(1, 1, 1, -1)",
+   "(1, 1, -1, 1)"
+  ],
+  "min_nodal": 2
+ },
+ {
+  "m": 3,
+  "k": 2,
+  "genus": 6,
+  "tiles": 48,
+  "courant_admissible": [],
+  "min_nodal": 4
+ },
+ {
+  "m": 3,
+  "k": 3,
+  "genus": 9,
+  "tiles": 64,
+  "courant_admissible": [],
+  "min_nodal": 4
+ },
+ {
+  "m": 4,
+  "k": 1,
+  "genus": 4,
+  "tiles": 40,
+  "courant_admissible": [
+   "(1, 1, 1, -1)",
+   "(1, 1, -1, 1)"
+  ],
+  "min_nodal": 2
+ },
+ {
+  "m": 4,
+  "k": 2,
+  "genus": 8,
+  "tiles": 60,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 4,
+  "k": 3,
+  "genus": 12,
+  "tiles": 80,
+  "courant_admissible": [],
+  "min_nodal": 4
+ },
+ {
+  "m": 4,
+  "k": 4,
+  "genus": 16,
+  "tiles": 100,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 5,
+  "k": 1,
+  "genus": 5,
+  "tiles": 48,
+  "courant_admissible": [
+   "(1, 1, 1, -1)",
+   "(1, 1, -1, 1)"
+  ],
+  "min_nodal": 2
+ },
+ {
+  "m": 5,
+  "k": 2,
+  "genus": 10,
+  "tiles": 72,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 5,
+  "k": 3,
+  "genus": 15,
+  "tiles": 96,
+  "courant_admissible": [],
+  "min_nodal": 4
+ },
+ {
+  "m": 5,
+  "k": 4,
+  "genus": 20,
+  "tiles": 120,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 5,
+  "k": 5,
+  "genus": 25,
+  "tiles": 144,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 6,
+  "k": 1,
+  "genus": 6,
+  "tiles": 56,
+  "courant_admissible": [
+   "(1, 1, 1, -1)",
+   "(1, 1, -1, 1)"
+  ],
+  "min_nodal": 2
+ },
+ {
+  "m": 6,
+  "k": 2,
+  "genus": 12,
+  "tiles": 84,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 6,
+  "k": 3,
+  "genus": 18,
+  "tiles": 112,
+  "courant_admissible": [],
+  "min_nodal": 4
+ },
+ {
+  "m": 6,
+  "k": 4,
+  "genus": 24,
+  "tiles": 140,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 6,
+  "k": 5,
+  "genus": 30,
+  "tiles": 168,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 6,
+  "k": 6,
+  "genus": 36,
+  "tiles": 196,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 7,
+  "k": 1,
+  "genus": 7,
+  "tiles": 64,
+  "courant_admissible": [
+   "(1, 1, 1, -1)",
+   "(1, 1, -1, 1)"
+  ],
+  "min_nodal": 2
+ },
+ {
+  "m": 7,
+  "k": 2,
+  "genus": 14,
+  "tiles": 96,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 7,
+  "k": 3,
+  "genus": 21,
+  "tiles": 128,
+  "courant_admissible": [],
+  "min_nodal": 4
+ },
+ {
+  "m": 7,
+  "k": 4,
+  "genus": 28,
+  "tiles": 160,
+  "courant_admissible": [],
+  "min_nodal": 8
+ },
+ {
+  "m": 7,
+  "k": 5,
+  "genus": 35,
+  "tiles": 192,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 7,
+  "k": 6,
+  "genus": 42,
+  "tiles": 224,
+  "courant_admissible": [],
+  "min_nodal": 8
+ },
+ {
+  "m": 7,
+  "k": 7,
+  "genus": 49,
+  "tiles": 256,
+  "courant_admissible": [],
+  "min_nodal": 8
+ },
+ {
+  "m": 8,
+  "k": 1,
+  "genus": 8,
+  "tiles": 72,
+  "courant_admissible": [
+   "(1, 1, 1, -1)",
+   "(1, 1, -1, 1)"
+  ],
+  "min_nodal": 2
+ },
+ {
+  "m": 8,
+  "k": 2,
+  "genus": 16,
+  "tiles": 108,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 8,
+  "k": 3,
+  "genus": 24,
+  "tiles": 144,
+  "courant_admissible": [],
+  "min_nodal": 4
+ },
+ {
+  "m": 8,
+  "k": 4,
+  "genus": 32,
+  "tiles": 180,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 8,
+  "k": 5,
+  "genus": 40,
+  "tiles": 216,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 8,
+  "k": 6,
+  "genus": 48,
+  "tiles": 252,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 8,
+  "k": 7,
+  "genus": 56,
+  "tiles": 288,
+  "courant_admissible": [],
+  "min_nodal": 8
+ },
+ {
+  "m": 8,
+  "k": 8,
+  "genus": 64,
+  "tiles": 324,
+  "courant_admissible": [],
+  "min_nodal": 18
+ },
+ {
+  "m": 9,
+  "k": 1,
+  "genus": 9,
+  "tiles": 80,
+  "courant_admissible": [
+   "(1, 1, 1, -1)",
+   "(1, 1, -1, 1)"
+  ],
+  "min_nodal": 2
+ },
+ {
+  "m": 9,
+  "k": 2,
+  "genus": 18,
+  "tiles": 120,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 9,
+  "k": 3,
+  "genus": 27,
+  "tiles": 160,
+  "courant_admissible": [],
+  "min_nodal": 4
+ },
+ {
+  "m": 9,
+  "k": 4,
+  "genus": 36,
+  "tiles": 200,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 9,
+  "k": 5,
+  "genus": 45,
+  "tiles": 240,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 9,
+  "k": 6,
+  "genus": 54,
+  "tiles": 280,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 9,
+  "k": 7,
+  "genus": 63,
+  "tiles": 320,
+  "courant_admissible": [],
+  "min_nodal": 8
+ },
+ {
+  "m": 9,
+  "k": 8,
+  "genus": 72,
+  "tiles": 360,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 9,
+  "k": 9,
+  "genus": 81,
+  "tiles": 400,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 10,
+  "k": 1,
+  "genus": 10,
+  "tiles": 88,
+  "courant_admissible": [
+   "(1, 1, 1, -1)",
+   "(1, 1, -1, 1)"
+  ],
+  "min_nodal": 2
+ },
+ {
+  "m": 10,
+  "k": 2,
+  "genus": 20,
+  "tiles": 132,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 10,
+  "k": 3,
+  "genus": 30,
+  "tiles": 176,
+  "courant_admissible": [],
+  "min_nodal": 4
+ },
+ {
+  "m": 10,
+  "k": 4,
+  "genus": 40,
+  "tiles": 220,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 10,
+  "k": 5,
+  "genus": 50,
+  "tiles": 264,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 10,
+  "k": 6,
+  "genus": 60,
+  "tiles": 308,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 10,
+  "k": 7,
+  "genus": 70,
+  "tiles": 352,
+  "courant_admissible": [],
+  "min_nodal": 8
+ },
+ {
+  "m": 10,
+  "k": 8,
+  "genus": 80,
+  "tiles": 396,
+  "courant_admissible": [],
+  "min_nodal": 18
+ },
+ {
+  "m": 10,
+  "k": 9,
+  "genus": 90,
+  "tiles": 440,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 10,
+  "k": 10,
+  "genus": 100,
+  "tiles": 484,
+  "courant_admissible": [],
+  "min_nodal": 22
+ },
+ {
+  "m": 11,
+  "k": 1,
+  "genus": 11,
+  "tiles": 96,
+  "courant_admissible": [
+   "(1, 1, 1, -1)",
+   "(1, 1, -1, 1)"
+  ],
+  "min_nodal": 2
+ },
+ {
+  "m": 11,
+  "k": 2,
+  "genus": 22,
+  "tiles": 144,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 11,
+  "k": 3,
+  "genus": 33,
+  "tiles": 192,
+  "courant_admissible": [],
+  "min_nodal": 4
+ },
+ {
+  "m": 11,
+  "k": 4,
+  "genus": 44,
+  "tiles": 240,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 11,
+  "k": 5,
+  "genus": 55,
+  "tiles": 288,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 11,
+  "k": 6,
+  "genus": 66,
+  "tiles": 336,
+  "courant_admissible": [],
+  "min_nodal": 12
+ },
+ {
+  "m": 11,
+  "k": 7,
+  "genus": 77,
+  "tiles": 384,
+  "courant_admissible": [],
+  "min_nodal": 8
+ },
+ {
+  "m": 11,
+  "k": 8,
+  "genus": 88,
+  "tiles": 432,
+  "courant_admissible": [],
+  "min_nodal": 12
+ },
+ {
+  "m": 11,
+  "k": 9,
+  "genus": 99,
+  "tiles": 480,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 11,
+  "k": 10,
+  "genus": 110,
+  "tiles": 528,
+  "courant_admissible": [],
+  "min_nodal": 12
+ },
+ {
+  "m": 11,
+  "k": 11,
+  "genus": 121,
+  "tiles": 576,
+  "courant_admissible": [],
+  "min_nodal": 12
+ },
+ {
+  "m": 12,
+  "k": 1,
+  "genus": 12,
+  "tiles": 104,
+  "courant_admissible": [
+   "(1, 1, 1, -1)",
+   "(1, 1, -1, 1)"
+  ],
+  "min_nodal": 2
+ },
+ {
+  "m": 12,
+  "k": 2,
+  "genus": 24,
+  "tiles": 156,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 12,
+  "k": 3,
+  "genus": 36,
+  "tiles": 208,
+  "courant_admissible": [],
+  "min_nodal": 4
+ },
+ {
+  "m": 12,
+  "k": 4,
+  "genus": 48,
+  "tiles": 260,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 12,
+  "k": 5,
+  "genus": 60,
+  "tiles": 312,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 12,
+  "k": 6,
+  "genus": 72,
+  "tiles": 364,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 12,
+  "k": 7,
+  "genus": 84,
+  "tiles": 416,
+  "courant_admissible": [],
+  "min_nodal": 8
+ },
+ {
+  "m": 12,
+  "k": 8,
+  "genus": 96,
+  "tiles": 468,
+  "courant_admissible": [],
+  "min_nodal": 18
+ },
+ {
+  "m": 12,
+  "k": 9,
+  "genus": 108,
+  "tiles": 520,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 12,
+  "k": 10,
+  "genus": 120,
+  "tiles": 572,
+  "courant_admissible": [],
+  "min_nodal": 22
+ },
+ {
+  "m": 12,
+  "k": 11,
+  "genus": 132,
+  "tiles": 624,
+  "courant_admissible": [],
+  "min_nodal": 12
+ },
+ {
+  "m": 12,
+  "k": 12,
+  "genus": 144,
+  "tiles": 676,
+  "courant_admissible": [],
+  "min_nodal": 26
+ },
+ {
+  "m": 13,
+  "k": 1,
+  "genus": 13,
+  "tiles": 112,
+  "courant_admissible": [
+   "(1, 1, 1, -1)",
+   "(1, 1, -1, 1)"
+  ],
+  "min_nodal": 2
+ },
+ {
+  "m": 13,
+  "k": 2,
+  "genus": 26,
+  "tiles": 168,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 13,
+  "k": 3,
+  "genus": 39,
+  "tiles": 224,
+  "courant_admissible": [],
+  "min_nodal": 4
+ },
+ {
+  "m": 13,
+  "k": 4,
+  "genus": 52,
+  "tiles": 280,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 13,
+  "k": 5,
+  "genus": 65,
+  "tiles": 336,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 13,
+  "k": 6,
+  "genus": 78,
+  "tiles": 392,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 13,
+  "k": 7,
+  "genus": 91,
+  "tiles": 448,
+  "courant_admissible": [],
+  "min_nodal": 8
+ },
+ {
+  "m": 13,
+  "k": 8,
+  "genus": 104,
+  "tiles": 504,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 13,
+  "k": 9,
+  "genus": 117,
+  "tiles": 560,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 13,
+  "k": 10,
+  "genus": 130,
+  "tiles": 616,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 13,
+  "k": 11,
+  "genus": 143,
+  "tiles": 672,
+  "courant_admissible": [],
+  "min_nodal": 12
+ },
+ {
+  "m": 13,
+  "k": 12,
+  "genus": 156,
+  "tiles": 728,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 13,
+  "k": 13,
+  "genus": 169,
+  "tiles": 784,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 14,
+  "k": 1,
+  "genus": 14,
+  "tiles": 120,
+  "courant_admissible": [
+   "(1, 1, 1, -1)",
+   "(1, 1, -1, 1)"
+  ],
+  "min_nodal": 2
+ },
+ {
+  "m": 14,
+  "k": 2,
+  "genus": 28,
+  "tiles": 180,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 14,
+  "k": 3,
+  "genus": 42,
+  "tiles": 240,
+  "courant_admissible": [],
+  "min_nodal": 4
+ },
+ {
+  "m": 14,
+  "k": 4,
+  "genus": 56,
+  "tiles": 300,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 14,
+  "k": 5,
+  "genus": 70,
+  "tiles": 360,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 14,
+  "k": 6,
+  "genus": 84,
+  "tiles": 420,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 14,
+  "k": 7,
+  "genus": 98,
+  "tiles": 480,
+  "courant_admissible": [],
+  "min_nodal": 8
+ },
+ {
+  "m": 14,
+  "k": 8,
+  "genus": 112,
+  "tiles": 540,
+  "courant_admissible": [],
+  "min_nodal": 18
+ },
+ {
+  "m": 14,
+  "k": 9,
+  "genus": 126,
+  "tiles": 600,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 14,
+  "k": 10,
+  "genus": 140,
+  "tiles": 660,
+  "courant_admissible": [],
+  "min_nodal": 22
+ },
+ {
+  "m": 14,
+  "k": 11,
+  "genus": 154,
+  "tiles": 720,
+  "courant_admissible": [],
+  "min_nodal": 12
+ },
+ {
+  "m": 14,
+  "k": 12,
+  "genus": 168,
+  "tiles": 780,
+  "courant_admissible": [],
+  "min_nodal": 26
+ },
+ {
+  "m": 14,
+  "k": 13,
+  "genus": 182,
+  "tiles": 840,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 14,
+  "k": 14,
+  "genus": 196,
+  "tiles": 900,
+  "courant_admissible": [],
+  "min_nodal": 30
+ },
+ {
+  "m": 15,
+  "k": 1,
+  "genus": 15,
+  "tiles": 128,
+  "courant_admissible": [
+   "(1, 1, 1, -1)",
+   "(1, 1, -1, 1)"
+  ],
+  "min_nodal": 2
+ },
+ {
+  "m": 15,
+  "k": 2,
+  "genus": 30,
+  "tiles": 192,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 15,
+  "k": 3,
+  "genus": 45,
+  "tiles": 256,
+  "courant_admissible": [],
+  "min_nodal": 4
+ },
+ {
+  "m": 15,
+  "k": 4,
+  "genus": 60,
+  "tiles": 320,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 15,
+  "k": 5,
+  "genus": 75,
+  "tiles": 384,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 15,
+  "k": 6,
+  "genus": 90,
+  "tiles": 448,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 15,
+  "k": 7,
+  "genus": 105,
+  "tiles": 512,
+  "courant_admissible": [],
+  "min_nodal": 8
+ },
+ {
+  "m": 15,
+  "k": 8,
+  "genus": 120,
+  "tiles": 576,
+  "courant_admissible": [],
+  "min_nodal": 16
+ },
+ {
+  "m": 15,
+  "k": 9,
+  "genus": 135,
+  "tiles": 640,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 15,
+  "k": 10,
+  "genus": 150,
+  "tiles": 704,
+  "courant_admissible": [],
+  "min_nodal": 16
+ },
+ {
+  "m": 15,
+  "k": 11,
+  "genus": 165,
+  "tiles": 768,
+  "courant_admissible": [],
+  "min_nodal": 12
+ },
+ {
+  "m": 15,
+  "k": 12,
+  "genus": 180,
+  "tiles": 832,
+  "courant_admissible": [],
+  "min_nodal": 16
+ },
+ {
+  "m": 15,
+  "k": 13,
+  "genus": 195,
+  "tiles": 896,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 15,
+  "k": 14,
+  "genus": 210,
+  "tiles": 960,
+  "courant_admissible": [],
+  "min_nodal": 16
+ },
+ {
+  "m": 15,
+  "k": 15,
+  "genus": 225,
+  "tiles": 1024,
+  "courant_admissible": [],
+  "min_nodal": 16
+ },
+ {
+  "m": 16,
+  "k": 1,
+  "genus": 16,
+  "tiles": 136,
+  "courant_admissible": [
+   "(1, 1, 1, -1)",
+   "(1, 1, -1, 1)"
+  ],
+  "min_nodal": 2
+ },
+ {
+  "m": 16,
+  "k": 2,
+  "genus": 32,
+  "tiles": 204,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 16,
+  "k": 3,
+  "genus": 48,
+  "tiles": 272,
+  "courant_admissible": [],
+  "min_nodal": 4
+ },
+ {
+  "m": 16,
+  "k": 4,
+  "genus": 64,
+  "tiles": 340,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 16,
+  "k": 5,
+  "genus": 80,
+  "tiles": 408,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 16,
+  "k": 6,
+  "genus": 96,
+  "tiles": 476,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 16,
+  "k": 7,
+  "genus": 112,
+  "tiles": 544,
+  "courant_admissible": [],
+  "min_nodal": 8
+ },
+ {
+  "m": 16,
+  "k": 8,
+  "genus": 128,
+  "tiles": 612,
+  "courant_admissible": [],
+  "min_nodal": 18
+ },
+ {
+  "m": 16,
+  "k": 9,
+  "genus": 144,
+  "tiles": 680,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 16,
+  "k": 10,
+  "genus": 160,
+  "tiles": 748,
+  "courant_admissible": [],
+  "min_nodal": 22
+ },
+ {
+  "m": 16,
+  "k": 11,
+  "genus": 176,
+  "tiles": 816,
+  "courant_admissible": [],
+  "min_nodal": 12
+ },
+ {
+  "m": 16,
+  "k": 12,
+  "genus": 192,
+  "tiles": 884,
+  "courant_admissible": [],
+  "min_nodal": 26
+ },
+ {
+  "m": 16,
+  "k": 13,
+  "genus": 208,
+  "tiles": 952,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 16,
+  "k": 14,
+  "genus": 224,
+  "tiles": 1020,
+  "courant_admissible": [],
+  "min_nodal": 30
+ },
+ {
+  "m": 16,
+  "k": 15,
+  "genus": 240,
+  "tiles": 1088,
+  "courant_admissible": [],
+  "min_nodal": 16
+ },
+ {
+  "m": 16,
+  "k": 16,
+  "genus": 256,
+  "tiles": 1156,
+  "courant_admissible": [],
+  "min_nodal": 34
+ },
+ {
+  "m": 17,
+  "k": 1,
+  "genus": 17,
+  "tiles": 144,
+  "courant_admissible": [
+   "(1, 1, 1, -1)",
+   "(1, 1, -1, 1)"
+  ],
+  "min_nodal": 2
+ },
+ {
+  "m": 17,
+  "k": 2,
+  "genus": 34,
+  "tiles": 216,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 17,
+  "k": 3,
+  "genus": 51,
+  "tiles": 288,
+  "courant_admissible": [],
+  "min_nodal": 4
+ },
+ {
+  "m": 17,
+  "k": 4,
+  "genus": 68,
+  "tiles": 360,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 17,
+  "k": 5,
+  "genus": 85,
+  "tiles": 432,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 17,
+  "k": 6,
+  "genus": 102,
+  "tiles": 504,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 17,
+  "k": 7,
+  "genus": 119,
+  "tiles": 576,
+  "courant_admissible": [],
+  "min_nodal": 8
+ },
+ {
+  "m": 17,
+  "k": 8,
+  "genus": 136,
+  "tiles": 648,
+  "courant_admissible": [],
+  "min_nodal": 18
+ },
+ {
+  "m": 17,
+  "k": 9,
+  "genus": 153,
+  "tiles": 720,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 17,
+  "k": 10,
+  "genus": 170,
+  "tiles": 792,
+  "courant_admissible": [],
+  "min_nodal": 18
+ },
+ {
+  "m": 17,
+  "k": 11,
+  "genus": 187,
+  "tiles": 864,
+  "courant_admissible": [],
+  "min_nodal": 12
+ },
+ {
+  "m": 17,
+  "k": 12,
+  "genus": 204,
+  "tiles": 936,
+  "courant_admissible": [],
+  "min_nodal": 18
+ },
+ {
+  "m": 17,
+  "k": 13,
+  "genus": 221,
+  "tiles": 1008,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 17,
+  "k": 14,
+  "genus": 238,
+  "tiles": 1080,
+  "courant_admissible": [],
+  "min_nodal": 18
+ },
+ {
+  "m": 17,
+  "k": 15,
+  "genus": 255,
+  "tiles": 1152,
+  "courant_admissible": [],
+  "min_nodal": 16
+ },
+ {
+  "m": 17,
+  "k": 16,
+  "genus": 272,
+  "tiles": 1224,
+  "courant_admissible": [],
+  "min_nodal": 18
+ },
+ {
+  "m": 17,
+  "k": 17,
+  "genus": 289,
+  "tiles": 1296,
+  "courant_admissible": [],
+  "min_nodal": 18
+ },
+ {
+  "m": 18,
+  "k": 1,
+  "genus": 18,
+  "tiles": 152,
+  "courant_admissible": [
+   "(1, 1, 1, -1)",
+   "(1, 1, -1, 1)"
+  ],
+  "min_nodal": 2
+ },
+ {
+  "m": 18,
+  "k": 2,
+  "genus": 36,
+  "tiles": 228,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 18,
+  "k": 3,
+  "genus": 54,
+  "tiles": 304,
+  "courant_admissible": [],
+  "min_nodal": 4
+ },
+ {
+  "m": 18,
+  "k": 4,
+  "genus": 72,
+  "tiles": 380,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 18,
+  "k": 5,
+  "genus": 90,
+  "tiles": 456,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 18,
+  "k": 6,
+  "genus": 108,
+  "tiles": 532,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 18,
+  "k": 7,
+  "genus": 126,
+  "tiles": 608,
+  "courant_admissible": [],
+  "min_nodal": 8
+ },
+ {
+  "m": 18,
+  "k": 8,
+  "genus": 144,
+  "tiles": 684,
+  "courant_admissible": [],
+  "min_nodal": 18
+ },
+ {
+  "m": 18,
+  "k": 9,
+  "genus": 162,
+  "tiles": 760,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 18,
+  "k": 10,
+  "genus": 180,
+  "tiles": 836,
+  "courant_admissible": [],
+  "min_nodal": 22
+ },
+ {
+  "m": 18,
+  "k": 11,
+  "genus": 198,
+  "tiles": 912,
+  "courant_admissible": [],
+  "min_nodal": 12
+ },
+ {
+  "m": 18,
+  "k": 12,
+  "genus": 216,
+  "tiles": 988,
+  "courant_admissible": [],
+  "min_nodal": 26
+ },
+ {
+  "m": 18,
+  "k": 13,
+  "genus": 234,
+  "tiles": 1064,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 18,
+  "k": 14,
+  "genus": 252,
+  "tiles": 1140,
+  "courant_admissible": [],
+  "min_nodal": 30
+ },
+ {
+  "m": 18,
+  "k": 15,
+  "genus": 270,
+  "tiles": 1216,
+  "courant_admissible": [],
+  "min_nodal": 16
+ },
+ {
+  "m": 18,
+  "k": 16,
+  "genus": 288,
+  "tiles": 1292,
+  "courant_admissible": [],
+  "min_nodal": 34
+ },
+ {
+  "m": 18,
+  "k": 17,
+  "genus": 306,
+  "tiles": 1368,
+  "courant_admissible": [],
+  "min_nodal": 18
+ },
+ {
+  "m": 18,
+  "k": 18,
+  "genus": 324,
+  "tiles": 1444,
+  "courant_admissible": [],
+  "min_nodal": 38
+ },
+ {
+  "m": 19,
+  "k": 1,
+  "genus": 19,
+  "tiles": 160,
+  "courant_admissible": [
+   "(1, 1, 1, -1)",
+   "(1, 1, -1, 1)"
+  ],
+  "min_nodal": 2
+ },
+ {
+  "m": 19,
+  "k": 2,
+  "genus": 38,
+  "tiles": 240,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 19,
+  "k": 3,
+  "genus": 57,
+  "tiles": 320,
+  "courant_admissible": [],
+  "min_nodal": 4
+ },
+ {
+  "m": 19,
+  "k": 4,
+  "genus": 76,
+  "tiles": 400,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 19,
+  "k": 5,
+  "genus": 95,
+  "tiles": 480,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 19,
+  "k": 6,
+  "genus": 114,
+  "tiles": 560,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 19,
+  "k": 7,
+  "genus": 133,
+  "tiles": 640,
+  "courant_admissible": [],
+  "min_nodal": 8
+ },
+ {
+  "m": 19,
+  "k": 8,
+  "genus": 152,
+  "tiles": 720,
+  "courant_admissible": [],
+  "min_nodal": 18
+ },
+ {
+  "m": 19,
+  "k": 9,
+  "genus": 171,
+  "tiles": 800,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 19,
+  "k": 10,
+  "genus": 190,
+  "tiles": 880,
+  "courant_admissible": [],
+  "min_nodal": 20
+ },
+ {
+  "m": 19,
+  "k": 11,
+  "genus": 209,
+  "tiles": 960,
+  "courant_admissible": [],
+  "min_nodal": 12
+ },
+ {
+  "m": 19,
+  "k": 12,
+  "genus": 228,
+  "tiles": 1040,
+  "courant_admissible": [],
+  "min_nodal": 20
+ },
+ {
+  "m": 19,
+  "k": 13,
+  "genus": 247,
+  "tiles": 1120,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 19,
+  "k": 14,
+  "genus": 266,
+  "tiles": 1200,
+  "courant_admissible": [],
+  "min_nodal": 20
+ },
+ {
+  "m": 19,
+  "k": 15,
+  "genus": 285,
+  "tiles": 1280,
+  "courant_admissible": [],
+  "min_nodal": 16
+ },
+ {
+  "m": 19,
+  "k": 16,
+  "genus": 304,
+  "tiles": 1360,
+  "courant_admissible": [],
+  "min_nodal": 20
+ },
+ {
+  "m": 19,
+  "k": 17,
+  "genus": 323,
+  "tiles": 1440,
+  "courant_admissible": [],
+  "min_nodal": 18
+ },
+ {
+  "m": 19,
+  "k": 18,
+  "genus": 342,
+  "tiles": 1520,
+  "courant_admissible": [],
+  "min_nodal": 20
+ },
+ {
+  "m": 19,
+  "k": 19,
+  "genus": 361,
+  "tiles": 1600,
+  "courant_admissible": [],
+  "min_nodal": 20
+ },
+ {
+  "m": 20,
+  "k": 1,
+  "genus": 20,
+  "tiles": 168,
+  "courant_admissible": [
+   "(1, 1, 1, -1)",
+   "(1, 1, -1, 1)"
+  ],
+  "min_nodal": 2
+ },
+ {
+  "m": 20,
+  "k": 2,
+  "genus": 40,
+  "tiles": 252,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 20,
+  "k": 3,
+  "genus": 60,
+  "tiles": 336,
+  "courant_admissible": [],
+  "min_nodal": 4
+ },
+ {
+  "m": 20,
+  "k": 4,
+  "genus": 80,
+  "tiles": 420,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 20,
+  "k": 5,
+  "genus": 100,
+  "tiles": 504,
+  "courant_admissible": [],
+  "min_nodal": 6
+ },
+ {
+  "m": 20,
+  "k": 6,
+  "genus": 120,
+  "tiles": 588,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 20,
+  "k": 7,
+  "genus": 140,
+  "tiles": 672,
+  "courant_admissible": [],
+  "min_nodal": 8
+ },
+ {
+  "m": 20,
+  "k": 8,
+  "genus": 160,
+  "tiles": 756,
+  "courant_admissible": [],
+  "min_nodal": 18
+ },
+ {
+  "m": 20,
+  "k": 9,
+  "genus": 180,
+  "tiles": 840,
+  "courant_admissible": [],
+  "min_nodal": 10
+ },
+ {
+  "m": 20,
+  "k": 10,
+  "genus": 200,
+  "tiles": 924,
+  "courant_admissible": [],
+  "min_nodal": 22
+ },
+ {
+  "m": 20,
+  "k": 11,
+  "genus": 220,
+  "tiles": 1008,
+  "courant_admissible": [],
+  "min_nodal": 12
+ },
+ {
+  "m": 20,
+  "k": 12,
+  "genus": 240,
+  "tiles": 1092,
+  "courant_admissible": [],
+  "min_nodal": 26
+ },
+ {
+  "m": 20,
+  "k": 13,
+  "genus": 260,
+  "tiles": 1176,
+  "courant_admissible": [],
+  "min_nodal": 14
+ },
+ {
+  "m": 20,
+  "k": 14,
+  "genus": 280,
+  "tiles": 1260,
+  "courant_admissible": [],
+  "min_nodal": 30
+ },
+ {
+  "m": 20,
+  "k": 15,
+  "genus": 300,
+  "tiles": 1344,
+  "courant_admissible": [],
+  "min_nodal": 16
+ },
+ {
+  "m": 20,
+  "k": 16,
+  "genus": 320,
+  "tiles": 1428,
+  "courant_admissible": [],
+  "min_nodal": 34
+ },
+ {
+  "m": 20,
+  "k": 17,
+  "genus": 340,
+  "tiles": 1512,
+  "courant_admissible": [],
+  "min_nodal": 18
+ },
+ {
+  "m": 20,
+  "k": 18,
+  "genus": 360,
+  "tiles": 1596,
+  "courant_admissible": [],
+  "min_nodal": 38
+ },
+ {
+  "m": 20,
+  "k": 19,
+  "genus": 380,
+  "tiles": 1680,
+  "courant_admissible": [],
+  "min_nodal": 20
+ },
+ {
+  "m": 20,
+  "k": 20,
+  "genus": 400,
+  "tiles": 1764,
+  "courant_admissible": [],
+  "min_nodal": 42
+ }
+]

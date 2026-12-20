@@ -1809,4 +1809,32 @@ theorem commutator_zeta_remainder_tsum_gt_quartic {n : ℕ} (E : ConnesEigenData
   rw [commutator_rayleigh_quotient]
   exact zetaExcess_tsum_remainder_tsum_gt_quartic hn' hE hlt
 
+/-- Iteration 559: Connes-side strict quintic bound. With the Rayleigh quotient
+`commEnergyU / massU = λ₁` (proved from the structure fields), the total commutator-zeta
+remainder strictly exceeds `d + 2d²/a + 3d³/a² + 4d⁴/a³ + 5d⁵/a⁴` for `n/2 ≤ λ₁ < n`.
+Elementary consequence of `zetaExcess_tsum_remainder_tsum_gt_quintic`; not Yau. -/
+theorem commutator_zeta_remainder_tsum_gt_quintic {n : ℕ} (E : ConnesEigenData n)
+    (hn : 2 < n) (hE : (n : ℝ) / 2 ≤ E.lam1) (hlt : E.lam1 < n) :
+    ((n : ℝ) - E.lam1) + 2 * ((n : ℝ) - E.lam1) ^ 2 / ((n : ℝ) - 1)
+        + 3 * ((n : ℝ) - E.lam1) ^ 3 / ((n : ℝ) - 1) ^ 2
+        + 4 * ((n : ℝ) - E.lam1) ^ 4 / ((n : ℝ) - 1) ^ 3
+        + 5 * ((n : ℝ) - E.lam1) ^ 5 / ((n : ℝ) - 1) ^ 4
+      < ∑' m : ℕ, (((n : ℝ) - 1) ^ 2 * ∑' i : ℕ, zetaExcess (E.commEnergyU / E.massU) n i
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_tsum_gt_quintic hn' hE hlt
+
+/-- Iteration 560: Connes-side strict bound by every order-`K` partial sum
+`Σ_{k<K} (k+1) dᵏ⁺¹/aᵏ`, via the proved Rayleigh quotient `commEnergyU / massU = λ₁`.
+Elementary consequence of `zetaExcess_tsum_remainder_tsum_gt_partial`; not Yau. -/
+theorem commutator_zeta_remainder_tsum_gt_partial {n : ℕ} (E : ConnesEigenData n)
+    (hn : 2 < n) (hE : (n : ℝ) / 2 ≤ E.lam1) (hlt : E.lam1 < n) (K : ℕ) :
+    ∑ k ∈ Finset.range K, ((k : ℝ) + 1) * ((n : ℝ) - E.lam1) ^ (k + 1) / ((n : ℝ) - 1) ^ k
+      < ∑' m : ℕ, (((n : ℝ) - 1) ^ 2 * ∑' i : ℕ, zetaExcess (E.commEnergyU / E.massU) n i
+        - ∑ j ∈ Finset.range m, ((n : ℝ) - E.lam1) ^ (j + 1) / ((n : ℝ) - 1) ^ j) := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  rw [commutator_rayleigh_quotient]
+  exact zetaExcess_tsum_remainder_tsum_gt_partial hn' hE hlt K
+
 end YauFirstEigenvalue.ZetaNoncommutative
