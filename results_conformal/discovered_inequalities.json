@@ -1,0 +1,346 @@
+{
+  "disclaimer": "Numerical experiment. Nothing here proves Yau's conjecture.",
+  "strip": {
+    "n": 2,
+    "lower_choi_wang": 1.0,
+    "conjecture": 2.0,
+    "fem_tolerance": 0.05
+  },
+  "minimal_surfaces_in_strip": [],
+  "nonminimal_samples_in_strip": [
+    "Clifford+0.1",
+    "Clifford+0.2",
+    "Clifford@t=0.2",
+    "Clifford@t=0.4",
+    "T_r=0.120",
+    "T_r=0.171",
+    "T_r=0.221",
+    "T_r=0.272",
+    "T_r=0.322",
+    "T_r=0.373",
+    "T_r=0.424",
+    "T_r=0.474",
+    "T_r=0.525",
+    "T_r=0.575",
+    "T_r=0.626",
+    "T_r=0.676",
+    "T_r=0.727",
+    "T_r=0.778",
+    "T_r=0.828",
+    "T_r=0.879",
+    "T_r=0.929",
+    "T_r=0.980",
+    "dumbbell_delta=0.35",
+    "dumbbell_delta=0.6",
+    "xi_2,1@it=0",
+    "xi_2,1@it=1",
+    "xi_2,1@it=2",
+    "xi_2,1@it=3",
+    "xi_2,1@it=5",
+    "xi_2,1@t=0.2",
+    "xi_2,1@t=0.4",
+    "xi_2,1@t=0.6",
+    "xi_3,1@it=0",
+    "xi_3,1@it=1",
+    "xi_3,1@it=2",
+    "xi_3,1@it=3",
+    "xi_3,1@it=5",
+    "xi_3,1@it=8",
+    "xi_3,1@t=0.2",
+    "xi_3,1@t=0.4"
+  ],
+  "sympy_identities": {
+    "W(T_r)": "pi**2/(r*sqrt(1 - r**2))",
+    "W(T_r) == pi^2/(r s)": true,
+    "1 - A/W == (1-2r^2)^2": true,
+    "2 - lam1 == |H| r/s  (r<=1/sqrt2)": true,
+    "lam1 == 2/(1+sqrt(1-A/W))  (r<=1/sqrt2)": true,
+    "lam1*A/(2W) == 2 r^2  (r<=1/sqrt2)": true,
+    "latitude: lam1*A == 8 pi (Hersch equality)": true,
+    "latitude: W == 4 pi": true,
+    "Steklov l=1 on S^3 balls: f=(x - sin x cos x)/sin^2 x solves (sin^2 f')' = 2f": true,
+    "  => sigma_1(hemisphere) = f'(pi/2)/f(pi/2) = 4/pi": true
+  },
+  "interval_certificates": [
+    {
+      "claim": "T_r: lambda_1 A - 2W <= 0 (Li-Yau/Hersch)",
+      "interval": [
+        0.01,
+        0.707
+      ],
+      "certified": true,
+      "boxes": 27,
+      "failing_box": null
+    },
+    {
+      "claim": "T_r: 2 - lambda_1 - |H| <= 0 (mean-curvature deficit bound)",
+      "interval": [
+        0.02,
+        0.707
+      ],
+      "certified": true,
+      "boxes": 9631,
+      "failing_box": null
+    },
+    {
+      "claim": "T_r: 1 - lambda_1 <= 0 (Choi-Wang level n/2)",
+      "interval": [
+        0.001,
+        0.707
+      ],
+      "certified": true,
+      "boxes": 1,
+      "failing_box": null
+    },
+    {
+      "claim": "T_r: 2 - lambda_1 - 2 sqrt(1 - A/W) <= 0 (Willmore deficit bound; uses the SymPy identity sqrt(1 - A/W) = 1 - 2r^2 on r <= 1/sqrt2)",
+      "interval": [
+        0.02,
+        0.707
+      ],
+      "certified": true,
+      "boxes": 9631,
+      "failing_box": null
+    }
+  ],
+  "morse_index_fit": {
+    "slope": 2.0,
+    "intercept": 3.000000000000007,
+    "rounded": "2 g + 3",
+    "max_abs_residual": 0.0,
+    "data": {
+      "Clifford": 5,
+      "xi_2,1": 7,
+      "xi_3,1": 9,
+      "xi_4,1": 11,
+      "xi_5,1": 13,
+      "xi_6,1": 15
+    },
+    "literature": "Kapouleas-Wiygul: ind(xi_{g,1}) = 2g+3, nullity 6"
+  },
+  "lawson_area_fit": {
+    "model": "A(xi_{g,1}) = 8 pi (1 - c1/(g+1) - c2/(g+1)^2)",
+    "c1": 0.33616882999530284,
+    "c2": 0.18707712028192547,
+    "ln2_over_2": 0.34657359027997264,
+    "rms_residual": 0.000848546320603955,
+    "note": "FEM areas (Richardson in mesh size); identification is suggestive"
+  },
+  "pslq": {
+    "sigma1(hemisphere of S^3)": {
+      "value": 1.2732395447350948,
+      "identify": "((69/62) + (29/62)*pi + (3/31)*log(2) + (-181/186)*sqrt(2))"
+    },
+    "sigma1(Clifford solid torus)": {
+      "value": 0.6272660741163233,
+      "identify": "(1 + (1/30)*pi + (13/30)*log(2) + (-11/20)*sqrt(2))"
+    },
+    "area-fit c1": {
+      "value": 0.33616882999530284,
+      "identify": "((38/39) + (6/13)*pi + (-14/13)*log(2) + (-37/39)*sqrt(2))"
+    }
+  },
+  "candidate_lower_bounds": [
+    {
+      "phi": "1 - A/W",
+      "complexity": 2,
+      "rotational_families": {
+        "c_star": 33.05553914956642,
+        "worst_sample": "T_r=0.727",
+        "n_below": 18,
+        "mean_slack": 12.768572888612395
+      },
+      "all_samples": {
+        "c_star": 33.05553914956642,
+        "worst_sample": "T_r=0.727",
+        "n_below": 43,
+        "mean_slack": 6.816247286836371
+      }
+    },
+    {
+      "phi": "sqrt(1 - A/W)",
+      "complexity": 3,
+      "rotational_families": {
+        "c_star": 1.8917376231920608,
+        "worst_sample": "T_r=0.727",
+        "n_below": 18,
+        "mean_slack": 1.4567916979752984
+      },
+      "all_samples": {
+        "c_star": 1.8917376231920608,
+        "worst_sample": "T_r=0.727",
+        "n_below": 43,
+        "mean_slack": 0.7091462407149612
+      }
+    },
+    {
+      "phi": "2 sqrt(1-A/W)/(1+sqrt(1-A/W))",
+      "complexity": 6,
+      "rotational_families": {
+        "c_star": 1.0000000000000062,
+        "worst_sample": "T_r=0.727",
+        "n_below": 18,
+        "mean_slack": 1.0885179558097084
+      },
+      "all_samples": {
+        "c_star": 1.5162814289697317,
+        "worst_sample": "dumbbell_delta=0.12",
+        "n_below": 43,
+        "mean_slack": 0.7305223935773727
+      }
+    },
+    {
+      "phi": "||H||_L2",
+      "complexity": 1,
+      "rotational_families": {
+        "c_star": 0.9443186025870977,
+        "worst_sample": "T_r=0.727",
+        "n_below": 18,
+        "mean_slack": 2.283113293958278
+      },
+      "all_samples": {
+        "c_star": 0.9443186025870977,
+        "worst_sample": "T_r=0.727",
+        "n_below": 43,
+        "mean_slack": 1.0696554608826419
+      }
+    },
+    {
+      "phi": "||H||_p99",
+      "complexity": 1,
+      "rotational_families": {
+        "c_star": 0.9443186025870977,
+        "worst_sample": "T_r=0.727",
+        "n_below": 18,
+        "mean_slack": 2.283113293958278
+      },
+      "all_samples": {
+        "c_star": 0.9443186025870977,
+        "worst_sample": "T_r=0.727",
+        "n_below": 43,
+        "mean_slack": 1.5524357023911295
+      }
+    },
+    {
+      "phi": "sqrt(||H||_L2)",
+      "complexity": 2,
+      "rotational_families": {
+        "c_star": 0.618780948218759,
+        "worst_sample": "T_r=0.879",
+        "n_below": 18,
+        "mean_slack": 1.2102190188062898
+      },
+      "all_samples": {
+        "c_star": 0.761906520171682,
+        "worst_sample": "dumbbell_delta=0.12",
+        "n_below": 43,
+        "mean_slack": 0.7156286827737744
+      }
+    },
+    {
+      "phi": "||H||_L2 sqrt(A/8pi)",
+      "complexity": 4,
+      "rotational_families": {
+        "c_star": 1.066423691385226,
+        "worst_sample": "T_r=0.727",
+        "n_below": 18,
+        "mean_slack": 1.611201553026886
+      },
+      "all_samples": {
+        "c_star": 1.066423691385226,
+        "worst_sample": "T_r=0.727",
+        "n_below": 43,
+        "mean_slack": 0.7906722768494199
+      }
+    },
+    {
+      "phi": "(W - A)/(8 pi)",
+      "complexity": 3,
+      "rotational_families": {
+        "c_star": 42.018641122764706,
+        "worst_sample": "T_r=0.727",
+        "n_below": 18,
+        "mean_slack": 20.73326297385349
+      },
+      "all_samples": {
+        "c_star": 42.018641122764706,
+        "worst_sample": "T_r=0.727",
+        "n_below": 43,
+        "mean_slack": 10.227587608688646
+      }
+    }
+  ],
+  "verified_inequalities": [
+    {
+      "surface": "equator",
+      "Choi-Wang  lam1 >= 1": 1.0051602091955885,
+      "Hersch  lam1 A <= 2 A(phi Sigma)": -0.00258010459778901,
+      "Li-Yau  lam1 A <= 2 W": -0.002578290301200509,
+      "Yang-Yau  lam1 A <= 8pi floor((g+3)/2)": -0.0004921440011166878,
+      "Li-Yau embedded  W < 8pi": null,
+      "Marques-Neves  A >= 2pi^2 (g>=1)": null,
+      "Yau  lam1 = 2 (|lam1-2|/2)": 0.0025801045977942305
+    },
+    {
+      "surface": "Clifford",
+      "Choi-Wang  lam1 >= 1": 1.0040544176443849,
+      "Hersch  lam1 A <= 2 A(phi Sigma)": -0.002027208822192445,
+      "Li-Yau  lam1 A <= 2 W": -0.002027208822192445,
+      "Yang-Yau  lam1 A <= 8pi floor((g+3)/2)": 0.21380623745099983,
+      "Li-Yau embedded  W < 8pi": 0.21539679199618567,
+      "Marques-Neves  A >= 2pi^2 (g>=1)": -0.0010121686434752673,
+      "Yau  lam1 = 2 (|lam1-2|/2)": 0.002027208822192428
+    },
+    {
+      "surface": "xi_2,1",
+      "Choi-Wang  lam1 >= 1": 1.015868146629562,
+      "Hersch  lam1 A <= 2 A(phi Sigma)": -0.00793407331478116,
+      "Li-Yau  lam1 A <= 2 W": -0.0049922915392425,
+      "Yang-Yau  lam1 A <= 8pi floor((g+3)/2)": 0.12432900592423644,
+      "Li-Yau embedded  W < 8pi": 0.12867889490516482,
+      "Marques-Neves  A >= 2pi^2 (g>=1)": 0.10616256296220439,
+      "Yau  lam1 = 2 (|lam1-2|/2)": 0.00793407331478102
+    },
+    {
+      "surface": "xi_3,1",
+      "Choi-Wang  lam1 >= 1": 1.0158388189876209,
+      "Hersch  lam1 A <= 2 A(phi Sigma)": -0.007919409493810738,
+      "Li-Yau  lam1 A <= 2 W": -0.003854260735147506,
+      "Yang-Yau  lam1 A <= 8pi floor((g+3)/2)": 0.3922260804816234,
+      "Li-Yau embedded  W < 8pi": 0.091839408431725,
+      "Marques-Neves  A >= 2pi^2 (g>=1)": 0.1516423554807564,
+      "Yau  lam1 = 2 (|lam1-2|/2)": 0.007919409493810425
+    },
+    {
+      "surface": "xi_4,1",
+      "Choi-Wang  lam1 >= 1": 1.0161056591861688,
+      "Hersch  lam1 A <= 2 A(phi Sigma)": -0.00805282959308427,
+      "Li-Yau  lam1 A <= 2 W": -0.002934627988211482,
+      "Yang-Yau  lam1 A <= 8pi floor((g+3)/2)": 0.3786970240754466,
+      "Li-Yau embedded  W < 8pi": 0.07077247322067304,
+      "Marques-Neves  A >= 2pi^2 (g>=1)": 0.17712211352272036,
+      "Yau  lam1 = 2 (|lam1-2|/2)": 0.008052829593084398
+    },
+    {
+      "surface": "xi_5,1",
+      "Choi-Wang  lam1 >= 1": 1.0147351239789693,
+      "Hersch  lam1 A <= 2 A(phi Sigma)": -0.007367561989481572,
+      "Li-Yau  lam1 A <= 2 W": -0.00120584547303519,
+      "Yang-Yau  lam1 A <= 8pi floor((g+3)/2)": 0.5275729381605784,
+      "Li-Yau embedded  W < 8pi": 0.05628385216585272,
+      "Marques-Neves  A >= 2pi^2 (g>=1)": 0.1942270921431053,
+      "Yau  lam1 = 2 (|lam1-2|/2)": 0.007367561989484628
+    },
+    {
+      "surface": "xi_6,1",
+      "Choi-Wang  lam1 >= 1": 1.0120775801642155,
+      "Hersch  lam1 A <= 2 A(phi Sigma)": -0.006038790082108136,
+      "Li-Yau  lam1 A <= 2 W": 0.0013926898433741844,
+      "Yang-Yau  lam1 A <= 8pi floor((g+3)/2)": 0.5231759223310297,
+      "Li-Yau embedded  W < 8pi": 0.045021856300685094,
+      "Marques-Neves  A >= 2pi^2 (g>=1)": 0.206934121338312,
+      "Yau  lam1 = 2 (|lam1-2|/2)": 0.006038790082107726
+    }
+  ],
+  "runtime_s": 121.9
+}
