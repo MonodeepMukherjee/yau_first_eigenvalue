@@ -113,8 +113,8 @@ def fig_atlas(R, conv):
     a.axhline(2, color="k", lw=1)
     a.set_xticks(range(len(sel)), [f"ξ{s[0]},{s[1]}" for s in sel], rotation=50, fontsize=7)
     a.set(ylim=(0, 12), ylabel="lowest eigenvalue in sector",
-          title="(c) lowest eigenvalue of every symmetry type in the computed spectrum\n"
-                "red ★ coordinate irreps (λ = 2); dots: others, colour = irrep dimension")
+          title="(c) lowest eigenvalue per symmetry type\n"
+                "red ★ coordinate irreps (λ = 2); dot colour = irrep dimension")
     sm = cm.ScalarMappable(norm=colors.Normalize(0, 8), cmap=cmap)
     fig.colorbar(sm, ax=a, shrink=0.85, label="irrep dimension")
     # (d) convergence
@@ -131,7 +131,7 @@ def fig_atlas(R, conv):
     hh = np.array([0.03, 0.3])
     a.loglog(hh, 0.6 * hh ** 2, "k:", lw=1.2, label="slope 2 (O(h²))")
     a.set(xlabel="mesh size h", ylabel="error",
-          title="(d) mesh convergence: |λ₁ − 2| (solid) and |λ_next(h) − λ_next(0)| (dashed)")
+          title="(d) mesh convergence\n|λ₁ − 2| (solid), |λ_next(h) − λ_next(0)| (dashed)")
     a.legend(fontsize=6.5, ncol=2)
     fig.tight_layout()
     fig.savefig(os.path.join(VIS, "lawson_mk_spectral_atlas.png"), dpi=300)
@@ -159,7 +159,7 @@ def shaded(P, T, val, cmap, norm):
     light = np.array([0.4, 0.3, 0.87])
     s = 0.45 + 0.55 * np.abs(n @ light)
     c = cmap(norm(val[T].mean(1)))
-    c[:, :3] *= s[:, None]
+    c[:, :3] = np.clip(c[:, :3] * s[:, None], 0, 1)
     return tri, c
 
 
@@ -167,7 +167,7 @@ def fig_gallery():
     sel = [(1, 1), (1, 2), (2, 2), (1, 3), (3, 3), (1, 8), (2, 3), (4, 4), (6, 6)]
     fig = plt.figure(figsize=(12, 12))
     for i, (m, k) in enumerate(sel):
-        n = 16 if (m + 1) * (k + 1) <= 9 else (10 if (m + 1) * (k + 1) <= 20 else 8)
+        n = 20 if (m + 1) * (k + 1) <= 9 else (14 if (m + 1) * (k + 1) <= 20 else 12)
         _, d = L.analyse(m, k, n, nev=12, with_chars=False, with_jacobi=False, keep=True)
         X, T = d["surf"]["X"], d["surf"]["T"]
         P = stereo(X, T)
@@ -184,6 +184,8 @@ def fig_gallery():
             lab = f"first non-coordinate mode, λ = {d['vals'][j]:.3f}"
             v = np.abs(val).max()
             norm = colors.Normalize(-v, v)
+        ed = np.linalg.norm(P[T] - P[T[:, [1, 2, 0]]], axis=2).max(1)
+        T = T[ed < 4 * np.median(ed)]  # cut away the blow-up around the projection pole
         tri, c = shaded(P, T, val, cmap, norm)
         a = fig.add_subplot(3, 3, i + 1, projection="3d")
         a.add_collection3d(Poly3DCollection(tri, facecolors=c, edgecolor="none"))
@@ -195,7 +197,7 @@ def fig_gallery():
         a.view_init(elev=24, azim=35)
         a.set_axis_off()
         a.set_title(f"ξ{m},{k}  (genus {m * k})\n{lab}", fontsize=9)
-    fig.suptitle("Lawson minimal surfaces ξ_{m,k} ⊂ S³, stereographic projection to R³",
+    fig.suptitle("Lawson minimal surfaces ξ_{m,k} ⊂ S³, stereographic projection to R³ (cut open around the projection pole)",
                  fontsize=13)
     fig.tight_layout()
     fig.savefig(os.path.join(VIS, "lawson_3d_stereographic_gallery.png"), dpi=300)
@@ -228,8 +230,9 @@ def fig_nodal(m=1, k=3, n=32):
            fontsize=6.5, ha="right")
     a.text(0.03, -0.55, "S₁ mirror\n(Q₁Q₂ line)", fontsize=6.5, color="#2a78d6")
     a.text(lam * 0.35, 0.06, "S₂ mirror (P₁P₂)", fontsize=6.5, color="#d55181")
-    a.set(title=f"ξ{m},{k}: fundamental quadrilateral\n4 chambers = fundamental domains of G",
-          aspect="equal")
+    a.set_title(f"ξ{m},{k}: fundamental quadrilateral\n4 chambers = fundamental domains of G",
+                pad=18)
+    a.set_aspect("equal")
     a.set_axis_off()
     vals, U, ov = d["vals"], d["U"], d["ov"]
     cl = L.clusters(vals)
