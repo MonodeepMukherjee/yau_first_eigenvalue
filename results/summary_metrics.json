@@ -1,0 +1,3111 @@
+{
+ "runtime_s": 262.0693130493164,
+ "records": [
+  {
+   "family": "equatorial_S2",
+   "n": 2,
+   "genus": 0,
+   "area": 12.566370614359172,
+   "neck_radius": NaN,
+   "morse_index": 1,
+   "morse_source": "theorem",
+   "mesh_vertices": 10242,
+   "lambda_1": 1.9999999514603966,
+   "discretization_error": 4.8539603447750324e-08,
+   "gap_margin": 0.9999999514603966,
+   "sup_H": 0.0,
+   "minimal": true,
+   "copies": 1,
+   "mesh_genus": 0,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "clifford_torus",
+   "n": 2,
+   "genus": 1,
+   "area": 19.739208802178716,
+   "neck_radius": NaN,
+   "morse_index": 5,
+   "morse_source": "theorem",
+   "mesh_vertices": 16384,
+   "lambda_1": 1.99999999999975,
+   "discretization_error": 2.5002222514558525e-13,
+   "gap_margin": 0.99999999999975,
+   "sup_H": 0.0,
+   "minimal": true,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "lawson_xi_1_1",
+   "n": 2,
+   "genus": 1,
+   "area": 19.733780916352835,
+   "neck_radius": NaN,
+   "morse_index": 5,
+   "morse_source": "Kapouleas-Wiygul 2g+3",
+   "mesh_vertices": 6728,
+   "lambda_1": 1.9999829465929477,
+   "discretization_error": 0.0006143116277073091,
+   "gap_margin": 0.9999829465929477,
+   "sup_H": 0.004901333272158709,
+   "minimal": true,
+   "copies": 8,
+   "mesh_genus": 1,
+   "lambda_next": 3.9929278511991417,
+   "u1_nonlinear_residual": 0.0002565712552262616,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "lawson_xi_2_1",
+   "n": 2,
+   "genus": 2,
+   "area": 21.913129318699507,
+   "neck_radius": NaN,
+   "morse_index": 7,
+   "morse_source": "Kapouleas-Wiygul 2g+3",
+   "mesh_vertices": 10090,
+   "lambda_1": 2.0000897251170815,
+   "discretization_error": 0.004548857482671753,
+   "gap_margin": 1.0000897251170815,
+   "sup_H": 0.010774332430302534,
+   "minimal": true,
+   "copies": 12,
+   "mesh_genus": 2,
+   "lambda_next": 3.0183552717334226,
+   "u1_nonlinear_residual": 0.00031868581339686725,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "lawson_xi_3_1",
+   "n": 2,
+   "genus": 3,
+   "area": 22.840362831158302,
+   "neck_radius": NaN,
+   "morse_index": 9,
+   "morse_source": "Kapouleas-Wiygul 2g+3",
+   "mesh_vertices": 13452,
+   "lambda_1": 1.999685393559393,
+   "discretization_error": 0.010961955912387467,
+   "gap_margin": 0.999685393559393,
+   "sup_H": 0.021274257330664834,
+   "minimal": true,
+   "copies": 16,
+   "mesh_genus": 3,
+   "lambda_next": 2.6731848212257527,
+   "u1_nonlinear_residual": 0.0004518872978431087,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "lawson_xi_4_1",
+   "n": 2,
+   "genus": 4,
+   "area": 23.36422798162925,
+   "neck_radius": NaN,
+   "morse_index": 11,
+   "morse_source": "Kapouleas-Wiygul 2g+3",
+   "mesh_vertices": 16814,
+   "lambda_1": 1.9988280810756553,
+   "discretization_error": 0.01938819090398769,
+   "gap_margin": 0.9988280810756553,
+   "sup_H": 0.05960889069406533,
+   "minimal": true,
+   "copies": 20,
+   "mesh_genus": 4,
+   "lambda_next": 2.5049091846217815,
+   "u1_nonlinear_residual": 0.0005817385323989736,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "lawson_xi_5_1",
+   "n": 2,
+   "genus": 5,
+   "area": 23.710503034592318,
+   "neck_radius": NaN,
+   "morse_index": 13,
+   "morse_source": "Kapouleas-Wiygul 2g+3",
+   "mesh_vertices": 20176,
+   "lambda_1": 1.9986488504001354,
+   "discretization_error": 0.03138184692056689,
+   "gap_margin": 0.9986488504001354,
+   "sup_H": 0.11040019173231029,
+   "minimal": true,
+   "copies": 24,
+   "mesh_genus": 5,
+   "lambda_next": 2.4052181971031206,
+   "u1_nonlinear_residual": 0.0007792133760372149,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "lawson_xi_6_1",
+   "n": 2,
+   "genus": 6,
+   "area": 23.96727223523127,
+   "neck_radius": NaN,
+   "morse_index": 15,
+   "morse_source": "Kapouleas-Wiygul 2g+3",
+   "mesh_vertices": 23538,
+   "lambda_1": 1.9990230620965608,
+   "discretization_error": 0.05134513644248351,
+   "gap_margin": 0.9990230620965608,
+   "sup_H": 0.16208936852301487,
+   "minimal": true,
+   "copies": 28,
+   "mesh_genus": 6,
+   "lambda_next": 2.3408485644133776,
+   "u1_nonlinear_residual": 0.0009440969678542068,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "lawson_xi_2_2",
+   "n": 2,
+   "genus": 4,
+   "area": 26.959418633705496,
+   "neck_radius": NaN,
+   "morse_index": NaN,
+   "morse_source": "unknown",
+   "mesh_vertices": 15132,
+   "lambda_1": 2.0000240357878387,
+   "discretization_error": 0.0007457453783015211,
+   "gap_margin": 1.0000240357878387,
+   "sup_H": 0.010675376512137668,
+   "minimal": true,
+   "copies": 18,
+   "mesh_genus": 4,
+   "lambda_next": 4.299660202669687,
+   "u1_nonlinear_residual": 0.00023098386457921858,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "lawson_xi_3_2",
+   "n": 2,
+   "genus": 6,
+   "area": 29.720311888917912,
+   "neck_radius": NaN,
+   "morse_index": NaN,
+   "morse_source": "unknown",
+   "mesh_vertices": 20174,
+   "lambda_1": 1.9994614497177214,
+   "discretization_error": 0.004702490428281081,
+   "gap_margin": 0.9994614497177214,
+   "sup_H": 0.02538109559330729,
+   "minimal": true,
+   "copies": 24,
+   "mesh_genus": 6,
+   "lambda_next": 3.564573642331145,
+   "u1_nonlinear_residual": 0.00027299320371384806,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "lawson_xi_4_2",
+   "n": 2,
+   "genus": 8,
+   "area": 31.38836064269248,
+   "neck_radius": NaN,
+   "morse_index": NaN,
+   "morse_source": "unknown",
+   "mesh_vertices": 25216,
+   "lambda_1": 1.9992497148950845,
+   "discretization_error": 0.011202091407884751,
+   "gap_margin": 0.9992497148950845,
+   "sup_H": 0.045709709403405505,
+   "minimal": true,
+   "copies": 30,
+   "mesh_genus": 8,
+   "lambda_next": 3.1540506764889904,
+   "u1_nonlinear_residual": 0.00035053075443625587,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "lawson_xi_3_3",
+   "n": 2,
+   "genus": 9,
+   "area": 34.239431693503015,
+   "neck_radius": NaN,
+   "morse_index": NaN,
+   "morse_source": "unknown",
+   "mesh_vertices": 26896,
+   "lambda_1": 2.0000119586921397,
+   "discretization_error": 0.0011822182688183691,
+   "gap_margin": 1.0000119586921397,
+   "sup_H": 0.04227403415614011,
+   "minimal": true,
+   "copies": 32,
+   "mesh_genus": 9,
+   "lambda_next": 4.201584771650403,
+   "u1_nonlinear_residual": 0.00035422404395125284,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "lawson_xi_5_2",
+   "n": 2,
+   "genus": 10,
+   "area": 32.5011424690413,
+   "neck_radius": NaN,
+   "morse_index": NaN,
+   "morse_source": "unknown",
+   "mesh_vertices": 30258,
+   "lambda_1": 1.99916426211457,
+   "discretization_error": 0.020247104519004244,
+   "gap_margin": 0.99916426211457,
+   "sup_H": 0.06620186297380361,
+   "minimal": true,
+   "copies": 36,
+   "mesh_genus": 10,
+   "lambda_next": 2.9085972668895828,
+   "u1_nonlinear_residual": 0.0004973595404103961,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_1neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.54495907647678,
+   "neck_radius": 0.05,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 0.8608624036188233,
+   "discretization_error": NaN,
+   "gap_margin": -0.13913759638117673,
+   "sup_H": 7.245401414190388,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_1neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.731662271980532,
+   "neck_radius": 0.13636363636363635,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.0349020959912854,
+   "discretization_error": NaN,
+   "gap_margin": 0.03490209599128535,
+   "sup_H": 2.2597304537077343,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_1neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.849987401382172,
+   "neck_radius": 0.22272727272727272,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.1801687567147525,
+   "discretization_error": NaN,
+   "gap_margin": 0.18016875671475252,
+   "sup_H": 2.185682954069781,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_1neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.909250766113168,
+   "neck_radius": 0.3090909090909091,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.312793131842737,
+   "discretization_error": NaN,
+   "gap_margin": 0.31279313184273705,
+   "sup_H": 2.0889816915688697,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_1neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.92200676022115,
+   "neck_radius": 0.39545454545454545,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.4359229141404477,
+   "discretization_error": NaN,
+   "gap_margin": 0.4359229141404477,
+   "sup_H": 2.29271924439834,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_1neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.902198226504325,
+   "neck_radius": 0.4818181818181818,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.549547885068117,
+   "discretization_error": NaN,
+   "gap_margin": 0.549547885068117,
+   "sup_H": 2.2492803860198447,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_1neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.863429123039424,
+   "neck_radius": 0.5681818181818182,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.6528145821058435,
+   "discretization_error": NaN,
+   "gap_margin": 0.6528145821058435,
+   "sup_H": 2.0517602525691023,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_1neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.817630390602154,
+   "neck_radius": 0.6545454545454545,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.7448906806551947,
+   "discretization_error": NaN,
+   "gap_margin": 0.7448906806551947,
+   "sup_H": 1.7500395735310301,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_1neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.774229730218064,
+   "neck_radius": 0.740909090909091,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.8253363526775659,
+   "discretization_error": NaN,
+   "gap_margin": 0.8253363526775659,
+   "sup_H": 1.3752981719562114,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_1neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.739819784851854,
+   "neck_radius": 0.8272727272727274,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.8942280813371997,
+   "discretization_error": NaN,
+   "gap_margin": 0.8942280813371997,
+   "sup_H": 0.9490200115558394,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_1neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.718251538168555,
+   "neck_radius": 0.9136363636363637,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.9521335776140125,
+   "discretization_error": NaN,
+   "gap_margin": 0.9521335776140125,
+   "sup_H": 0.4867642203385874,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_1neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.71103939474081,
+   "neck_radius": 1.0,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.9999999999999747,
+   "discretization_error": NaN,
+   "gap_margin": 0.9999999999999747,
+   "sup_H": 5.6474869625889505e-14,
+   "minimal": true,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_2neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.37887786292981,
+   "neck_radius": 0.05,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 0.3426695727667973,
+   "discretization_error": NaN,
+   "gap_margin": -0.6573304272332027,
+   "sup_H": 7.245401414190693,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_2neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.752284409291377,
+   "neck_radius": 0.13636363636363635,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 0.5362922171018568,
+   "discretization_error": NaN,
+   "gap_margin": -0.4637077828981432,
+   "sup_H": 2.259730460196321,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_2neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.988934808665398,
+   "neck_radius": 0.22272727272727272,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 0.7104078856639862,
+   "discretization_error": NaN,
+   "gap_margin": -0.28959211433601384,
+   "sup_H": 2.185682960309506,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_2neck",
+   "n": 2,
+   "genus": 1,
+   "area": 20.10746166391029,
+   "neck_radius": 0.3090909090909091,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 0.8806347023085765,
+   "discretization_error": NaN,
+   "gap_margin": -0.11936529769142346,
+   "sup_H": 2.088981691568903,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_2neck",
+   "n": 2,
+   "genus": 1,
+   "area": 20.13297376311739,
+   "neck_radius": 0.39545454545454545,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.0495927423540412,
+   "discretization_error": NaN,
+   "gap_margin": 0.04959274235404121,
+   "sup_H": 2.292719244398351,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_2neck",
+   "n": 2,
+   "genus": 1,
+   "area": 20.093356791879785,
+   "neck_radius": 0.4818181818181818,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.2160184337716975,
+   "discretization_error": NaN,
+   "gap_margin": 0.2160184337716975,
+   "sup_H": 2.2492803860198216,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_2neck",
+   "n": 2,
+   "genus": 1,
+   "area": 20.015818666348324,
+   "neck_radius": 0.5681818181818182,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.3770399584334174,
+   "discretization_error": NaN,
+   "gap_margin": 0.3770399584334174,
+   "sup_H": 2.0517602525690912,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_2neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.924221268072547,
+   "neck_radius": 0.6545454545454545,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.5292694567020166,
+   "discretization_error": NaN,
+   "gap_margin": 0.5292694567020166,
+   "sup_H": 1.7500395735310184,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_2neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.837419999102465,
+   "neck_radius": 0.740909090909091,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.6695506252856949,
+   "discretization_error": NaN,
+   "gap_margin": 0.6695506252856949,
+   "sup_H": 1.375298171956253,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_2neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.768600145367294,
+   "neck_radius": 0.8272727272727274,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.795485311598871,
+   "discretization_error": NaN,
+   "gap_margin": 0.7954853115988709,
+   "sup_H": 0.9490200115558464,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_2neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.725463674197783,
+   "neck_radius": 0.9136363636363637,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.9057223347563788,
+   "discretization_error": NaN,
+   "gap_margin": 0.9057223347563788,
+   "sup_H": 0.48676422033860745,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_2neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.71103939474081,
+   "neck_radius": 1.0,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.9999999999999716,
+   "discretization_error": NaN,
+   "gap_margin": 0.9999999999999716,
+   "sup_H": 5.6474869625889505e-14,
+   "minimal": true,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_3neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.183804557806177,
+   "neck_radius": 0.05,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 0.39032034034753077,
+   "discretization_error": NaN,
+   "gap_margin": -0.6096796596524692,
+   "sup_H": 7.245404635761177,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_3neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.74877292957828,
+   "neck_radius": 0.13636363636363635,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 0.599358621279299,
+   "discretization_error": NaN,
+   "gap_margin": -0.40064137872070105,
+   "sup_H": 2.2825634580836325,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_3neck",
+   "n": 2,
+   "genus": 1,
+   "area": 20.10820123260634,
+   "neck_radius": 0.22272727272727272,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 0.7787647842094071,
+   "discretization_error": NaN,
+   "gap_margin": -0.2212352157905929,
+   "sup_H": 2.207369219854257,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_3neck",
+   "n": 2,
+   "genus": 1,
+   "area": 20.290024831595666,
+   "neck_radius": 0.3090909090909091,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 0.9482416019342065,
+   "discretization_error": NaN,
+   "gap_margin": -0.05175839806579352,
+   "sup_H": 2.0967372074542334,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_3neck",
+   "n": 2,
+   "genus": 1,
+   "area": 20.331893163447642,
+   "neck_radius": 0.39545454545454545,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.1126866075770363,
+   "discretization_error": NaN,
+   "gap_margin": 0.1126866075770363,
+   "sup_H": 2.292715161683988,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_3neck",
+   "n": 2,
+   "genus": 1,
+   "area": 20.27562104686531,
+   "neck_radius": 0.4818181818181818,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.2725256881578524,
+   "discretization_error": NaN,
+   "gap_margin": 0.2725256881578524,
+   "sup_H": 2.249276056281112,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_3neck",
+   "n": 2,
+   "genus": 1,
+   "area": 20.162007050022943,
+   "neck_radius": 0.5681818181818182,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.426015523919533,
+   "discretization_error": NaN,
+   "gap_margin": 0.4260155239195329,
+   "sup_H": 2.0517559141537394,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_3neck",
+   "n": 2,
+   "genus": 1,
+   "area": 20.02683161392887,
+   "neck_radius": 0.6545454545454545,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.5702741527622561,
+   "discretization_error": NaN,
+   "gap_margin": 0.5702741527622561,
+   "sup_H": 1.7500355069678195,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_3neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.898367052938028,
+   "neck_radius": 0.740909090909091,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.7020941359462924,
+   "discretization_error": NaN,
+   "gap_margin": 0.7020941359462924,
+   "sup_H": 1.3752946785113846,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_3neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.79638284733614,
+   "neck_radius": 0.8272727272727274,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.8186747188079284,
+   "discretization_error": NaN,
+   "gap_margin": 0.8186747188079284,
+   "sup_H": 0.9490173952363177,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_3neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.73242653042646,
+   "neck_radius": 0.9136363636363637,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.9181782558984255,
+   "discretization_error": NaN,
+   "gap_margin": 0.9181782558984255,
+   "sup_H": 0.48676277470382945,
+   "minimal": false,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "necked_clifford_3neck",
+   "n": 2,
+   "genus": 1,
+   "area": 19.71103939474081,
+   "neck_radius": 1.0,
+   "morse_index": NaN,
+   "morse_source": "n/a",
+   "mesh_vertices": 2304,
+   "lambda_1": 1.9999999999999742,
+   "discretization_error": NaN,
+   "gap_margin": 0.9999999999999742,
+   "sup_H": 5.6474869625889505e-14,
+   "minimal": true,
+   "copies": 1,
+   "mesh_genus": 1,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "clifford_S1xS2",
+   "n": 3,
+   "genus": NaN,
+   "area": 30.390500041408295,
+   "neck_radius": NaN,
+   "morse_index": 6,
+   "morse_source": "index n+3 of Clifford hypersurfaces",
+   "mesh_vertices": 0,
+   "lambda_1": 3.0,
+   "discretization_error": 0.0,
+   "gap_margin": 1.5,
+   "sup_H": 0.0,
+   "minimal": true,
+   "copies": 1,
+   "mesh_genus": NaN,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  },
+  {
+   "family": "equatorial_S3",
+   "n": 3,
+   "genus": NaN,
+   "area": 19.739208802178716,
+   "neck_radius": NaN,
+   "morse_index": 1,
+   "morse_source": "theorem",
+   "mesh_vertices": 0,
+   "lambda_1": 3.0,
+   "discretization_error": 0.0,
+   "gap_margin": 1.5,
+   "sup_H": 0.0,
+   "minimal": true,
+   "copies": 1,
+   "mesh_genus": NaN,
+   "lambda_next": NaN,
+   "u1_nonlinear_residual": NaN,
+   "in_impossible_zone": false
+  }
+ ],
+ "log": {
+  "de_optimum": {
+   "eps": 0.9999556653263739,
+   "width": 1.1233425099222423,
+   "necks": 3,
+   "objective": 2.0011080641922003
+  },
+  "calibration": {
+   "sphere": [
+    {
+     "h": 0.2946236994870856,
+     "nv": 162,
+     "lambda_1": 1.9999079489327185,
+     "err": 9.205106728149559e-05
+    },
+    {
+     "h": 0.1506623265680061,
+     "nv": 642,
+     "lambda_1": 1.999991887029946,
+     "err": 8.112970053986146e-06
+    },
+    {
+     "h": 0.07546177587585119,
+     "nv": 2562,
+     "lambda_1": 1.9999993558587006,
+     "err": 6.441412994107054e-07
+    },
+    {
+     "h": 0.03775709328520269,
+     "nv": 10242,
+     "lambda_1": 1.9999999514603966,
+     "err": 4.8539603447750324e-08
+    }
+   ],
+   "clifford": [
+    {
+     "h": 0.2776801836348979,
+     "nv": 256,
+     "lambda_1": 1.9999999999999964,
+     "err": 3.552713678800501e-15,
+     "area": 19.486839677110588
+    },
+    {
+     "h": 0.13884009181744894,
+     "nv": 1024,
+     "lambda_1": 1.9999999999999893,
+     "err": 1.0658141036401503e-14,
+     "area": 19.675872867092018
+    },
+    {
+     "h": 0.06942004590872447,
+     "nv": 4096,
+     "lambda_1": 1.9999999999999463,
+     "err": 5.3734794391857577e-14,
+     "area": 19.72335955068155
+    },
+    {
+     "h": 0.034710022954362235,
+     "nv": 16384,
+     "lambda_1": 1.99999999999975,
+     "err": 2.5002222514558525e-13,
+     "area": 19.735245534455515
+    }
+   ]
+  }
+ },
+ "min_lambda1_minimal": 1.9986488504001354,
+ "impossible_zone_hits": [],
+ "de_trajectory": [
+  [
+   0.1786504361499755,
+   0.9421948833652103,
+   2.1631030570387937,
+   0.5724542164039469,
+   3.43800958083816
+  ],
+  [
+   0.911092051854332,
+   0.5816673415692677,
+   2.5691103233317536,
+   1.905444516711894,
+   0.32615643289338453
+  ],
+  [
+   0.4077360507445754,
+   0.7985685383019009,
+   1.1004605626786073,
+   1.4294435108360763,
+   1.0901423492053346
+  ],
+  [
+   0.6605562361902898,
+   0.7289915734305595,
+   1.972103307591323,
+   1.4837040253670224,
+   0.7439576319087202
+  ],
+  [
+   0.574857526177617,
+   0.6799956122959735,
+   2.296754862714409,
+   1.3435429090581505,
+   0.9985043198988408
+  ],
+  [
+   0.13153550132483627,
+   1.045021253392991,
+   2.357225547901508,
+   0.4786421281791564,
+   5.6435377463978185
+  ],
+  [
+   0.07896515715171992,
+   1.1993541021144014,
+   2.7426917220360916,
+   0.6859467281288428,
+   12.072695263787457
+  ],
+  [
+   0.7720960713415728,
+   0.6145266312362738,
+   3.239505325633224,
+   1.7228801562436495,
+   0.7277162996326823
+  ],
+  [
+   0.31848737970647023,
+   0.8121549889131308,
+   1.2743156855111093,
+   1.3137763223541177,
+   1.201898924154946
+  ],
+  [
+   0.4616222575558826,
+   0.900940777604153,
+   1.6785060096996478,
+   1.103069355520994,
+   0.938846509475049
+  ],
+  [
+   0.5917404350832999,
+   0.4106513910045924,
+   3.157291346419104,
+   1.4774720241532198,
+   3.24191258843264
+  ],
+  [
+   0.9703706354327336,
+   1.1090950428301456,
+   3.761699461736313,
+   1.927790904727603,
+   0.08294268180156084
+  ],
+  [
+   0.8257083131183833,
+   0.9811236373127371,
+   3.5214877162758085,
+   1.661356033269425,
+   0.5486077721862727
+  ],
+  [
+   0.478464483587527,
+   0.47364425768292556,
+   2.9362725828459793,
+   1.2681018968115119,
+   2.6296281661432883
+  ],
+  [
+   0.8770614431187362,
+   0.3606540555990044,
+   1.5881491532921506,
+   1.8851205907093223,
+   1.494358587532698
+  ],
+  [
+   0.29109124072440196,
+   0.27909193329660575,
+   3.4444611192409442,
+   0.8967870072607695,
+   5.740969844569816
+  ],
+  [
+   0.7156383853659055,
+   0.2397327425762455,
+   3.8503408017913383,
+   1.6085044733919611,
+   6.429725399198984
+  ],
+  [
+   0.22857052460469385,
+   0.47890102208001806,
+   1.4939437934168383,
+   1.1904295379229093,
+   2.312146562283135
+  ],
+  [
+   0.7683013591717889,
+   0.8525907430957177,
+   2.188294826270087,
+   1.6440820346660494,
+   0.4283794020714163
+  ],
+  [
+   0.662500642682486,
+   0.5816673415692677,
+   3.8837214242708433,
+   1.5010233722029724,
+   1.9280502797008356
+  ],
+  [
+   0.1842007096796019,
+   0.7375722879403369,
+   3.394384824387276,
+   0.7407430311647357,
+   2.922246618768566
+  ],
+  [
+   0.8716866308223681,
+   1.043403462043322,
+   1.972103307591323,
+   1.7948485878424758,
+   0.2270884975369219
+  ],
+  [
+   0.574857526177617,
+   0.5389851167797782,
+   1.538470782753567,
+   1.3784675315291528,
+   1.6222389167141391
+  ],
+  [
+   0.6288255571449758,
+   0.6605955734155642,
+   3.7124903053644327,
+   1.4477144244642433,
+   1.9296571770731323
+  ],
+  [
+   0.8958510160127959,
+   0.7772225926468852,
+   1.5388110326789044,
+   1.8525558807555917,
+   0.20741515887010387
+  ],
+  [
+   0.7720960713415728,
+   0.9051242451572729,
+   1.9740489161993962,
+   1.6439457022880783,
+   0.40171221582945943
+  ],
+  [
+   0.31848737970647023,
+   0.5536948690739545,
+   3.818328804478878,
+   0.9094696885574484,
+   3.9288270665545384
+  ],
+  [
+   0.4616222575558826,
+   0.3832798362140786,
+   1.4345432780301317,
+   1.5388540718212846,
+   4.332597209783257
+  ],
+  [
+   0.6015165180740818,
+   1.1314119283798487,
+   3.157291346419104,
+   1.3911904705263192,
+   1.233118011680797
+  ],
+  [
+   0.5343354235123633,
+   0.9421948833652103,
+   3.0748193458661097,
+   1.3419005713030718,
+   1.5591235207317602
+  ],
+  [
+   0.8552401238553261,
+   0.7657146638624377,
+   3.9420990220720578,
+   1.763019719303855,
+   0.5990455934955041
+  ],
+  [
+   0.13512288252667515,
+   0.9645290563087617,
+   3.0057740539428144,
+   0.7320241216519965,
+   5.33881309443496
+  ],
+  [
+   0.4617670257458881,
+   0.7520776083766829,
+   1.5881491532921506,
+   1.1226526647259112,
+   1.0776029427217604
+  ],
+  [
+   0.9359449321128158,
+   1.04369358767195,
+   3.4444611192409442,
+   1.8901846278058236,
+   0.18380507666240267
+  ],
+  [
+   0.17294172055113882,
+   1.027383885114626,
+   3.483643700562911,
+   0.842590806056675,
+   4.181278642639183
+  ],
+  [
+   0.8913086405043691,
+   1.1908062005456652,
+   1.4939437934168383,
+   1.9067110592373893,
+   0.14355593426510815
+  ],
+  [
+   0.9101822099118375,
+   0.964859017926789,
+   2.272096755669526,
+   1.8612094673819983,
+   0.15360095799949094
+  ],
+  [
+   0.2753146289567759,
+   1.0004295851527925,
+   2.6462468243253783,
+   1.0031705638680044,
+   2.5398038314358686
+  ],
+  [
+   0.4077360507445754,
+   0.8387617573665292,
+   3.873288126282879,
+   1.1601364470838453,
+   2.572151365686389
+  ],
+  [
+   0.44411402586688586,
+   1.0332170068387985,
+   1.972103307591323,
+   1.0653109609193663,
+   0.9857522134630066
+  ],
+  [
+   0.15061084713812062,
+   0.6799956122959735,
+   3.7607171566016935,
+   0.7069717655575565,
+   4.514409676709795
+  ],
+  [
+   0.38427703288089277,
+   1.181168540926902,
+   3.7124903053644327,
+   1.102797855088647,
+   2.837938179010378
+  ],
+  [
+   0.9226641527141237,
+   0.331289328473256,
+   3.439750095808371,
+   1.9455370919173476,
+   1.1385284720668503
+  ],
+  [
+   0.530573064634043,
+   1.0466318075087746,
+   3.6911698122278427,
+   1.2496148772960625,
+   1.7677157421660197
+  ],
+  [
+   0.31848737970647023,
+   1.1503496350675686,
+   3.9020851491648516,
+   1.067181238808063,
+   3.3248423191832637
+  ],
+  [
+   0.6412457196529289,
+   0.9591749929153695,
+   2.505861136896839,
+   1.4785932344930388,
+   1.1655705228413404
+  ],
+  [
+   0.8707882040765315,
+   0.9954313742526363,
+   3.9246282784154074,
+   1.7371200076138023,
+   0.3930711614298559
+  ],
+  [
+   0.17678839738818775,
+   0.9421948833652103,
+   3.9417403983618473,
+   0.9278308332932076,
+   4.517169129646218
+  ],
+  [
+   0.8257083131183833,
+   1.0863046660865598,
+   2.3391832464496085,
+   1.7166120678225654,
+   0.32055898523251375
+  ],
+  [
+   0.05294456403016751,
+   1.1206015215752791,
+   2.7919088185723635,
+   0.5496548961925798,
+   17.104994099136846
+  ],
+  [
+   0.7365833742501372,
+   1.0097023007504706,
+   2.3358245778134896,
+   1.5741762110744175,
+   0.46068823195950365
+  ],
+  [
+   0.9359449321128158,
+   0.8912480383385952,
+   3.4444611192409442,
+   1.9046049079674578,
+   0.20763714974521638
+  ],
+  [
+   0.17294172055113882,
+   1.027383885114626,
+   3.601531146568302,
+   0.9506225727046413,
+   5.436109616117768
+  ],
+  [
+   0.9159655219897761,
+   0.9328369149783196,
+   1.347502003902656,
+   1.9348693348835377,
+   0.13440491149860168
+  ],
+  [
+   0.670750103057955,
+   1.1442554832820733,
+   3.761699461736313,
+   1.37754970704484,
+   1.1318405774688465
+  ],
+  [
+   0.49481099403047024,
+   1.0661695227603243,
+   2.5691103233317536,
+   1.279108354751941,
+   1.6404678694643535
+  ],
+  [
+   0.4613144387095363,
+   1.0974243103717565,
+   1.432858289766672,
+   1.4843937640021896,
+   0.8392645387749158
+  ],
+  [
+   0.9411610395679242,
+   0.9149630938591666,
+   1.972103307591323,
+   1.9117010675037325,
+   0.10125177683842983
+  ],
+  [
+   0.8485581191378329,
+   0.7243798110772199,
+   2.2798821425319207,
+   1.7880274686458206,
+   0.33742418009020736
+  ],
+  [
+   0.6288255571449758,
+   0.6605955734155642,
+   3.804902058246258,
+   1.447714424464244,
+   1.9296571770731323
+  ],
+  [
+   0.9375286103925174,
+   0.7772225926468852,
+   2.6066561745187844,
+   1.9172953601751985,
+   0.21720624946873499
+  ],
+  [
+   0.7720960713415728,
+   0.9012679607449732,
+   3.6461965164488834,
+   1.5991062255355297,
+   0.7894654222705784
+  ],
+  [
+   0.31848737970647023,
+   0.7056794550072824,
+   3.362923520351714,
+   0.9893894289138938,
+   2.391854921945533
+  ],
+  [
+   0.8806799212211003,
+   0.3124273172123112,
+   1.6373030838821232,
+   1.8977690289190692,
+   1.9590178221597232
+  ],
+  [
+   0.7428250598632254,
+   0.9954313742526363,
+   1.0772693785887482,
+   1.780374538069685,
+   0.39831978865603396
+  ],
+  [
+   0.4107002907340216,
+   1.1909968922574317,
+   2.0716222723363327,
+   1.011717766149208,
+   1.2114252868456696
+  ],
+  [
+   0.43260643173024915,
+   0.7855933811351755,
+   1.7608771232571447,
+   1.0633419276786886,
+   1.07498435336357
+  ],
+  [
+   0.9031908204724519,
+   0.8330975856165134,
+   2.9362725828459793,
+   1.8642351545509563,
+   0.32868464761068505
+  ],
+  [
+   0.7442801552265421,
+   1.0108386151289515,
+   1.9180929388865566,
+   1.5870079586986006,
+   0.44730819142644246
+  ],
+  [
+   0.3995216134269797,
+   0.9796054806805682,
+   2.0270271298754734,
+   0.9861006692130405,
+   1.025638122316446
+  ],
+  [
+   0.7411067030932478,
+   1.1330308556286846,
+   2.7537777306643676,
+   1.572281458701718,
+   0.7589857363734341
+  ],
+  [
+   0.9159655219897761,
+   1.0241288327406664,
+   1.347502003902656,
+   1.9323690944431424,
+   0.12225279671848906
+  ],
+  [
+   0.892876379971149,
+   0.5223335380466181,
+   3.5530177162748844,
+   1.8627001786794428,
+   0.6177127772515949
+  ],
+  [
+   0.911092051854332,
+   0.20968331698524834,
+   3.722488798205883,
+   1.929641645558663,
+   3.07024523793102
+  ],
+  [
+   0.4613144387095363,
+   0.8285722464250498,
+   3.0352818825048327,
+   1.2430068232967895,
+   1.9100181796319098
+  ],
+  [
+   0.9637090311242873,
+   1.0583829161043155,
+   1.972103307591323,
+   1.942353777326877,
+   0.06482290902366492
+  ],
+  [
+   0.8485581191378329,
+   0.7994725661976043,
+   2.2798821425319207,
+   1.7787941950413149,
+   0.2949652963220071
+  ],
+  [
+   0.988907718992822,
+   0.6605955734155642,
+   2.60740575902307,
+   1.9875251298653414,
+   0.03671217568243149
+  ],
+  [
+   0.8615264645981309,
+   0.7866402900760789,
+   2.310145423720124,
+   1.800118161646485,
+   0.27336176428776987
+  ],
+  [
+   0.8513420515695831,
+   0.8726254047881549,
+   2.9516419024239653,
+   1.7852873088856078,
+   0.4943133040770615
+  ],
+  [
+   0.9860274947961147,
+   0.8121549889131308,
+   3.3658730233772953,
+   1.980794671379304,
+   0.04766697438409591
+  ],
+  [
+   0.8367392825558602,
+   0.7290885384480692,
+   2.989587194853655,
+   1.7896616019438982,
+   0.5718562561322348
+  ],
+  [
+   0.867623943524255,
+   0.3157017849306386,
+   1.9066368990429883,
+   1.8831635850454351,
+   2.1187516787267455
+  ],
+  [
+   0.9121233233127004,
+   0.7030042489166675,
+   2.9836915875467103,
+   1.892109798177064,
+   0.30364057225867935
+  ],
+  [
+   0.8257083131183833,
+   0.43894064816392603,
+   1.5504342318640794,
+   1.8064799673634235,
+   1.3333296853910221
+  ],
+  [
+   0.9844845589713518,
+   0.25901765780346786,
+   3.7161371003923866,
+   1.9902214987972746,
+   0.3771274755669741
+  ],
+  [
+   0.6374454717164556,
+   0.9310164863444472,
+   1.9180929388865566,
+   1.4125719921368922,
+   0.6326115995388485
+  ],
+  [
+   0.9359449321128158,
+   0.9110907821368008,
+   3.3565629447420275,
+   1.9027458778278525,
+   0.20426647880413196
+  ],
+  [
+   0.3336829794725381,
+   0.9831371443088767,
+   1.6892885419820378,
+   0.8660901473663513,
+   1.2735757684347948
+  ],
+  [
+   0.8817024829673867,
+   1.0241288327406664,
+   3.802916519370754,
+   1.7513383567877814,
+   0.3529390895104922
+  ],
+  [
+   0.6432726025850417,
+   1.1835399110812324,
+   2.60740575902307,
+   1.4293833159481193,
+   1.0832155271972475
+  ],
+  [
+   0.395652536337056,
+   0.6329111703854908,
+   2.5691103233317536,
+   1.1161194349261927,
+   1.916773101248391
+  ],
+  [
+   0.4613144387095363,
+   0.9725263436412285,
+   3.0584130583011113,
+   1.246419106081117,
+   1.8092656100160853
+  ],
+  [
+   0.7492153363754042,
+   0.8575903028695901,
+   1.1719324314758102,
+   1.7951947319263246,
+   0.4513248615947548
+  ],
+  [
+   0.9250066145898533,
+   0.7994725661976043,
+   3.987398759267945,
+   1.86927228789213,
+   0.2850759986897561
+  ],
+  [
+   0.8889237174531786,
+   1.0583829161043155,
+   3.899725320772492,
+   1.7584016290032214,
+   0.3270010963320711
+  ],
+  [
+   0.9042497789681594,
+   1.160943262397756,
+   1.5388110326789044,
+   1.8419589271189547,
+   0.1834701839068533
+  ],
+  [
+   0.7720960713415728,
+   0.6737728184290059,
+   2.041665093790925,
+   1.6788072611628577,
+   0.5601811859537701
+  ],
+  [
+   0.8271514298290361,
+   0.6329204341773105,
+   3.3658730233772953,
+   1.793782309838829,
+   0.553034219935454
+  ],
+  [
+   0.76847286992606,
+   0.43462626771227997,
+   1.8343049767463042,
+   1.7279851451812587,
+   1.7780686251675364
+  ],
+  [
+   0.5507874776048676,
+   0.9226754066780478,
+   1.1167711377243619,
+   1.590055252611876,
+   0.7508602425133374
+  ],
+  [
+   0.9441144278229154,
+   0.6321420557375306,
+   3.9711055664187387,
+   1.9198095186567883,
+   0.294164273306211
+  ],
+  [
+   0.11989524464169732,
+   0.9870908064281712,
+   1.5985709249067124,
+   0.45157222926875923,
+   6.087995987745345
+  ],
+  [
+   0.9031908204724519,
+   0.5976165599563832,
+   2.9362725828459793,
+   1.894278211728985,
+   0.3254450295314762
+  ],
+  [
+   0.9762416079639866,
+   0.2377088394343052,
+   1.1914760978716317,
+   1.9932889681515102,
+   0.6768136509324041
+  ],
+  [
+   0.9359449321128158,
+   0.6428730246222124,
+   3.628947060057929,
+   1.9067549379514237,
+   0.3313609434830758
+  ],
+  [
+   0.7411067030932478,
+   1.1849017410905869,
+   2.90760335769119,
+   1.5594632156273387,
+   0.7539916905217062
+  ],
+  [
+   0.963923230870654,
+   1.0241288327406664,
+   1.9775036532233166,
+   1.9434714312020245,
+   0.06263885624586844
+  ],
+  [
+   0.7824468544643235,
+   0.6214378620584262,
+   2.60740575902307,
+   1.735837691727964,
+   0.6950297101658076
+  ],
+  [
+   0.7316815252018996,
+   0.5066895378744332,
+   3.926945597194045,
+   1.6189175491232441,
+   1.5325161167753183
+  ],
+  [
+   0.8146345261265269,
+   0.4551055833583788,
+   1.432858289766672,
+   1.8901084085330009,
+   1.2929569991586296
+  ],
+  [
+   0.39008474001813653,
+   0.6671466389467079,
+   2.2863585966282,
+   1.0035611171394434,
+   1.3639213705978235
+  ],
+  [
+   0.9250066145898533,
+   0.882282643799357,
+   2.2711247784030926,
+   1.8887214871151141,
+   0.13209481880317628
+  ],
+  [
+   0.931965340461302,
+   0.6826061918366856,
+   2.036477953098831,
+   1.911508211934748,
+   0.1635289564332977
+  ],
+  [
+   0.22254127491340392,
+   1.160943262397756,
+   2.844123512261941,
+   0.9678733794648707,
+   3.543292106767301
+  ],
+  [
+   0.7720960713415728,
+   0.6545670933020797,
+   1.4044501825210198,
+   1.8334187723683948,
+   0.5797320002045088
+  ],
+  [
+   0.8721213931447448,
+   0.8121549889131308,
+   1.6550966130704667,
+   1.8136277034271562,
+   0.24500212757318707
+  ],
+  [
+   0.8367392825558602,
+   0.7290885384480692,
+   2.932779708926802,
+   1.789661601943896,
+   0.5718562561322348
+  ],
+  [
+   0.8707882040765315,
+   0.34899674324360397,
+   2.432558247655261,
+   1.880294455778979,
+   1.6822920281100249
+  ],
+  [
+   0.4006439932064907,
+   0.5017534466178893,
+   3.1044393650786435,
+   1.1224025651584701,
+   2.270205280439181
+  ],
+  [
+   0.9753451576029816,
+   1.0863046660865598,
+   2.715573823214517,
+   1.9552518296096557,
+   0.0681046863194888
+  ],
+  [
+   0.9031908204724519,
+   0.41422700931674494,
+   2.715573823214517,
+   1.9182056630140847,
+   0.8674625060410597
+  ],
+  [
+   0.9000521784430406,
+   1.0108386151289515,
+   1.5758324328180744,
+   1.8425693502892988,
+   0.17308087684688128
+  ],
+  [
+   0.23667200324884308,
+   0.5696648832516595,
+   3.1026351320507897,
+   0.8106294526401951,
+   2.087639661003582
+  ],
+  [
+   0.574673030305045,
+   0.746090218227757,
+   1.3750193709697662,
+   1.629433758315312,
+   0.888112115807857
+  ],
+  [
+   0.963923230870654,
+   0.6729712501662766,
+   3.314451125733979,
+   1.958198188395989,
+   0.12134155299749277
+  ],
+  [
+   0.8223880289112033,
+   0.9346144018294376,
+   3.1837312988458524,
+   1.7326992669531056,
+   0.5664854287971501
+  ],
+  [
+   0.9860657073041741,
+   1.03476436992146,
+   1.3755396297051163,
+   1.9890354269539314,
+   0.019765195032632955
+  ],
+  [
+   0.8190880538263302,
+   0.20977751763139973,
+   1.432858289766672,
+   1.921925076296795,
+   5.674536186211962
+  ],
+  [
+   0.9492292317703016,
+   0.5559397074665671,
+   3.5779601129419927,
+   1.9344810457600081,
+   0.29170300570334634
+  ],
+  [
+   0.9250066145898533,
+   0.9880951025233312,
+   1.5825826228404072,
+   1.8833954425330213,
+   0.12847976795595056
+  ],
+  [
+   0.9637090311242873,
+   1.1586485862856017,
+   3.450177061089674,
+   1.9303863107327988,
+   0.09753964917783373
+  ],
+  [
+   0.9609255692521177,
+   1.0214633172012157,
+   2.708746179343238,
+   1.9335879864788015,
+   0.11319565649503613
+  ],
+  [
+   0.9718539630865091,
+   1.102070115289048,
+   3.53618556194841,
+   1.931733467869024,
+   0.07868160620131348
+  ],
+  [
+   0.0642274472080685,
+   0.657388698785811,
+   3.3658730233772953,
+   0.42845088064811154,
+   8.808834889128947
+  ],
+  [
+   0.6027944955028414,
+   0.7290885384480692,
+   1.4585952747473292,
+   1.6615163684828118,
+   0.8601956480437757
+  ],
+  [
+   0.8707882040765315,
+   0.9954313742526363,
+   2.4013826789229955,
+   1.7965214283021633,
+   0.22301435554536544
+  ],
+  [
+   0.7784693107133629,
+   0.6321420557375306,
+   1.8939107924707899,
+   1.6968820665988422,
+   0.5854528213045699
+  ],
+  [
+   0.1923247283450102,
+   1.014170327000862,
+   1.3816518651127536,
+   1.1486225543651143,
+   3.339333503921084
+  ],
+  [
+   0.9642897608783898,
+   0.8759546155202632,
+   2.1261188943553857,
+   1.94782265485983,
+   0.06280594133488247
+  ],
+  [
+   0.9718539630865091,
+   1.102070115289048,
+   3.53618556194841,
+   1.9317334678690263,
+   0.07868160620131348
+  ],
+  [
+   0.9359449321128158,
+   0.6822375238043297,
+   2.5185945240589653,
+   1.923938057108526,
+   0.21768634924635327
+  ],
+  [
+   0.988673724005749,
+   0.8975287035624148,
+   2.597008212691967,
+   1.982836414230193,
+   0.03624950193237094
+  ],
+  [
+   0.9708355674268612,
+   1.0241288327406664,
+   2.225956140823154,
+   1.9543514391624655,
+   0.05061371148963293
+  ],
+  [
+   0.9706669101548249,
+   0.3847385387740786,
+   2.2353735808476856,
+   1.975232748535956,
+   0.3149561277374882
+  ],
+  [
+   0.47738568498647327,
+   0.8475029859491681,
+   2.60740575902307,
+   1.267344605999024,
+   1.838882102127633
+  ],
+  [
+   0.4613144387095363,
+   1.1374310261171596,
+   1.2303587369983318,
+   1.4835620489943235,
+   0.8727336210425263
+  ],
+  [
+   0.9736489355872319,
+   0.4033958419986956,
+   3.761699461736313,
+   1.974748273144397,
+   0.25424348514203576
+  ],
+  [
+   0.9819370954480244,
+   0.9778412632327105,
+   2.2360732576593456,
+   1.9723510520247074,
+   0.030648817624653654
+  ],
+  [
+   0.9531903360995169,
+   0.9813195967540365,
+   1.291564233522541,
+   1.9635359906256091,
+   0.0700230054935611
+  ],
+  [
+   0.9198701989365219,
+   1.0214633172012157,
+   2.708746179343238,
+   1.866211495682559,
+   0.234516446814655
+  ],
+  [
+   0.9990418334651843,
+   0.7693417968524237,
+   1.219615401885247,
+   1.999354917209354,
+   0.0018881120396981692
+  ],
+  [
+   0.9986161797653375,
+   0.8471299081103094,
+   2.625616354321987,
+   1.9980161211513339,
+   0.004607739315787856
+  ],
+  [
+   0.19570182974405131,
+   0.8626208766136879,
+   1.3202806220589016,
+   1.1428565898279244,
+   2.6442132838953403
+  ],
+  [
+   0.11885022803641337,
+   0.9954313742526363,
+   1.3202806220589016,
+   1.0344306247695918,
+   6.18744156604885
+  ],
+  [
+   0.11341895871915547,
+   0.7335986900604362,
+   1.7133040270178699,
+   0.4504645312068324,
+   4.837581245573239
+  ],
+  [
+   0.9753451576029816,
+   0.8267081124033595,
+   1.2720916780581597,
+   1.9824842425486258,
+   0.04498043963390582
+  ],
+  [
+   0.9820707961922455,
+   0.8759546155202632,
+   2.276392288560258,
+   1.973949933074778,
+   0.03140872523059547
+  ],
+  [
+   0.9992560601332805,
+   0.5524252053140599,
+   1.2291345447299276,
+   1.9995979185616761,
+   0.0032594907716426307
+  ],
+  [
+   0.5048340049768227,
+   1.04369358767195,
+   1.7318224566006744,
+   1.1724908460428458,
+   0.8866881079625817
+  ],
+  [
+   0.9926312818626867,
+   0.6599586504084678,
+   2.597008212691967,
+   1.991736825989329,
+   0.024364450100732894
+  ],
+  [
+   0.8816233022442945,
+   1.0241288327406664,
+   2.3015448457233445,
+   1.8121480711017783,
+   0.20656039352261957
+  ],
+  [
+   0.9413915109048774,
+   0.8623719602320145,
+   1.8422807366000733,
+   1.9143673300301132,
+   0.10507164339074138
+  ],
+  [
+   0.29704402924187806,
+   0.49036823990430706,
+   1.4379201713714953,
+   1.2955455291191647,
+   2.1885978055740822
+  ],
+  [
+   0.21076763586755687,
+   0.7585542366322752,
+   1.432858289766672,
+   1.1605706507206495,
+   1.715064616651146
+  ],
+  [
+   0.9703706354327336,
+   0.6719336590265818,
+   2.1952951182217997,
+   1.9626581218867738,
+   0.07234018940562698
+  ],
+  [
+   0.9151396237296148,
+   0.9778412632327105,
+   1.3990191864448844,
+   1.932922532391995,
+   0.1286953792490827
+  ],
+  [
+   0.9631158977758305,
+   0.7427311116970461,
+   1.972103307591323,
+   1.950506519920852,
+   0.07781700855145308
+  ],
+  [
+   0.7060858285663384,
+   1.0214633172012157,
+   1.4829635839402573,
+   1.7437627749854476,
+   0.44830149326792496
+  ],
+  [
+   0.9860657073041741,
+   1.0258878337878277,
+   1.6927477734239988,
+   1.9782249971606611,
+   0.02418755397893825
+  ],
+  [
+   0.9743438330224915,
+   0.7536531753233059,
+   1.9715284131217548,
+   1.9654742314154272,
+   0.05275319999385786
+  ],
+  [
+   0.9993946489247758,
+   0.7290885384480692,
+   2.932779708926802,
+   1.9992528599822594,
+   0.0021049700835114402
+  ],
+  [
+   0.9778308591882239,
+   0.9305505900997639,
+   1.0960884167426543,
+   1.9833222498599257,
+   0.03499108989849658
+  ],
+  [
+   0.9742869364162032,
+   0.6288580288414718,
+   2.0153122593362425,
+   1.9690011824318514,
+   0.07532341598145706
+  ],
+  [
+   0.7235676363022657,
+   0.811224958235613,
+   1.2720916780581597,
+   1.7748511064155814,
+   0.5269338330838159
+  ],
+  [
+   0.9820707961922455,
+   0.9743217535033261,
+   1.9083770811541876,
+   1.9726012274446478,
+   0.03037975920176125
+  ],
+  [
+   0.14196305830557432,
+   0.7418793078741746,
+   1.0445095422478645,
+   1.0503366123828797,
+   3.474491269364998
+  ],
+  [
+   0.9359449321128158,
+   0.7274586354692343,
+   3.4444611192409442,
+   1.9197682984119113,
+   0.22331467841837774
+  ],
+  [
+   0.9926312818626867,
+   0.826802901248792,
+   2.597008212691967,
+   1.989691661016458,
+   0.02490046441922307
+  ],
+  [
+   0.7048356565975007,
+   0.6992111104978989,
+   1.6150847997248032,
+   1.5646923399879482,
+   0.687763891843927
+  ],
+  [
+   0.4960883955038836,
+   0.7312040901860447,
+   1.219615401885247,
+   1.5413291170423666,
+   1.0549493960028813
+  ],
+  [
+   0.9821189743757031,
+   1.0088986209904924,
+   2.60740575902307,
+   1.969693935737046,
+   0.05204269737410525
+  ],
+  [
+   0.9986971845929362,
+   0.808663316746796,
+   3.4933127853072525,
+   1.9982168066986026,
+   0.0044483470806909306
+  ],
+  [
+   0.964863547601598,
+   1.0132811593634887,
+   2.764605331236506,
+   1.940632493419971,
+   0.10233060791198703
+  ],
+  [
+   0.9821558295510002,
+   0.9322315242216428,
+   2.4676764979328123,
+   1.973281877899645,
+   0.030387603495832437
+  ],
+  [
+   0.9909975966293547,
+   0.6675402439107301,
+   1.972103307591323,
+   1.988840141435,
+   0.02209348469988779
+  ],
+  [
+   0.9984167643499007,
+   1.0572249967057366,
+   2.708746179343238,
+   1.9971691789680486,
+   0.004425313576545412
+  ],
+  [
+   0.5607421878682906,
+   0.5297849727143549,
+   2.220306275234539,
+   1.3553269289339878,
+   1.7451850724204132
+  ],
+  [
+   0.9436675974955621,
+   0.8471299081103094,
+   2.625616354321987,
+   1.9196665009017615,
+   0.18869449249231166
+  ],
+  [
+   0.9793464929182683,
+   1.117676462059693,
+   1.4675923266821829,
+   1.983154516896961,
+   0.027608148078165543
+  ],
+  [
+   0.9911837958475166,
+   0.9305505900997639,
+   1.9546855385004542,
+   1.9868412022968707,
+   0.014997339241625413
+  ],
+  [
+   0.9742869364162032,
+   0.9661406247238646,
+   3.646814267186656,
+   1.9449758341727987,
+   0.07538859688280274
+  ],
+  [
+   0.4808835957701466,
+   0.8267081124033595,
+   2.7090311748762006,
+   1.2716671486107096,
+   1.8385303949615803
+  ],
+  [
+   0.9524185535996526,
+   0.36520261061523096,
+   1.9083770811541876,
+   1.9602606400331095,
+   0.5718152781075383
+  ],
+  [
+   0.26066842869661694,
+   0.5524252053140599,
+   2.221511379429801,
+   0.775216261998188,
+   1.8633312712824588
+  ],
+  [
+   0.5972729275484314,
+   1.04369358767195,
+   1.2818665631569521,
+   1.6331515544683841,
+   0.615219265682015
+  ],
+  [
+   0.990974527864616,
+   0.8817922781240404,
+   1.9453867343891331,
+   1.9868796755067495,
+   0.015681494370200114
+  ],
+  [
+   0.6364585863926907,
+   0.4708691690477965,
+   2.225956140823154,
+   1.5065645728832522,
+   2.1393095475905413
+  ],
+  [
+   0.9902772315052433,
+   0.6658037393078151,
+   1.4534023713256001,
+   1.9939705318423875,
+   0.023941561343115033
+  ],
+  [
+   0.9987149112085814,
+   0.6605955734155642,
+   2.544078911783538,
+   1.9985621657762158,
+   0.004252198733422141
+  ],
+  [
+   0.5330843990061367,
+   0.6746353056151094,
+   3.4933127853072525,
+   1.3507704635931677,
+   1.5868538743247342
+  ],
+  [
+   0.9992162387429298,
+   0.5373277315790602,
+   1.1232909238698274,
+   1.9995850520496514,
+   0.0037105975582551283
+  ],
+  [
+   0.9891577733909434,
+   0.7901606976486873,
+   2.2094503517273596,
+   1.9851168335575058,
+   0.020965580555828044
+  ],
+  [
+   0.9909975966293547,
+   0.9298278086440832,
+   1.972103307591323,
+   1.9865676557648193,
+   0.015317326502569216
+  ],
+  [
+   0.3955175885541393,
+   0.5858231717816029,
+   1.591478297992504,
+   1.030428502985334,
+   1.5466610830316707
+  ],
+  [
+   0.995107574786869,
+   0.6829930820311572,
+   2.5072187252836065,
+   1.9943322701752628,
+   0.016608197515432282
+  ],
+  [
+   0.9400196842813878,
+   0.6433021554227267,
+   2.625616354321987,
+   1.932316053174214,
+   0.19424408863002382
+  ],
+  [
+   0.1343200861484803,
+   0.7290885384480692,
+   1.5699164036538513,
+   0.4955174468639355,
+   3.6872873543577995
+  ],
+  [
+   0.9843547172131785,
+   0.9305505900997639,
+   1.63730014961093,
+   1.976607351540958,
+   0.02664443410701969
+  ],
+  [
+   0.9989607639654748,
+   0.6660000483629853,
+   1.230392410681345,
+   1.9993598145865206,
+   0.002554044018483519
+  ],
+  [
+   0.9753451576029816,
+   0.8514648763775519,
+   1.2720916780581597,
+   1.9822168588553326,
+   0.04342409330137687
+  ],
+  [
+   0.9931346959161083,
+   0.9084085800949975,
+   1.9083770811541876,
+   1.989877629328558,
+   0.011743769985841562
+  ],
+  [
+   0.9853713611802644,
+   0.8809935309793337,
+   3.763257171858196,
+   1.9711734733102342,
+   0.04719272127367444
+  ],
+  [
+   0.7808898092842951,
+   0.7035622762980783,
+   3.5195496370217434,
+   1.6654440258640242,
+   1.0368903220539951
+  ],
+  [
+   0.6158855542167604,
+   0.6879926890203656,
+   1.522247533160997,
+   1.4146660385115348,
+   0.8989943891423124
+  ],
+  [
+   0.1252751746435679,
+   0.6150119675447233,
+   1.0545190578287134,
+   1.0154339598370898,
+   2.787424415022593
+  ],
+  [
+   0.9990418334651843,
+   0.8018281328374168,
+   1.2376837684467832,
+   1.999339576098082,
+   0.0018020869181350845
+  ],
+  [
+   0.9987149112085814,
+   0.6821241039181349,
+   1.5079731945235868,
+   1.998392095344533,
+   0.003058201509370268
+  ],
+  [
+   0.9986971845929362,
+   0.6985548903110615,
+   1.905455719183716,
+   1.9983450852127167,
+   0.002996188428722998
+  ],
+  [
+   0.9992162387429298,
+   0.9023091287783022,
+   1.1232909238698274,
+   1.999425040568695,
+   0.0012773628717324672
+  ],
+  [
+   0.9891577733909434,
+   0.9167949114406716,
+   1.1663888470254533,
+   1.9919443941513069,
+   0.01737277710740432
+  ],
+  [
+   0.681659968908708,
+   0.744189405692609,
+   2.0300915660660643,
+   1.5168080624323739,
+   0.6805199622135575
+  ],
+  [
+   0.998865203429516,
+   1.0572249967057366,
+   1.6522674556393302,
+   1.9982058901672524,
+   0.00202205677716533
+  ],
+  [
+   0.9936423856848824,
+   0.8884336225333952,
+   1.679272723659505,
+   1.9907306268384397,
+   0.010963703397957159
+  ],
+  [
+   0.999280866147779,
+   0.8471299081103094,
+   2.625616354321987,
+   1.998968962684939,
+   0.002394343997642042
+  ],
+  [
+   0.9872912052668168,
+   0.988467599604129,
+   1.8883801820571866,
+   1.9804719842681733,
+   0.021638333239897653
+  ],
+  [
+   0.9801952229551238,
+   0.9305505900997639,
+   1.7965887407507095,
+   1.9703565423609608,
+   0.033751021561914625
+  ],
+  [
+   0.5767072910227908,
+   0.7492733770819103,
+   3.151555720894318,
+   1.4152174957863195,
+   1.5044332309774533
+  ],
+  [
+   0.14148671200523671,
+   0.8514648763775519,
+   2.87984030681166,
+   0.6928594236595044,
+   4.342229206014861
+  ],
+  [
+   0.9434475147684087,
+   0.7563692629524543,
+   1.8147584566163604,
+   1.9226479246709671,
+   0.11642984521036734
+  ],
+  [
+   0.9938953915462654,
+   0.8161506579524753,
+   1.2291345447299276,
+   1.9957382433644109,
+   0.011263071316137682
+  ],
+  [
+   0.9885045984636154,
+   1.04369358767195,
+   3.004463807110046,
+   1.9798026774839457,
+   0.03252666105212883
+  ],
+  [
+   0.990974527864616,
+   1.0164624072654298,
+   1.1050273135636575,
+   1.992967964682989,
+   0.012984028117618365
+  ],
+  [
+   0.2750647139633424,
+   0.707958739501082,
+   2.3593963185706945,
+   0.7771180726888838,
+   1.4235813059865372
+  ],
+  [
+   0.9968515032868706,
+   0.9023091287783022,
+   1.1232909238698274,
+   1.9976876162902077,
+   0.00513470257133318
+  ],
+  [
+   0.9985879981611999,
+   1.0243635660213253,
+   1.5079731945235868,
+   1.9977992205160686,
+   0.0024461559250994504
+  ],
+  [
+   0.999616033923362,
+   0.7002342248659683,
+   2.059483133261413,
+   1.9995117756219996,
+   0.0008797385811646409
+  ],
+  [
+   0.8119772227354087,
+   0.7078337642320134,
+   1.2376837684467832,
+   1.8622159096916786,
+   0.43330047828711293
+  ],
+  [
+   0.9941927972100778,
+   0.7399612083907474,
+   1.149265290889954,
+   1.9961664350641402,
+   0.012217351826735508
+  ],
+  [
+   0.9940123706053223,
+   0.933389036264746,
+   1.972103307591323,
+   1.9910564132410409,
+   0.010173624530244499
+  ],
+  [
+   0.9820172855126739,
+   0.6646767262250215,
+   1.6522674556393302,
+   1.9776468725936276,
+   0.044449507030276
+  ],
+  [
+   0.9988938656855764,
+   1.0435972058827518,
+   1.6678125355467865,
+   1.9982614084413026,
+   0.001946233144151061
+  ],
+  [
+   0.9994737146761759,
+   0.9327739883189321,
+   2.4731921345652905,
+   1.9992152427962488,
+   0.000893518218761907
+  ],
+  [
+   0.9986295444022542,
+   0.9087471378392962,
+   2.411898597576535,
+   1.9979821221008087,
+   0.0023419927682048545
+  ],
+  [
+   0.9893387288243931,
+   1.1654064542758968,
+   1.9546855385004542,
+   1.9823981702445346,
+   0.020348066099236208
+  ],
+  [
+   0.9771181479475499,
+   0.7664755454095227,
+   2.24631517569342,
+   1.9689546044497024,
+   0.045761033122165125
+  ],
+  [
+   0.9753451576029816,
+   0.9325482157630325,
+   3.1637667493939468,
+   1.9613606014530345,
+   0.07669363094422645
+  ],
+  [
+   0.999641462194587,
+   1.0294192156563025,
+   2.363166130479777,
+   1.999440008770665,
+   0.000623303533190321
+  ],
+  [
+   0.9997333747959276,
+   0.6531289159972462,
+   1.9573957731485776,
+   1.9996759203753296,
+   0.0006937220666007435
+  ],
+  [
+   0.38271061644775184,
+   1.0370187550223475,
+   2.750729927050225,
+   1.1496812615341725,
+   2.0888384430837714
+  ],
+  [
+   0.6957299064077913,
+   1.0164624072654298,
+   1.0980195151207985,
+   1.7339759109506803,
+   0.4667027356159616
+  ],
+  [
+   0.9995634874476591,
+   0.8987762420281957,
+   2.225956140823154,
+   1.99936098340169,
+   0.0007479899780425801
+  ],
+  [
+   0.999641462194587,
+   0.8050586330886453,
+   1.9800048358341245,
+   1.9995048516936227,
+   0.0006794814394832611
+  ],
+  [
+   0.9917264920554307,
+   1.133890028818787,
+   1.5079731945235868,
+   1.9865020151392212,
+   0.015554697317381133
+  ],
+  [
+   0.9935743562025189,
+   1.1782821424739303,
+   1.1232909238698274,
+   1.9946605531035888,
+   0.008256358303888121
+  ],
+  [
+   0.9914122889236436,
+   1.0399667345528472,
+   1.2376837684467832,
+   1.9932410180417997,
+   0.012112485996017686
+  ],
+  [
+   0.8655122537395196,
+   0.7399612083907474,
+   3.194799667020498,
+   1.8263544954832858,
+   0.4713626223443631
+  ],
+  [
+   0.25100230635229787,
+   0.938993749976535,
+   1.972103307591323,
+   0.7123980721511968,
+   1.9900936151515436
+  ],
+  [
+   0.993835056128439,
+   1.124533911342808,
+   2.892968051727665,
+   1.9883079308171803,
+   0.016604336774723255
+  ],
+  [
+   0.9995081426327168,
+   1.0435972058827518,
+   2.9711718291150184,
+   1.9991314220211116,
+   0.0013877829034066806
+  ],
+  [
+   0.9935515549724984,
+   1.1137685559022803,
+   2.349670911592929,
+   1.989562153295548,
+   0.011985150938144791
+  ],
+  [
+   0.9999556653263739,
+   1.1233425099222423,
+   3.2793260257620473,
+   1.9999157137672756,
+   0.00011923504249246523
+  ],
+  [
+   0.9917264920554307,
+   1.133890028818787,
+   1.9546855385004542,
+   1.9865020151392208,
+   0.015554697317381133
+  ],
+  [
+   0.9934740170279515,
+   0.9808860561322158,
+   2.3005319635641275,
+   1.9900199118257782,
+   0.011072139911999684
+  ],
+  [
+   0.514789428318962,
+   0.9067857215297442,
+   2.6356035914950278,
+   1.3187431230192328,
+   1.6572512606354475
+  ],
+  [
+   0.9994737146761759,
+   1.0998640314054375,
+   3.479771397435091,
+   1.9990206025755346,
+   0.0014322396654219633
+  ],
+  [
+   0.9902319835424505,
+   0.6531289159972462,
+   1.9992537572943117,
+   1.9880552725209923,
+   0.025319544705407142
+  ],
+  [
+   0.9885045984636154,
+   0.23342435931055439,
+   3.2901936140024537,
+   1.99513298878538,
+   0.33916142995217197
+  ],
+  [
+   0.990974527864616,
+   1.0162612008503578,
+   2.704076598868539,
+   1.9845356970408343,
+   0.02605948198138125
+  ],
+  [
+   0.3458775917253157,
+   0.9285807096817771,
+   2.8231144397814028,
+   1.0885964312613035,
+   2.280897907501822
+  ],
+  [
+   0.9999556653263739,
+   1.1104344169576734,
+   3.2793260257620473,
+   1.9999166810750886,
+   0.00011997011110602152
+  ],
+  [
+   0.994068682544023,
+   1.0243635660213253,
+   2.390332435500649,
+   1.9907488010022423,
+   0.010278741529276936
+  ],
+  [
+   0.996701376943081,
+   1.0818223391202955,
+   3.219986559269378,
+   1.9939705957417788,
+   0.009078219516090865
+  ],
+  [
+   0.3960727345940533,
+   0.8018281328374168,
+   1.2376837684467832,
+   1.41466787576754,
+   1.1039897140388715
+  ],
+  [
+   0.6318059197899301,
+   0.7399612083907474,
+   1.3476452760269986,
+   1.6908826103798649,
+   0.7864390598848884
+  ],
+  [
+   0.9940123706053223,
+   1.1999531328484458,
+   3.267068939667101,
+   1.9878888060831972,
+   0.015793639904166833
+  ],
+  [
+   0.9996658209255587,
+   1.0354620417395015,
+   2.4501508429437227,
+   1.999476663122703,
+   0.0005836076676477447
+  ],
+  [
+   0.9998152212608071,
+   1.1809997048535816,
+   2.7091028420790595,
+   1.9996307485344538,
+   0.00048775906252755035
+  ],
+  [
+   0.7472984228222641,
+   0.5857275373604065,
+   3.7838121655559998,
+   1.635447484706873,
+   1.4341436477165121
+  ],
+  [
+   0.5843083824857764,
+   1.0294192156563025,
+   3.4637917377317895,
+   1.392184331374661,
+   1.3250326202255682
+  ],
+  [
+   0.27377885265502605,
+   1.0390582628970146,
+   3.761179210316914,
+   1.0417437790120683,
+   3.430831137109605
+  ],
+  [
+   0.3583439117523596,
+   0.6970037308830659,
+   1.230392410681345,
+   1.3701123270282667,
+   1.3413981891255897
+  ],
+  [
+   0.9753451576029816,
+   0.9467814197295457,
+   3.207448005877772,
+   1.9607967123053478,
+   0.07574327324462629
+  ],
+  [
+   0.9997277316770309,
+   0.8393858008991706,
+   2.460664265844972,
+   1.9996153384192805,
+   0.0004950310763032004
+  ],
+  [
+   0.9559922632840484,
+   1.1843973958391274,
+   2.9678387206914505,
+   1.914216033797313,
+   0.11793837458820394
+  ],
+  [
+   0.9998977680948871,
+   0.6826698956039609,
+   3.213893013382002,
+   1.9998818692787959,
+   0.0003468888438350543
+  ],
+  [
+   0.9694642292769928,
+   0.9584835157978688,
+   1.1050273135636575,
+   1.9766239781188806,
+   0.046637120560498825
+  ],
+  [
+   0.9995634874476591,
+   0.9954340394047329,
+   2.738791862358447,
+   1.999264680256939,
+   0.001279491890879432
+  ]
+ ]
+}
