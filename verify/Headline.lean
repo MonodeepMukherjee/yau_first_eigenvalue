@@ -105,6 +105,13 @@ example {X ι : Type*} [Fintype ι] [Nonempty X] (Δ : (X → ℝ) →ₗ[ℝ] (
     lam = n :=
   YauFirstEigenvalue.Takahashi.eigenvalue_eq_dim Δ Γ hconst hleib n x lam heig hsphere hgrad
 
+/-! ### (8) Rayleigh averaging over coordinates: `λ₁ ≤ n`
+
+`E i = ∫|∇xᵢ|²`, `N i = ∫xᵢ²`; the min-max bound `λ₁ N i ≤ E i` is a hypothesis. -/
+example {ι : Type*} [Fintype ι] (E N : ι → ℝ) (n lam1 : ℝ) (hpos : 0 < ∑ i, N i)
+    (hsum : ∑ i, E i = n * ∑ i, N i) (hray : ∀ i, lam1 * N i ≤ E i) : lam1 ≤ n :=
+  YauFirstEigenvalue.Takahashi.lambda1_le_of_rayleigh E N n lam1 hpos hsum hray
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -116,3 +123,4 @@ example {X ι : Type*} [Fintype ι] [Nonempty X] (Δ : (X → ℝ) →ₗ[ℝ] (
 #print axioms YauFirstEigenvalue.JacobiIndex.six_le_index_of_counterexample
 #print axioms YauFirstEigenvalue.Inequalities.simons_gap_dichotomy
 #print axioms YauFirstEigenvalue.Takahashi.eigenvalue_eq_dim
+#print axioms YauFirstEigenvalue.Takahashi.lambda1_le_of_rayleigh

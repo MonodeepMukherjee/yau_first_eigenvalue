@@ -88,4 +88,20 @@ theorem radius_sq_eq (Δ : (X → ℝ) →ₗ[ℝ] (X → ℝ)) (Γ : (X → ℝ
   field_simp
   linarith
 
+/-! ### Rayleigh averaging: `λ₁ ≤ n` from the coordinate test functions
+
+With `E i = ∫ |∇xᵢ|²` and `N i = ∫ xᵢ²`, Takahashi gives `∑ E = n ∑ N` (integrate
+`∑ |∇xᵢ|² = n` and `∑ xᵢ² = 1`). If each `xᵢ` is an admissible test function
+(`λ₁ N i ≤ E i`, the variational characterisation, assumed as a hypothesis), averaging
+forces `λ₁ ≤ n`. This is the classical upper bound in Yau's conjecture. -/
+
+/-- **Averaging bound.** If every coordinate obeys the Rayleigh bound `λ₁ N i ≤ E i` and
+`∑ E = n ∑ N` with `∑ N > 0`, then `λ₁ ≤ n`. -/
+theorem lambda1_le_of_rayleigh (E N : ι → ℝ) (n lam1 : ℝ) (hpos : 0 < ∑ i, N i)
+    (hsum : ∑ i, E i = n * ∑ i, N i) (hray : ∀ i, lam1 * N i ≤ E i) : lam1 ≤ n := by
+  have h : lam1 * ∑ i, N i ≤ n * ∑ i, N i := by
+    rw [Finset.mul_sum, ← hsum]
+    exact Finset.sum_le_sum fun i _ => hray i
+  exact le_of_mul_le_mul_right h hpos
+
 end YauFirstEigenvalue.Takahashi
