@@ -46,6 +46,20 @@ example (n k : ℕ) (hk : 1 ≤ k) (hkn : k < n) :
       E = YauFirstEigenvalue.Clifford.cliffordEigenvalue n k j l} (n : ℝ) :=
   YauFirstEigenvalue.Clifford.yau_clifford n k hk hkn
 
+/-! ### (2b) Clifford first eigenspace and second eigenvalue
+
+`n` is attained exactly at the coordinate degrees `(1,0)`, `(0,1)` (multiplicity `n + 2`), and
+the next distinct eigenvalue is `2n`. Same single input: the sphere spectrum formula. -/
+example (n k j l : ℕ) (hk : 1 ≤ k) (hkn : k < n) (h00 : (j, l) ≠ (0, 0)) :
+    YauFirstEigenvalue.Clifford.cliffordEigenvalue n k j l = n ↔
+      (j, l) = (1, 0) ∨ (j, l) = (0, 1) :=
+  YauFirstEigenvalue.Clifford.clifford_eigenvalue_eq_n_iff n k j l hk hkn h00
+
+example (n k : ℕ) (hk : 1 ≤ k) (hkn : k < n) :
+    IsLeast {E | ∃ j l : ℕ, (j, l) ≠ (0, 0) ∧ (j, l) ≠ (1, 0) ∧ (j, l) ≠ (0, 1) ∧
+      E = YauFirstEigenvalue.Clifford.cliffordEigenvalue n k j l} (2 * (n : ℝ)) :=
+  YauFirstEigenvalue.Clifford.clifford_second_eigenvalue n k hk hkn
+
 /-! ### (3) The coordinate upper bound `λ₁ ≤ n`, with Mathlib integrals
 
 Hypotheses: per-coordinate Rayleigh inequalities, `∑ xᵢ² = 1` and `∑ |∇xᵢ|² = n` pointwise. -/
@@ -82,6 +96,8 @@ example (n : ℕ) (a g : ℝ) (ha : 0 ≤ a) (hg : 0 ≤ g) (hs : g + ((n : ℝ)
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
 #print axioms YauFirstEigenvalue.Clifford.yau_clifford
+#print axioms YauFirstEigenvalue.Clifford.clifford_eigenvalue_eq_n_iff
+#print axioms YauFirstEigenvalue.Clifford.clifford_second_eigenvalue
 #print axioms YauFirstEigenvalue.Inequalities.coordinate_upper_bound_integral
 #print axioms YauFirstEigenvalue.choi_wang_lower_bound
 #print axioms YauFirstEigenvalue.JacobiIndex.six_le_index_of_counterexample
