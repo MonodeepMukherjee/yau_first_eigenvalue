@@ -125,7 +125,7 @@ def perturb(V, eps, seed=0):
     return W / np.linalg.norm(W, axis=1, keepdims=True)
 
 
-def plateau_flow(corners, n, iters=1600, snaps=(), tol=1e-11):
+def plateau_flow(corners, n, iters=1600, snaps=(), tol=1e-11, relax=0.5):
     """Pinkall-Polthier-type flow Delta X = -2X on the Lawson quadrilateral (same scheme as
     numerics/yau_lawson_lambda1.py), with closed-surface snapshots for spectral flow."""
     P1, Q1, P2, Q2 = corners
@@ -150,7 +150,7 @@ def plateau_flow(corners, n, iters=1600, snaps=(), tol=1e-11):
         Xn = spsolve(K[free][:, free].tocsc(), rhs)
         Xn /= np.linalg.norm(Xn, axis=1, keepdims=True)
         step = np.abs(Xn - X[free]).max()
-        X[free] = 0.5 * X[free] + 0.5 * Xn
+        X[free] = (1 - relax) * X[free] + relax * Xn
         X[free] /= np.linalg.norm(X[free], axis=1, keepdims=True)
         if step < tol:
             break

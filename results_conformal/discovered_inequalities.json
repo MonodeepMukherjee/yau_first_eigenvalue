@@ -6,48 +6,58 @@
     "conjecture": 2.0,
     "fem_tolerance": 0.05
   },
-  "minimal_surfaces_in_strip": [],
+  "minimal_surfaces_in_strip": [
+    "xi_7,1",
+    "xi_8,1",
+    "xi_9,1",
+    "xi_10,1",
+    "xi_11,1",
+    "xi_12,1",
+    "xi_13,1",
+    "xi_14,1",
+    "xi_15,1"
+  ],
   "nonminimal_samples_in_strip": [
+    "Clifford+0.05",
     "Clifford+0.1",
     "Clifford+0.2",
+    "Clifford@t=0.1",
     "Clifford@t=0.2",
+    "Clifford@t=0.3",
     "Clifford@t=0.4",
+    "Clifford@t=0.5",
     "T_r=0.120",
-    "T_r=0.171",
-    "T_r=0.221",
-    "T_r=0.272",
-    "T_r=0.322",
-    "T_r=0.373",
-    "T_r=0.424",
-    "T_r=0.474",
-    "T_r=0.525",
-    "T_r=0.575",
-    "T_r=0.626",
-    "T_r=0.676",
-    "T_r=0.727",
-    "T_r=0.778",
-    "T_r=0.828",
-    "T_r=0.879",
-    "T_r=0.929",
-    "T_r=0.980",
-    "dumbbell_delta=0.35",
-    "dumbbell_delta=0.6",
-    "xi_2,1@it=0",
-    "xi_2,1@it=1",
-    "xi_2,1@it=2",
-    "xi_2,1@it=3",
-    "xi_2,1@it=5",
-    "xi_2,1@t=0.2",
-    "xi_2,1@t=0.4",
-    "xi_2,1@t=0.6",
-    "xi_3,1@it=0",
-    "xi_3,1@it=1",
-    "xi_3,1@it=2",
-    "xi_3,1@it=3",
-    "xi_3,1@it=5",
-    "xi_3,1@it=8",
-    "xi_3,1@t=0.2",
-    "xi_3,1@t=0.4"
+    "T_r=0.145",
+    "T_r=0.169",
+    "T_r=0.194",
+    "T_r=0.218",
+    "T_r=0.243",
+    "T_r=0.267",
+    "T_r=0.292",
+    "T_r=0.317",
+    "T_r=0.341",
+    "T_r=0.366",
+    "T_r=0.390",
+    "T_r=0.415",
+    "T_r=0.439",
+    "T_r=0.464",
+    "T_r=0.489",
+    "T_r=0.513",
+    "T_r=0.538",
+    "T_r=0.562",
+    "T_r=0.587",
+    "T_r=0.611",
+    "T_r=0.636",
+    "T_r=0.661",
+    "T_r=0.685",
+    "T_r=0.734",
+    "T_r=0.759",
+    "T_r=0.783",
+    "T_r=0.808",
+    "T_r=0.833",
+    "T_r=0.857",
+    "T_r=0.882",
+    "T_r=0.906"
   ],
   "sympy_identities": {
     "W(T_r)": "pi**2/(r*sqrt(1 - r**2))",
@@ -104,27 +114,44 @@
     }
   ],
   "morse_index_fit": {
-    "slope": 2.0,
-    "intercept": 3.000000000000007,
+    "slope": 2.0250000000000004,
+    "intercept": 2.866666666666671,
     "rounded": "2 g + 3",
-    "max_abs_residual": 0.0,
+    "max_abs_residual": 1.0,
     "data": {
       "Clifford": 5,
       "xi_2,1": 7,
       "xi_3,1": 9,
       "xi_4,1": 11,
       "xi_5,1": 13,
-      "xi_6,1": 15
+      "xi_6,1": 15,
+      "xi_7,1": 17,
+      "xi_8,1": 19,
+      "xi_9,1": 21,
+      "xi_10,1": 23,
+      "xi_11,1": 25,
+      "xi_12,1": 27,
+      "xi_13,1": 29,
+      "xi_14,1": 31,
+      "xi_15,1": 34
     },
     "literature": "Kapouleas-Wiygul: ind(xi_{g,1}) = 2g+3, nullity 6"
   },
   "lawson_area_fit": {
-    "model": "A(xi_{g,1}) = 8 pi (1 - c1/(g+1) - c2/(g+1)^2)",
-    "c1": 0.33616882999530284,
-    "c2": 0.18707712028192547,
+    "model": "1 - A(xi_{g,1})/8pi = c1 x + c3 x^3,  x = 1/(g+1)",
+    "c1": 0.2252513221517975,
+    "c3": 0.8848253085490334,
+    "rms_residual": 0.016523976571643062,
+    "c1_rel_err_vs_ln2_over_2": -0.3500620691558388,
+    "alt_model_x_plus_x2": {
+      "c1": 0.12869900654172656,
+      "c_hi": 0.6452644029491525,
+      "power": 2,
+      "rms": 0.013973264718803842
+    },
     "ln2_over_2": 0.34657359027997264,
-    "rms_residual": 0.000848546320603955,
-    "note": "FEM areas (Richardson in mesh size); identification is suggestive"
+    "literature": "Heller-Heller-Traizet (arXiv:1907.07139): Area(xi_{1,g}) = 8 pi (1 - ln2/(2(g+1)) + O((g+1)^-3))",
+    "note": "FEM areas, Richardson-extrapolated in mesh size; genus 1..15"
   },
   "pslq": {
     "sigma1(hemisphere of S^3)": {
@@ -136,8 +163,8 @@
       "identify": "(1 + (1/30)*pi + (13/30)*log(2) + (-11/20)*sqrt(2))"
     },
     "area-fit c1": {
-      "value": 0.33616882999530284,
-      "identify": "((38/39) + (6/13)*pi + (-14/13)*log(2) + (-37/39)*sqrt(2))"
+      "value": 0.2252513221517975,
+      "identify": "((221/201) + (-93/67)*pi + (16/67)*log(2) + (472/201)*sqrt(2))"
     }
   },
   "candidate_lower_bounds": [
@@ -145,202 +172,342 @@
       "phi": "1 - A/W",
       "complexity": 2,
       "rotational_families": {
-        "c_star": 33.05553914956642,
-        "worst_sample": "T_r=0.727",
-        "n_below": 18,
-        "mean_slack": 12.768572888612395
+        "c_star": 30.81716498292706,
+        "worst_sample": "T_r=0.685",
+        "n_below": 35,
+        "mean_slack": 11.404621872572706
       },
       "all_samples": {
-        "c_star": 33.05553914956642,
-        "worst_sample": "T_r=0.727",
-        "n_below": 43,
-        "mean_slack": 6.816247286836371
+        "c_star": 31.0269445750019,
+        "worst_sample": "Clifford+0.05",
+        "n_below": 77,
+        "mean_slack": 5.700988946649429
       }
     },
     {
       "phi": "sqrt(1 - A/W)",
       "complexity": 3,
       "rotational_families": {
-        "c_star": 1.8917376231920608,
-        "worst_sample": "T_r=0.727",
-        "n_below": 18,
-        "mean_slack": 1.4567916979752984
+        "c_star": 1.884732527990958,
+        "worst_sample": "T_r=0.685",
+        "n_below": 35,
+        "mean_slack": 1.16164547957452
       },
       "all_samples": {
-        "c_star": 1.8917376231920608,
-        "worst_sample": "T_r=0.727",
-        "n_below": 43,
-        "mean_slack": 0.7091462407149612
+        "c_star": 1.884732527990958,
+        "worst_sample": "T_r=0.685",
+        "n_below": 77,
+        "mean_slack": 0.5660536834719743
       }
     },
     {
       "phi": "2 sqrt(1-A/W)/(1+sqrt(1-A/W))",
       "complexity": 6,
       "rotational_families": {
-        "c_star": 1.0000000000000062,
-        "worst_sample": "T_r=0.727",
-        "n_below": 18,
-        "mean_slack": 1.0885179558097084
+        "c_star": 1.0000000000000027,
+        "worst_sample": "T_r=0.636",
+        "n_below": 35,
+        "mean_slack": 0.8037079457428472
       },
       "all_samples": {
-        "c_star": 1.5162814289697317,
+        "c_star": 1.5155574119551911,
         "worst_sample": "dumbbell_delta=0.12",
-        "n_below": 43,
-        "mean_slack": 0.7305223935773727
+        "n_below": 77,
+        "mean_slack": 0.590090281349556
       }
     },
     {
       "phi": "||H||_L2",
       "complexity": 1,
       "rotational_families": {
-        "c_star": 0.9443186025870977,
-        "worst_sample": "T_r=0.727",
-        "n_below": 18,
-        "mean_slack": 2.283113293958278
+        "c_star": 0.9406022155996508,
+        "worst_sample": "T_r=0.685",
+        "n_below": 35,
+        "mean_slack": 1.9212227970532245
       },
       "all_samples": {
-        "c_star": 0.9443186025870977,
-        "worst_sample": "T_r=0.727",
-        "n_below": 43,
-        "mean_slack": 1.0696554608826419
+        "c_star": 0.9406022155996508,
+        "worst_sample": "T_r=0.685",
+        "n_below": 77,
+        "mean_slack": 0.9353067520691194
       }
     },
     {
       "phi": "||H||_p99",
       "complexity": 1,
       "rotational_families": {
-        "c_star": 0.9443186025870977,
-        "worst_sample": "T_r=0.727",
-        "n_below": 18,
-        "mean_slack": 2.283113293958278
+        "c_star": 0.9406022155996508,
+        "worst_sample": "T_r=0.685",
+        "n_below": 35,
+        "mean_slack": 1.9212227970532245
       },
       "all_samples": {
-        "c_star": 0.9443186025870977,
-        "worst_sample": "T_r=0.727",
-        "n_below": 43,
-        "mean_slack": 1.5524357023911295
+        "c_star": 0.9406022155996508,
+        "worst_sample": "T_r=0.685",
+        "n_below": 77,
+        "mean_slack": 1.5857230454224656
       }
     },
     {
       "phi": "sqrt(||H||_L2)",
       "complexity": 2,
       "rotational_families": {
-        "c_star": 0.618780948218759,
-        "worst_sample": "T_r=0.879",
-        "n_below": 18,
-        "mean_slack": 1.2102190188062898
+        "c_star": 0.6199847977231161,
+        "worst_sample": "T_r=0.489",
+        "n_below": 35,
+        "mean_slack": 0.9187331114774193
       },
       "all_samples": {
-        "c_star": 0.761906520171682,
+        "c_star": 0.7618338713992301,
         "worst_sample": "dumbbell_delta=0.12",
-        "n_below": 43,
-        "mean_slack": 0.7156286827737744
+        "n_below": 77,
+        "mean_slack": 0.5934516738850332
       }
     },
     {
       "phi": "||H||_L2 sqrt(A/8pi)",
       "complexity": 4,
       "rotational_families": {
-        "c_star": 1.066423691385226,
-        "worst_sample": "T_r=0.727",
-        "n_below": 18,
-        "mean_slack": 1.611201553026886
+        "c_star": 1.0623507361354354,
+        "worst_sample": "T_r=0.685",
+        "n_below": 35,
+        "mean_slack": 1.3334825251042337
       },
       "all_samples": {
-        "c_star": 1.066423691385226,
-        "worst_sample": "T_r=0.727",
-        "n_below": 43,
-        "mean_slack": 0.7906722768494199
+        "c_star": 1.0623507361354354,
+        "worst_sample": "T_r=0.685",
+        "n_below": 77,
+        "mean_slack": 0.7064208283159785
       }
     },
     {
       "phi": "(W - A)/(8 pi)",
       "complexity": 3,
       "rotational_families": {
-        "c_star": 42.018641122764706,
-        "worst_sample": "T_r=0.727",
-        "n_below": 18,
-        "mean_slack": 20.73326297385349
+        "c_star": 39.164182814006196,
+        "worst_sample": "T_r=0.685",
+        "n_below": 35,
+        "mean_slack": 18.977824280128473
       },
       "all_samples": {
-        "c_star": 42.018641122764706,
-        "worst_sample": "T_r=0.727",
-        "n_below": 43,
-        "mean_slack": 10.227587608688646
+        "c_star": 39.45974221303874,
+        "worst_sample": "Clifford+0.05",
+        "n_below": 77,
+        "mean_slack": 8.781485823694792
       }
     }
   ],
   "verified_inequalities": [
     {
       "surface": "equator",
-      "Choi-Wang  lam1 >= 1": 1.0051602091955885,
-      "Hersch  lam1 A <= 2 A(phi Sigma)": -0.00258010459778901,
-      "Li-Yau  lam1 A <= 2 W": -0.002578290301200509,
-      "Yang-Yau  lam1 A <= 8pi floor((g+3)/2)": -0.0004921440011166878,
-      "Li-Yau embedded  W < 8pi": null,
-      "Marques-Neves  A >= 2pi^2 (g>=1)": null,
-      "Yau  lam1 = 2 (|lam1-2|/2)": 0.0025801045977942305
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 1.0000085078462542,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 2.2971287090827074e-05,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": -3.253774332227172e-14,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": -4.779537878311341e-06,
+      "Li-Yau embedded  W < 8\u03c0": null,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": null,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -4.253923127084391e-06
     },
     {
       "surface": "Clifford",
-      "Choi-Wang  lam1 >= 1": 1.0040544176443849,
-      "Hersch  lam1 A <= 2 A(phi Sigma)": -0.002027208822192445,
-      "Li-Yau  lam1 A <= 2 W": -0.002027208822192445,
-      "Yang-Yau  lam1 A <= 8pi floor((g+3)/2)": 0.21380623745099983,
-      "Li-Yau embedded  W < 8pi": 0.21539679199618567,
-      "Marques-Neves  A >= 2pi^2 (g>=1)": -0.0010121686434752673,
-      "Yau  lam1 = 2 (|lam1-2|/2)": 0.002027208822192428
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 0.9999950382114784,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 1.591239656369476e-13,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": 0.0,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": 0.21460284359624526,
+      "Li-Yau embedded  W < 8\u03c0": 0.2146008951041135,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": 1.1987530428243886e-06,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -2.4808942608034457e-06
     },
     {
       "surface": "xi_2,1",
-      "Choi-Wang  lam1 >= 1": 1.015868146629562,
-      "Hersch  lam1 A <= 2 A(phi Sigma)": -0.00793407331478116,
-      "Li-Yau  lam1 A <= 2 W": -0.0049922915392425,
-      "Yang-Yau  lam1 A <= 8pi floor((g+3)/2)": 0.12432900592423644,
-      "Li-Yau embedded  W < 8pi": 0.12867889490516482,
-      "Marques-Neves  A >= 2pi^2 (g>=1)": 0.10616256296220439,
-      "Yau  lam1 = 2 (|lam1-2|/2)": 0.00793407331478102
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 0.9960837692602964,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 0.0022436360598831993,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": 0.0,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": 0.12864409687545308,
+      "Li-Yau embedded  W < 8\u03c0": 0.12693453396752802,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": 0.11162147649517731,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -0.0019581153698517983
     },
     {
       "surface": "xi_3,1",
-      "Choi-Wang  lam1 >= 1": 1.0158388189876209,
-      "Hersch  lam1 A <= 2 A(phi Sigma)": -0.007919409493810738,
-      "Li-Yau  lam1 A <= 2 W": -0.003854260735147506,
-      "Yang-Yau  lam1 A <= 8pi floor((g+3)/2)": 0.3922260804816234,
-      "Li-Yau embedded  W < 8pi": 0.091839408431725,
-      "Marques-Neves  A >= 2pi^2 (g>=1)": 0.1516423554807564,
-      "Yau  lam1 = 2 (|lam1-2|/2)": 0.007919409493810425
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 0.9888538037613972,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 0.0030106853767693617,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": 0.0,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": 0.39555611031662047,
+      "Li-Yau embedded  W < 8\u03c0": 0.08825290947947223,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": 0.16087245044796597,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -0.005573098119301401
     },
     {
       "surface": "xi_4,1",
-      "Choi-Wang  lam1 >= 1": 1.0161056591861688,
-      "Hersch  lam1 A <= 2 A(phi Sigma)": -0.00805282959308427,
-      "Li-Yau  lam1 A <= 2 W": -0.002934627988211482,
-      "Yang-Yau  lam1 A <= 8pi floor((g+3)/2)": 0.3786970240754466,
-      "Li-Yau embedded  W < 8pi": 0.07077247322067304,
-      "Marques-Neves  A >= 2pi^2 (g>=1)": 0.17712211352272036,
-      "Yau  lam1 = 2 (|lam1-2|/2)": 0.008052829593084398
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 0.9804598475627266,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 0.0041030761528110795,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": 0.0,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": 0.3832110281275232,
+      "Li-Yau embedded  W < 8\u03c0": 0.06568824513427858,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": 0.18960267340594208,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -0.00977007621863668
     },
     {
       "surface": "xi_5,1",
-      "Choi-Wang  lam1 >= 1": 1.0147351239789693,
-      "Hersch  lam1 A <= 2 A(phi Sigma)": -0.007367561989481572,
-      "Li-Yau  lam1 A <= 2 W": -0.00120584547303519,
-      "Yang-Yau  lam1 A <= 8pi floor((g+3)/2)": 0.5275729381605784,
-      "Li-Yau embedded  W < 8pi": 0.05628385216585272,
-      "Marques-Neves  A >= 2pi^2 (g>=1)": 0.1942270921431053,
-      "Yau  lam1 = 2 (|lam1-2|/2)": 0.007367561989484628
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 0.9760427172470545,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 0.007570530642697135,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": 0.0,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": 0.531504545097689,
+      "Li-Yau embedded  W < 8\u03c0": 0.05164913528792411,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": 0.2074778232352014,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -0.011978641376472754
     },
     {
       "surface": "xi_6,1",
-      "Choi-Wang  lam1 >= 1": 1.0120775801642155,
-      "Hersch  lam1 A <= 2 A(phi Sigma)": -0.006038790082108136,
-      "Li-Yau  lam1 A <= 2 W": 0.0013926898433741844,
-      "Yang-Yau  lam1 A <= 8pi floor((g+3)/2)": 0.5231759223310297,
-      "Li-Yau embedded  W < 8pi": 0.045021856300685094,
-      "Marques-Neves  A >= 2pi^2 (g>=1)": 0.206934121338312,
-      "Yau  lam1 = 2 (|lam1-2|/2)": 0.006038790082107726
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 0.958640441177016,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 0.0060083187881088355,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": 0.0,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": 0.529051644471814,
+      "Li-Yau embedded  W < 8\u03c0": 0.038213761694460814,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": 0.22458427219268942,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -0.020679779411492016
+    },
+    {
+      "surface": "xi_7,1",
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 0.9471008542122772,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 0.007143768509136947,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": 0.0,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": 0.6218191153672435,
+      "Li-Yau embedded  W < 8\u03c0": 0.028861592313989305,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": 0.23649182407696712,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -0.026449572893861406
+    },
+    {
+      "surface": "xi_8,1",
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 0.9343572771621313,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 0.006728423452596321,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": -1.905817753059346e-15,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": 0.6205834852275864,
+      "Li-Yau embedded  W < 8\u03c0": 0.019269813151968115,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": 0.24870445661041918,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -0.032821361418934325
+    },
+    {
+      "surface": "xi_9,1",
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 0.9263040816288373,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 0.0066706024723082,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": -1.8981665983534312e-15,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": 0.6827336301483241,
+      "Li-Yau embedded  W < 8\u03c0": 0.011787268030695495,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": 0.25823152895408863,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -0.03684795918558137
+    },
+    {
+      "surface": "xi_10,1",
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 0.9233825912737705,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 0.007329606909652699,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": -7.709834187126195e-15,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": 0.681455218737775,
+      "Li-Yau embedded  W < 8\u03c0": 0.0062982288367278046,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": 0.26522039071844955,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -0.03830870436311473
+    },
+    {
+      "surface": "xi_11,1",
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 0.922356836948298,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 0.008198158731273573,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": 0.0,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": 0.7258595122297355,
+      "Li-Yau embedded  W < 8\u03c0": 0.0017548368188509665,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": 0.2710052171028444,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -0.03882158152585102
+    },
+    {
+      "surface": "xi_12,1",
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 0.9212325360933344,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 0.009339653954050942,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": -9.542390580612972e-15,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": 0.7248997973947788,
+      "Li-Yau embedded  W < 8\u03c0": -0.002326049584971575,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": 0.27620116304976333,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -0.03938373195333278
+    },
+    {
+      "surface": "xi_13,1",
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 0.9191701114420072,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 0.01083635839340733,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": 0.0,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": 0.7586213119904879,
+      "Li-Yau embedded  W < 8\u03c0": -0.006179437957784269,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": 0.28110744950725114,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -0.04041494427899639
+    },
+    {
+      "surface": "xi_14,1",
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 0.9159617473298598,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 0.012714285867614113,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": 0.0,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": 0.7581424717705108,
+      "Li-Yau embedded  W < 8\u03c0": -0.009863703454618284,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": 0.28579840203112356,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -0.0420191263350701
+    },
+    {
+      "surface": "xi_15,1",
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 0.9112776744734108,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 0.01476886520378779,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": -2.1626754617563184e-13,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": 0.7847558701659277,
+      "Li-Yau embedded  W < 8\u03c0": -0.013561344005329426,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": 0.2905063842025053,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -0.044361162763294604
+    },
+    {
+      "surface": "xi_2,2",
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 0.9994321282427279,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 0.0004158885551006806,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": 0.0,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": 0.2851560477394972,
+      "Li-Yau embedded  W < 8\u03c0": -0.07257046962944752,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": 0.36563913644737744,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -0.00028393587863606573
+    },
+    {
+      "surface": "xi_3,2",
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 0.9967344439707135,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 0.0027194766945113644,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": 0.0,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": 0.4092123352734359,
+      "Li-Yau embedded  W < 8\u03c0": -0.1835077348627724,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": 0.50688884952722,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -0.0016327780146432325
+    },
+    {
+      "surface": "xi_3,3",
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 0.9982633929782814,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 0.0005661853450494681,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": 0.0,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": 0.5462344055946206,
+      "Li-Yau embedded  W < 8\u03c0": -0.3624798292353382,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": 0.7347631974864443,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -0.000868303510859314
+    },
+    {
+      "surface": "xi_4,3",
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 0.9963016151515443,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 0.0028569602921846987,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": 0.0,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": 0.5768056311603568,
+      "Li-Yau embedded  W < 8\u03c0": -0.4839243526097243,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": 0.8893911671382264,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -0.0018491924242278746
+    },
+    {
+      "surface": "KPS_6",
+      "Choi-Wang  \u03bb\u2081 \u2265 1": 0.9999944232193285,
+      "Hersch (discrete)  \u03bb\u2081\u02b0 \u2264 R[\u03c6_\u03be*\u2218x]": 0.00017836225580601496,
+      "Li-Yau  max_\u03be A(\u03c6_\u03be\u03a3) \u2264 A(\u03a3)": 0.0,
+      "Yang-Yau  \u03bb\u2081A \u2264 8\u03c0\u230a(g+3)/2\u230b": 0.43069740131186873,
+      "Li-Yau embedded  W < 8\u03c0": -0.13860837226084397,
+      "Marques-Neves  A \u2265 2\u03c0\u00b2 (g \u2265 1)": 0.44972120552904166,
+      "Yau  \u2212|\u03bb\u2081 \u2212 2|/2": -2.7883903357395212e-06
     }
   ],
-  "runtime_s": 121.9
+  "runtime_s": 1335.7
 }
