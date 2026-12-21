@@ -1,2 +1,4 @@
 {"time": "2026-12-20T21:59:23", "module": "YauFirstEigenvalue.CliffordSpectrum", "file": "YauFirstEigenvalue/CliffordSpectrum.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 189.7, "first_error": ""}
 {"time": "2026-12-22T01:38:37", "module": "YauFirstEigenvalue.CliffordSpectrum", "file": "YauFirstEigenvalue/CliffordSpectrum.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 57.7, "first_error": ""}
+{"time": "2026-12-22T01:45:07", "module": "YauFirstEigenvalue.Submanifold.Takahashi", "file": "YauFirstEigenvalue/Submanifold/Takahashi.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 116.5, "first_error": ""}
+{"time": "2026-12-22T02:04:16", "module": "YauFirstEigenvalue.Submanifold.Takahashi", "file": "YauFirstEigenvalue/Submanifold/Takahashi.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 28.4, "first_error": ""}

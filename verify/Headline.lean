@@ -11,6 +11,7 @@ import YauFirstEigenvalue.ChoiWang
 import YauFirstEigenvalue.Inequalities.CoordinateIntegral
 import YauFirstEigenvalue.Inequalities.JacobiIndexCount
 import YauFirstEigenvalue.Inequalities.SimonsIdentity
+import YauFirstEigenvalue.Submanifold.Takahashi
 
 open MeasureTheory Filter Topology Module
 
@@ -92,6 +93,18 @@ example (n : ℕ) (a g : ℝ) (ha : 0 ≤ a) (hg : 0 ≤ g) (hs : g + ((n : ℝ)
     (hp : a ≤ n) : a = 0 ∨ a = n :=
   YauFirstEigenvalue.Inequalities.simons_gap_dichotomy n a g ha hg hs hp
 
+/-! ### (7) Takahashi, spectral half: coordinate eigenfunctions on the unit sphere have `λ = n`
+
+`Δ` is any linear operator killing constants with carré du champ `Γ`; isometry enters only
+through `∑ Γ(xᵢ, xᵢ) = n`. -/
+example {X ι : Type*} [Fintype ι] [Nonempty X] (Δ : (X → ℝ) →ₗ[ℝ] (X → ℝ))
+    (Γ : (X → ℝ) → (X → ℝ) → X → ℝ) (hconst : ∀ c : ℝ, Δ (fun _ => c) = 0)
+    (hleib : ∀ f g p, Δ (f * g) p = f p * Δ g p + g p * Δ f p + 2 * Γ f g p)
+    (n : ℕ) (x : ι → X → ℝ) (lam : ℝ) (heig : ∀ i p, Δ (x i) p = -lam * x i p)
+    (hsphere : ∀ p, ∑ i, x i p ^ 2 = 1) (hgrad : ∀ p, ∑ i, Γ (x i) (x i) p = n) :
+    lam = n :=
+  YauFirstEigenvalue.Takahashi.eigenvalue_eq_dim Δ Γ hconst hleib n x lam heig hsphere hgrad
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -102,3 +115,4 @@ example (n : ℕ) (a g : ℝ) (ha : 0 ≤ a) (hg : 0 ≤ g) (hs : g + ((n : ℝ)
 #print axioms YauFirstEigenvalue.choi_wang_lower_bound
 #print axioms YauFirstEigenvalue.JacobiIndex.six_le_index_of_counterexample
 #print axioms YauFirstEigenvalue.Inequalities.simons_gap_dichotomy
+#print axioms YauFirstEigenvalue.Takahashi.eigenvalue_eq_dim

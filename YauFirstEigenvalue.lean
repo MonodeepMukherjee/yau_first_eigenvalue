@@ -22,6 +22,7 @@ public import YauFirstEigenvalue.Inequalities.HyperkahlerReduction
 public import YauFirstEigenvalue.Submanifold.SimonsTensor
 public import YauFirstEigenvalue.Submanifold.TwistorHarmonicMaps
 public import YauFirstEigenvalue.Submanifold.JacobiOperator
+public import YauFirstEigenvalue.Submanifold.Takahashi
 public import YauFirstEigenvalue.Submanifold.FrolicherNijenhuis
 public import YauFirstEigenvalue.GMT.VarifoldMonotonicity
 public import YauFirstEigenvalue.GMT.SpecialLagrangianSYZ
