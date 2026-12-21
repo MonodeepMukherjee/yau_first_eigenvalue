@@ -531,3 +531,20 @@ g₂ = −λg₀/2 = O(s), g₃ = g₁(1−λ)/6. In inner variables this is s[g
 - Status of rigour: formal matched asymptotics. Order counting assumes the inner problem has no growing homogeneous
   solutions beyond those used (true for the 4-ended Scherk quotient: the harmonic functions with at most linear growth are spanned
   by 1 and the 3 independent log-combinations Σaᵢ log|w−wᵢ|, Σaᵢ = 0).
+
+### Error control of the Lawson data (2026-12-22)
+
+- **Richardson on `lawson_convergence.json`** (`numerics/lawson_richardson.py`): observed order p ≈ 2.0 for
+  ξ(1,1), ξ(1,2), ξ(2,2); 1.76–2.2 for ξ(3,3), ξ(1,4). Fitted limits L = λ∞ match Choe–Soret's exact 2 to
+  1e-6…5e-5. ξ(1,8)'s error changes sign (pre-asymptotic), so the finest value is not error-controlled.
+  Figure `visuals_lawson/lawson_richardson.png`.
+- **Coordinate-sector gauge** (`numerics/lawson_sector_error_control.py`): in each ξ(m,1) sector-gap run the
+  coordinate sector has exact eigenvalue 2. Its computed value is off by +0.003…+0.012 at coarse meshes and by
+  −0.007…−0.018 at the finest (m ≥ 8). That error grows with n, so the finest meshes are the least accurate:
+  direct evidence of an unconverged discrete Plateau solve, not FEM error. (m+1)·|coord error| = 0.1–0.24, the
+  same size as the prediction–data gap. **The current data cannot test 3 ln 2 + 1.366/(m+1) at the ±0.2 level.**
+  Subtracting the coordinate error (gauged gap) widens the scatter, so the error is not a uniform shift.
+- **Next:** log the Plateau residual and run to a tolerance (not a fixed 6000 iterations) before any further
+  extrapolation. Use the coordinate eigenvalue = 2 as the acceptance test (|λ_coord − 2| < 1e-3).
+- **Lean:** `Takahashi.lambda1_le_of_rayleigh` (averaging step of λ₁ ≤ n). This is an upper bound only and
+  makes no progress on the lower bound λ₁ ≥ n.
