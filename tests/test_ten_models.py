@@ -50,3 +50,13 @@ def test_m04_clifford_doublings():
     c, _ = m.follow(c, 4.3, 4.3)                              # through the fold of the family
     ms = [x.m for x in m.raise_height(c, np.arange(0.34, 0.60, 0.05))]
     assert min(ms) < 4 and ms[-1] > min(ms) + 0.05
+
+
+def test_m05_otsuki_winding():
+    import m05_otsuki_winding as m
+    for p, q, n in ((2, 3, 2), (3, 5, 2), (2, 3, 4)):
+        c = m.count_below(p, q, n)
+        assert c["below"] == 2 * p - 1 and c["at_n"] == 2 and abs(c["ground_l1"] - n) < 1e-6
+    for a, q in ((0.3, 1), (0.6, 1), (0.3, 2)):               # embedded tori in cone spheres
+        alpha = q * m.profile(a)[1]
+        assert (m.closed_spectrum(a, q)[1] >= 2) == (alpha <= 2 * np.pi)

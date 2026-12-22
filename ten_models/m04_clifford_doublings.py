@@ -481,8 +481,8 @@ def draw(out):
     fig = figure("4 · Doublings of the Clifford torus, built numerically",
                  "Two sheets around the Clifford torus joined by k × m necks. The family turns "
                  f"back near m = {out['fold']:.2f} necks per side, so 4 × 4 has two different "
-                 "surfaces of genus 17.\nOn every surface found, λ₁ = 2 with multiplicity 4, and the "
-                 "sheet-exchange mode stays above 4.", (16, 10.6))
+                 "surfaces of genus 17.\nOn every surface found, λ₁ = 2 with multiplicity 4, and "
+                 "the sheet-exchange mode stays above 4.", (16, 10.6))
     by = {(r["k"], r["m"], r["fat"]): r for r in out["surfaces"]}
     for col, fat in enumerate((0, 1)):
         r = by[4, 4, fat]

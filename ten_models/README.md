@@ -160,3 +160,37 @@ coordinates sit in the sectors (±1, 0) and (0, ±1) with one function each, and
 ([arXiv:2411.00613](https://arxiv.org/abs/2411.00613)) prove the bound in that regime, with an
 eigenvalue close to 4. I have not found the fold or the fat 4 × 4 surface in the literature, but I only
 did a short search. It may coincide with a known surface with more symmetry or another construction.
+
+## 5 · Rotational hypersurfaces: winding number counts the eigenvalues below n
+
+![Otsuki tori](figures/m05_otsuki_winding.png)
+
+**Model.** Minimal hypersurfaces X(s, ω) = (sin r e^{iθ}, cos r ω), ω ∈ Sⁿ⁻¹ (Otsuki tori for n = 2). The radius
+r oscillates and θ advances by Ω per oscillation. The hypersurface closes after q oscillations if qΩ = 2πp,
+where p is the winding number of the profile curve.
+
+**Theorem 1.** Exactly 2p − 1 eigenvalues, with multiplicity, are smaller than n. So λ₁ = n ⇔ p = 1 ⇔ embedded.
+
+*Proof.* Separate variables, f = u(s) Y_l(ω). For l = 1 the positive function cos r is an eigenfunction with
+eigenvalue n (a coordinate), so it is the ground state, and l ≥ 2 lies higher. For l = 0 the equation is
+(w u′)′ + λ w u = 0 with w = cosⁿ⁻¹ r. At λ = n its solutions are sin r cos θ and sin r sin θ, so the solution
+vector turns by 2πp along the closed curve. The total turning increases strictly with λ. There is one
+eigenvalue with turning 0 (λ = 0) and there are two with turning 2πj for each j ≥ 1. Those below n are j = 0, …, p − 1. ∎
+
+**Theorem 2.** Give the axis {r = 0} a cone angle α, so θ has period α. An embedded rotational minimal
+hypersurface in this cone sphere has λ₁ = n if and only if α ≤ 2π.
+
+*Proof.* Now the total turning at λ = n is α, and the first non-constant l = 0 eigenvalue has turning 2π. By
+monotonicity it is ≥ n exactly when α ≤ 2π. The value n is always attained by the coordinates cos r ωⱼ. ∎
+
+**Numbers.** 36 closed examples (n = 2, 3, 5; p up to 9) all give 2p − 1, by a spectrally accurate solver.
+108 embedded tori in cone spheres all follow Theorem 2. Just above α = 2π there are tori with two bulges
+and λ₁ near 0.15, while just below only λ₁ = 2 occurs.
+
+**What it says about Yau.** In this symmetric class embeddedness is exactly "the angle turns once", and the
+sharp threshold is a total angle of 2π. A cone angle above 2π is negative curvature concentrated on a circle,
+so an argument that does not see the total angle around each great circle cannot prove Yau's bound.
+
+**Related work.** For n = 2, Theorem 1 matches Penskoi's result that O_{p/q} is extremal for the
+eigenvalue number 2p − 1 ([arXiv:1108.5160](https://arxiv.org/abs/1108.5160)). The extension to all n and to cone angles
+uses the same Sturm argument; I have not searched for it systematically.
