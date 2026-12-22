@@ -117,8 +117,8 @@ def rot_profile(H, r0):
     def ev(_, y):
         return np.cos(y[2])
     ev.direction = -1 if r0 < 0.5 * np.arctan2(1, H) else 1
+    ev.terminal = True
     sol = solve_ivp(f, (1e-6, 60), [r0, 0, np.pi / 2 + 1e-6 * f(0, [r0, 0, np.pi / 2])[2]],
                     events=ev, dense_output=True, rtol=1e-10, atol=1e-12, max_step=0.05)
-    t = sol.t_events[0]
-    t = t[t > 1e-3][0]
+    t = sol.t_events[0][0]
     return t, 2 * sol.sol(t)[1], sol.sol
