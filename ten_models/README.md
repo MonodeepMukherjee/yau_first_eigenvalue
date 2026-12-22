@@ -97,3 +97,36 @@ model gives no such obstruction, and torus symmetry even has a monotone quantity
 wrote that a closed one was not available. Li–Zhao
 ([arXiv:2608.25391](https://arxiv.org/abs/2608.25391)) treat hemispheres with convex boundary. I found no
 earlier closed example in a short search; this needs an expert check before calling it new.
+
+## 3 · Stacks of sheets joined by many small necks
+
+![Neck stacks](figures/m03_neck_stacks.png)
+
+**Model.** Take k sheets close to a minimal Σ₀ with heights φ₁, …, φ_k, and join sheets i and i+1 by many
+small catenoidal necks. A neck of waist τ carries force 2πτ and has conductance π / log(2R/τ), so in
+the many-neck limit both balancing and the Laplace spectrum involve the *same* density C_i(x) ≥ 0:
+
+    balancing:    −Δφᵢ + Cᵢ(φᵢ − φᵢ₊₁) − Cᵢ₋₁(φᵢ₋₁ − φᵢ) = (|A|² + n) φᵢ
+    eigenvalues:  −Δfᵢ + Cᵢ(fᵢ − fᵢ₊₁) − Cᵢ₋₁(fᵢ₋₁ − fᵢ) = λ fᵢ
+
+**Theorem.** If the sheets are ordered, φ₁ > … > φ_k (embedded stack), then every eigenvalue λ of the
+stack is an eigenvalue of Σ₀ or satisfies λ ≥ n + min|A|². In particular λ₁(Σ₀) = n gives λ₁ = n for the stack.
+
+*Proof.* The gaps d_i = φᵢ − φᵢ₊₁ > 0 and e_i = fᵢ − fᵢ₊₁ solve the same system
+M w := −Δwᵢ + 2Cᵢwᵢ − Cᵢ₋₁wᵢ₋₁ − Cᵢ₊₁wᵢ₊₁, with M d = (|A|² + n) d and M e = λ e. If e ≢ 0, change its sign so
+that t = max eᵢ/dᵢ > 0, reached at (i, x). Then w = t d − e ≥ 0 vanishes there, so (M w)ᵢ(x) ≤ 0. But
+(M w)ᵢ(x) = t dᵢ (|A|² + n − λ), so λ ≥ |A|²(x) + n. If e ≡ 0, all fᵢ agree and λ is an eigenvalue of Σ₀. ∎
+
+**Numbers.** Linearised doubling with actual neck positions (Green's functions, no averaging) gives
+lowest exchange eigenvalue 2.000000 over the equator (2, 3 and 4 sheets, and no other mode below 2 in any
+symmetry class), where the height is the coordinate x₄, and 4.000000 over the Clifford torus (2 to 6 sheets).
+If the heights are not ordered, the sheets have to cross and the lowest mode drops to between 0.26 and 1.24.
+Over Lawson surfaces, where |A|² varies, 80 runs with prescribed or random neck densities stay in the range of n + |A|².
+
+**What it says about Yau.** Here embeddedness enters as a sign: the gaps between sheets are positive,
+hence a ground state. Highly degenerate stacks, a natural place to look for a counterexample, are safe in this limit.
+The limit is a model. It does not control surfaces with finitely many necks of moderate size.
+
+**Related work.** For doublings of the equator and of the Clifford torus, Kapouleas–McGrath prove the
+bound for the actual surfaces ([arXiv:2411.00613](https://arxiv.org/abs/2411.00613)). The model above adds
+any number of sheets, any base, and the comparison with crossing sheets.

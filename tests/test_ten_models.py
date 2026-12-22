@@ -27,3 +27,14 @@ def test_m02_ricci_threshold():
     for seed in (0, 3):
         r = m.torus_metric(seed)
         assert r["lam"] > 2 - 1e-5 and r["worst_increase"] < 1e-9
+
+
+def test_m03_neck_stacks():
+    import m03_neck_stacks as m
+    assert np.isclose(m.torus_stack(3, 1, 8)["lam"][0], 4, atol=1e-8)
+    assert m.torus_stack(3, 2, 6)["lam"][0] < 2               # crossing sheets
+    r = m.sphere_stack((12, 20))
+    assert np.isclose(r["lam"][0], 2, atol=1e-5) and r["below_2"] == 0
+    r = m.lawson_stack((2, 1, 4, 3, (0, 5)))
+    for x in r["runs"]:
+        assert x["min_gap"] > 0 and x["lam"] > 2 + r["min_a2"]
