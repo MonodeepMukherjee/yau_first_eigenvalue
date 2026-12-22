@@ -17,3 +17,13 @@ def test_m01_alexandrov_fenchel_nets():
     V, F = m.regular_complex("tesseract")
     sp = m.low_spectrum(*m.mesh_complex(V, F, 6)[:3])
     assert abs(sp[0]) < 1e-8 and np.allclose(sp[1:5], 2, atol=0.03) and sp[5] > 4
+
+
+def test_m02_ricci_threshold():
+    import m02_ricci_threshold as m
+    assert all(m.certificate().values())                       # exact rational arithmetic
+    assert not all(m.certificate(ric=m.Fr(224, 100)).values())  # the checker can fail
+    assert m.pointwise_check(N=100_000) < 0
+    for seed in (0, 3):
+        r = m.torus_metric(seed)
+        assert r["lam"] > 2 - 1e-5 and r["worst_increase"] < 1e-9

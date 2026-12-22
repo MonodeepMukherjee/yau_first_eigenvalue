@@ -44,5 +44,56 @@ reaches stress tensors (tr H)g − H with H = ∇²h + hg for a single function 
 that form only when Σ is a great sphere.
 
 **Related work.** The n = 1 vertex matrix is of the type Izmestiev builds from the Hessian of the
-volume ([arXiv:0704.0349](https://arxiv.org/abs/0704.0349)). I did not find the spectral statement
-above in a short search, which is not evidence that it is new.
+volume ([arXiv:0704.0349](https://arxiv.org/abs/0704.0349)). For embedded networks in S² with triple
+junctions, [arXiv:2110.12653](https://arxiv.org/abs/2110.12653) relates the Morse index to an
+eigenvalue gap of the same kind. I did not find the general statement above in a short search, which
+is not evidence that it is new.
+
+## 2 · How much ambient curvature does Yau's bound need?
+
+![Ricci threshold](figures/m02_ricci_threshold.png)
+
+**Model.** Keep Σ symmetric and let the ambient metric vary: g = dt² + f² g(Sᵖ) + h² g(S^q) on Sⁿ⁺¹,
+n = p + q, with Ric ≥ n. If Ric > 0 there is exactly one minimal orbit Σ = Sᵖ(f) × S^q(h), and
+λ₁(Σ) = min(p/f², q/h²). The round metric gives λ₁ = n. Does Ric ≥ n already force λ₁ ≥ n?
+
+**Theorem A (torus orbits, p = q = 1: yes).** If Ric ≥ 2 then λ₁(Σ) ≥ 2, and 1/h² = 2 on Σ only if the
+side of Σ on which h vanishes is round.
+
+*Proof.* Let y be the distance from the circle where h = 0, and u = −f′/f, v = h′/h, U = −f″/f,
+W = −h″/h, K = uv. Then u′ = U + u², v′ = −W − v², and Ric ≥ 2 says ρ := U + W − 2 ≥ 0, U ≥ 2 − K,
+W ≥ 2 − K. Σ is the first point with u = v, and u > 0 before it. Put
+
+    G = h′² + h² + 2v/(u+v) · h² (1 − uv).
+
+Then G(0) = 1, G = 2h² on Σ, and (u+v)² G′ / 2h² = (1−K)[v²(u+v) − Uv − uW] − ρv²(u+v) =: E.
+- If K ≥ 1, then E = −(K−1)[v²(u+v) − 2v + W(v−u)] − ρv(1+v²). With W ≥ 2 − K the bracket is at
+  least v³ − (2−K)u ≥ 0, because v² ≥ uv ≥ 1. So E ≤ 0.
+- If K < 1, use W ≤ ρ + K (from U ≥ 2 − K) and then ρ ≥ 2 − 2K. This gives
+  E ≤ −(1−K)[v³ + 2v + (2−K)u] < 0.
+
+So 2h²(Σ) = G(Σ) ≤ G(0) = 1. Equality needs K ≡ 1 and ρ ≡ 0, hence U ≡ W ≡ 1, the round metric. The
+other side of Σ bounds 1/f² in the same way. ∎
+
+**Theorem B (S² × S¹ ⊂ S⁴: no).** With x = cos²t, take f = cos t · (1 − (20x − 16x² + 5x³)/25) and
+h = sin t · (1 − sin⁶t/25), 0 ≤ t ≤ π/2. This is a smooth metric on the closed S⁴ with Ric ≥ 2.23, and
+its embedded minimal S² × S¹ has λ₁ < 2.2. After scaling to Ric ≥ 3, λ₁ < 2.96 < 3.
+
+*Proof.* After clearing denominators the three Ricci inequalities are polynomial inequalities in x on
+[0, 1]. `certificate()` proves them in exact rational arithmetic from positive Bernstein coefficients,
+and brackets the minimal orbit in 0.541 < x < 0.5415, where 1/h² < 2.2. ∎
+
+**Numbers.** 400 random torus metrics with Ric ≥ 2: smallest λ₁ is 2.000002, and G never increases.
+The formula for G′ and the Ricci formulas were also checked symbolically. Sequential linear
+programming pushes λ₁/n down to 0.932 (S²×S¹), 0.921 (S³×S¹), 0.915 (S⁴×S¹) and 0.958 (S²×S²). These
+are the lowest values found, not proven minima. For S¹×S¹ all six runs stop at 1.000.
+
+**What it says about Yau.** For n ≥ 3 no proof can use only "Ric ≥ n and Σ minimal and embedded", even
+when the ambient manifold is closed: it has to use the round sphere itself. For surfaces in S³ this
+model gives no such obstruction, and torus symmetry even has a monotone quantity that proves the bound.
+
+**Related work.** Theorem B answers a case of Conjecture 1.4 in Zhu
+([arXiv:1512.00105](https://arxiv.org/abs/1512.00105)), who gave counterexamples with boundary and
+wrote that a closed one was not available. Li–Zhao
+([arXiv:2608.25391](https://arxiv.org/abs/2608.25391)) treat hemispheres with convex boundary. I found no
+earlier closed example in a short search; this needs an expert check before calling it new.
