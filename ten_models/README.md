@@ -130,3 +130,33 @@ The limit is a model. It does not control surfaces with finitely many necks of m
 **Related work.** For doublings of the equator and of the Clifford torus, Kapouleas–McGrath prove the
 bound for the actual surfaces ([arXiv:2411.00613](https://arxiv.org/abs/2411.00613)). The model above adds
 any number of sheets, any base, and the comparison with crossing sheets.
+
+## 4 · Doublings of the Clifford torus, built numerically
+
+![Clifford doublings](figures/m04_clifford_doublings.png)
+
+**Model.** Two copies of the Clifford torus joined by k × m necks: closed embedded minimal surfaces of genus
+km + 1. Existence is known for many necks. Here they are computed for few necks, where the necks are
+large and no asymptotic theorem applies. Mirror symmetry reduces everything to one cell with a quarter
+neck. The starting point is the linearised doubling solution, and Newton's method with the exact Hessian of the
+triangulated area does the rest.
+
+**Numbers** (numerical, not certified; two mesh sizes, extrapolated).
+- For k × m = 4×4, 4×5, 4×6, 4×7, 5×5, 5×6 and 6×6, λ₁ = 2.000 with multiplicity exactly 4. The next
+  eigenvalue is above 4. The sheet-exchange mode goes from 4.87 (4×4) down to 4.02 (6×6), towards the
+  limit 4 of Model 3.
+- With k = m treated as a real number, the family does not continue to few necks. It turns back at
+  m ≈ 3.95. So this family has no surface with 3 × 3 necks and **two** with 4 × 4 necks: the expected one
+  (neck radius 0.22) and one with fat necks (0.28). Both have genus 17 and the same symmetry group,
+  with areas 0.951 and 0.953 times 4π². The fat one also has λ₁ = 2 (2.0003 ×4).
+- The fold was located at mesh sizes 40 and 56 (3.937, 3.943) and extrapolated to 3.950. Coarser
+  meshes put it as low as 3.89.
+
+**What it says about Yau.** Surfaces with area close to 4π² and genus up to 37 pass, including one that is far
+from the perturbative regime. In the Bloch decomposition the conjecture has a simple form here: the
+coordinates sit in the sectors (±1, 0) and (0, ±1) with one function each, and nothing else falls below 2.
+
+**Related work.** Kapouleas–Yang and Wiygul construct these doublings for many necks. Kapouleas–McGrath
+([arXiv:2411.00613](https://arxiv.org/abs/2411.00613)) prove the bound in that regime, with an
+eigenvalue close to 4. I have not found the fold or the fat 4 × 4 surface in the literature, but I only
+did a short search. It may coincide with a known surface with more symmetry or another construction.

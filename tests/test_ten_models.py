@@ -38,3 +38,15 @@ def test_m03_neck_stacks():
     r = m.lawson_stack((2, 1, 4, 3, (0, 5)))
     for x in r["runs"]:
         assert x["min_gap"] > 0 and x["lam"] > 2 + r["min_a2"]
+
+
+def test_m04_clifford_doublings():
+    import m04_clifford_doublings as m
+    c = m.Cell(5.5, 5.5, 14).newton()
+    c, _ = m.follow(c, 5, 5)
+    assert c.hist[-1] < 1e-8 and 0.98 < c.area / (4 * np.pi ** 2) < 1
+    lam = [x[0] for x in m.spectrum(c, 5)]
+    assert abs(lam[0]) < 1e-8 and np.allclose(lam[1:5], 2, atol=0.01) and lam[5] > 3.9
+    c, _ = m.follow(c, 4.3, 4.3)                              # through the fold of the family
+    ms = [x.m for x in m.raise_height(c, np.arange(0.34, 0.60, 0.05))]
+    assert min(ms) < 4 and ms[-1] > min(ms) + 0.05
