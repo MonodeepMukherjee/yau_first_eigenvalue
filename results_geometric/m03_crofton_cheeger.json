@@ -1,0 +1,82 @@
+{
+ "rows": [
+  {
+   "surface": "xi_1,1",
+   "centrally_symmetric": true,
+   "mean_cut_over_area": 0.5009642657504972,
+   "stderr": 0.0010655228451075455,
+   "min_cut_ratio": 0.900974226893364,
+   "cheeger_bound_at_most": 0.20293863938152376,
+   "worst_imbalance": 2.7755575615628914e-16
+  },
+  {
+   "surface": "xi_2,1",
+   "centrally_symmetric": false,
+   "mean_cut_over_area": 0.5008604506498755,
+   "stderr": 0.0006880027813484388,
+   "min_cut_ratio": 0.8242922302113984,
+   "cheeger_bound_at_most": 0.16986442019672027,
+   "worst_imbalance": 0.028842689702869295
+  },
+  {
+   "surface": "xi_3,1",
+   "centrally_symmetric": true,
+   "mean_cut_over_area": 0.5015567953774227,
+   "stderr": 0.0007146599631978332,
+   "min_cut_ratio": 0.7909650431749592,
+   "cheeger_bound_at_most": 0.15640642488119127,
+   "worst_imbalance": 2.220446049250313e-16
+  },
+  {
+   "surface": "xi_5,1",
+   "centrally_symmetric": true,
+   "mean_cut_over_area": 0.5008689905880963,
+   "stderr": 0.0004903009068121883,
+   "min_cut_ratio": 0.7663059422370344,
+   "cheeger_bound_at_most": 0.14680619927694727,
+   "worst_imbalance": 2.7755575615628914e-16
+  },
+  {
+   "surface": "xi_2,2",
+   "centrally_symmetric": true,
+   "mean_cut_over_area": 0.49960273660064985,
+   "stderr": 0.0008257640458619989,
+   "min_cut_ratio": 0.8801723897688598,
+   "cheeger_bound_at_most": 0.1936758589278564,
+   "worst_imbalance": 2.220446049250313e-16
+  },
+  {
+   "surface": "xi_3,2",
+   "centrally_symmetric": false,
+   "mean_cut_over_area": 0.500295733963036,
+   "stderr": 0.0005993746690107241,
+   "min_cut_ratio": 0.8308598490396047,
+   "cheeger_bound_at_most": 0.1725820221865287,
+   "worst_imbalance": 0.01971143212167803
+  },
+  {
+   "surface": "xi_3,3",
+   "centrally_symmetric": true,
+   "mean_cut_over_area": 0.5004516167433928,
+   "stderr": 0.0007131799219008249,
+   "min_cut_ratio": 0.8722913966649669,
+   "cheeger_bound_at_most": 0.19022307017392967,
+   "worst_imbalance": 2.220446049250313e-16
+  }
+ ],
+ "cheeger_ceiling": {
+  "2": 0.25,
+  "3": 0.40528473456935116,
+  "4": 0.5625000000000001,
+  "5": 0.7205061947899574,
+  "6": 0.8789062500000004,
+  "7": 1.0375289204975389,
+  "8": 1.1962890625000004,
+  "9": 1.3551398145273978,
+  "10": 1.514053344726563,
+  "11": 1.6730121167004899,
+  "12": 1.8320045471191388,
+  "13": 1.991022684337778
+ },
+ "status": "the no-go is a complete elementary argument for centrally symmetric Sigma; the Lawson rows are numerical checks"
+}

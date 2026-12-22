@@ -35,6 +35,25 @@ def lawson(m, k, n=16):
     return s["X"], s["T"]
 
 
+def closed_rot(H, r0, lobes, nr=40, nphi=96):
+    """Triangulated closed rotational surface made of `lobes` profile periods."""
+    t, _, sol = rot_profile(H, r0)
+    u = np.linspace(0, t, nr + 1)
+    r, a = sol(np.maximum(u, 1e-6))[:2]
+    r = np.r_[r, r[-2:0:-1]]
+    a = np.r_[a, 2 * a[-1] - a[-2:0:-1]]
+    adv = 2 * sol(t)[1]
+    r = np.tile(r, lobes)
+    a = np.concatenate([a + i * adv for i in range(lobes)])
+    N = len(r)
+    p = 2 * np.pi * np.arange(nphi) / nphi
+    X = np.stack([np.outer(np.sin(r), np.cos(p)), np.outer(np.sin(r), np.sin(p)),
+                  np.repeat((np.cos(r) * np.cos(a))[:, None], nphi, 1),
+                  np.repeat((np.cos(r) * np.sin(a))[:, None], nphi, 1)], -1).reshape(-1, 4)
+    i, j = np.divmod(grid_tris(N + 1, nphi + 1), nphi + 1)
+    return X, (i % N) * nphi + j % nphi
+
+
 def stereo(X, pole):
     """Stereographic projection of S^3 from `pole`."""
     p = np.asarray(pole, float) / np.linalg.norm(pole)
@@ -50,7 +69,8 @@ def surf3d(ax, Y, T, c, cmap="viridis", vmin=None, vmax=None, cut=4.0):
     N = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
     N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-30
     shade = 0.55 + 0.45 * np.abs(N @ (np.array([1, -1, 1.5]) / np.sqrt(4.25)))
-    nrm = plt.Normalize(np.min(c) if vmin is None else vmin, np.max(c) if vmax is None else vmax)
+    nrm = plt.Normalize(np.min(c) if vmin is None else vmin,
+                        np.max(c) if vmax is None else vmax)
     col = plt.get_cmap(cmap)(nrm(c[T].mean(1)))
     col[:, :3] *= shade[:, None]
     ax.add_collection3d(Poly3DCollection(P, facecolors=col, edgecolors="none", antialiased=False))
@@ -73,3 +93,32 @@ def merge(parts):
     off = np.cumsum([0] + [len(p[0]) for p in parts[:-1]])
     return (np.vstack([p[0] for p in parts]), np.vstack([p[1] + o for p, o in zip(parts, off)]),
             np.concatenate([p[2] for p in parts]))
+
+
+def far_pole(X, trials=4000, seed=0):
+    """Point of S^3 far from the surface X: a good centre for stereographic projection."""
+    from scipy.spatial import cKDTree
+    V = np.random.default_rng(seed).normal(size=(trials, 4))
+    V /= np.linalg.norm(V, axis=1, keepdims=True)
+    return V[cKDTree(X).query(V)[0].argmax()]
+
+
+def rot_profile(H, r0):
+    """Rotational surface (sin r e^{i phi}, cos r e^{i a}) of constant mean curvature H in S^3.
+
+    Unit-speed profile r' = cos s, a' = sin s / cos r, s' = 2H - 2 sin s cot 2r, started at an
+    extremum r0 (s = pi/2).  Returns (half period, a-advance per period, dense solution)."""
+    from scipy.integrate import solve_ivp
+
+    def f(_, y):
+        r, _, s = y
+        return [np.cos(s), np.sin(s) / np.cos(r), 2 * H - 2 * np.sin(s) / np.tan(2 * r)]
+
+    def ev(_, y):
+        return np.cos(y[2])
+    ev.direction = -1 if r0 < 0.5 * np.arctan2(1, H) else 1
+    sol = solve_ivp(f, (1e-6, 60), [r0, 0, np.pi / 2 + 1e-6 * f(0, [r0, 0, np.pi / 2])[2]],
+                    events=ev, dense_output=True, rtol=1e-10, atol=1e-12, max_step=0.05)
+    t = sol.t_events[0]
+    t = t[t > 1e-3][0]
+    return t, 2 * sol.sol(t)[1], sol.sol
