@@ -288,3 +288,53 @@ mirror sphere can be cut this way, and Theorem A does not improve on 1/2.
 caps. The reflection argument goes back to Choe–Soret (closed surfaces) and McGrath (flat ball); Seo
 ([arXiv:2409.14718](https://arxiv.org/abs/2409.14718)) has a recent flat version. The comparison values are from
 [arXiv:2007.15033](https://arxiv.org/abs/2007.15033). I found neither C(R) nor Theorem A stated in the literature, but the search was short.
+
+## 8 · Reilly's argument with a Helmholtz equation: a bound between n/2 and n
+
+![Helmholtz–Reilly](figures/m08_helmholtz_reilly.png)
+
+**Model.** Σⁿ ⊂ Sⁿ⁺¹ is closed, embedded and minimal, and f an eigenfunction on it, −Δf = λf with λ > 0. For 0 ≤ μ < n + 1 extend f to both
+sides of Σ by ΔU = −μU, U = f on Σ, and put D(μ) = ∫|∇U|² − μU² and M(μ) = ∫U². Choi and Wang's proof is the case μ = 0.
+
+**Identity.** (2λ − n) D(μ) = nμ(1 − μ/(n+1)) M(μ) + ∫ |∇̊²U|², where ∇̊² is the traceless Hessian.
+
+*Proof.* Write Reilly's formula on the two sides of Σ and add. The curvature terms cancel, H = 0, and the boundary terms
+give −2λD. Then use |∇²U|² = |∇̊²U|² + μ²U²/(n+1). The extension exists because every side of Σ has first Dirichlet
+eigenvalue ≥ n + 1 (Reilly's formula with f = 0). ∎
+
+**Theorem.** Let U be the harmonic extension (μ = 0) and x = (n+1) ∫U² / ∫|∇U|². Then x < 1 and
+
+λ ≥ n / (1 + √(1 − x)).
+
+So the bound is n/2 at x = 0 and tends to Yau's n as x → 1.
+
+*Proof.* D(μ) is a minimum over all extensions of expressions affine in μ, so it is concave with D′ = −M. Hence M(μ) ≥ M(0) and
+D(μ) ≤ D(0) − μM(0). The identity gives λ > n/2 and D(μ) > 0 for 0 < μ < n + 1. With r = D(0)/M(0) it follows that r ≥ n + 1 and
+(2λ − n)/n ≥ μ(1 − μ/(n+1))/(r − μ). The best choice is μ = r(1 − √(1 − (n+1)/r)), which gives the claim. ∎
+
+**Corollary.** Let Λ be the largest principal curvature of Σ in absolute value, n ≥ 2. Then
+
+λ₁(Σ) ≥ n/2 + n / (256 (n+1)(1 + Λ²)).
+
+*Proof.* Let f be a first eigenfunction with ∫f² = 1; recall λ₁ ≤ n. Put L = √(1 + Λ²) and δ = arccot Λ, so that sin δ = 1/L.
+1. *Tube.* (p, t) ↦ cos t · p + sin t · ν(p) is injective for |t| < δ. At a first self-contact before the focal distance δ two sheets would be
+   joined by a locally shortest segment orthogonal to both. Its second variation, summed over n parallel fields, is −∫Ric < 0 because H = 0: a contradiction.
+   The volume factor J = Π(cos t − κᵢ sin t) satisfies (1 − L² sin²t)^{n/2} ≤ J ≤ 1, since Σκᵢ = 0.
+2. *Energy.* Test with f(p)(1 − L|t|)₊: since cos t − Λ sin|t| ≥ 1 − L|t|, we get ∫|∇U|² ≤ 2(L + λ₁/L) ≤ 2(n+1)L.
+3. *Mass.* For sin t ≤ 1/(√n L) we have J ≥ (1 − 1/n)^{n/2} ≥ 1/2. Integrate f(p)² ≤ 2U(p, t)² + 2t∫₀ᵗ|∂ₛU|²ds over Σ and over 0 ≤ t ≤ b with
+   b = 1/(4(n+1)L), and add the two sides. This gives ∫U² ≥ 1/(16(n+1)L).
+
+So x ≥ 1/(32(n+1)L²), and n/(1 + √(1 − x)) ≥ (n/2)(1 + x/4). ∎
+
+**Numbers.** The identity holds to 12 decimals on the Clifford torus. For 303 eigenfunctions (great spheres, products of spheres, Lawson surfaces of
+genus 1 to 4 with a boundary element method, error 0.1 %) the theorem and the bound at every μ hold. For coordinate functions x lies between 0.66 and 0.87, so the
+theorem alone gives up to about 0.73 n; the full bound rises to n as μ → n + 1.
+
+**What it says about Yau.** Choi–Wang's n/2 is not a wall: the loss is measured exactly by the traceless Hessian of the extension, and by x.
+A counterexample would need an eigenfunction whose harmonic extension has x ≤ 1 − (n/λ₁ − 1)². But x is well below 1 even for coordinate functions,
+so this argument alone cannot reach n.
+
+**Related work.** Duncan, Sire and Spruck ([arXiv:2308.12235](https://arxiv.org/abs/2308.12235)) proved the first explicit improvement,
+n/2 + aₙ/(Λ⁶ + bₙ); see also Yu ([arXiv:2606.10962](https://arxiv.org/abs/2606.10962)) and, for constant |A|, Zhao
+([arXiv:2603.20890](https://arxiv.org/abs/2603.20890)). Here the gain decays only like 1/(1 + Λ²). I compared with the abstracts of these papers, not
+their full texts, and nobody else has checked the proof yet.

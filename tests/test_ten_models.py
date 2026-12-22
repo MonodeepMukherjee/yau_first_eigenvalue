@@ -79,3 +79,20 @@ def test_m07_growing_balls():
     assert end["chi"] == -1 and end["res"] < 1e-9
     assert np.abs(end["tau"][1:4] - 1).max() < 0.03 and end["tau"][4] > 1.4
     assert abs(end["length"] - 12.012) < 0.05
+
+
+def test_m08_helmholtz_reilly():
+    import m08_helmholtz_reilly as m
+    left, right = m.identity_check(1.3)
+    assert abs(left - right) < 1e-10
+    for p, q, l, k in ((1, 1, 1, 0), (2, 3, 1, 1), (1, 5, 0, 1)):
+        lam, D, M = m.clifford(p, q, l, k, 0.0)
+        n = p + q
+        assert lam / n > m.closed_form((n + 1) * M / D)
+    V, T = m.closed(4, 4, 6)
+    S = m.Layer(V, T)
+    f = V[:, :1] / np.sqrt(V[:, 0] @ (S.M @ V[:, 0]))
+    D, M, _ = S.solve(f, 1.0)
+    _, D0, M0 = m.clifford(1, 1, 1, 0, 1.0)
+    assert abs(D[0] / D0 - 1) < 0.01 and abs(M[0] / M0 - 1) < 0.01
+    assert 1.2 < m.bound(1.0, D[0], M[0]) < 2
