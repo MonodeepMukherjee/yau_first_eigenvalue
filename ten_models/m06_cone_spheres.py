@@ -104,7 +104,7 @@ def chamber(q):
     glue = np.arange(2 * n)
     for i, j in gluing(q.UV)[0]:
         glue[n + j] = i
-    used, T = np.unique(glue[np.vstack([q.T[a], q.T[b] + n])], return_inverse=True)
+    used, T = np.unique(glue[np.vstack([q.T[a], q.T[b][:, ::-1] + n])], return_inverse=True)
     V = np.vstack([X, Y])[used]
     flat = np.vstack([q.UV, np.c_[1 - s, t - 1]])[used]
     return V, T.reshape(-1, 3), flat
@@ -229,7 +229,7 @@ def draw(out):
 
     ax = fig.add_axes([0.725, 0.085, 0.25, 0.275])
     mu, u, T, flat = neumann(quad(1, 1, 6, 4, 24))
-    x, y = 2 * flat[:, 0] - 1, 2 * flat[:, 1]         # corners P (-1, 0), Q (1, 0), centres (0, +-1)
+    x, y = 2 * flat[:, 0] - 1, 2 * flat[:, 1]         # corners P (-1, 0) and Q (1, 0)
     m = np.abs(u).max()
     ax.tripcolor(x, y, T, u, cmap=DIV, vmin=-m, vmax=m, shading="gouraud", rasterized=True)
     ax.tricontour(x, y, T, u, levels=[0], colors=[INK], linewidths=2)

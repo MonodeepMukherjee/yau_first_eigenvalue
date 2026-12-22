@@ -234,3 +234,57 @@ mode is exactly the case it cannot exclude.
 **Related work.** For the round sphere the "if" part is a theorem of Choe and Soret, and the proof above follows the same
 strategy (odd part, then nodal domains in one chamber). The cone-angle version and its converse I have not
 seen; I did only a short search.
+
+## 7 · Growing a ball: from the Fraser–Li conjecture to Yau's
+
+![Growing balls](figures/m07_growing_balls.png)
+
+**Model.** B_R ⊂ S³ is the geodesic ball of radius R ≤ π/2 about c, and S ⊂ B_R an embedded minimal surface meeting ∂B_R
+orthogonally. Put κ = cot R and let 0 = τ₀ < τ₁ ≤ … be the critical values of
+
+∫_S |∇f|² / (2∫_S f² + κ∫_∂S f²), so that −Δf = 2τf on S and ∂_ηf = τκf on ∂S.
+
+The three coordinates orthogonal to c have τ = 1. The statement **C(R): τ₁ = 1** joins two conjectures.
+- *R = π/2.* Reflect S in the great sphere ∂B_R to get a closed embedded surface Σ. Its even eigenfunctions are Neumann
+  functions on S, and its odd ones have λ ≥ 2 because ⟨x, c⟩ > 0 is one of them. So C(π/2) is Yau's conjecture for Σ.
+- *R → 0.* After rescaling, only the boundary term survives, and C is the Fraser–Li conjecture σ₁ = 1 in the unit ball.
+
+**Theorem A.** τ₁ > 1/2 for every embedded S and every R < π/2.
+
+*Proof.* Let f belong to τ = τ₁. S cuts B_R into two domains; let Ω be the one with ∫_S II(∇f, ∇f) ≥ 0 and Γ = ∂Ω ∩ ∂B_R.
+Solve −Δ_Γw = αw on Γ with w = f on ∂Γ, and let u be harmonic in Ω with u = f on S and u = w on Γ. S meets Γ at right
+angles, so Reilly's formula has an edge term:
+
+∫_Ω (Δu)² − |∇²u|² − 2|∇u|² = ∫_S (2u_νΔ_Sf + II(∇f, ∇f)) + ∫_Γ (2u_νΔ_Γu + 2κu_ν² + κ|∇_Γu|²) − 2∫_∂S u_{ν_S} u_{ν_Γ}.
+
+Insert the equations for f and w together with ∫_S f u_ν = ∫_Ω|∇u|² − ∫_Γ u u_ν and
+∫_∂S f u_{ν_S} = ∫_Γ|∇_Γu|² − α∫_Γu²:
+
+0 ≥ −∫_Ω|∇²u|² = (1 − 2τ)(2∫_Ω|∇u|² + κ∫_Γ|∇_Γu|²) + ∫_S II(∇f, ∇f) + ∫_Γ [2τακ u² + 2(2τ − α) u u_ν + 2κ u_ν²].
+
+The last bracket is positive definite for α near 2τ. Pick such an α that is not a Dirichlet eigenvalue of Γ, so that w
+exists. If τ ≤ 1/2, all terms are ≥ 0, hence u = u_ν = 0 on Γ, so u ≡ 0 and f ≡ 0, a contradiction. ∎
+(At the edge u is in W^{2,p} for all p, which is enough for Reilly's formula, as in Fraser and Li's proof for R = 0.)
+
+**Theorem B.** Let S be invariant under a reflection group fixing c, and suppose S meets a chamber with three walls in a disc
+that has exactly one boundary arc on each wall and one on ∂B_R. Then τ₁ = 1.
+
+*Proof.* As in Model 6. An eigenfunction with 0 < τ < 1 is even in every wall, by comparison with ⟨x, e⟩, where e is
+normal to the wall. In the chamber the first non-constant mode has two nodal domains, and they cannot both touch all four
+arcs. One that misses ∂B_R is compared with ⟨x, c⟩, one that misses a wall with ⟨x, v⟩, where v spans the edge
+between the other two walls. Each comparison gives τ ≥ 1. ∎
+
+**Numbers.** Half of the Lawson surface ξ_{m,1} has genus 0 and m + 1 boundary curves. I followed it from R = 90° to R ≈ 1°
+for m = 1, …, 4. Along the way τ₁ = τ₂ = τ₃ = 1 (largest error 0.0017, for m = 4 where the ribs get thin), and
+the next value τ₄ never falls below 1.43. In the flat limit the boundary lengths are 10.4747 and 12.0119 for two and three curves; Kao,
+Osting and Oudet published 10.4748 and 12.0120. Reilly's formula with the edge term was checked numerically to ten decimals.
+
+**What it says about Yau.** The two conjectures are the two ends of one family. Along a smooth path of surfaces τ₁ is
+continuous, so it can only drop below 1 if a fourth function reaches τ = 1 on the way, and in these examples none
+comes near. Choi–Wang's bound λ₁ ≥ n/2 and Fraser–Li's σ₁ ≥ 1/2 also become one theorem. Two limits: only closed surfaces with a
+mirror sphere can be cut this way, and Theorem A does not improve on 1/2.
+
+**Related work.** Lima and Menezes ([arXiv:2307.13556](https://arxiv.org/abs/2307.13556)) study this eigenvalue problem in spherical
+caps. The reflection argument goes back to Choe–Soret (closed surfaces) and McGrath (flat ball); Seo
+([arXiv:2409.14718](https://arxiv.org/abs/2409.14718)) has a recent flat version. The comparison values are from
+[arXiv:2007.15033](https://arxiv.org/abs/2007.15033). I found neither C(R) nor Theorem A stated in the literature, but the search was short.

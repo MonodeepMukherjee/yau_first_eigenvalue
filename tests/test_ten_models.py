@@ -69,3 +69,13 @@ def test_m06_cone_spheres():
     r = m.point((1.2, 0.9, 6, 4))
     assert r["lam"] < 1.9 and r["lam"] < m.upper_bound(1.2, 6, 4) + 0.02 < 2
     assert m.neumann(m.quad(1.0, 1.0, 4, 4, 8))[0] > 2
+
+
+def test_m07_growing_balls():
+    import m07_growing_balls as m
+    left, right = m.reilly_check(n=12)
+    assert abs(left - right) < 1e-8
+    end = m.path((2, 8, np.linspace(1, 0.1, 10)))[-1]
+    assert end["chi"] == -1 and end["res"] < 1e-9
+    assert np.abs(end["tau"][1:4] - 1).max() < 0.03 and end["tau"][4] > 1.4
+    assert abs(end["length"] - 12.012) < 0.05
