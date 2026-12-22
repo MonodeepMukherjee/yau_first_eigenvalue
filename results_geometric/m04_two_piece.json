@@ -1,0 +1,94 @@
+{
+ "rows": [
+  {
+   "surface": "\u03be_(2,1)",
+   "max_pieces": 2,
+   "axis_pieces": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "random_share_two": 1.0
+  },
+  {
+   "surface": "\u03be_(3,2)",
+   "max_pieces": 2,
+   "axis_pieces": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "random_share_two": 1.0
+  },
+  {
+   "surface": "\u03be_(5,1)",
+   "max_pieces": 2,
+   "axis_pieces": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "random_share_two": 1.0
+  },
+  {
+   "surface": "\u03be_(4,4)",
+   "max_pieces": 2,
+   "axis_pieces": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "random_share_two": 1.0
+  },
+  {
+   "surface": "\u03c4_(2,1) Klein",
+   "max_pieces": 4,
+   "axis_pieces": [
+    4,
+    4,
+    2,
+    2
+   ],
+   "random_share_two": 1.0
+  },
+  {
+   "surface": "\u03c4_(3,1) torus",
+   "max_pieces": 6,
+   "axis_pieces": [
+    6,
+    6,
+    2,
+    2
+   ],
+   "random_share_two": 1.0
+  },
+  {
+   "surface": "\u03c4_(5,3) torus",
+   "max_pieces": 10,
+   "axis_pieces": [
+    10,
+    10,
+    6,
+    6
+   ],
+   "random_share_two": 1.0
+  },
+  {
+   "surface": "Otsuki (3 lobes)",
+   "max_pieces": 4,
+   "axis_pieces": [
+    2,
+    2,
+    4,
+    4
+   ],
+   "random_share_two": 0.4423076923076923
+  }
+ ],
+ "directions": 1200,
+ "status": "necessary condition only; sampled directions; Ros's theorem covers the embedded rows"
+}
