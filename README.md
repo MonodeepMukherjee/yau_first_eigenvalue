@@ -213,6 +213,12 @@ Full write-up: [`REPORT.md`](REPORT.md) (module-by-module mathematics) and
 </tr>
 </table>
 
+**Ten geometric models** ([write-up](docs/GEOMETRIC_MODELS.md)): Scherk wings, doublings, Crofton,
+two-piece maps, Reilly ledger, touching balls, Delaunay tori, ruled tori, hypertori, Berger spheres.
+
+<p align="center"><img src="visuals_geometric/m01_scherk_entropy.png" width="49%">
+<img src="visuals_geometric/m07_delaunay_tori.png" width="49%"></p>
+
 More: [`docs/figures/`](docs/figures), [`visuals/`](visuals), [`visualizations/`](visualizations).
 
 ## 7. Reproduce
