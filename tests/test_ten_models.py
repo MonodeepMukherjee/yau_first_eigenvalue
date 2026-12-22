@@ -60,3 +60,12 @@ def test_m05_otsuki_winding():
     for a, q in ((0.3, 1), (0.6, 1), (0.3, 2)):               # embedded tori in cone spheres
         alpha = q * m.profile(a)[1]
         assert (m.closed_spectrum(a, q)[1] >= 2) == (alpha <= 2 * np.pi)
+
+
+def test_m06_cone_spheres():
+    import m06_cone_spheres as m
+    assert abs(m.point((1.0, 0.8, 6, 4))["lam"] - 2) < 5e-3
+    assert m.point((0.8, 0.9, 6, 4))["lam"] > 2.05
+    r = m.point((1.2, 0.9, 6, 4))
+    assert r["lam"] < 1.9 and r["lam"] < m.upper_bound(1.2, 6, 4) + 0.02 < 2
+    assert m.neumann(m.quad(1.0, 1.0, 4, 4, 8))[0] > 2

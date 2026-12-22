@@ -194,3 +194,43 @@ so an argument that does not see the total angle around each great circle cannot
 **Related work.** For n = 2, Theorem 1 matches Penskoi's result that O_{p/q} is extremal for the
 eigenvalue number 2p − 1 ([arXiv:1108.5160](https://arxiv.org/abs/1108.5160)). The extension to all n and to cone angles
 uses the same Sturm argument; I have not searched for it systematically.
+
+## 6 · Lawson-type surfaces in cone spheres: a sharp curvature threshold
+
+![Cone spheres](figures/m06_cone_spheres.png)
+
+**Model.** S³(α, β) is the spherical join of two circles of lengths α and β: a round metric with cone angles α, β
+along two linked great circles. It has curvature ≥ 1 (in the sense of Alexandrov) exactly when α, β ≤ 2π. Place
+N₁ and N₂ equally spaced points Pᵢ, Q_j on the two circles (N₁, N₂ ≥ 4 even) and span the quadrilaterals
+PᵢQ_jPᵢ₊₁Q_j₊₁, i + j even, by Plateau discs. They form a closed embedded minimal surface Σ(α, β). For
+α = β = 2π this is a Lawson surface.
+
+**Theorem.** λ₁(Σ(α, β)) ≥ 2 if and only if α ≤ 2π and β ≤ 2π.
+
+*Proof, "only if".* Let α > 2π. The function sin r · e^{2πiθ/α} is single valued, and it is orthogonal to constants
+because the rotation Pᵢ → Pᵢ₊₂ multiplies it by e^{4πi/N₁} ≠ 1. Integrating Δ sin²r = 2(|∇ sin r|² + sin²r |∇θ|²) − 4 sin²r
+shows that its Rayleigh quotient is 2 − (1 − (2π/α)²) ∫sin²r |∇θ|² / ∫sin²r < 2.
+
+*"If".* Let α, β ≤ 2π and let f be an eigenfunction with 0 < λ < 2. Σ is symmetric in the mirrors θ = θᵢ (midway
+between Pᵢ and Pᵢ₊₁) and φ = φ_j.
+1. *f is even in every mirror.* Its odd part vanishes on the mirror. On the half θᵢ < θ < θᵢ + α/2 the function
+   sin r sin(θ − θᵢ) is positive, because α/2 ≤ π, and satisfies −Δu = 2u. By Barta's inequality a
+   non-zero odd part would have λ ≥ 2.
+2. *One chamber.* So f solves the Neumann problem on the piece S₀ of Σ between neighbouring mirrors. S₀ is two quarter
+   discs glued along an edge PᵢQ_j: a disc with exactly one boundary arc on each of the four mirrors. Its
+   first non-constant Neumann function has eigenvalue μ₁ ≤ λ < 2 and two nodal domains. They cannot both touch all
+   four arcs, since a path in one of them between opposite arcs separates the other two arcs. Say D misses θ = θᵢ. The
+   function sin r cos(θ − θᵢ₋₁) is positive on D, because the mirrors are α/N₁ ≤ π/2 apart, satisfies
+   −Δu = 2u, and has zero normal derivative on the other three mirrors. Barta gives μ₁ ≥ 2, a contradiction. ∎
+
+**Numbers.** 365 cone surfaces of genus 1, 2, 4 and 6: no contradiction. On the edge of the quadrant |λ₁ − 2| ≤ 0.003.
+At the nearest grid points λ₁ ≥ 2.06 inside and ≤ 1.95 outside.
+
+**What it says about Yau.** Round S³ sits exactly at the corner where the bound is lost: curvature ≥ 1 is not just
+sufficient in this family but necessary. The proof also shows its own limit. It needs a chamber piece with one
+arc per mirror. For the doublings of Model 4 the piece has two arcs on two mirrors, and the sheet-exchange
+mode is exactly the case it cannot exclude.
+
+**Related work.** For the round sphere the "if" part is a theorem of Choe and Soret, and the proof above follows the same
+strategy (odd part, then nodal domains in one chamber). The cone-angle version and its converse I have not
+seen; I did only a short search.
