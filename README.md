@@ -140,6 +140,21 @@ degree-one modes.</sub></p>
 <img src="docs/figures/convergence.png" width="46%">
 </p>
 
+### Hessian attack: a two-sided Reilly identity
+
+Choi–Wang use Reilly's formula on one side of $\Sigma$ and drop the Hessian. Using both sides with
+$-\Delta f=(n+1)f$ leaves an exact identity,
+$(2\lambda-n)\,W=\int|\nabla^2 f+f g|^2$, so $\lambda_1=n$ follows whenever the Hessian quotient
+$\kappa_{res}$ exceeds $n$ off the coordinates. Numerically this holds on low-genus Lawson surfaces
+and **fails** on $\xi_{1,k}$ from about $k\approx 16$, so it is not a proof of the conjecture.
+Details: [results_hessian/HESSIAN_ATTACK_REPORT.md](results_hessian/HESSIAN_ATTACK_REPORT.md) ·
+Lean: [`HessianResonance`](YauFirstEigenvalue/Inequalities/HessianResonance.lean).
+
+<p align="center">
+<img src="visuals_hessian/critical_densities_3d.png" width="820"><br>
+<img src="visuals_hessian/resonant_criterion.png" width="820">
+</p>
+
 ### Statement fidelity
 
 A proof is only as good as its statement. [`verify/Headline.lean`](verify/Headline.lean)

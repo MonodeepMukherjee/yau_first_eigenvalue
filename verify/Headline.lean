@@ -12,6 +12,7 @@ import YauFirstEigenvalue.Inequalities.CoordinateIntegral
 import YauFirstEigenvalue.Inequalities.JacobiIndexCount
 import YauFirstEigenvalue.Inequalities.SimonsIdentity
 import YauFirstEigenvalue.Submanifold.Takahashi
+import YauFirstEigenvalue.Inequalities.HessianResonance
 
 open MeasureTheory Filter Topology Module
 
@@ -112,6 +113,39 @@ example {ι : Type*} [Fintype ι] (E N : ι → ℝ) (n lam1 : ℝ) (hpos : 0 < 
     (hsum : ∑ i, E i = n * ∑ i, N i) (hray : ∀ i, lam1 * N i ≤ E i) : lam1 ≤ n :=
   YauFirstEigenvalue.Takahashi.lambda1_le_of_rayleigh E N n lam1 hpos hsum hray
 
+/-! ### (9) Two-sided Hessian (Reilly) identity and the resonant criterion
+
+`T` is trace-free Hessian energy, `W` the flux, `F` the `L²` mass. Reilly's and Green's formulas on
+each side and opposite normals (`B₁ + B₂ = 0`) are hypotheses. -/
+example (n lam μ E₁ E₂ F₁ F₂ D₁ D₂ T₁ T₂ B₁ B₂ W₁ W₂ : ℝ)
+    (hR₁ : μ ^ 2 * F₁ - D₁ = n * E₁ - 2 * lam * W₁ + B₁)
+    (hR₂ : μ ^ 2 * F₂ - D₂ = n * E₂ - 2 * lam * W₂ + B₂)
+    (hG₁ : W₁ = E₁ - μ * F₁) (hG₂ : W₂ = E₂ - μ * F₂)
+    (hD₁ : D₁ = T₁ + μ ^ 2 * F₁ / (n + 1)) (hD₂ : D₂ = T₂ + μ ^ 2 * F₂ / (n + 1))
+    (hB : B₁ + B₂ = 0) (hn : n + 1 ≠ 0) :
+    (2 * lam - n) * (W₁ + W₂) = T₁ + T₂ + n * μ * (1 - μ / (n + 1)) * (F₁ + F₂) :=
+  YauFirstEigenvalue.HessianResonance.two_sided_identity n lam μ E₁ E₂ F₁ F₂ D₁ D₂ T₁ T₂ B₁ B₂
+    W₁ W₂ hR₁ hR₂ hG₁ hG₂ hD₁ hD₂ hB hn
+
+/-- Obstruction: if the layer form `S` moves a coordinate `x` out of the `n`-eigenspace, global
+coercivity with constant `n` is false. -/
+example {V : Type*} [AddCommGroup V] [Module ℝ V] (S : LinearMap.BilinForm ℝ V)
+    (hS : ∀ v w, S v w = S w v) (L : V →ₗ[ℝ] V) (n : ℝ) (x w : V) (hx : L x = n • x)
+    (hdef : S x (L w) ≠ n * S x w) : ∃ v, S v (L v) < n * S v v :=
+  YauFirstEigenvalue.HessianResonance.coercivity_fails_of_defect S hS L n x w hx hdef
+
+/-- A resonant Hessian gap off the constants `e` and coordinates `x i` (hypothesis `hgap`, *not*
+known in general) gives `n ≤ λ` for every nonzero eigenvalue. -/
+example {H ι : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (L : H →ₗ[ℝ] H)
+    (hL : L.IsSymmetric) (S : LinearMap.BilinForm ℝ H) (n : ℝ) (e : H) (x : ι → H)
+    (he : L e = 0) (hx : ∀ i, L (x i) = n • x i)
+    (hpos : ∀ w, inner ℝ e w = 0 → (∀ i, inner ℝ (x i) w = 0) → 0 ≤ S w w)
+    (hgap : ∀ w, w ≠ 0 → inner ℝ e w = 0 → (∀ i, inner ℝ (x i) w = 0) →
+      n * S w w < 2 * S w (L w) - n * S w w)
+    (lam : ℝ) (w : H) (hw : L w = lam • w) (hw0 : w ≠ 0) (hlam : lam ≠ 0) : n ≤ lam :=
+  YauFirstEigenvalue.HessianResonance.le_eigenvalue_of_resonant_gap L hL S n e x he hx hpos hgap
+    lam w hw hw0 hlam
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -124,3 +158,6 @@ example {ι : Type*} [Fintype ι] (E N : ι → ℝ) (n lam1 : ℝ) (hpos : 0 < 
 #print axioms YauFirstEigenvalue.Inequalities.simons_gap_dichotomy
 #print axioms YauFirstEigenvalue.Takahashi.eigenvalue_eq_dim
 #print axioms YauFirstEigenvalue.Takahashi.lambda1_le_of_rayleigh
+#print axioms YauFirstEigenvalue.HessianResonance.two_sided_identity
+#print axioms YauFirstEigenvalue.HessianResonance.coercivity_fails_of_defect
+#print axioms YauFirstEigenvalue.HessianResonance.le_eigenvalue_of_resonant_gap
