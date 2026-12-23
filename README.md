@@ -155,6 +155,21 @@ Lean: [`HessianResonance`](YauFirstEigenvalue/Inequalities/HessianResonance.lean
 <img src="visuals_hessian/resonant_criterion.png" width="820">
 </p>
 
+### Dirichlet-to-Neumann attack: a bulk version of the conjecture
+
+Let $M$ be the sum of the two Dirichlet-to-Neumann maps of $\Sigma$ for $-\Delta f=(n+1)f$. A
+Hessian identity shows that $M$ has the picture Yau predicts for $-\Delta_\Sigma-n$: nonnegative on
+mean-zero functions, zero on the coordinates. Equivalently, $\int_\Sigma F=0$ implies
+$\int|\nabla F|^2\ge(n+1)\int F^2$ on $S^{n+1}$. Passing from this bulk inequality to
+$\lambda_1(\Sigma)=n$ is still open. Details:
+[results_dtn/DTN_ATTACK_REPORT.md](results_dtn/DTN_ATTACK_REPORT.md) · Lean:
+[`ResonantDtN`](YauFirstEigenvalue/Inequalities/ResonantDtN.lean).
+
+<p align="center">
+<img src="visuals_dtn/dtn_modes_3d.png" width="820"><br>
+<img src="visuals_dtn/unit_jump_potential.png" width="820">
+</p>
+
 ### Statement fidelity
 
 A proof is only as good as its statement. [`verify/Headline.lean`](verify/Headline.lean)

@@ -45,38 +45,48 @@ def finest(recs):
 
 
 # ------------------------------------------------------------------ 1. surfaces in R^3
+DARK = "#0b1020"
+DIV = colors.LinearSegmentedColormap.from_list(
+    "d", ["#7fe9ff", "#2b8cf0", "#243a8f", "#3a3f55", "#a02c62", "#ff6b4a", "#ffe08a"])
+
+
+def draw_surface(fig, rect, X, T, v, cmap):
+    """Shaded stereographic view of a surface coloured by v, cut open near the pole."""
+    P = stereo(X, T)
+    P = P - np.median(P, axis=0)
+    cut = np.quantile(np.linalg.norm(P, axis=1), 0.93)
+    T = T[(np.linalg.norm(P[T], axis=2) < cut).all(1)]
+    tri = P[T]
+    n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
+    s = 0.5 + 0.5 * np.abs(n @ np.array([0.35, 0.25, 0.9]))
+    val = v[T].mean(1) / np.quantile(np.abs(v), 0.985)
+    c = cmap(colors.Normalize(-1, 1)(val))
+    c[:, :3] = np.clip(c[:, :3] * s[:, None] + 0.18 * s[:, None] ** 12, 0, 1)
+    a = fig.add_axes(rect,
+                     projection="3d", facecolor=DARK)
+    a.add_collection3d(Poly3DCollection(tri, facecolors=c, edgecolors=c, linewidths=0.15))
+    lo, hi = P[np.unique(T)].min(0), P[np.unique(T)].max(0)
+    mid, r = (lo + hi) / 2, np.linalg.norm(P[np.unique(T)] - (lo + hi) / 2, axis=1).max()
+    a.set(xlim=(mid[0] - r, mid[0] + r), ylim=(mid[1] - r, mid[1] + r),
+          zlim=(mid[2] - r, mid[2] + r))
+    a.set_box_aspect((1, 1, 1), zoom=1.5)
+    a.set_axis_off()
+    a.view_init(28, 40)
+
+
 def fig_surfaces():
     sel = [("xi_1_2_16", "ξ$_{1,2}$ · genus 2"), ("xi_2_2_12", "ξ$_{2,2}$ · genus 4"),
            ("xi_1_5_16", "ξ$_{1,5}$ · genus 5"), ("xi_3_3_12", "ξ$_{3,3}$ · genus 9"),
            ("xi_1_9_12", "ξ$_{1,9}$ · genus 9"), ("xi_1_19_12", "ξ$_{1,19}$ · genus 19")]
     fig = plt.figure(figsize=(15, 10.6), facecolor="#0b1020")
-    cmap = colors.LinearSegmentedColormap.from_list(
-        "d", ["#7fe9ff", "#2b8cf0", "#243a8f", "#3a3f55", "#a02c62", "#ff6b4a", "#ffe08a"])
+    cmap = DIV
     norm = colors.Normalize(-1, 1)
     for i, (f, title) in enumerate(sel):
         z = np.load(OUT / f"{f}.npz")
         X, T, v = z["X"], z["T"], z["minimiser"]
-        P = stereo(X, T)
-        P = P - np.median(P, axis=0)
-        cut = np.quantile(np.linalg.norm(P, axis=1), 0.93)
-        T = T[(np.linalg.norm(P[T], axis=2) < cut).all(1)]
-        tri = P[T]
-        n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
-        n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
-        s = 0.5 + 0.5 * np.abs(n @ np.array([0.35, 0.25, 0.9]))
-        val = v[T].mean(1) / np.quantile(np.abs(v), 0.985)
-        c = cmap(norm(val))
-        c[:, :3] = np.clip(c[:, :3] * s[:, None] + 0.18 * s[:, None] ** 12, 0, 1)
-        a = fig.add_axes([0.01 + 0.33 * (i % 3), 0.462 - 0.415 * (i // 3), 0.32, 0.375],
-                         projection="3d", facecolor="#0b1020")
-        a.add_collection3d(Poly3DCollection(tri, facecolors=c, edgecolors=c, linewidths=0.15))
-        lo, hi = P[np.unique(T)].min(0), P[np.unique(T)].max(0)
-        mid, r = (lo + hi) / 2, np.linalg.norm(P[np.unique(T)] - (lo + hi) / 2, axis=1).max()
-        a.set(xlim=(mid[0] - r, mid[0] + r), ylim=(mid[1] - r, mid[1] + r),
-              zlim=(mid[2] - r, mid[2] + r))
-        a.set_box_aspect((1, 1, 1), zoom=1.5)
-        a.set_axis_off()
-        a.view_init(28, 40)
+        draw_surface(fig, [0.01 + 0.33 * (i % 3), 0.462 - 0.415 * (i // 3), 0.32, 0.375],
+                     X, T, v, cmap)
         kr = float(z["w3"][0])
         ok = kr > 2
         fig.text(0.17 + 0.33 * (i % 3), 0.862 - 0.415 * (i // 3), title, color="white", ha="center",

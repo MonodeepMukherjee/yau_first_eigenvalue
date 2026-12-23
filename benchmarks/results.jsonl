@@ -6,3 +6,6 @@
 {"time": "2026-12-23T16:56:58", "module": "YauFirstEigenvalue.Inequalities.HessianResonance", "file": "YauFirstEigenvalue/Inequalities/HessianResonance.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 9.7, "first_error": ""}
 {"time": "2026-12-23T17:09:46", "module": "YauFirstEigenvalue.Inequalities.HessianResonance", "file": "YauFirstEigenvalue/Inequalities/HessianResonance.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 10.4, "first_error": ""}
 {"time": "2026-12-23T17:10:02", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 15.9, "first_error": ""}
+{"time": "2026-12-23T17:32:18", "module": "YauFirstEigenvalue.Inequalities.ResonantDtN", "file": "YauFirstEigenvalue/Inequalities/ResonantDtN.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 161.3, "first_error": ""}
+{"time": "2026-12-23T17:37:16", "module": "YauFirstEigenvalue.Inequalities.ResonantDtN", "file": "YauFirstEigenvalue/Inequalities/ResonantDtN.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 2.3, "first_error": ""}
+{"time": "2026-12-23T17:37:31", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 15.0, "first_error": ""}

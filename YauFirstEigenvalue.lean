@@ -29,6 +29,7 @@ public import YauFirstEigenvalue.GMT.SpecialLagrangianSYZ
 public import YauFirstEigenvalue.GMT.CalibratedCones
 public import YauFirstEigenvalue.Inequalities.ZengAudit
 public import YauFirstEigenvalue.Inequalities.HessianResonance
+public import YauFirstEigenvalue.Inequalities.ResonantDtN
 public import YauFirstEigenvalue.Inequalities.FraserSchoenCone
 public import YauFirstEigenvalue.Inequalities.MicrolocalSheafSpectrum
 public import YauFirstEigenvalue.Inequalities.PerverseNodalSheaf

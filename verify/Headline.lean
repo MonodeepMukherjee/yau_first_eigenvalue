@@ -13,6 +13,7 @@ import YauFirstEigenvalue.Inequalities.JacobiIndexCount
 import YauFirstEigenvalue.Inequalities.SimonsIdentity
 import YauFirstEigenvalue.Submanifold.Takahashi
 import YauFirstEigenvalue.Inequalities.HessianResonance
+import YauFirstEigenvalue.Inequalities.ResonantDtN
 
 open MeasureTheory Filter Topology Module
 
@@ -146,6 +147,22 @@ example {H ι : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (L : H �
   YauFirstEigenvalue.HessianResonance.le_eigenvalue_of_resonant_gap L hL S n e x he hx hpos hgap
     lam w hw hw0 hlam
 
+/-! ### (10) Bulk Poincaré inequality with the mean taken over `Σ`
+
+`∫_Σ F = 0` gives `∫|∇F|² ≥ (n+1) ∫F²` on `Sⁿ⁺¹`; equivalently the resonant two-sided
+Dirichlet-to-Neumann form is nonnegative on mean-zero functions. Hypotheses: `hsphere` (first
+eigenvalue of the sphere), the potential `f` with unit normal jump on `Σ` (`hf`, `hmf`) and its
+two-sided Reilly formula (`hReilly`, `hD`, `hT`). -/
+example {V : Type*} [AddCommGroup V] [Module ℝ V] (Dir Mass : LinearMap.BilinForm ℝ V)
+    (hDir : ∀ v w, Dir v w = Dir w v) (hMass : ∀ v w, Mass v w = Mass w v) (m l : V →ₗ[ℝ] ℝ)
+    (n area D T : ℝ) (hn : 0 < n) (hsphere : ∀ v, m v = 0 → (n + 1) * Mass v v ≤ Dir v v)
+    (f : V) (hf : ∀ v, Dir f v - (n + 1) * Mass f v = l v)
+    (hReilly : (n + 1) ^ 2 * Mass f f - D = n * Dir f f)
+    (hD : D = T + (n + 1) * Mass f f) (hT : 0 ≤ T) (harea : 0 < area)
+    (hmf : (n + 1) * m f = -area) (v : V) (hv : l v = 0) : (n + 1) * Mass v v ≤ Dir v v :=
+  YauFirstEigenvalue.ResonantDtN.bulk_poincare Dir Mass hDir hMass m l n area D T hn hsphere f hf
+    hReilly hD hT harea hmf v hv
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -161,3 +178,4 @@ example {H ι : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (L : H �
 #print axioms YauFirstEigenvalue.HessianResonance.two_sided_identity
 #print axioms YauFirstEigenvalue.HessianResonance.coercivity_fails_of_defect
 #print axioms YauFirstEigenvalue.HessianResonance.le_eigenvalue_of_resonant_gap
+#print axioms YauFirstEigenvalue.ResonantDtN.bulk_poincare
