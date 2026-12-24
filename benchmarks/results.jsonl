@@ -50,3 +50,4 @@
 {"time": "2026-12-24T17:29:06", "module": "YauFirstEigenvalue.Categorical.SymmetryReduction", "file": "YauFirstEigenvalue/Categorical/SymmetryReduction.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 2.6, "first_error": ""}
 {"time": "2026-12-24T17:30:12", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 65.1, "first_error": ""}
 {"time": "2026-12-24T17:34:29", "module": "YauFirstEigenvalue.Inequalities.TunedReilly", "file": "YauFirstEigenvalue/Inequalities/TunedReilly.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 2.1, "first_error": ""}
+{"time": "2026-12-24T20:59:51", "module": "YauFirstEigenvalue.Inequalities.CodimensionWitness", "file": "YauFirstEigenvalue/Inequalities/CodimensionWitness.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 157.9, "first_error": ""}

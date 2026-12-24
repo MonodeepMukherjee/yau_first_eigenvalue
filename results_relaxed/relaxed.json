@@ -1,0 +1,68 @@
+{
+  "1_higher_codimension": {
+    "lambda1": 0.08,
+    "n": 2,
+    "points": 12,
+    "moment": [
+      [
+        12.5,
+        0.0
+      ],
+      [
+        0.0,
+        12.5
+      ]
+    ]
+  },
+  "2_covering_immersion": {
+    "cover_2": 0.5,
+    "cover_3": 0.2222222222222222,
+    "cover_5": 0.08
+  },
+  "3_not_minimal_torus": {
+    "a_0.3": 1.0989010989010988,
+    "a_0.5": 1.3333333333333333,
+    "a_0.9": 1.2345679012345678
+  },
+  "4_cp_m_geodesic_sphere": {
+    "m_2": [
+      8.0,
+      6
+    ],
+    "m_3": [
+      12.0,
+      8
+    ],
+    "m_6": [
+      24.0,
+      14
+    ]
+  },
+  "5_einstein_product": {
+    "p_3": [
+      2.0,
+      2.0
+    ],
+    "p_4": [
+      3.0,
+      3.0
+    ],
+    "p_7": [
+      6.0,
+      6.0
+    ]
+  },
+  "6_suspension": {
+    "n_3": 3.0,
+    "n_4": 4.0
+  },
+  "7_cap_neumann": {
+    "theta_60": 3.6229743419121565,
+    "theta_90": 1.999999999999984,
+    "theta_120": 1.5895856460855704,
+    "theta_150": 1.7114294553228522
+  },
+  "8_self_shrinker_cylinders": 0.5,
+  "9_minimal_product": "n exactly when every factor has lambda_1 = its dimension",
+  "10_one_sided_rp2_in_rp3": 6.0
+}
