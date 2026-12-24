@@ -1,0 +1,102 @@
+{
+ "rows": [
+  {
+   "m": 3,
+   "genus": 10,
+   "tau": 0.47641804722129544,
+   "tau_over_cell": 0.3216952059187792,
+   "odd": 3.0613266790469402,
+   "odd_at": [
+    0,
+    0
+   ],
+   "even": 1.1976646317171713
+  },
+  {
+   "m": 4,
+   "genus": 17,
+   "tau": 0.18945017575836007,
+   "tau_over_cell": 0.17056508433408302,
+   "odd": 3.6251039938616407,
+   "odd_at": [
+    0,
+    0
+   ],
+   "even": 1.6289406993656053
+  },
+  {
+   "m": 5,
+   "genus": 26,
+   "tau": 0.07077150422469618,
+   "tau_over_cell": 0.07964592496559442,
+   "odd": 3.8936483737398495,
+   "odd_at": [
+    0,
+    0
+   ],
+   "even": 1.8813127545469097
+  },
+  {
+   "m": 6,
+   "genus": 37,
+   "tau": 0.02388254148231147,
+   "tau_over_cell": 0.0322527626517359,
+   "odd": 3.9783062055187393,
+   "odd_at": [
+    0,
+    0
+   ],
+   "even": 1.9743839754705048
+  },
+  {
+   "m": 7,
+   "genus": 50,
+   "tau": 0.00712079093374354,
+   "tau_over_cell": 0.011219187457787582,
+   "odd": 3.99679539557962,
+   "odd_at": [
+    0,
+    0
+   ],
+   "even": 1.9965402809682842
+  },
+  {
+   "m": 8,
+   "genus": 65,
+   "tau": 0.0018501736806910147,
+   "tau_over_cell": 0.0033314831049011365,
+   "odd": 3.999658344290532,
+   "odd_at": [
+    0,
+    0
+   ],
+   "even": 2.000139814673653
+  },
+  {
+   "m": 9,
+   "genus": 82,
+   "tau": 0.00041483971642185675,
+   "tau_over_cell": 0.0008403456718903153,
+   "odd": 3.999973910785045,
+   "odd_at": [
+    0,
+    0
+   ],
+   "even": 2.0005635084150724
+  },
+  {
+   "m": 10,
+   "genus": 101,
+   "tau": 7.960388315363101e-05,
+   "tau_over_cell": 0.0001791716870816945,
+   "odd": 3.9999985857647853,
+   "odd_at": [
+    0,
+    0
+   ],
+   "even": 2.0006262624055116
+  }
+ ],
+ "critical_neck_ratio_m6": 0.05398212682399028,
+ "status": "glued model, not the true minimal surface; the lowest even star (+-1,0),(0,+-1) is the 4 coordinates, exactly 2 on the true surface, so 2 - even is the model error (40% at m = 3, 1% at m = 6, 0.03% at m = 10) and not a violation of Yau; Barta step is formal at leading order; tau is set by balancing, so lambda_odd = 4 on the flat cell is an input, and only the catenoid correction, Bloch minimum and even branch are computed"
+}

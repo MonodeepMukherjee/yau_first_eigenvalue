@@ -40,8 +40,10 @@ goes to 0. On non-coordinate modes of the torus the best value over μ is far fr
 | (2, 0) | 8 | 1.07 |
 | (2, 1) | 10 | 1.04 |
 
-Improvements of Choi–Wang above n/2 are already known (Duncan–Sire–Spruck, arXiv:2308.12235, and
-later work), so no novelty is claimed.
+**Not new.** Model 8 of [`docs/GEOMETRIC_MODELS.md`](../docs/GEOMETRIC_MODELS.md) (Helmholtz–Reilly),
+added to `main` while these tests were being prepared, states the same identity and draws a bound
+between n/2 and n from it. Improvements of Choi–Wang above n/2 are also in the literature
+(Duncan–Sire–Spruck, arXiv:2308.12235, and later work).
 
 ## Reproduce
 

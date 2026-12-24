@@ -48,6 +48,7 @@ public import YauFirstEigenvalue.GMT.BrakkeFlowGeneral
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+public import YauFirstEigenvalue.Categorical.SymmetryReduction
 import YauFirstEigenvalue.Spectral.ReillySOEquivariant
 
 

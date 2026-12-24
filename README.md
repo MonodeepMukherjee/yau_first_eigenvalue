@@ -217,6 +217,39 @@ I have not established that the result is new.
 Details: [results_three/THREE_FACTOR_REPORT.md](results_three/THREE_FACTOR_REPORT.md) · Lean:
 [`ThreeFactor`](YauFirstEigenvalue/Inequalities/ThreeFactor.lean).
 
+### Dip hunt: does the lowest symmetric eigenvalue ever fall below n?
+
+An embedded symmetric hypersurface with an invariant eigenvalue below $n$ would disprove Yau's
+conjecture. A search over 244 symmetry groups (every type of polar action with a two-dimensional orbit
+space) found **no such dip** on 1380 embedded profile curves. Dips are common on immersed ones, including
+"doublings" with ratios below $10^{-9}$, and every curve that dips crosses itself.
+Interval arithmetic certifies 40 closed curves: existence and a two-sided bound on the lowest
+invariant eigenvalue, and embeddedness for the 34 embedded ones. This is numerical evidence plus
+computer-assisted facts about single curves, not a Lean theorem. Only invariant eigenfunctions are
+tested. Details: [results_dip/DIP_HUNT_REPORT.md](results_dip/DIP_HUNT_REPORT.md) · 3D models:
+[`visuals_dip/explorer.html`](visuals_dip/explorer.html) (download and open in a browser).
+
+<p align="center">
+<img src="visuals_dip/kaleidoscope_spheres.png" width="900"><br>
+<img src="visuals_dip/hypersurfaces.png" width="900"><br>
+<img src="visuals_dip/verdict.png" width="49%">
+<img src="visuals_dip/doublings.png" width="49%">
+</p>
+
+### Categorical attack: the gap as right orthogonality
+
+Model a Laplacian as an object of the category of endomorphisms. Eigenfunctions are then arrows out
+of one-dimensional objects, and "no eigenvalue below $n$" is right orthogonality to them. For a
+$\Sigma$ with reflection symmetries the gap is equivalent to the gap on invariant functions, given
+Green's identity on nodal domains. This repackages the nodal balancing result and **does not prove
+the conjecture**. Details: [results_categorical/CATEGORICAL_REPORT.md](results_categorical/CATEGORICAL_REPORT.md) ·
+Lean: [`SymmetryReduction`](YauFirstEigenvalue/Categorical/SymmetryReduction.lean).
+
+<p align="center">
+<img src="visuals_categorical/category_map.png" width="820"><br>
+<img src="visuals_categorical/sector_gallery.png" width="820">
+</p>
+
 ### Statement fidelity
 
 A proof is only as good as its statement. [`verify/Headline.lean`](verify/Headline.lean)
@@ -290,6 +323,12 @@ Full write-up: [`REPORT.md`](REPORT.md) (module-by-module mathematics) and
 </tr>
 </table>
 
+**Ten geometric models** ([write-up](docs/GEOMETRIC_MODELS.md)): Scherk wings, doublings, Crofton,
+two-piece maps, Reilly ledger, touching balls, Delaunay tori, ruled tori, hypertori, Berger spheres.
+
+<p align="center"><img src="visuals_geometric/m01_scherk_entropy.png" width="49%">
+<img src="visuals_geometric/m07_delaunay_tori.png" width="49%"></p>
+
 More: [`docs/figures/`](docs/figures), [`visuals/`](visuals), [`visualizations/`](visualizations).
 
 ## 7. Reproduce
@@ -311,6 +350,11 @@ python3 numerics/three_factor.py && python3 -m pytest tests/test_three_factor.py
 ```
 
 ```bash
+pip install numpy scipy matplotlib numba python-flint pytest
+python3 numerics/dip_hunt.py && python3 numerics/dip_rigorous.py && python3 numerics/dip_figures.py  # dip hunt
+```
+
+```bash
 python3 scripts/render_readme_figures.py && python3 numerics/make_figures.py && python3 -m unittest tests.test_aide2
 ```
 
@@ -327,6 +371,7 @@ python3 scripts/render_readme_figures.py && python3 numerics/make_figures.py && 
 | `experimental/` | archived speculative Lean modules, not built ([README](experimental/README.md)) |
 | `benchmarks/`, `results/` | the kernel-verification log and numerical results (JSON) |
 | `results_cohom1/`, `results_three/` | the attack reports and JSON results ([cohomogeneity-one](results_cohom1/COHOMOGENEITY_ONE_REPORT.md), [three-factor](results_three/THREE_FACTOR_REPORT.md)) |
+| `results_dip/`, `visuals_dip/` | the dip hunt: [report](results_dip/DIP_HUNT_REPORT.md), data, certificates, figures and 3D explorer |
 | `plans/` | the agent search trees and verified proof snapshots |
 | `docs/` | the [write-up](docs/WRITEUP.md) and figures |
 | `REPORT.md` | the full mathematical report, module by module |
