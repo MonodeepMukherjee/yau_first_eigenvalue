@@ -7,7 +7,7 @@ at the necklace end: two almost-equators joined by two shrinking necks.
 Metric ds^2 + sin^2 r dphi^2, so -Delta splits into 1D periodic problems, one per e^{i mu phi}.
 """
 import numpy as np
-from common import (BLUE, GREEN, GREY, ORANGE, RED, closed_rot, far_pole, plt, rot_profile, save,
+from gm_common import (BLUE, GREEN, GREY, ORANGE, RED, closed_rot, far_pole, plt, rot_profile, save,
                     stereo, surf3d)
 from scipy.optimize import brentq
 from scipy.sparse import coo_matrix

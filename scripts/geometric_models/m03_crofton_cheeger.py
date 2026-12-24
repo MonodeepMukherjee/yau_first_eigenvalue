@@ -12,7 +12,7 @@ prove the conjecture.
 The script checks Crofton on Lawson surfaces and maps the cut ratio over all cutting directions.
 """
 import numpy as np
-from common import BLUE, GREEN, GREY, ORANGE, RED, far_pole, lawson, plt, save, stereo, surf3d
+from gm_common import BLUE, GREEN, GREY, ORANGE, RED, far_pole, lawson, plt, save, stereo, surf3d
 from scipy.special import gammaln
 
 

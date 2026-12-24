@@ -155,7 +155,8 @@ def sphere_stack(sets, j=1):
     def neg(x):
         G = np.where(W == 0, 0, np.nan_to_num(matrix_s2(x, allp), posinf=0, neginf=0))
         return int((np.linalg.eigvalsh(W * G + D) < 0).sum())
-    return dict(k=k, j=j, sets=sets, tau=tau, lam=lam, below_2=neg(1e-4) - neg(2 - 1e-6))
+    # the height x4 sits exactly at 2; near that pole lpmv is only good to a few 1e-6
+    return dict(k=k, j=j, sets=sets, tau=tau, lam=lam, below_2=neg(1e-4) - neg(2 - 1e-4))
 
 
 # ------------------------------------------------------------------ finite elements over Lawson

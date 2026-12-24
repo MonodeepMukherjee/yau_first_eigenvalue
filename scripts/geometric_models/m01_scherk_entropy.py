@@ -17,7 +17,7 @@ import os
 from multiprocessing import Pool
 
 import numpy as np
-from common import BLUE, GREEN, GREY, ORANGE, RED, RES, grid_tris, lawson, merge, plt, save, surf3d
+from gm_common import BLUE, GREEN, GREY, ORANGE, RED, RES, grid_tris, lawson, merge, plt, save, surf3d
 
 
 def S(M, p):

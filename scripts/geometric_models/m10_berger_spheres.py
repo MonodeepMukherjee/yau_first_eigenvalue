@@ -14,7 +14,7 @@ phi'' <= -phi makes phi^2 + phi'^2 nondecreasing towards the pole, where it equa
 lambda_1(equator) = n/R^2 >= n.
 """
 import numpy as np
-from common import BLUE, GREY, ORANGE, RED, grid_tris, plt, save, stereo, surf3d
+from gm_common import BLUE, GREY, ORANGE, RED, grid_tris, plt, save, stereo, surf3d
 from scipy.sparse import diags
 from scipy.sparse.linalg import eigsh
 

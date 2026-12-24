@@ -45,7 +45,7 @@ def test_reilly_identity(k, l, j, i):
 
 def test_touching_ball_on_clifford_torus():
     import m06_touching_balls as m
-    from common import lawson
+    from gm_common import lawson
     phi, kap, _, _ = m.balls(*lawson(1, 1, 8))
     assert phi.max() == pytest.approx(1, abs=0.03) and kap.min() == pytest.approx(1, abs=0.03)
 

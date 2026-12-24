@@ -13,7 +13,7 @@ the square of side sqrt(2) pi/m minus the disc r < tau/2, with the catenoid's co
 (1 + tau^2/4r^2)^2.  Bloch phases on the cell give the whole spectrum of the glued model.
 """
 import numpy as np
-from common import BLUE, GREEN, GREY, ORANGE, RED, grid_tris, merge, plt, save, surf3d
+from gm_common import BLUE, GREEN, GREY, ORANGE, RED, grid_tris, merge, plt, save, surf3d
 from scipy.sparse import csr_matrix
 from scipy.sparse.linalg import eigsh
 

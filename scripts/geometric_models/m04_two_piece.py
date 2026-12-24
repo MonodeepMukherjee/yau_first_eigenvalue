@@ -12,7 +12,7 @@ The map v -> #pieces is computed on embedded Lawson surfaces and on immersed min
 * the Otsuki torus with 3 lobes and 2 turns, which fails on an open set of directions.
 """
 import numpy as np
-from common import (BLUE, GREY, ORANGE, RED, closed_rot, far_pole, grid_tris, lawson, plt, rot_profile,
+from gm_common import (BLUE, GREY, ORANGE, RED, closed_rot, far_pole, grid_tris, lawson, plt, rot_profile,
                     save, stereo, surf3d)
 from scipy.optimize import brentq
 from scipy.sparse import coo_matrix

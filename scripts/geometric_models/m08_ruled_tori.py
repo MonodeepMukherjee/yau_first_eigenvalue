@@ -10,7 +10,7 @@ Check: for tori, 2 is the eigenvalue number 2[sqrt(m^2+k^2)/2] + m + k - 1 (Pens
 from math import gcd
 
 import numpy as np
-from common import BLUE, GREY, ORANGE, RED, far_pole, grid_tris, plt, save, stereo, surf3d
+from gm_common import BLUE, GREY, ORANGE, RED, far_pole, grid_tris, plt, save, stereo, surf3d
 from scipy.linalg import eigh
 
 

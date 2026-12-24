@@ -9,7 +9,7 @@ Lambda = max |A|.  Here Phi and Lambda are measured on Lawson surfaces, to see w
 curvature or ball size can still give when the genus grows.
 """
 import numpy as np
-from common import (BLUE, GREEN, GREY, ORANGE, RED, closed_rot, far_pole, lawson, plt, rot_profile,
+from gm_common import (BLUE, GREEN, GREY, ORANGE, RED, closed_rot, far_pole, lawson, plt, rot_profile,
                     save, stereo, surf3d)
 from scipy.optimize import brentq
 

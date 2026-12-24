@@ -16,7 +16,7 @@ use, S^1 x S^{n-1} has Hessian share c < 0.41, so a proof that keeps only a unif
 can reach at most (1 + c) n / 2 < n.  The curvature term has to be used as well.
 """
 import numpy as np
-from common import BLUE, GREEN, GREY, ORANGE, RED, grid_tris, merge, plt, save, surf3d
+from gm_common import BLUE, GREEN, GREY, ORANGE, RED, grid_tris, merge, plt, save, surf3d
 from scipy.integrate import quad, solve_ivp
 
 

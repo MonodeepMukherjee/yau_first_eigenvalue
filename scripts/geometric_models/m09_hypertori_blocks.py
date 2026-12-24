@@ -9,7 +9,7 @@ script instead computes the low spectrum of every block that could matter, so it
 criterion.  Two exact controls: blocks (0,0), (1,0), (0,1) must contain lambda = N (coordinates).
 """
 import numpy as np
-from common import BLUE, GREEN, GREY, ORANGE, RED, plt, save
+from gm_common import BLUE, GREEN, GREY, ORANGE, RED, plt, save
 from cs_yau_shoot import profile_rhs, quarter
 from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
