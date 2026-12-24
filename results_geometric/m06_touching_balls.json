@@ -1,0 +1,99 @@
+{
+ "rows": [
+  {
+   "m": 1,
+   "k": 1,
+   "genus": 1,
+   "max_phi": 1.0000000091955403,
+   "max_kappa": 1.0000000000001557,
+   "min_ball_radius": 0.7853981587996781,
+   "area_share_curvature_limited": 1.0
+  },
+  {
+   "m": 1,
+   "k": 2,
+   "genus": 2,
+   "max_phi": 2.5495184979786263,
+   "max_kappa": 2.5495184979786263,
+   "min_ball_radius": 0.37379100934700904,
+   "area_share_curvature_limited": 0.056383433050000265
+  },
+  {
+   "m": 1,
+   "k": 3,
+   "genus": 3,
+   "max_phi": 3.7703280442800353,
+   "max_kappa": 3.7703280442800353,
+   "min_ball_radius": 0.25925960857864333,
+   "area_share_curvature_limited": 0.024806821297839208
+  },
+  {
+   "m": 1,
+   "k": 5,
+   "genus": 5,
+   "max_phi": 5.576713667271426,
+   "max_kappa": 5.576713667271426,
+   "min_ball_radius": 0.17743136988276828,
+   "area_share_curvature_limited": 0.023624723485928992
+  },
+  {
+   "m": 1,
+   "k": 8,
+   "genus": 8,
+   "max_phi": 8.655770357630596,
+   "max_kappa": 8.18225081455949,
+   "min_ball_radius": 0.11501994645037718,
+   "area_share_curvature_limited": 0.03999779011761648
+  },
+  {
+   "m": 1,
+   "k": 12,
+   "genus": 12,
+   "max_phi": 12.468843403917456,
+   "max_kappa": 11.751259947054526,
+   "min_ball_radius": 0.0800286117986101,
+   "area_share_curvature_limited": 0.03549404736054366
+  },
+  {
+   "m": 2,
+   "k": 2,
+   "genus": 4,
+   "max_phi": 2.59148077530379,
+   "max_kappa": 2.59148077530379,
+   "min_ball_radius": 0.36827481422448327,
+   "area_share_curvature_limited": 0.1512366862136873
+  },
+  {
+   "m": 3,
+   "k": 3,
+   "genus": 9,
+   "max_phi": 4.171257587632881,
+   "max_kappa": 4.171257587632881,
+   "min_ball_radius": 0.23529520591467945,
+   "area_share_curvature_limited": 0.0913758205202798
+  },
+  {
+   "m": 4,
+   "k": 4,
+   "genus": 16,
+   "max_phi": 5.774872941452748,
+   "max_kappa": 5.774872941452748,
+   "min_ball_radius": 0.17146365301522437,
+   "area_share_curvature_limited": 0.06804329706526882
+  }
+ ],
+ "growth_exponent_max_phi": 1.02198056362874,
+ "immersed_control": [
+  {
+   "vertices": 7056,
+   "max_phi": 5.601061704772491,
+   "max_kappa": 2.8288602716309046
+  },
+  {
+   "vertices": 27552,
+   "max_phi": 10.8900780323093,
+   "max_kappa": 2.841651854345857
+  }
+ ],
+ "status": "mesh measurement; the Lambda^-6 bound is quoted from Duncan-Sire-Spruck"
+}
