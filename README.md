@@ -4,8 +4,8 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in spectral geometry.**
 
-`53 core Lean modules` · `10,200+ lines` · `550+ theorems` · `0 sorry` · `0 axiom` ·
-`25 headline theorems axiom-audited in CI` · `273 commits in 12 days`
+`54 core Lean modules` · `10,700+ lines` · `590+ theorems` · `0 sorry` · `0 axiom` ·
+`26 headline theorems axiom-audited in CI` · `273 commits in 12 days`
 
 [![CI](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -22,7 +22,8 @@
 >   (Zeng, arXiv:2508.06123); $\lambda_1 = n$ **proved for every Clifford hypersurface** and for
 >   [two families with $O(k_1)\times O(k_2)$ symmetry](#cohomogeneity-one-attack-one-section-decides);
 >   both ends of the window $n/2 \le \lambda_1 \le n$; and a Morse-index bound of at least 6 for any
->   counterexample. The conjecture itself remains open.
+>   counterexample. A three-factor family with no invariant coordinate gives $\lambda_1 = n$ under two
+>   mirror symmetries, checked numerically for small $p$. The conjecture itself remains open.
 > - **Trust:** every headline theorem is restated in full in [`verify/Headline.lean`](verify/Headline.lean)
 >   and `#print axioms`-audited in CI. Its dependencies are only `propext`,
 >   `Classical.choice` and `Quot.sound`.
@@ -112,6 +113,7 @@ flowchart LR
 | M7 | Simons gap | $\lvert A\rvert^2 \in \{0, n\}$ | integrated Simons identity | [`SimonsIdentity`](YauFirstEigenvalue/Inequalities/SimonsIdentity.lean) `simons_gap_dichotomy` |
 | M8 | Isoparametric reduction, $g\in\{1,2,3,4,6\}$ | Cartan–Münzner algebra; $\lambda_1=n$ conditional | Tang–Yan bound (a witness shows it can't be dropped) | [`Isoparametric`](YauFirstEigenvalue/Inequalities/Isoparametric.lean) |
 | M9 | **$O(k_1)\times O(k_2)$-invariant hypersurfaces** | $\lambda_1 = n$ (sharp) | equations on the profile curve; the curve crosses the equator once, or has the symmetries of the Carlotto–Schulz hypertori | [`CohomogeneityOne`](YauFirstEigenvalue/Inequalities/CohomogeneityOne.lean) `isLeast_dim_of_arc`, `isLeast_dim_of_exchange` |
+| M10 | **$O(k)\times O(k)\times O(k)$-invariant hypersurfaces, $S_3$ symmetry** | $\lambda_1 = n$ (conditional) | embedded closed profile curve with two mirror symmetries; existence checked numerically for $p \le 4$ | [`ThreeFactor`](YauFirstEigenvalue/Inequalities/ThreeFactor.lean) `ClosedProfile.isLeast_dim_of_permutations` |
 
 **How to read the ladder at the top.** Each bar is what is known about $\lambda_1/n$ for a
 class of hypersurfaces. Blue is unconditional, amber depends on named hypotheses, and green is
@@ -204,12 +206,23 @@ Details:
 <img src="visuals_cohom1/profile_curves.png" width="820">
 </p>
 
+### Three-factor attack: symmetric curves with no invariant coordinate
+
+With three factors no coordinate is invariant, so the argument of the previous section does not
+apply. For $m=(p,p,p)$ the profile curve can instead be closed, with two mirror symmetries. Its
+cone barriers between mirror points force $\lambda_1 = n$ (Lean `isLeast_dim_of_permutations`). For
+$p=1,\dots,4$ the curves exist numerically, with mirror residuals of order $10^{-11}$ and
+$\lambda_1^{\mathrm{inv}}/n$ between $2.02$ and $2.07$. Existence for every $p$ is not proved, and
+I have not established that the result is new.
+Details: [results_three/THREE_FACTOR_REPORT.md](results_three/THREE_FACTOR_REPORT.md) · Lean:
+[`ThreeFactor`](YauFirstEigenvalue/Inequalities/ThreeFactor.lean).
+
 ### Statement fidelity
 
 A proof is only as good as its statement. [`verify/Headline.lean`](verify/Headline.lean)
 restates the headline theorems with every hypothesis visible, and closes each restatement with
 the library theorem. [`scripts/verify_headline.sh`](scripts/verify_headline.sh) fails CI unless
-all 25 depend only on Lean's three standard axioms. Gaps are stated openly. For example, M5
+all 26 depend only on Lean's three standard axioms. Gaps are stated openly. For example, M5
 takes the integrated Reilly inequality as the field `h_reilly_selected`, and M8 assumes the
 Tang–Yan bound.
 
@@ -294,6 +307,10 @@ bash scripts/verify_headline.sh          # statement fidelity + axiom audit of t
 ```
 
 ```bash
+python3 numerics/three_factor.py && python3 -m pytest tests/test_three_factor.py  # three-factor attack
+```
+
+```bash
 python3 scripts/render_readme_figures.py && python3 numerics/make_figures.py && python3 -m unittest tests.test_aide2
 ```
 
@@ -301,7 +318,7 @@ python3 scripts/render_readme_figures.py && python3 numerics/make_figures.py && 
 
 | Path | Contents |
 | :--- | :--- |
-| `YauFirstEigenvalue/` | the core Lean 4 library (53 modules, all built in CI) |
+| `YauFirstEigenvalue/` | the core Lean 4 library (54 modules, all built in CI) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, headline audit and README figure renderer |
 | `src/`, `tests/` | the AIDE² two-loop prover and its tests |
@@ -309,6 +326,7 @@ python3 scripts/render_readme_figures.py && python3 numerics/make_figures.py && 
 | `experiments/` | numerical attack drivers ([README](experiments/README.md)) |
 | `experimental/` | archived speculative Lean modules, not built ([README](experimental/README.md)) |
 | `benchmarks/`, `results/` | the kernel-verification log and numerical results (JSON) |
+| `results_cohom1/`, `results_three/` | the attack reports and JSON results ([cohomogeneity-one](results_cohom1/COHOMOGENEITY_ONE_REPORT.md), [three-factor](results_three/THREE_FACTOR_REPORT.md)) |
 | `plans/` | the agent search trees and verified proof snapshots |
 | `docs/` | the [write-up](docs/WRITEUP.md) and figures |
 | `REPORT.md` | the full mathematical report, module by module |
@@ -321,6 +339,8 @@ The conjecture **is not proved** here in general. This repository contains:
 - the sharp $\lambda_1 = n$ for every Clifford hypersurface;
 - the sharp $\lambda_1 = n$ for two families of $O(k_1)\times O(k_2)$-invariant hypersurfaces, as a
   statement about the equations into which their Laplacian separates (not peer reviewed);
+- a conditional extension to three factors with no invariant coordinate: $\lambda_1 = n$ for embedded
+  closed curves with two mirror symmetries, whose existence is checked numerically for $p \le 4$;
 - both ends of the window $n/2 \le \lambda_1 \le n$, with their inputs named;
 - structural constraints on any counterexample;
 - a record of which routes cannot work.

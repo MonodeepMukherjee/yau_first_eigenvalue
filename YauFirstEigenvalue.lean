@@ -35,6 +35,7 @@ public import YauFirstEigenvalue.Inequalities.MicrolocalSheafSpectrum
 public import YauFirstEigenvalue.Inequalities.NodalBalance
 public import YauFirstEigenvalue.Inequalities.SectionCriterion
 public import YauFirstEigenvalue.Inequalities.CohomogeneityOne
+public import YauFirstEigenvalue.Inequalities.ThreeFactor
 public import YauFirstEigenvalue.Inequalities.PerverseNodalSheaf
 public import YauFirstEigenvalue.Inequalities.CechHemisphereSheaf
 public import YauFirstEigenvalue.Inequalities.GaussMapWillmore

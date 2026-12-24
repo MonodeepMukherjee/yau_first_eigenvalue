@@ -17,6 +17,7 @@ import YauFirstEigenvalue.Inequalities.ResonantDtN
 import YauFirstEigenvalue.Inequalities.NodalBalance
 import YauFirstEigenvalue.Inequalities.SectionCriterion
 import YauFirstEigenvalue.Inequalities.CohomogeneityOne
+import YauFirstEigenvalue.Inequalities.ThreeFactor
 
 open MeasureTheory Filter Topology Module
 
@@ -315,6 +316,42 @@ example (p : ℕ) (hp : p ≠ 0) (L : ℝ) (γ T ν : Fin 3 → ℝ → ℝ) (L_
 
 end CohomogeneityOne
 
+section ThreeFactor
+
+/-! ### (13) Yau's equality for closed profile curves with two mirror symmetries
+
+`Σⁿ ⊂ S^(3p+2)`, `n = 3p + 1`, invariant under `O(p+1) × O(p+1) × O(p+1)`. Its profile is a closed
+unit-speed curve `γ = (r₀, r₁, r₂)` in the octant of `S²`, of period `L`, with orbit volume
+`V = r₀^p r₁^p r₂^p`. Suppose the curve is embedded, and that the exchange of the radii `0` and `1`
+reverses it about `s = 0`, and the exchange of `0` and `2` reverses it about `s = L / 3`. Then the
+least positive eigenvalue of the separated equations is `n`. No coordinate is invariant here, so
+`CohomogeneityOne` does not apply. The curves exist numerically for `p ≤ 4`, see
+`numerics/three_factor.py`; that existence is not part of this statement. -/
+example (p : ℕ) (hp : p ≠ 0) (L : ℝ) (γ T ν : Fin 3 → ℝ → ℝ) (L_pos : 0 < L)
+    (pos : ∀ i s, 0 < γ i s)
+    (frame : ∀ s i j, γ i s * γ j s + T i s * T j s + ν i s * ν j s = if i = j then 1 else 0)
+    (γ_deriv : ∀ i s, HasDerivAt (γ i) (T i s) s)
+    (T_deriv : ∀ i s, HasDerivAt (T i) (-γ i s + (∑ j, (p : ℝ) * ν j s / γ j s) * ν i s) s)
+    (periodic : ∀ i s, γ i (s + L) = γ i s)
+    (embedded : ∀ s t, (∀ i, γ i s = γ i t) → ∃ k : ℤ, t = s + k * L)
+    (mirror01 : ∀ k s, γ k (0 - s) = γ (Equiv.swap 0 1 k) (0 + s))
+    (mirror02 : ∀ k s, γ k (L / 3 - s) = γ (Equiv.swap 0 2 k) (L / 3 + s)) :
+    IsLeast {lam : ℝ | 0 < lam ∧ ∃ (l : Fin 3 → ℕ) (U dU : ℝ → ℝ),
+      (∀ s, HasDerivAt U (dU s) s) ∧
+      (∀ s, HasDerivAt (fun x => (∏ i, γ i x ^ p) * dU x)
+        (-((lam - ∑ i, l i * (l i + p - 1) / γ i s ^ 2) * ((∏ i, γ i s ^ p) * U s))) s) ∧
+      (∀ s, U (s + L) = U s) ∧ (∃ s, U s ≠ 0)} (3 * p + 1 : ℝ) := by
+  let C : YauFirstEigenvalue.CohomogeneityOne.ClosedProfile (fun _ => p) L :=
+    ⟨γ, T, ν, L_pos, fun i _ s => pos i s, frame, γ_deriv, T_deriv, periodic⟩
+  have H := C.isLeast_dim_of_permutations hp embedded ⟨rfl, mirror01⟩ ⟨rfl, mirror02⟩
+  constructor
+  · obtain ⟨hlam, l, U, dU, hU⟩ := H.1
+    exact ⟨hlam, l, U, dU, hU.deriv, hU.eqn, hU.periodic, hU.ne_zero⟩
+  · rintro lam ⟨hlam, l, U, dU, h1, h2, h3, h4⟩
+    exact H.2 ⟨hlam, l, U, dU, ⟨h1, h2, h3, h4, fun i hi => absurd (show p = 0 from hi) hp⟩⟩
+
+end ThreeFactor
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -340,3 +377,4 @@ end CohomogeneityOne
 #print axioms YauFirstEigenvalue.CohomogeneityOne.MinimalProfile.isLeast_dim_of_double
 #print axioms YauFirstEigenvalue.CohomogeneityOne.MinimalProfile.isLeast_dim_of_exchange
 #print axioms YauFirstEigenvalue.CohomogeneityOne.MinimalProfile.deriv_period_pos
+#print axioms YauFirstEigenvalue.CohomogeneityOne.ClosedProfile.isLeast_dim_of_permutations
