@@ -58,7 +58,7 @@ No embedded surface with λ₁ < 2 is known, so λ < 2 is tested on immersed Law
   cos(jx + a)φ(y) vanish on great circles x = const, where the exact depth is 0 (the table shows
   mesh error), and a hemisphere that misses the circle cuts the torus into several pieces.
 * On embedded surfaces every one of 158 hemispheres per surface gave one piece. That is a sample.
-* Control: for λ > 2 nodal domains may lie in a hemisphere, and 93 of 326 on the embedded
+* Control: for λ > 2 nodal domains may lie in a hemisphere, and 93 of 312 on the embedded
   surfaces do.
 * The identity itself: relative residual up to 0.5% on the tori and up to 3% on the coarsest ξ
   meshes. For λ < 2 on the tori both terms vanish separately by symmetry, so there it is no real
