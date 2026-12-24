@@ -14,6 +14,7 @@ import YauFirstEigenvalue.Inequalities.SimonsIdentity
 import YauFirstEigenvalue.Submanifold.Takahashi
 import YauFirstEigenvalue.Inequalities.HessianResonance
 import YauFirstEigenvalue.Inequalities.ResonantDtN
+import YauFirstEigenvalue.Inequalities.NodalBalance
 
 open MeasureTheory Filter Topology Module
 
@@ -163,6 +164,53 @@ example {V : Type*} [AddCommGroup V] [Module ℝ V] (Dir Mass : LinearMap.BilinF
   YauFirstEigenvalue.ResonantDtN.bulk_poincare Dir Mass hDir hMass m l n area D T hn hsphere f hf
     hReilly hD hT harea hmf v hv
 
+/-! ### (11) Nodal domains of a counterexample surround the origin
+
+The structure `NodalBalance.NodalDomain` is written out as hypotheses: `N` is open, connected,
+`u > 0` on `N`, `N` lies in no great sphere (`hfull`), and Green's identity against the
+coordinates holds with a positive boundary measure `σ` (`hσ`, `hgreen`). -/
+section Nodal
+
+open scoped InnerProductSpace
+
+variable {E X : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [TopologicalSpace X]
+  [MeasurableSpace X] [OpensMeasurableSpace X]
+
+/-- If `λ < n`, then `0` is interior to the convex hull of `x(N)`. -/
+example [FiniteDimensional ℝ E] [Nontrivial E] (A σ : Measure X) [A.IsOpenPosMeasure]
+    (x : X → E) (n lam : ℝ) (u : X → ℝ) (N : Set X) (hx : Continuous x) (hlam : lam < n)
+    (hopen : IsOpen N) (hconn : IsPreconnected N) (hpos : ∀ p ∈ N, 0 < u p)
+    (hint : ∀ v, IntegrableOn (fun p => u p * ⟪x p, v⟫_ℝ) N A)
+    (hfull : ∀ v : E, v ≠ 0 → ∃ p ∈ N, ⟪x p, v⟫_ℝ ≠ 0) (hσ : ∀ᵐ p ∂σ, p ∈ closure N)
+    (hgreen : ∀ v, (n - lam) * ∫ p in N, u p * ⟪x p, v⟫_ℝ ∂A + ∫ p, ⟪x p, v⟫_ℝ ∂σ = 0) :
+    (0 : E) ∈ interior (convexHull ℝ (x '' N)) :=
+  YauFirstEigenvalue.NodalBalance.NodalDomain.zero_mem_interior
+    ⟨hopen, hconn, hpos, hint, hfull, σ, hσ, hgreen⟩ hx hlam
+
+/-- With the two-piece property `htwo` (Ros, for embedded `Σ`), the nodal set surrounds `0`. -/
+example [FiniteDimensional ℝ E] [Nontrivial E] (A : Measure X) [A.IsOpenPosMeasure]
+    (x : X → E) (n lam : ℝ) (u : X → ℝ) (N₁ N₂ : Set X)
+    (h₁ : YauFirstEigenvalue.NodalBalance.NodalDomain A x n lam u N₁)
+    (h₂ : YauFirstEigenvalue.NodalBalance.NodalDomain A x n lam (fun p => -u p) N₂)
+    (hx : Continuous x) (hu : Continuous u) (hlam : lam < n)
+    (htwo : ∀ v : E, v ≠ 0 → IsPreconnected {p | ⟪x p, v⟫_ℝ < 0}) :
+    (0 : E) ∈ interior (convexHull ℝ (x '' {p | u p = 0})) :=
+  YauFirstEigenvalue.NodalBalance.nodalSet_surrounds h₁ h₂ hx hu hlam htwo
+
+/-- Eigenfunctions with `λ < n` are even under a symmetry `s` fixing the mirror `v^⊥`. -/
+example (A : Measure X) [A.IsOpenPosMeasure] (x : X → E) (n lam : ℝ) (u : X → ℝ)
+    (V : Submodule ℝ (X → ℝ)) (hx : Continuous x) (hlam : lam < n)
+    (hnodal : ∀ w ∈ V, w ≠ 0 → ∃ N,
+      YauFirstEigenvalue.NodalBalance.NodalDomain A x n lam w N ∨
+      YauFirstEigenvalue.NodalBalance.NodalDomain A x n lam (fun p => -w p) N)
+    (v : E) (hv : v ≠ 0) (s : X → X) (hs : ∀ p, s (s p) = p)
+    (hfix : ∀ p, ⟪x p, v⟫_ℝ = 0 → s p = p) (hV : ∀ w ∈ V, w ∘ s ∈ V) (hu : u ∈ V) :
+    u ∘ s = u :=
+  YauFirstEigenvalue.NodalBalance.eigenfunction_reflection_invariant V hx hlam hnodal hv s hs
+    hfix hV hu
+
+end Nodal
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -179,3 +227,6 @@ example {V : Type*} [AddCommGroup V] [Module ℝ V] (Dir Mass : LinearMap.BilinF
 #print axioms YauFirstEigenvalue.HessianResonance.coercivity_fails_of_defect
 #print axioms YauFirstEigenvalue.HessianResonance.le_eigenvalue_of_resonant_gap
 #print axioms YauFirstEigenvalue.ResonantDtN.bulk_poincare
+#print axioms YauFirstEigenvalue.NodalBalance.NodalDomain.zero_mem_interior
+#print axioms YauFirstEigenvalue.NodalBalance.nodalSet_surrounds
+#print axioms YauFirstEigenvalue.NodalBalance.eigenfunction_reflection_invariant

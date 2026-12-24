@@ -170,6 +170,17 @@ $\lambda_1(\Sigma)=n$ is still open. Details:
 <img src="visuals_dtn/unit_jump_potential.png" width="820">
 </p>
 
+### Nodal balancing attack: a counterexample must surround the origin
+
+If $-\Delta u=\lambda u$ with $\lambda<n$, Green's identity with the coordinates puts a positive
+measure with barycentre $0$ on each nodal domain. So no nodal domain lies in a hemisphere, and every
+such $u$ is even under each reflection symmetry of an embedded $\Sigma$. If $\Sigma$ is embedded,
+Ros' two-piece property forces the nodal *set* to surround the origin as well. This last conclusion
+fails on immersed tori with $\lambda_1<2$, so it does use embeddedness. These are necessary
+conditions, not a proof of the conjecture. Details:
+[results_nodal/NODAL_BALANCE_REPORT.md](results_nodal/NODAL_BALANCE_REPORT.md) · Lean:
+[`NodalBalance`](YauFirstEigenvalue/Inequalities/NodalBalance.lean).
+
 ### Statement fidelity
 
 A proof is only as good as its statement. [`verify/Headline.lean`](verify/Headline.lean)
