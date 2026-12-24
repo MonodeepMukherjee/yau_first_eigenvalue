@@ -18,6 +18,7 @@ import YauFirstEigenvalue.Inequalities.NodalBalance
 import YauFirstEigenvalue.Inequalities.SectionCriterion
 import YauFirstEigenvalue.Inequalities.CohomogeneityOne
 import YauFirstEigenvalue.Inequalities.ThreeFactor
+import YauFirstEigenvalue.Categorical.SymmetryReduction
 
 open MeasureTheory Filter Topology Module
 
@@ -352,6 +353,33 @@ example (p : ℕ) (hp : p ≠ 0) (L : ℝ) (γ T ν : Fin 3 → ℝ → ℝ) (L_
 
 end ThreeFactor
 
+/-! ### Categorical layer: sector decomposition and reduction to the invariant sector
+
+`Gap c X`: the spectral object `X` has no eigenvalue `μ ≠ 0` below `c`. Green's identity on
+nodal domains is the hypothesis `hnodal`; `ReflectionSymmetry` lists the symmetry inputs. -/
+section Categorical
+
+open CategoryTheory YauFirstEigenvalue.Categorical YauFirstEigenvalue.NodalBalance
+open scoped InnerProductSpace
+
+example (c : ℝ) (X : Spec) (S : Set (X ⟶ X)) (hS : ∀ σ ∈ S, ∀ v, σ.f.hom (σ.f.hom v) = v) :
+    Gap c X ↔ Gap c (sub X _ (fixedSpace_stable X S)) ∧
+      ∀ σ ∈ S, Gap c (sub X _ (oddSpace_stable X σ)) :=
+  gap_iff_sectors c X S hS
+
+example {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {X : Type} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    {A : Measure X} [A.IsOpenPosMeasure] {x : X → E} {n : ℝ} {ι : Type*}
+    (V : Submodule ℝ (X → ℝ)) (T : V →ₗ[ℝ] V)
+    (r : ι → ReflectionSymmetry x V T) (hx : Continuous x)
+    (hnodal : ∀ μ < n, ∀ w : V, T w = μ • w → w ≠ 0 → ∃ N,
+      NodalDomain A x n μ w.1 N ∨ NodalDomain A x n μ (fun p => -w.1 p) N) :
+    Gap n (of V T) ↔
+      Gap n (sub (of V T) _ (fixedSpace_stable (of V T) (Set.range fun i => (r i).toHom))) :=
+  gap_iff_gap_invariant V T r hx hnodal
+
+end Categorical
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -378,3 +406,5 @@ end ThreeFactor
 #print axioms YauFirstEigenvalue.CohomogeneityOne.MinimalProfile.isLeast_dim_of_exchange
 #print axioms YauFirstEigenvalue.CohomogeneityOne.MinimalProfile.deriv_period_pos
 #print axioms YauFirstEigenvalue.CohomogeneityOne.ClosedProfile.isLeast_dim_of_permutations
+#print axioms YauFirstEigenvalue.Categorical.gap_iff_sectors
+#print axioms YauFirstEigenvalue.Categorical.gap_iff_gap_invariant

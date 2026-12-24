@@ -236,6 +236,20 @@ tested. Details: [results_dip/DIP_HUNT_REPORT.md](results_dip/DIP_HUNT_REPORT.md
 <img src="visuals_dip/doublings.png" width="49%">
 </p>
 
+### Categorical attack: the gap as right orthogonality
+
+Model a Laplacian as an object of the category of endomorphisms. Eigenfunctions are then arrows out
+of one-dimensional objects, and "no eigenvalue below $n$" is right orthogonality to them. For a
+$\Sigma$ with reflection symmetries the gap is equivalent to the gap on invariant functions, given
+Green's identity on nodal domains. This repackages the nodal balancing result and **does not prove
+the conjecture**. Details: [results_categorical/CATEGORICAL_REPORT.md](results_categorical/CATEGORICAL_REPORT.md) ·
+Lean: [`SymmetryReduction`](YauFirstEigenvalue/Categorical/SymmetryReduction.lean).
+
+<p align="center">
+<img src="visuals_categorical/category_map.png" width="820"><br>
+<img src="visuals_categorical/sector_gallery.png" width="820">
+</p>
+
 ### Statement fidelity
 
 A proof is only as good as its statement. [`verify/Headline.lean`](verify/Headline.lean)
