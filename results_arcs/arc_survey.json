@@ -1,0 +1,416 @@
+{
+  "surveys": [
+    {
+      "m": [
+        1,
+        1,
+        1
+      ],
+      "n": 4,
+      "arcs": [
+        {
+          "from_side": 1,
+          "to_side": 2,
+          "t_start": 0.04737618565236763,
+          "length": 1.5465515863127126,
+          "reflection_radius": 2.226899199250069e-12,
+          "embedded": true,
+          "min_separation": 0.22645773936625446,
+          "lam1_inv": 10.000478898027684,
+          "ratio": 2.500119724506921
+        },
+        {
+          "from_side": 1,
+          "to_side": 2,
+          "t_start": 0.5235987782789888,
+          "length": 1.3603494231018163,
+          "reflection_radius": 8.978773025442066e-10,
+          "embedded": true,
+          "min_separation": 0.20368209860930037,
+          "lam1_inv": 10.666673531293098,
+          "ratio": 2.6666683828232745
+        },
+        {
+          "from_side": 1,
+          "to_side": 3,
+          "t_start": 0.7782570272253692,
+          "length": 1.5465515879300922,
+          "reflection_radius": 1.4664825232239463e-09,
+          "embedded": true,
+          "min_separation": 0.22645773668108135,
+          "lam1_inv": 10.000478897821134,
+          "ratio": 2.5001197244552835
+        },
+        {
+          "from_side": 1,
+          "to_side": 3,
+          "t_start": 1.0471975562824665,
+          "length": 1.3603494233109568,
+          "reflection_radius": 1.7136151955487466e-09,
+          "embedded": true,
+          "min_separation": 0.2036820952060335,
+          "lam1_inv": 10.666673516941005,
+          "ratio": 2.6666683792352512
+        },
+        {
+          "from_side": 1,
+          "to_side": 3,
+          "t_start": 1.523420148976711,
+          "length": 1.546551590283261,
+          "reflection_radius": 9.988560243432674e-10,
+          "embedded": true,
+          "min_separation": 0.22645774012676861,
+          "lam1_inv": 10.00047889787096,
+          "ratio": 2.50011972446774
+        },
+        {
+          "from_side": 2,
+          "to_side": 1,
+          "t_start": 0.047376185652376716,
+          "length": 1.5465515863127082,
+          "reflection_radius": 2.225844930882695e-12,
+          "embedded": true,
+          "min_separation": 0.2264577393662537,
+          "lam1_inv": 10.000478898027788,
+          "ratio": 2.500119724506947
+        },
+        {
+          "from_side": 2,
+          "to_side": 3,
+          "t_start": 0.778257027225352,
+          "length": 1.5465515879300669,
+          "reflection_radius": 1.4664946453409809e-09,
+          "embedded": true,
+          "min_separation": 0.22645773668086064,
+          "lam1_inv": 10.000478897822328,
+          "ratio": 2.500119724455582
+        },
+        {
+          "from_side": 2,
+          "to_side": 3,
+          "t_start": 1.0471975562824656,
+          "length": 1.360349423310957,
+          "reflection_radius": 1.7136146666904708e-09,
+          "embedded": true,
+          "min_separation": 0.20368209520603348,
+          "lam1_inv": 10.666673516940747,
+          "ratio": 2.666668379235187
+        },
+        {
+          "from_side": 2,
+          "to_side": 3,
+          "t_start": 1.5234201489767065,
+          "length": 1.5465515902832585,
+          "reflection_radius": 9.988550224101544e-10,
+          "embedded": true,
+          "min_separation": 0.22645774012676823,
+          "lam1_inv": 10.000478897871313,
+          "ratio": 2.500119724467828
+        }
+      ],
+      "embedded": 9,
+      "min_ratio": 2.5001197244552835
+    },
+    {
+      "m": [
+        1,
+        1,
+        2
+      ],
+      "n": 5,
+      "arcs": [
+        {
+          "from_side": 1,
+          "to_side": 2,
+          "t_start": 0.0871683555817467,
+          "length": 1.5147054841802312,
+          "reflection_radius": 5.357531462220651e-13,
+          "embedded": true,
+          "min_separation": 0.21935923762253695,
+          "lam1_inv": 12.00044462342109,
+          "ratio": 2.4000889246842183
+        },
+        {
+          "from_side": 1,
+          "to_side": 2,
+          "t_start": 0.6847192006698438,
+          "length": 1.216733502869199,
+          "reflection_radius": 7.879407623711443e-10,
+          "embedded": true,
+          "min_separation": 0.18217880394382122,
+          "lam1_inv": 13.333341904008204,
+          "ratio": 2.666668380801641
+        },
+        {
+          "from_side": 1,
+          "to_side": 2,
+          "t_start": 0.9552612455164841,
+          "length": 1.564677711507046,
+          "reflection_radius": 9.769350211348225e-08,
+          "embedded": true,
+          "min_separation": 0.23272982149455557,
+          "lam1_inv": 11.999992462550825,
+          "ratio": 2.399998492510165
+        },
+        {
+          "from_side": 2,
+          "to_side": 1,
+          "t_start": 0.08716835558174757,
+          "length": 1.5147054841802305,
+          "reflection_radius": 5.355882976461569e-13,
+          "embedded": true,
+          "min_separation": 0.21935923762253687,
+          "lam1_inv": 12.00044462341937,
+          "ratio": 2.4000889246838737
+        },
+        {
+          "from_side": 2,
+          "to_side": 1,
+          "t_start": 0.9552612473323815,
+          "length": 1.5646777833101424,
+          "reflection_radius": 1.376247591667876e-07,
+          "embedded": true,
+          "min_separation": 0.23273014633406425,
+          "lam1_inv": 11.999992462550408,
+          "ratio": 2.3999984925100817
+        },
+        {
+          "from_side": 3,
+          "to_side": 1,
+          "t_start": 0.4636476057176162,
+          "length": 1.40496284664795,
+          "reflection_radius": 6.601414662878533e-10,
+          "embedded": true,
+          "min_separation": 0.21036196616774183,
+          "lam1_inv": 12.499985951918877,
+          "ratio": 2.4999971903837754
+        },
+        {
+          "from_side": 3,
+          "to_side": 1,
+          "t_start": 0.7936200644434358,
+          "length": 1.5500249013400271,
+          "reflection_radius": 2.2501573447530656e-09,
+          "embedded": true,
+          "min_separation": 0.2271744038256128,
+          "lam1_inv": 12.00032824081477,
+          "ratio": 2.400065648162954
+        },
+        {
+          "from_side": 3,
+          "to_side": 2,
+          "t_start": 1.1071487126165576,
+          "length": 1.4049628455121252,
+          "reflection_radius": 1.0346081963932e-09,
+          "embedded": true,
+          "min_separation": 0.21036196723236925,
+          "lam1_inv": 12.499985970421324,
+          "ratio": 2.4999971940842647
+        }
+      ],
+      "embedded": 8,
+      "min_ratio": 2.3999984925100817
+    },
+    {
+      "m": [
+        1,
+        2,
+        3
+      ],
+      "n": 7,
+      "arcs": [
+        {
+          "from_side": 1,
+          "to_side": 2,
+          "t_start": 0.10410238157855359,
+          "length": 1.4964186877891188,
+          "reflection_radius": 7.820462919475476e-07,
+          "embedded": true,
+          "min_separation": 0.21556511127020428,
+          "lam1_inv": 16.00013218516035,
+          "ratio": 2.2857331693086214
+        },
+        {
+          "from_side": 1,
+          "to_side": 1,
+          "t_start": 0.8509619940407601,
+          "length": 2.593850009665169,
+          "reflection_radius": 7.679447957938468e-10,
+          "embedded": false,
+          "min_separation": 0.0004387849184884646,
+          "lam1_inv": null,
+          "ratio": null
+        },
+        {
+          "from_side": 2,
+          "to_side": 1,
+          "t_start": 0.7137243786982446,
+          "length": 1.1874103117706007,
+          "reflection_radius": 5.1659216215077414e-11,
+          "embedded": true,
+          "min_separation": 0.17778830934201534,
+          "lam1_inv": 17.49998037009508,
+          "ratio": 2.4999971957278686
+        },
+        {
+          "from_side": 3,
+          "to_side": 1,
+          "t_start": 0.5639426368568513,
+          "length": 1.3275650999241202,
+          "reflection_radius": 6.065172918091534e-10,
+          "embedded": true,
+          "min_separation": 0.1987733734066151,
+          "lam1_inv": 16.799989256689358,
+          "ratio": 2.3999984652413366
+        },
+        {
+          "from_side": 3,
+          "to_side": 1,
+          "t_start": 0.9614370830834091,
+          "length": 1.5267026036388303,
+          "reflection_radius": 6.457270782739568e-09,
+          "embedded": true,
+          "min_separation": 0.22148383113922773,
+          "lam1_inv": 16.000227234237187,
+          "ratio": 2.2857467477481697
+        },
+        {
+          "from_side": 3,
+          "to_side": 2,
+          "t_start": 1.1831996404296403,
+          "length": 1.454272102377961,
+          "reflection_radius": 4.356010507914658e-06,
+          "embedded": true,
+          "min_separation": 0.21774303486563448,
+          "lam1_inv": 16.33326911074889,
+          "ratio": 2.333324158678413
+        }
+      ],
+      "embedded": 5,
+      "min_ratio": 2.2857331693086214
+    },
+    {
+      "m": [
+        2,
+        2,
+        2
+      ],
+      "n": 7,
+      "arcs": [
+        {
+          "from_side": 1,
+          "to_side": 2,
+          "t_start": 0.051071333672872574,
+          "length": 1.5421731492318174,
+          "reflection_radius": 1.0081510760016125e-06,
+          "embedded": true,
+          "min_separation": 0.22639179166746182,
+          "lam1_inv": 15.999950024465317,
+          "ratio": 2.285707146352188
+        },
+        {
+          "from_side": 1,
+          "to_side": 3,
+          "t_start": 0.4316535729018096,
+          "length": 2.5974840145957456,
+          "reflection_radius": 9.832803837065599e-06,
+          "embedded": false,
+          "min_separation": 0.00020469846049342145,
+          "lam1_inv": null,
+          "ratio": null
+        },
+        {
+          "from_side": 1,
+          "to_side": 2,
+          "t_start": 0.5639426422446223,
+          "length": 1.3275597988750787,
+          "reflection_radius": 8.847909037311181e-06,
+          "embedded": true,
+          "min_separation": 0.1987698319334135,
+          "lam1_inv": 16.799935299514797,
+          "ratio": 2.3999907570735424
+        },
+        {
+          "from_side": 1,
+          "to_side": 3,
+          "t_start": 1.5197249946212683,
+          "length": 1.5421724109869994,
+          "reflection_radius": 2.2418678470651817e-06,
+          "embedded": true,
+          "min_separation": 0.22639168297150014,
+          "lam1_inv": 15.999950024751016,
+          "ratio": 2.285707146393002
+        },
+        {
+          "from_side": 2,
+          "to_side": 1,
+          "t_start": 0.051071333672045235,
+          "length": 1.5421731526445768,
+          "reflection_radius": 1.0024550860045383e-06,
+          "embedded": true,
+          "min_separation": 0.22639179217022598,
+          "lam1_inv": 15.999950024463292,
+          "ratio": 2.285707146351899
+        },
+        {
+          "from_side": 2,
+          "to_side": 3,
+          "t_start": 0.43165357290181583,
+          "length": 2.597484014598338,
+          "reflection_radius": 9.832799511408243e-06,
+          "embedded": false,
+          "min_separation": 0.0002046984599119286,
+          "lam1_inv": null,
+          "ratio": null
+        },
+        {
+          "from_side": 2,
+          "to_side": 3,
+          "t_start": 1.5197249946195137,
+          "length": 1.542172411620125,
+          "reflection_radius": 2.2408093623618593e-06,
+          "embedded": true,
+          "min_separation": 0.2263916830647015,
+          "lam1_inv": 15.999950024749527,
+          "ratio": 2.2857071463927894
+        },
+        {
+          "from_side": 3,
+          "to_side": 1,
+          "t_start": 0.051071333671882935,
+          "length": 1.5421731517248691,
+          "reflection_radius": 1.0039904642276477e-06,
+          "embedded": true,
+          "min_separation": 0.22639179203474966,
+          "lam1_inv": 15.999950024461636,
+          "ratio": 2.2857071463516623
+        },
+        {
+          "from_side": 3,
+          "to_side": 1,
+          "t_start": 0.5639426422446207,
+          "length": 1.3275597988795573,
+          "reflection_radius": 8.847901560287746e-06,
+          "embedded": true,
+          "min_separation": 0.19876983193302983,
+          "lam1_inv": 16.799935299514342,
+          "ratio": 2.3999907570734775
+        },
+        {
+          "from_side": 3,
+          "to_side": 2,
+          "t_start": 1.519724994616554,
+          "length": 1.542172413530915,
+          "reflection_radius": 2.237617008023075e-06,
+          "embedded": true,
+          "min_separation": 0.2263916833460718,
+          "lam1_inv": 15.999950024749808,
+          "ratio": 2.28570714639283
+        }
+      ],
+      "embedded": 8,
+      "min_ratio": 2.2857071463516623
+    }
+  ],
+  "seconds": 88.3
+}
