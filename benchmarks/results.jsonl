@@ -39,3 +39,5 @@
 {"time": "2026-12-24T05:47:16", "module": "YauFirstEigenvalue.Inequalities.ThreeFactor", "file": "YauFirstEigenvalue/Inequalities/ThreeFactor.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 5.0, "first_error": ""}
 {"time": "2026-12-24T06:07:45", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 2.3, "first_error": ""}
 {"time": "2026-12-24T06:07:47", "module": "YauFirstEigenvalue.Inequalities.ThreeFactor", "file": "YauFirstEigenvalue/Inequalities/ThreeFactor.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 2.2, "first_error": ""}
+{"time": "2026-12-24T17:33:40", "module": "YauFirstEigenvalue.Inequalities.TunedReilly", "file": "YauFirstEigenvalue/Inequalities/TunedReilly.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 4.3, "first_error": ""}
+{"time": "2026-12-24T17:33:48", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 7.7, "first_error": ""}

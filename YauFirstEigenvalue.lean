@@ -18,6 +18,7 @@ public import YauFirstEigenvalue.Inequalities.FaceReflection
 public import YauFirstEigenvalue.Inequalities.HerschBalancing
 public import YauFirstEigenvalue.Inequalities.TangYanIntegral
 public import YauFirstEigenvalue.Inequalities.JacobiIndexCount
+public import YauFirstEigenvalue.Inequalities.TunedReilly
 public import YauFirstEigenvalue.Inequalities.HyperkahlerReduction
 public import YauFirstEigenvalue.Submanifold.SimonsTensor
 public import YauFirstEigenvalue.Submanifold.TwistorHarmonicMaps

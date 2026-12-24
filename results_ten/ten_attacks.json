@@ -1,0 +1,27 @@
+{
+  "1_flat_ricci_metric": 2.0,
+  "2_zhong_yang": 1.0,
+  "3_convex_boundary_min_curvature": -1.0,
+  "4_sphere_profile_ratio": {
+    "torus": 0.45015815807855303,
+    "sphere": 0.5
+  },
+  "5_brendle_sobolev": {
+    "rhs": 11.136655993663414,
+    "curvature_term": 19.739208802178716
+  },
+  "6_bochner": 0,
+  "7_gauss_map_upper": 2.0,
+  "8_yang_upper": 2.0,
+  "9_cone_degree": 1.0,
+  "10_tuned_reilly": {
+    "bound": 1.995564611505174,
+    "mu": 2.99,
+    "green_residual": 1.5514256546111937e-12
+  },
+  "10_non_coordinate_modes": {
+    "mode_1_1_lambda_4": 1.0940732811859637,
+    "mode_2_0_lambda_8": 1.0718499477268735,
+    "mode_2_1_lambda_10": 1.039081595341649
+  }
+}
