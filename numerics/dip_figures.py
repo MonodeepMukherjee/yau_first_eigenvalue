@@ -183,7 +183,7 @@ def kaleidoscope(fams):
             ("B2+R", (1, 1), (1, 0.5, 0.42)), ("G2+R", (2, 2), (1, 0.4, 0.5)),
             ("A1xA1xA1", (1, 1, 1), (1, 0.62, 0.52)), ("A2xA1", (1, 1), (1, 0.3, 0.55)),
             ("A3", (1,), (1, 0.45, 0.35)), ("B3", (1, 2), (1, 0.6, 0.42))]
-    fig = plt.figure(figsize=(18, 11.2))
+    fig = plt.figure(figsize=(18, 11.6))
     title(fig, "Kaleidoscopes: minimal hypersurfaces of spheres, cut by a flat 3-space",
           "White lines are the mirrors of the symmetry group; brightness is the volume of the "
           "orbit. Each ring is one image of the profile curve,\ncoloured by the lowest invariant "
@@ -193,7 +193,7 @@ def kaleidoscope(fams):
         f, c = pick(fams, kind, mult)
         fam = family(kind, mult)
         im = R.sphere(fam, [R.closed_curve(fam, c)], view, size=880)
-        ax = fig.add_axes([0.012 + 0.247 * (k % 4), 0.475 - 0.44 * (k // 4), 0.235, 0.378])
+        ax = fig.add_axes([0.012 + 0.247 * (k % 4), 0.488 - 0.436 * (k // 4), 0.235, 0.365])
         ax.imshow(im, interpolation="lanczos")
         ax.axis("off")
         m = ", ".join(map(str, mult))
@@ -336,7 +336,7 @@ def certificates(_):
             y += 1
         y += 1
     ax.axvline(1, color=INK, lw=1.4, zorder=1)
-    ax.set(xlim=(0, 3.4), ylim=(y - 1, -0.8))
+    ax.set(xlim=(0, 4.7), ylim=(y - 1, -0.8))
     ax.set_yticks([t[0] for t in ticks], [t[1] for t in ticks], fontsize=10.5)
     ax.tick_params(length=0)
     ax.spines["left"].set_visible(False)
@@ -347,9 +347,9 @@ def certificates(_):
             weight="bold", va="center")
     fig.text(0.03, 1 - 0.35 / H0, "Certified by interval arithmetic: no dip on embedded curves, "
              "real dips on immersed ones", fontsize=17, weight="bold", va="top")
-    fig.text(0.03, 1 - 0.80 / H0, f"{len(data)} closed profile curves. Existence of the curve and "
-             "the bounds on λ are proved in ball arithmetic; the bars are far narrower than the "
-             "dots.", fontsize=11.5, color=MUTED, va="top")
+    fig.text(0.03, 1 - 0.80 / H0, f"{len(data)} certificates for closed profile curves (one curve twice, by two "
+             "methods). Existence and "
+             "the bounds on λ are proved in ball arithmetic.", fontsize=11.5, color=MUTED, va="top")
     fig.savefig(VIS / "certificates.png", dpi=190)
     plt.close(fig)
 

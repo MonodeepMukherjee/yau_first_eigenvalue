@@ -60,7 +60,7 @@ def curve(fams, kind, mult, embedded):
     f = next(q for q in fams if q["kind"] == kind and tuple(q["mult"]) == mult)
     c = [q for q in f["curves"] if q["type"] == "closed" and q["embedded"] == embedded]
     if not embedded:
-        c = [q for q in c if q["ratio"] < 0.9 and q["separation"] > 1e-3]
+        c = [q for q in c if q["ratio"] < 0.9]
         return f, min(c, key=lambda q: (q["crossings"], q["L"]))
     return f, max(c, key=lambda q: q["separation"])
 

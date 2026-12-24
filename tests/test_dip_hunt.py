@@ -82,9 +82,8 @@ def test_regression_nan_state_is_never_accepted():
 def test_regression_thin_neck_needs_the_adaptive_solver():
     """A closed curve that turns 0.0015 away from the walls: Fourier gives a false dip."""
     fam = D.rank_two(6, 1, 1, 0, "")
-    y0 = np.array([0.9659, 0.2588, 0.0081, -0.2588, 0.9659, 0.0])
     r = min(closed(fam), key=lambda r: abs(r["L"] - 1.047136))
-    assert abs(r["L"] - 1.047136) < 1e-4 and abs(abs(r["start"][2]) - y0[2]) < 1e-3
+    assert abs(r["L"] - 1.047136) < 1e-4 and 1.4e-3 < r["wall_distance"] < 1.6e-3
     H.add_closed_eigenvalue(fam, r)
     assert abs(r["ratio"] - 1) < 1e-8 and r["fourier_ratio"] < 0.999
 
