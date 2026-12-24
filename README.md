@@ -4,8 +4,8 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in spectral geometry.**
 
-`47 core Lean modules` · `8,100+ lines` · `500+ theorems` · `0 sorry` · `0 axiom` ·
-`8 headline theorems axiom-audited in CI` · `273 commits in 12 days`
+`53 core Lean modules` · `10,200+ lines` · `550+ theorems` · `0 sorry` · `0 axiom` ·
+`25 headline theorems axiom-audited in CI` · `273 commits in 12 days`
 
 [![CI](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -19,8 +19,9 @@
 >   An LLM agent (AIDE²) and an LLM coding assistant drafted proofs, and the Lean kernel was
 >   the only judge.
 > - **Result:** a formal audit that **refutes the decisive step of a 2025 claimed proof**
->   (Zeng, arXiv:2508.06123); $\lambda_1 = n$ **proved for every Clifford hypersurface**; both ends
->   of the window $n/2 \le \lambda_1 \le n$; and a Morse-index bound of at least 6 for any
+>   (Zeng, arXiv:2508.06123); $\lambda_1 = n$ **proved for every Clifford hypersurface** and for
+>   [two families with $O(k_1)\times O(k_2)$ symmetry](#cohomogeneity-one-attack-one-section-decides);
+>   both ends of the window $n/2 \le \lambda_1 \le n$; and a Morse-index bound of at least 6 for any
 >   counterexample. The conjecture itself remains open.
 > - **Trust:** every headline theorem is restated in full in [`verify/Headline.lean`](verify/Headline.lean)
 >   and `#print axioms`-audited in CI. Its dependencies are only `propext`,
@@ -33,7 +34,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read 47 modules. These files carry the main results, about 500 lines in all:
+You don't need to read 53 modules. These files carry the main results, about 500 lines in all:
 
 | # | File | Why read it |
 | :-: | :--- | :--- |
@@ -61,6 +62,8 @@ its own coordinates?**
 | :--- | :--- |
 | Totally geodesic $S^n$, Clifford $S^k\times S^{n-k}$ | True (classical; formalized here) |
 | Isoparametric | True: Tang–Yan (2013) |
+| Embedded, $O(k_1)\times O(k_2)$-invariant with $k_1+k_2=n+1$, profile curve an arc | True: argued here, ODE part in Lean ([report](results_cohom1/COHOMOGENEITY_ONE_REPORT.md)) |
+| Carlotto–Schulz hypertori $S^{k-1}\times S^{k-1}\times S^1$, all $k$ | True: argued here, ODE part in Lean |
 | General: lower bound | $\lambda_1 \ge n/2$: Choi–Wang (1983) |
 | General | **Open.** The window $[n/2, n]$ has not closed in 40 years. |
 
@@ -108,6 +111,7 @@ flowchart LR
 | M6 | Index of a counterexample | Morse index $\ge 6$ | abstract Jacobi form | [`JacobiIndexCount`](YauFirstEigenvalue/Inequalities/JacobiIndexCount.lean) `six_le_index_of_counterexample` |
 | M7 | Simons gap | $\lvert A\rvert^2 \in \{0, n\}$ | integrated Simons identity | [`SimonsIdentity`](YauFirstEigenvalue/Inequalities/SimonsIdentity.lean) `simons_gap_dichotomy` |
 | M8 | Isoparametric reduction, $g\in\{1,2,3,4,6\}$ | Cartan–Münzner algebra; $\lambda_1=n$ conditional | Tang–Yan bound (a witness shows it can't be dropped) | [`Isoparametric`](YauFirstEigenvalue/Inequalities/Isoparametric.lean) |
+| M9 | **$O(k_1)\times O(k_2)$-invariant hypersurfaces** | $\lambda_1 = n$ (sharp) | equations on the profile curve; the curve crosses the equator once, or has the symmetries of the Carlotto–Schulz hypertori | [`CohomogeneityOne`](YauFirstEigenvalue/Inequalities/CohomogeneityOne.lean) `isLeast_dim_of_arc`, `isLeast_dim_of_exchange` |
 
 **How to read the ladder at the top.** Each bar is what is known about $\lambda_1/n$ for a
 class of hypersurfaces. Blue is unconditional, amber depends on named hypotheses, and green is
@@ -181,12 +185,31 @@ conditions, not a proof of the conjecture. Details:
 [results_nodal/NODAL_BALANCE_REPORT.md](results_nodal/NODAL_BALANCE_REPORT.md) · Lean:
 [`NodalBalance`](YauFirstEigenvalue/Inequalities/NodalBalance.lean).
 
+### Cohomogeneity-one attack: one section decides
+
+If $\lambda<n$, an eigenfunction takes both signs on *every* section $\Sigma\cap v^\perp$, and it is
+even under all reflection symmetries. So $\lambda_1=n$ as soon as one section is a single orbit. For
+$O(k_1)\times O(k_2)$-invariant $\Sigma$ this says that the profile curve crosses the equator once,
+which holds for every embedded arc. For closed curves, $r_1-r_2$ is a supersolution that settles the
+Carlotto–Schulz hypertori for every $k$. Earlier work that I found has numerics for $k\le 260$ and a
+computer-assisted proof stated as conditional. Immersed curves have $\lambda_1$ down to $10^{-5}n$,
+so embeddedness is used. Separation of variables (standard) and the two-piece property (Ros,
+Choe–Soret) are used but not formalized, and nothing here applies to a $\Sigma$ without symmetry.
+Details:
+[results_cohom1/COHOMOGENEITY_ONE_REPORT.md](results_cohom1/COHOMOGENEITY_ONE_REPORT.md) · Lean:
+[`CohomogeneityOne`](YauFirstEigenvalue/Inequalities/CohomogeneityOne.lean),
+[`SectionCriterion`](YauFirstEigenvalue/Inequalities/SectionCriterion.lean).
+
+<p align="center">
+<img src="visuals_cohom1/profile_curves.png" width="820">
+</p>
+
 ### Statement fidelity
 
 A proof is only as good as its statement. [`verify/Headline.lean`](verify/Headline.lean)
 restates the headline theorems with every hypothesis visible, and closes each restatement with
 the library theorem. [`scripts/verify_headline.sh`](scripts/verify_headline.sh) fails CI unless
-all 8 depend only on Lean's three standard axioms. Gaps are stated openly. For example, M5
+all 25 depend only on Lean's three standard axioms. Gaps are stated openly. For example, M5
 takes the integrated Reilly inequality as the field `h_reilly_selected`, and M8 assumes the
 Tang–Yan bound.
 
@@ -218,9 +241,9 @@ The discussion is in [docs/WRITEUP.md §4](docs/WRITEUP.md#4-how-the-agent-actua
 
 | | |
 | :--- | :--- |
-| Core Lean 4 modules | **47** (8,182 lines, 503 `theorem`/`lemma` declarations), all built in CI |
+| Core Lean 4 modules | **53** (10,214 lines, 559 `theorem`/`lemma` declarations), all built in CI |
 | Archived | **47** speculative modules in [`experimental/`](experimental), cut because they restate the gap rather than close it |
-| Headline audit | **8** theorems restated in [`verify/Headline.lean`](verify/Headline.lean), standard axioms only |
+| Headline audit | **25** theorems restated in [`verify/Headline.lean`](verify/Headline.lean), standard axioms only |
 | Commits | **273** in 12 days (9 Dec → 20 Dec 2026) |
 | Proof frameworks tried | 40+: Reilly–Bochner, Simons, isoparametric, Steklov/DtN, heat trace, GMT (Allard, Brakke), conformal/Hersch, SDP/SOS, Jacobi index, sheaf, microlocal, spectral zeta |
 | Numerics | 52 minimal-surface meshes, 49 benchmark artifacts, 29 experiment drivers, 90+ figures |
@@ -278,7 +301,7 @@ python3 scripts/render_readme_figures.py && python3 numerics/make_figures.py && 
 
 | Path | Contents |
 | :--- | :--- |
-| `YauFirstEigenvalue/` | the core Lean 4 library (47 modules, all built in CI) |
+| `YauFirstEigenvalue/` | the core Lean 4 library (53 modules, all built in CI) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, headline audit and README figure renderer |
 | `src/`, `tests/` | the AIDE² two-loop prover and its tests |
@@ -296,6 +319,8 @@ The conjecture **is not proved** here in general. This repository contains:
 
 - a machine-checked refutation of the decisive step in a 2025 claimed proof;
 - the sharp $\lambda_1 = n$ for every Clifford hypersurface;
+- the sharp $\lambda_1 = n$ for two families of $O(k_1)\times O(k_2)$-invariant hypersurfaces, as a
+  statement about the equations into which their Laplacian separates (not peer reviewed);
 - both ends of the window $n/2 \le \lambda_1 \le n$, with their inputs named;
 - structural constraints on any counterexample;
 - a record of which routes cannot work.

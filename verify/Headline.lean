@@ -15,6 +15,8 @@ import YauFirstEigenvalue.Submanifold.Takahashi
 import YauFirstEigenvalue.Inequalities.HessianResonance
 import YauFirstEigenvalue.Inequalities.ResonantDtN
 import YauFirstEigenvalue.Inequalities.NodalBalance
+import YauFirstEigenvalue.Inequalities.SectionCriterion
+import YauFirstEigenvalue.Inequalities.CohomogeneityOne
 
 open MeasureTheory Filter Topology Module
 
@@ -211,6 +213,108 @@ example (A : Measure X) [A.IsOpenPosMeasure] (x : X → E) (n lam : ℝ) (u : X 
 
 end Nodal
 
+/-! ### (12) Yau's equality for minimal hypersurfaces of cohomogeneity one
+
+`Σⁿ ⊂ Sⁿ⁺¹ ⊂ F₁ ⊕ F₂ ⊕ ℝ`, invariant under `O(F₁) × O(F₂)`. First a lower bound on `Σ` itself, then
+`λ₁ = n` for the ordinary differential equations into which its Laplacian separates. -/
+section CohomogeneityOne
+
+open Set
+open scoped InnerProductSpace
+
+/-- `S` is the hypersurface, `V` the eigenspace of `lam > 0`. `hS`, `hV`: both are preserved by the
+reflections in the nonzero vectors of `F₁` and `F₂`. `hsec`: the section `S ∩ v^⊥` is one product
+of two spheres. `hnodal`: a nonzero eigenfunction has a nodal domain, with the data written out in
+(11); this includes Green's identity. Then `n ≤ lam`. -/
+example {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (S : Set E)
+    [MeasurableSpace S] [OpensMeasurableSpace S] (A : Measure S) [A.IsOpenPosMeasure]
+    (F₁ F₂ : Submodule ℝ E) (hF : F₁ ⟂ F₂) (n lam : ℝ) (V : Submodule ℝ (S → ℝ))
+    (hS : ∀ r : {r : E // r ≠ 0 ∧ (r ∈ F₁ ∨ r ∈ F₂)}, ∀ p ∈ S, (ℝ ∙ r.1)ᗮ.reflection p ∈ S)
+    (hV : ∀ r : {r : E // r ≠ 0 ∧ (r ∈ F₁ ∨ r ∈ F₂)}, ∀ w ∈ V,
+      (fun p : S => w ⟨(ℝ ∙ r.1)ᗮ.reflection p.1, hS r p.1 p.2⟩) ∈ V)
+    (hV0 : V ≠ ⊥) (hnodal : ∀ w ∈ V, w ≠ 0 →
+      ∃ N, YauFirstEigenvalue.NodalBalance.NodalDomain A (fun p : S => (p : E)) n lam w N)
+    (v : E) (hv : v ≠ 0) (ρ₁ ρ₂ : ℝ) (hsec : ∀ p ∈ S, ⟪p, v⟫_ℝ = 0 →
+      ∃ a ∈ F₁, ∃ b ∈ F₂, p = a + b ∧ ‖a‖ = ρ₁ ∧ ‖b‖ = ρ₂) : n ≤ lam :=
+  YauFirstEigenvalue.SectionCriterion.dim_le_of_one_orbit hF hS hV hV0 hnodal hv hsec
+
+/-- `U` solves `-(V U')' = (lam - ∑ᵢ lᵢ (lᵢ + mᵢ - 1) / γᵢ²) V U` on `(0, L)`, `V = ∏ᵢ γᵢ^mᵢ`, and
+is `C¹` on `[0, L]`: the equation of an eigenfunction `U(s) Y₀ Y₁ Y₂` with spherical harmonics `Yᵢ`
+of degree `lᵢ`. -/
+def RadialEquation (m l : Fin 3 → ℕ) (L lam : ℝ) (γ : Fin 3 → ℝ → ℝ) (U dU : ℝ → ℝ) : Prop :=
+  ContinuousOn U (Icc 0 L) ∧ ContinuousOn dU (Icc 0 L) ∧ (∀ s ∈ Ioo 0 L, HasDerivAt U (dU s) s) ∧
+    ∀ s ∈ Ioo 0 L, HasDerivAt (fun x => (∏ i, γ i x ^ m i) * dU x)
+      (-((lam - ∑ i, l i * (l i + m i - 1) / γ i s ^ 2) * ((∏ i, γ i s ^ m i) * U s))) s
+
+/-- **Arcs.** `γ` is the unit-speed profile curve, `T` its tangent, `ν` its normal in `S²`
+(`frame`), and `T_deriv` is the minimal surface equation. The orbits collapse at both ends
+(`left`, `right`), and the height `γ i`, `m i = 0`, changes sign exactly once (`hcross`; true for
+embedded arcs by the two-piece property). Then the least positive eigenvalue is `n = 1 + ∑ mᵢ`. -/
+example (m : Fin 3 → ℕ) (L : ℝ) (γ T ν : Fin 3 → ℝ → ℝ) (L_pos : 0 < L)
+    (γ_cont : ∀ i, ContinuousOn (γ i) (Icc 0 L)) (T_cont : ∀ i, ContinuousOn (T i) (Icc 0 L))
+    (pos : ∀ i, m i ≠ 0 → ∀ s ∈ Ioo 0 L, 0 < γ i s)
+    (frame : ∀ s ∈ Ioo 0 L, ∀ i j,
+      γ i s * γ j s + T i s * T j s + ν i s * ν j s = if i = j then 1 else 0)
+    (γ_deriv : ∀ i, ∀ s ∈ Ioo 0 L, HasDerivAt (γ i) (T i s) s)
+    (T_deriv : ∀ i, ∀ s ∈ Ioo 0 L,
+      HasDerivAt (T i) (-γ i s + (∑ j, m j * ν j s / γ j s) * ν i s) s)
+    (left : ∏ i, γ i 0 ^ m i = 0) (right : ∏ i, γ i L ^ m i = 0) (i : Fin 3) (hi : m i = 0)
+    (c : ℝ) (hc : c ∈ Ioo 0 L) (hcross : ∀ s ∈ Ioo 0 c, ∀ t ∈ Ioo c L, γ i s * γ i t < 0) :
+    IsLeast {lam : ℝ | 0 < lam ∧ ∃ (l : Fin 3 → ℕ) (U dU : ℝ → ℝ), (∀ i, m i = 0 → l i = 0) ∧
+      (∃ s ∈ Icc 0 L, U s ≠ 0) ∧ RadialEquation m l L lam γ U dU} ((1 + ∑ i, m i : ℕ) : ℝ) := by
+  let C : YauFirstEigenvalue.CohomogeneityOne.MinimalProfile m L :=
+    ⟨γ, T, ν, L_pos, γ_cont, T_cont, pos, frame, γ_deriv, T_deriv⟩
+  have H := C.isLeast_dim_of_arc left right (Or.inl ⟨i, hi, c, hc, hcross⟩)
+  refine ⟨?_, ?_⟩
+  · obtain ⟨h, l, U, dU, ⟨h1, h2, h3, h4⟩, hU, hl⟩ := H.1
+    exact ⟨h, l, U, dU, hl, hU, h1, h2, h3, h4⟩
+  · rintro lam ⟨h, l, U, dU, hl, hU, h1, h2, h3, h4⟩
+    exact H.2 ⟨h, l, U, dU, ⟨h1, h2, h3, h4⟩, hU, hl⟩
+
+/-- **The hypertori `S^p × S^p × S¹ ⊂ S^(2p+2)` of Carlotto and Schulz.** `γ = (r₀, r₁, z)` is the
+half `z ≥ 0` of a closed embedded profile curve that is symmetric under `z ↦ -z` (`z_left` to
+`orth`) and under `r₀ ↔ r₁` (`swap`). An eigenfunction has radial part `U` on this half and `W` on
+the mirror image, matched to first order. Then the least positive eigenvalue is `n = 2 p + 1`. The
+second conclusion is Perdomo's criterion: the solution `w` of the equation with `λ = n` along the
+closed curve, of period `2 L`, with `w = 1`, `w' = 0` at `s = 0`, has `w' > 0` at `s = 2 L`. -/
+example (p : ℕ) (hp : p ≠ 0) (L : ℝ) (γ T ν : Fin 3 → ℝ → ℝ) (L_pos : 0 < L)
+    (γ_cont : ∀ i, ContinuousOn (γ i) (Icc 0 L)) (T_cont : ∀ i, ContinuousOn (T i) (Icc 0 L))
+    (pos : ∀ i, ![p, p, 0] i ≠ 0 → ∀ s ∈ Ioo 0 L, 0 < γ i s)
+    (frame : ∀ s ∈ Ioo 0 L, ∀ i j,
+      γ i s * γ j s + T i s * T j s + ν i s * ν j s = if i = j then 1 else 0)
+    (γ_deriv : ∀ i, ∀ s ∈ Ioo 0 L, HasDerivAt (γ i) (T i s) s)
+    (T_deriv : ∀ i, ∀ s ∈ Ioo 0 L,
+      HasDerivAt (T i) (-γ i s + (∑ j, (![p, p, 0] j : ℕ) * ν j s / γ j s) * ν i s) s)
+    (z_left : γ 2 0 = 0) (z_right : γ 2 L = 0) (z_pos : ∀ s ∈ Ioo 0 L, 0 < γ 2 s)
+    (orth : ∀ i, i ≠ 2 → T i 0 = 0 ∧ T i L = 0)
+    (embedded : ∀ s ∈ Icc 0 L, ∀ t ∈ Icc 0 L, (∀ i, γ i s = γ i t) → s = t)
+    (swap : ∀ s ∈ Icc 0 L, γ 0 (L - s) = γ 1 s ∧ γ 2 (L - s) = γ 2 s) :
+    IsLeast {lam : ℝ | 0 < lam ∧ ∃ (l : Fin 3 → ℕ) (U dU W dW : ℝ → ℝ),
+      (∀ i, ![p, p, 0] i = 0 → l i = 0) ∧ (∃ s ∈ Icc 0 L, U s ≠ 0 ∨ W s ≠ 0) ∧
+      RadialEquation ![p, p, 0] l L lam γ U dU ∧ RadialEquation ![p, p, 0] l L lam γ W dW ∧
+      (U 0 = W 0 ∧ dU 0 = -dW 0) ∧ (U L = W L ∧ dU L = -dW L)} (2 * p + 1) ∧
+    ∀ w dw : ℝ → ℝ, RadialEquation ![p, p, 0] 0 L (2 * p + 1) γ w dw →
+      RadialEquation ![p, p, 0] 0 L (2 * p + 1) γ (fun s => w (2 * L - s))
+        (fun s => -dw (2 * L - s)) → w 0 = 1 → dw 0 = 0 → 0 < dw (2 * L) := by
+  let C : YauFirstEigenvalue.CohomogeneityOne.MinimalProfile ![p, p, 0] L :=
+    ⟨γ, T, ν, L_pos, γ_cont, T_cont, pos, frame, γ_deriv, T_deriv⟩
+  have hC : C.IsHalfCurve 2 := ⟨rfl, z_left, z_right, z_pos, fun i h => (orth i h).1,
+    fun i h => (orth i h).2⟩
+  have hinj : InjOn (fun s i => C.γ i s) (Icc 0 L) :=
+    fun s hs t ht h => embedded s hs t ht (congrFun h)
+  have H := C.isLeast_dim_of_exchange hp hC hinj swap
+  have hV := YauFirstEigenvalue.CohomogeneityOne.MinimalProfile.V.eq_def C
+  refine ⟨⟨?_, ?_⟩, fun w dw ⟨h1, h2, h3, h4⟩ ⟨h5, h6, h7, h8⟩ w0 dw0 =>
+    C.deriv_period_pos hp hC hinj swap
+      ⟨h1, h2, h3, fun s hs => (h4 s hs).congr_deriv (by simp [C, hV])⟩
+      ⟨h5, h6, h7, fun s hs => (h8 s hs).congr_deriv (by simp [C, hV])⟩ w0 dw0⟩
+  · obtain ⟨h, l, U, dU, W, dW, ⟨h1, h2, h3, h4⟩, ⟨h5, h6, h7, h8⟩, hL, hR, h0, hl⟩ := H.1
+    exact ⟨h, l, U, dU, W, dW, hl, h0, ⟨h1, h2, h3, h4⟩, ⟨h5, h6, h7, h8⟩, hL, hR⟩
+  · rintro lam ⟨h, l, U, dU, W, dW, hl, h0, ⟨h1, h2, h3, h4⟩, ⟨h5, h6, h7, h8⟩, hL, hR⟩
+    exact H.2 ⟨h, l, U, dU, W, dW, ⟨h1, h2, h3, h4⟩, ⟨h5, h6, h7, h8⟩, hL, hR, h0, hl⟩
+
+end CohomogeneityOne
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -230,3 +334,9 @@ end Nodal
 #print axioms YauFirstEigenvalue.NodalBalance.NodalDomain.zero_mem_interior
 #print axioms YauFirstEigenvalue.NodalBalance.nodalSet_surrounds
 #print axioms YauFirstEigenvalue.NodalBalance.eigenfunction_reflection_invariant
+#print axioms YauFirstEigenvalue.SectionCriterion.dim_le_of_one_orbit
+#print axioms YauFirstEigenvalue.SectionCriterion.dim_le_of_exchange
+#print axioms YauFirstEigenvalue.CohomogeneityOne.MinimalProfile.isLeast_dim_of_arc
+#print axioms YauFirstEigenvalue.CohomogeneityOne.MinimalProfile.isLeast_dim_of_double
+#print axioms YauFirstEigenvalue.CohomogeneityOne.MinimalProfile.isLeast_dim_of_exchange
+#print axioms YauFirstEigenvalue.CohomogeneityOne.MinimalProfile.deriv_period_pos
