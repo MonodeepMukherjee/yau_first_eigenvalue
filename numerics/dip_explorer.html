@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dip hunt explorer</title>
+<style>
+:root{--bg:#0a0c1c;--panel:#12152b;--line:#262b4d;--ink:#f2f3fb;--muted:#a3a8c6;--pos:#34aaff;--neg:#ff4a5c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+#app{display:grid;grid-template-columns:290px 1fr;height:100vh;height:100dvh}
+nav{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:20px 12px}
+h1{font-size:18px;margin:0 8px 4px}
+nav p{margin:0 8px 14px;color:var(--muted);font-size:13px}
+nav h2{font-size:13px;color:var(--muted);font-weight:600;margin:18px 8px 6px}
+nav button{display:grid;grid-template-columns:1fr auto;gap:8px;width:100%;min-height:40px;padding:8px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+nav button:hover{background:#1b1f3d}
+nav button[aria-pressed=true]{background:#2a3060}
+nav button span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+nav button:focus-visible,#modes button:focus-visible{outline:2px solid var(--pos);outline-offset:-2px}
+main{position:relative;min-width:0;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#info{position:absolute;left:24px;top:20px;max-width:min(250px,calc(100% - 48px));pointer-events:none}
+#info h3{font-size:22px;line-height:1.25;margin:0 0 4px}
+#info .big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+#info p{margin:4px 0;color:var(--muted)}
+#modes{position:absolute;right:24px;top:20px;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+#modes button{min-height:40px;padding:0 14px;border:0;background:none;color:var(--muted);font:inherit;cursor:pointer}
+#modes button[aria-pressed=true]{background:#2a3060;color:var(--ink)}
+#modes button:disabled{opacity:.4;cursor:default}
+#key{position:absolute;left:24px;bottom:18px;color:var(--muted);font-size:13px;pointer-events:none}
+#key i{display:inline-block;width:150px;height:10px;border-radius:5px;margin:0 8px;vertical-align:middle;background:linear-gradient(90deg,var(--neg),#f5f5fa,var(--pos))}
+body.shot #app{grid-template-columns:1fr}
+body.shot nav,body.shot #info,body.shot #modes,body.shot #key{display:none}
+@media(max-width:760px){#app{grid-template-columns:1fr;grid-template-rows:1fr 38vh}nav{grid-row:2;border-right:0;border-top:1px solid var(--line);padding:12px}main{grid-row:1}#modes{top:auto;bottom:44px;right:16px}#info{left:16px;top:10px;max-width:calc(100% - 32px)}#info h3{font-size:16px;margin:0}#info .big{font-size:18px;line-height:1.3}#info p{margin:0;font-size:13px}#key{left:16px}#info .extra{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"data:text/javascript;base64,__THREE__"}}</script>
+</head>
+<body>
+<div id="app">
+<nav aria-label="Hypersurfaces"><h1>Dip hunt explorer</h1>
+<p>Symmetric minimal hypersurfaces of spheres and their lowest symmetric eigenvalue λ, divided by n. Yau's conjecture says embedded ones never go below 1.</p><div id="list"></div></nav>
+<main><canvas id="c" aria-label="3D model, drag to rotate"></canvas>
+<div id="info" aria-live="polite"></div>
+<div id="modes" role="group" aria-label="View"><button data-m="sphere">Orbit sphere</button><button data-m="slice">Hypersurface</button></div>
+<div id="key">eigenfunction: negative <i></i> positive</div></main>
+</div>
+<script type="application/json" id="data">__DATA__</script>
+<script type="module">
+import * as T from 'three';
+const DATA=JSON.parse(document.getElementById('data').textContent);
+const canvas=document.getElementById('c');
+const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.toneMapping=T.NoToneMapping;
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.05,100);
+scene.add(new T.HemisphereLight(0xffffff,0x35406f,1.5));
+const key=new T.DirectionalLight(0xffffff,2.3);key.position.set(-3,4,5);
+const fill=new T.DirectionalLight(0x9fb4ff,.8);fill.position.set(4,-2,2);
+cam.add(key,fill);scene.add(cam);
+const root=new T.Group();scene.add(root);
+let cur=0,mode='sphere',dist=4.6,spin=true;
+const NEG=[1,.29,.36],MID=[.96,.96,.98],POS=[.2,.667,1];
+const lin=v=>v<.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);
+function hue(u){const t=Math.pow(Math.abs(u),.6),e=u>0?POS:NEG;return [0,1,2].map(i=>lin(MID[i]*(1-t)+e[i]*t))}
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function group(walls){ // all elements of the Weyl group, as images of the frame
+  const refl=(a,v)=>{const d=2*dot(a,v);return v.map((x,i)=>x-d*a[i])};
+  const id=[[1,0,0],[0,1,0],[0,0,1]],seen=new Map(),q=[id];
+  const k=m=>m.flat().map(x=>Math.round(x*1e4)+0).join();seen.set(k(id),id);
+  while(q.length){const m=q.pop();for(const a of walls){const r=m.map(v=>refl(a,v)),s=k(r);if(!seen.has(s)){seen.set(s,r);q.push(r)}}}
+  return [...seen.values()];
+}
+const VS='varying vec3 p;varying vec3 n;void main(){p=position;n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+function sphere(d){
+  const R=d.roots.length,W=d.walls.length;
+  const FS=`varying vec3 p;varying vec3 n;uniform vec3 r[${R}];uniform float m[${R}];uniform vec3 w[${W}];uniform vec3 c[5];uniform float top,nn;
+  vec3 ramp(float t){float x=clamp(t,0.,1.)*4.;vec3 o=mix(c[0],c[1],clamp(x,0.,1.));o=mix(o,c[2],clamp(x-1.,0.,1.));o=mix(o,c[3],clamp(x-2.,0.,1.));return mix(o,c[4],clamp(x-3.,0.,1.));}
+  void main(){vec3 x=normalize(p);for(int k=0;k<16;k++){for(int i=0;i<${W};i++){float d=dot(x,w[i]);if(d<0.)x-=2.*d*w[i];}}
+  float s=0.,q=9.;for(int i=0;i<${R};i++){float d=max(dot(x,r[i]),1e-6);s+=m[i]*log(d);q=min(q,d);}
+  float v=exp((s-top)/max(1.,nn-1.)*2.4);vec3 col=ramp(.06+.86*v);float a=fwidth(q);col=mix(vec3(.82),col,.25+.75*smoothstep(.003,.003+1.5*a,q));
+  vec3 N=normalize(n),L=normalize(vec3(-.45,.65,.75)),H=normalize(L+vec3(0,0,1));
+  float rim=pow(1.-max(N.z,0.),3.);col=col*(.42+.75*max(dot(N,L),0.))+.3*pow(max(dot(N,H),0.),60.);
+  gl_FragColor=vec4(mix(col,c[3],.3*rim),1.);}`;
+  const g=new T.Mesh(new T.SphereGeometry(1,96,64),new T.ShaderMaterial({vertexShader:VS,fragmentShader:FS,uniforms:{
+    r:{value:d.roots.map(v=>new T.Vector3(...v))},m:{value:d.m},w:{value:d.walls.map(v=>new T.Vector3(...v))},
+    c:{value:d.ramp.map(h=>new T.Vector3(...[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255)))},top:{value:d.top},nn:{value:d.n}}}));
+  root.add(g);
+  const mat=new T.MeshPhysicalMaterial({vertexColors:true,roughness:.28,clearcoat:.8,clearcoatRoughness:.2});
+  const pts=d.P,N=pts.length-1,S=10,rad=d.tube;
+  for(const w of group(d.walls)){
+    const pos=[],nor=[],col=[],idx=[];
+    const im=v=>[0,1,2].map(j=>v[0]*w[0][j]+v[1]*w[1][j]+v[2]*w[2][j]);
+    for(let i=0;i<=N;i++){const p=new T.Vector3(...im(pts[i])),a=new T.Vector3(...im(pts[i<N?i+1:1])),b=new T.Vector3(...im(pts[i>0?i-1:N-1]));
+      const t=a.sub(b).normalize(),o=p.clone().normalize(),s=new T.Vector3().crossVectors(t,o),h=hue(d.U[i]);
+      for(let j=0;j<=S;j++){const f=2*Math.PI*j/S,q=o.clone().multiplyScalar(Math.cos(f)).addScaledVector(s,Math.sin(f));
+        nor.push(q.x,q.y,q.z);pos.push(p.x+rad*q.x,p.y+rad*q.y,p.z+rad*q.z);col.push(...h);}}
+    for(let i=0;i<N;i++)for(let j=0;j<S;j++){const a=i*(S+1)+j,b=a+S+1;idx.push(a,a+1,b,b,a+1,b+1);}
+    mesh(pos,col,idx,mat,nor);
+  }
+}
+function mesh(pos,col,idx,mat,nor){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(idx);
+  if(nor)g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));else g.computeVertexNormals();
+  const m=new T.Mesh(g,mat);root.add(m);return m}
+function slice(d){ // rotate one radius of the profile curve in S^3, then project to R^3
+  const mat=new T.MeshPhysicalMaterial({vertexColors:true,side:T.DoubleSide,roughness:.3,clearcoat:.9,clearcoatRoughness:.15});
+  const N=d.P.length-1,A=160,s=d.slice,cut=d.cut??d.cutDefault;
+  let R=0;
+  for(const sg of s.signs){const pos=[],col=[],idx=[];
+    for(let i=0;i<=N;i++){const p=d.P[i],h=hue(d.U[i]),r=p[s.rot],u=p[s.u]*sg[0],v=p[s.v]*sg[1],k=1/(1.0001-v);
+      for(let j=0;j<=A;j++){const f=2*Math.PI*cut*j/A;const x=[r*Math.cos(f)*k,u*k,r*Math.sin(f)*k];R=Math.max(R,Math.hypot(...x));pos.push(...x);col.push(...h);}}
+    for(let i=0;i<N;i++)for(let j=0;j<A;j++){const a=i*(A+1)+j,b=a+A+1;idx.push(a,a+1,b,b,a+1,b+1);}
+    mesh(pos,col,idx,mat);
+    if(cut<1)for(const f of [0,2*Math.PI*cut]){const q=d.P.slice(0,N).map(p=>{const k=1/(1.0001-p[s.v]*sg[1]);
+      return new T.Vector3(p[s.rot]*Math.cos(f)*k,p[s.u]*sg[0]*k,p[s.rot]*Math.sin(f)*k)});
+      const g=new T.TubeGeometry(new T.CatmullRomCurve3(q,true),N,.016*d.rim,10,true),c=[];
+      for(let i=0;i<=N;i++){const h=hue(d.U[i]);for(let j=0;j<=10;j++)c.push(...h)}
+      g.setAttribute('color',new T.Float32BufferAttribute(c,3));root.add(new T.Mesh(g,mat));}}
+  root.children.forEach(m=>m.scale.setScalar(1/R));
+}
+function build(){
+  root.traverse(o=>{o.geometry?.dispose();o.material?.dispose?.()});root.clear();
+  const d=DATA[cur];if(mode==='slice'&&!d.slice)mode='sphere';
+  (mode==='slice'?slice:sphere)(d);
+  const v=mode==='slice'?d.sview:d.view;
+  root.quaternion.copy(new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(new T.Vector3(...v),new T.Vector3(),mode==='slice'?new T.Vector3(0,1,0):new T.Vector3(0,0,1))).invert());
+  document.querySelectorAll('#list button').forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));
+  document.querySelectorAll('#modes button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m===mode);b.disabled=b.dataset.m==='slice'&&!d.slice});
+  document.getElementById('info').innerHTML=`<h3>${d.title}</h3><div class="big">λ = ${d.ratioText}</div><p>dimension n = ${d.n}, ${d.embedded?'embedded':'immersed, with self-intersections'}</p><p class="extra">${mode==='slice'?d.sliceText:d.text}</p>`;
+}
+const list=document.getElementById('list');
+let head='';
+DATA.forEach((d,i)=>{if(d.section!==head){head=d.section;const h=document.createElement('h2');h.textContent=head;list.append(h)}
+  const b=document.createElement('button');b.innerHTML=`<span>${d.short}</span><span>${d.ratio.toFixed(3)}</span>`;b.onclick=()=>{cur=i;build()};list.append(b)});
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;build()});
+const ptr=new Map();let pinch=0;
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);spin=false;pinch=0});
+canvas.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);if(!o)return;ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptr.size===2){const [a,b]=[...ptr.values()],l=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(pinch/l);pinch=l;return}
+  turn((e.clientX-o[0])*.006,(e.clientY-o[1])*.006)});
+for(const n of ['pointerup','pointercancel'])canvas.addEventListener(n,e=>{ptr.delete(e.pointerId);pinch=0});
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.001))},{passive:false});
+function zoom(f){dist=Math.min(9,Math.max(1.4,dist*f))}
+function turn(a,b){root.quaternion.premultiply(new T.Quaternion().setFromEuler(new T.Euler(b,a,0)))}
+function size(){const b=canvas.parentElement.getBoundingClientRect();renderer.setPixelRatio(Math.min(3,devicePixelRatio));renderer.setSize(b.width,b.height,false);cam.aspect=b.width/b.height;
+  if(window.shot)cam.clearViewOffset();else if(b.width>640)cam.setViewOffset(b.width,b.height,-Math.min(150,b.width*.15),0,b.width,b.height);else cam.setViewOffset(b.width,b.height,0,-22,b.width,b.height);
+  cam.updateProjectionMatrix()}
+function draw(){const s=Math.max(1,1/cam.aspect);cam.position.set(0,0,dist*s);renderer.render(scene,cam)}
+addEventListener('resize',size);size();build();
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function loop(){if(spin&&!still&&!window.shot)turn(.0025,0);if(!window.shot)draw();requestAnimationFrame(loop)})();
+window.render=(id,m,z,cut)=>{window.shot=true;document.body.classList.add('shot');size();cur=DATA.findIndex(d=>d.id===id);mode=m;dist=z;DATA[cur].cut=cut;build();draw()};
+window.ready=true;
+</script>
+</body>
+</html>
