@@ -1,6 +1,12 @@
 # Target: Yau's conjecture for the Carlotto–Schulz minimal hypertori
 
-Status: literature check of 2026-12-20. Sources: Perdomo, arXiv:2508.09104 (v2) and
+**Update of 2026-12-24: $\lambda_1(M)=2n-1$ for every $n\ge2$**, given that the profile curve is
+embedded and symmetric under $r\mapsto\pi-r$ and $\theta\mapsto\pi/2-\theta$. The positive
+supersolution asked for in §4B is $\sin r\,(\cos\theta-\sin\theta)$. The ODE part is checked in
+Lean. Proof, numerics and what is not formalized:
+[results_cohom1/COHOMOGENEITY_ONE_REPORT.md](../results_cohom1/COHOMOGENEITY_ONE_REPORT.md).
+
+Status of the rest: literature check of 2026-12-20. Sources: Perdomo, arXiv:2508.09104 (v2) and
 arXiv:2606.16980 (Part II); Chen, arXiv:2611.26893 (v2). Parts of 2508 §5 and of the
 second half of 2611 were read only through a summary. Those parts are marked *unverified*.
 
@@ -28,6 +34,11 @@ $$z''+a_n(t)\,z'+(2n-1)\,z=0,\qquad z(0)=1,\ z'(0)=0.$$
 $\lambda_1(M)=2n-1$ if and only if $z'(T)>0$. Part II states the same criterion with data
 shifted by $T/4$, as $z_1'(5T/4)>0$.
 
+*Correction (2026-12-24).* With the initial data of §1 the criterion must be read in the form of
+Part II: $z_1(T/4)=1$, $z_1'(T/4)=0$, where $t=T/4$ is a point with $\cos r=0$. At $t=0$ the
+coordinate $\cos r$ is even, so there the solution with $z(0)=1$, $z'(0)=0$ is
+$\cos r/\cos r_0$ and $z'(T)=0$. Below, $z'(T)$ stands for $z_1'(5T/4)$.
+
 The mechanism:
 - Separating variables over the $S^{n-1}$ spherical harmonics gives the operators $L_{ij}$.
   Only the $L_{11}$ block, the one with no spherical harmonic, can carry an eigenvalue
@@ -46,8 +57,9 @@ The mechanism:
 | Claim | Status |
 |---|---|
 | Reduction to the sign of $z'(T)$ | Analytic (Perdomo 2025); §5 not yet read in full |
-| $z'(T)>0$ for $2\le n\le260$ | **Floating-point only** (Part II §6). No error bounds. Ten values are tabulated, e.g. 5.82 at $n=2$ and 54.6 at $n=200$; the rest are on the author's website |
-| $z'(T)>0$ for all $n$ | **Open**. The paper gives no asymptotic analysis |
+| $z'(T)>0$ for $2\le n\le260$ | **Floating-point only** (Part II §6). No error bounds. Ten values are tabulated, e.g. 5.82 at $n=2$ and 54.6 at $n=200$; the rest are on the author's website. Recomputed here: 5.8188 at $n=2$, 35.00 at $n=100$ and 49.50 at $n=200$; the last does not match the quoted 54.6, for an unknown reason |
+| $z'(T)>0$ for all $n$ | **Proved here** (`deriv_period_pos`), for embedded profile curves with both reflection symmetries. The paper gives no asymptotic analysis |
+| $\lambda_1(M)=2n-1$ for all $n$ | **Proved here** without the criterion (`isLeast_dim_of_exchange`), up to separation of variables, which is standard but not formalized |
 | Index $\ge n^2+4n+3$ | Proved (2508 Thm 4.3) |
 | Index $=\tfrac13(n^3+9n^2+11n+3)$ for $n>2$, and 27 for $n=2$ | Conjecture, checked numerically |
 | Chen 2611.26893: $\lambda_1=N$ when $\lvert A\rvert^2$ is constant | Does **not** apply, because $\lvert A\rvert^2$ varies along $t$ (eq. (7) of 2508). At $n=2$ the constant case would force the equator, Clifford, or Cartan, and none of these is $T^3$ |
@@ -57,6 +69,9 @@ Inconsistencies in Part II to watch for:
 - The multiplicity of eigenvalue $-3$ is reported as 9 with "expected 5".
 
 ## 4. Attack plan
+
+Written before the update above. B is done, by its last alternative; A is no longer needed for
+$\lambda_1$.
 
 **A. Certified finite range (near-term, Lean-friendly).**
 1. Use validated ODE integration (Taylor models or interval Runge–Kutta, e.g. CAPD or

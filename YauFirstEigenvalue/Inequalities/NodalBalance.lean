@@ -18,6 +18,8 @@ a *positive* measure on the closure of `N` with barycentre `0`. Consequences:
 
 * `NodalDomain.exists_neg`, `NodalDomain.zero_mem_interior`: `N` lies in no closed hemisphere, and
   `0` is interior to the convex hull of `x(N)`. No embeddedness is used.
+* `NodalDomain.exists_mem_section`: so `N` meets every great sphere, and `u` takes both signs on
+  every section `Σ ∩ v^⊥`. `SectionCriterion` draws the consequences for symmetric `Σ`.
 * `nodalSet_surrounds`: if every open hemisphere cuts `Σ` in a connected set (Ros' two-piece
   property, where embeddedness enters), the *nodal set* also surrounds the origin.
 * `odd_eigenfunction_false`, `eigenfunction_reflection_invariant`: an eigenfunction with `λ < n` is
@@ -60,7 +62,8 @@ theorem zero_mem_interior_convexHull [FiniteDimensional ℝ E] {S : Set E} (hne 
     have hs' : s ∈ closure (interior (convexHull ℝ S)) := by
       rw [hconv.closure_interior_eq_closure_of_nonempty_interior hint]
       exact subset_closure (subset_convexHull ℝ S hs)
-    exact closure_minimal (fun a ha => (hf a ha).le) (isClosed_le f.continuous continuous_const) hs'
+    exact closure_minimal (fun a ha => (hf a ha).le)
+      (isClosed_le f.continuous continuous_const) hs'
   set w := (InnerProductSpace.toDual ℝ E).symm f with hw
   have hwf : ∀ s, ⟪s, w⟫_ℝ = f s := fun s => by
     rw [real_inner_comm, hw, InnerProductSpace.toDual_symm_apply]
@@ -93,26 +96,43 @@ structure NodalDomain (A : Measure X) (x : X → E) (n lam : ℝ) (u : X → ℝ
 variable [OpensMeasurableSpace X] {A : Measure X} [A.IsOpenPosMeasure] {x : X → E} {n lam : ℝ}
   {u : X → ℝ} {N : Set X}
 
+/-- Interior term of Green's identity: a positive weight `w` integrates `h ≥ 0`, `h ≢ 0`, to a
+positive number. -/
+theorem setIntegral_mul_pos {w h : X → ℝ} (hN : IsOpen N) (hh : Continuous h)
+    (hw : ∀ p ∈ N, 0 < w p) (hge : ∀ p ∈ N, 0 ≤ h p) (hne : ∃ p ∈ N, h p ≠ 0)
+    (hint : IntegrableOn (fun p => w p * h p) N A) : 0 < ∫ p in N, w p * h p ∂A := by
+  rw [setIntegral_pos_iff_support_of_nonneg_ae
+    ((ae_restrict_iff' hN.measurableSet).2 (Filter.Eventually.of_forall
+      fun q hq => mul_nonneg (hw q hq).le (hge q hq))) hint]
+  obtain ⟨p, hp, hp0⟩ := hne
+  have hopen : IsOpen ({q | 0 < h q} ∩ N) := (isOpen_lt continuous_const hh).inter hN
+  refine (hopen.measure_pos A ⟨p, (hge p hp).lt_of_ne' hp0, hp⟩).trans_le (measure_mono ?_)
+  exact fun q hq => ⟨(mul_pos (hw q hq.2) hq.1).ne', hq.2⟩
+
+omit [A.IsOpenPosMeasure] [OpensMeasurableSpace X] in
+/-- Boundary term of Green's identity: `h ≥ 0` on `N` integrates to `≥ 0` over `∂N`. -/
+theorem integral_closure_nonneg {σ : Measure X} {h : X → ℝ} (hh : Continuous h)
+    (hσ : ∀ᵐ p ∂σ, p ∈ closure N) (hge : ∀ p ∈ N, 0 ≤ h p) : 0 ≤ ∫ p, h p ∂σ :=
+  integral_nonneg_of_ae (hσ.mono fun _ hp => closure_minimal (t := {q | 0 ≤ h q})
+    (fun q hq => hge q hq) (isClosed_le continuous_const hh) hp)
+
 /-- **A nodal domain with `λ < n` lies in no closed hemisphere.** -/
 theorem NodalDomain.exists_neg (hN : NodalDomain A x n lam u N) (hx : Continuous x)
     (hlam : lam < n) {v : E} (hv : v ≠ 0) : ∃ p ∈ N, ⟪x p, v⟫_ℝ < 0 := by
   by_contra! hge
   have hc : Continuous fun p => ⟪x p, v⟫_ℝ := hx.inner continuous_const
   obtain ⟨σ, hσ, hG⟩ := hN.green
-  have hcl : ∀ p ∈ closure N, 0 ≤ ⟪x p, v⟫_ℝ := fun p hp =>
-    closure_minimal (t := {q | 0 ≤ ⟪x q, v⟫_ℝ}) (fun q hq => hge q hq)
-      (isClosed_le continuous_const hc) hp
-  have hB : 0 ≤ ∫ p, ⟪x p, v⟫_ℝ ∂σ := integral_nonneg_of_ae (hσ.mono hcl)
-  obtain ⟨p, hp, hp0⟩ := hN.full v hv
-  have hpos : 0 < ∫ p in N, u p * ⟪x p, v⟫_ℝ ∂A := by
-    rw [setIntegral_pos_iff_support_of_nonneg_ae
-      ((ae_restrict_iff' hN.isOpen.measurableSet).2 (Filter.Eventually.of_forall
-        fun q hq => mul_nonneg (hN.pos q hq).le (hge q hq))) (hN.integrable v)]
-    have hopen : IsOpen ({q | 0 < ⟪x q, v⟫_ℝ} ∩ N) :=
-      (isOpen_lt continuous_const hc).inter hN.isOpen
-    refine (hopen.measure_pos A ⟨p, (hge p hp).lt_of_ne' hp0, hp⟩).trans_le (measure_mono ?_)
-    exact fun q hq => ⟨(mul_pos (hN.pos q hq.2) hq.1).ne', hq.2⟩
-  linarith [hG v, mul_pos (sub_pos.2 hlam) hpos]
+  have hpos := setIntegral_mul_pos hN.isOpen hc hN.pos hge (hN.full v hv) (hN.integrable v)
+  linarith [hG v, mul_pos (sub_pos.2 hlam) hpos, integral_closure_nonneg hc hσ hge]
+
+/-- **A nodal domain with `λ < n` meets every great sphere `v^⊥`.** -/
+theorem NodalDomain.exists_mem_section (hN : NodalDomain A x n lam u N) (hx : Continuous x)
+    (hlam : lam < n) {v : E} (hv : v ≠ 0) : ∃ p ∈ N, ⟪x p, v⟫_ℝ = 0 := by
+  obtain ⟨p, hp, hpv⟩ := hN.exists_neg hx hlam hv
+  obtain ⟨q, hq, hqv⟩ := hN.exists_neg hx hlam (neg_ne_zero.2 hv)
+  rw [inner_neg_right, neg_lt_zero] at hqv
+  have hc : Continuous fun p => ⟪x p, v⟫_ℝ := hx.inner continuous_const
+  exact hN.isPreconnected.intermediate_value hp hq hc.continuousOn ⟨hpv.le, hqv.le⟩
 
 /-- **Nodal domains surround the origin**: `0` is interior to the convex hull of `x(N)`. -/
 theorem NodalDomain.zero_mem_interior [FiniteDimensional ℝ E] [Nontrivial E]
@@ -159,12 +179,7 @@ domain cannot cross the mirror, so it lies in a hemisphere. -/
 theorem odd_eigenfunction_false (hN : NodalDomain A x n lam u N) (hx : Continuous x)
     (hlam : lam < n) {v : E} (hv : v ≠ 0) (s : X → X) (hfix : ∀ p, ⟪x p, v⟫_ℝ = 0 → s p = p)
     (hodd : ∀ p, u (s p) = -u p) : False := by
-  obtain ⟨p, hp, hpv⟩ := hN.exists_neg hx hlam hv
-  obtain ⟨q, hq, hqv⟩ := hN.exists_neg hx hlam (neg_ne_zero.2 hv)
-  rw [inner_neg_right, neg_lt_zero] at hqv
-  have hc : Continuous fun p => ⟪x p, v⟫_ℝ := hx.inner continuous_const
-  obtain ⟨r, hr, hr0⟩ := hN.isPreconnected.intermediate_value hp hq hc.continuousOn
-    ⟨hpv.le, hqv.le⟩
+  obtain ⟨r, hr, hr0⟩ := hN.exists_mem_section hx hlam hv
   have h1 := hodd r
   rw [hfix r hr0] at h1
   linarith [hN.pos r hr]
