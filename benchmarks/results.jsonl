@@ -88,3 +88,5 @@
 {"time": "2026-12-25T16:28:52", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 26.4, "first_error": ""}
 {"time": "2026-12-25T16:45:47", "module": "YauFirstEigenvalue.Inequalities.PoincareBall", "file": "YauFirstEigenvalue/Inequalities/PoincareBall.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 4.6, "first_error": ""}
 {"time": "2026-12-25T16:45:49", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 1.7, "first_error": ""}
+{"time": "2026-12-25T16:55:07", "module": "YauFirstEigenvalue.Inequalities.GapTransfer", "file": "YauFirstEigenvalue/Inequalities/GapTransfer.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 6.6, "first_error": ""}
+{"time": "2026-12-25T16:56:02", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 9.7, "first_error": ""}

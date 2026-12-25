@@ -23,6 +23,7 @@ import YauFirstEigenvalue.Inequalities.PolarBody
 import YauFirstEigenvalue.Inequalities.PolyhedralNets
 import YauFirstEigenvalue.Inequalities.PoincareBall
 import YauFirstEigenvalue.Inequalities.PerfectSymmetry
+import YauFirstEigenvalue.Inequalities.GapTransfer
 
 open MeasureTheory Filter Topology Module
 
@@ -489,6 +490,27 @@ example {Γ V : Type*} [Group Γ] [NormedAddCommGroup V] [InnerProductSpace ℝ 
 example : commutator (Matrix.SpecialLinearGroup (Fin 2) (ZMod 5)) = ⊤ :=
   YauFirstEigenvalue.PerfectSymmetry.commutator_SL_two_five
 
+/-- **Gap transfer.** `x`: position of a minimal immersion, `w i = ∇xᵢ`, `g = ∇u`. If the section
+`u x` obeys the gap `ν` of the sections orthogonal to `x` and to all `S x`, `S` skew, then
+`ν - n ≤ lam`. -/
+example {ι T X : Type*} [Fintype ι] [NormedAddCommGroup T] [InnerProductSpace ℝ T]
+    [MeasurableSpace X] (m : Measure X) (x : X → ι → ℝ) (w : X → ι → T) (u : X → ℝ) (g : X → T)
+    (n lam ν : ℝ) (h1 : ∀ p, ∑ i, x p i ^ 2 = 1) (h2 : ∀ p, ∑ i, x p i • w p i = 0)
+    (h3 : ∀ p, ∑ i, ‖w p i‖ ^ 2 = n) (hu : Integrable (fun p => u p ^ 2) m)
+    (hg : Integrable (fun p => ‖g p‖ ^ 2) m) (hmean : ∫ p, u p ∂m = 0)
+    (hpos : 0 < ∫ p, u p ^ 2 ∂m) (heig : ∫ p, ‖g p‖ ^ 2 ∂m = lam * ∫ p, u p ^ 2 ∂m)
+    (hgap : (∀ (c : ℝ) (S : ι → ι → ℝ), (∀ i j, S i j = -S j i) →
+        ∫ p, ∑ i, u p * x p i * (c * x p i + ∑ j, S i j * x p j) ∂m = 0) →
+      ν * ∫ p, ∑ i, (u p * x p i) ^ 2 ∂m ≤ ∫ p, ∑ i, ‖x p i • g p + u p • w p i‖ ^ 2 ∂m) :
+    ν - n ≤ lam :=
+  YauFirstEigenvalue.GapTransfer.transfer m x w u g n lam ν h1 h2 h3 hu hg hmean hpos heig hgap
+
+/-- **Reilly cannot use the gap 168**: all but `0.0046` of `lam - 1` is Hessian defect `T`. -/
+example {lam κ B D T : ℝ} (hB : 0 ≤ B) (hQ : 168 * B ≤ D) (hJ : 0 < D - κ * B)
+    (h : 2 * lam * (D - κ * B) = 2 * D - 2 / 3 * κ ^ 2 * B + T) :
+    lam - 1.0046 ≤ T / (2 * (D - κ * B)) :=
+  YauFirstEigenvalue.GapTransfer.reilly_poincare hB hQ hJ h
+
 end Poincare
 
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
@@ -530,3 +552,5 @@ end Poincare
 #print axioms YauFirstEigenvalue.PoincareBall.SphereMeasure.ae_antipodal_of_eq
 #print axioms YauFirstEigenvalue.PerfectSymmetry.three_le_finrank_of_no_invariant
 #print axioms YauFirstEigenvalue.PerfectSymmetry.commutator_SL_two_five
+#print axioms YauFirstEigenvalue.GapTransfer.transfer
+#print axioms YauFirstEigenvalue.GapTransfer.reilly_poincare

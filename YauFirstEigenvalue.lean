@@ -55,6 +55,7 @@ public import YauFirstEigenvalue.Inequalities.PolarBody
 public import YauFirstEigenvalue.Inequalities.PolyhedralNets
 public import YauFirstEigenvalue.Inequalities.PoincareBall
 public import YauFirstEigenvalue.Inequalities.PerfectSymmetry
+public import YauFirstEigenvalue.Inequalities.GapTransfer
 import YauFirstEigenvalue.Spectral.ReillySOEquivariant
 
 

@@ -419,6 +419,34 @@ def charts():
     save(fig, "p6_quotient_spectra")
 
 
+def gap():
+    data = json.loads((ps.OUT / "gap.json").read_text())
+    fig = plt.figure(figsize=(16, 9))
+    text(fig, "The coordinate sector gives a lower bound close to the true first eigenvalue",
+         "λ₁(Σ/Γ) ≥ ν − 2, where ν is the next eigenvalue of coordinate-type sections (computed). "
+         "Hollow: the bound. Filled: λ₁. Percentages: bound / λ₁.")
+    ax = fig.add_axes((0.2, 0.09, 0.74, 0.74))
+    short = {"B4": "S³/Q₈", "F4": "S³/2T", "H4": "S³/2I (Poincaré)"}
+    ys = np.arange(len(data))[::-1]
+    for y, d in zip(ys, data):
+        c, b, t = COLORS[d["group"]], d["nu"] - 2, d["lambda1"]
+        ax.plot([b, t], [y, y], color=c, lw=2)
+        ax.plot(b, y, "o", ms=11, mfc=BG, mec=c, mew=2.2)
+        ax.plot(t, y, "o", ms=11, color=c, mec=BG, mew=1.6)
+        ax.annotate(f"{b:.1f}", (b, y), (-12, 0), textcoords="offset points", ha="right",
+                    va="center", color=INK2)
+        ax.annotate(f"{t:.1f}   ({100 * b / t:.0f}%)", (t, y), (12, 0),
+                    textcoords="offset points", va="center", color=INK)
+    ax.axvline(2, color=INK, lw=1.6)
+    ax.text(2.9, len(data) - 0.45, "Yau: 2", color=INK)
+    ax.set_yticks(ys, [f"{short[d['group']]}, genus {d['genus']}" for d in data])
+    ax.set_xlim(0, 118)
+    ax.set_ylim(-0.6, len(data) - 0.1)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("eigenvalue")
+    save(fig, "p7_gap_transfer")
+
+
 # ---------------------------------------------------------------- models
 
 def models():
@@ -455,7 +483,7 @@ def models():
         export(S.mesh(keep, R), f"surface_{g}_genus{r['genus']}")
 
 
-ALL = {"cells": cells, "hero": hero, "gallery": gallery, "ball": ball, "charts": charts,
+ALL = {"cells": cells, "hero": hero, "gallery": gallery, "ball": ball, "charts": charts, "gap": gap,
        "models": models}
 if __name__ == "__main__":
     names = [a for a in sys.argv[1:] if not a.startswith("--")] or list(ALL)

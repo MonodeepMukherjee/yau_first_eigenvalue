@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "numerics"))
+import poincare_gap as pg  # noqa: E402
 import poincare_sphere as ps  # noqa: E402
 
 
@@ -59,6 +60,19 @@ class Optimization(unittest.TestCase):
         self.assertEqual(chi, ps.euler("A4", ps.SPLITS[0]))
         np.testing.assert_allclose(w[1:5], 2, atol=2e-3)
         self.assertGreater(w[5], 4)
+
+
+class Gap(unittest.TestCase):
+    def test_transfer(self):
+        P = ps.Patch("B4", ps.SPLITS[0], 16)
+        a = ps.saddles(P)[0][0]
+        w = pg.sector("B4", ps.SPLITS[0], a)[-1]
+        self.assertLess(w["section_error"], 1e-12)          # the position is a section
+        nu = w["eigenvalues"]
+        np.testing.assert_allclose(nu[:4], 2, atol=2e-3)    # x and its three quaternion images
+        self.assertGreater(nu[4], 4)
+        lam = ps.spectrum(P, a, ps.cosets("B4", ps.deck("B4"))[1])[0][1]
+        self.assertGreater(lam, nu[4] - 2)
 
 
 class Ball(unittest.TestCase):

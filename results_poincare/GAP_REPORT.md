@@ -1,0 +1,88 @@
+# Can the gap 168 of the Poincaré sphere bound λ₁ from below?
+
+**Short answer.** Not through Reilly's formula: there the gap has the wrong sign **[Lean]**. A different gap
+does work. If ν is the next eigenvalue of *coordinate-type sections* on Σ, then **λ₁(Σ/Γ) ≥ ν − 2**
+(the inequality is **[Lean]**, its use on surfaces **[paper]**). On the three surfaces in the Poincaré sphere
+this gives 80.1, 89.2 and 90.9, where λ₁ is 92.5, 97.7 and 104.1 **[numerical]**.
+
+**What is missing.** ν was computed for each surface, not bounded in advance. No lower bound for λ₁ that uses
+only 168 was found, and Yau's conjecture stays open.
+
+![Gap transfer](../visuals_poincare/preview/p7_gap_transfer.jpg)
+*8K: [p7_gap_transfer.png](../visuals_poincare/p7_gap_transfer.png)*
+
+## 1. Why Reilly's formula cannot use 168
+
+Let Σ be minimal and separating in a closed 3-manifold M = S³/Γ, and −Δu = λu on Σ. Extend u to f with
+−Δf = κf on both sides. Put B = ∫f², D = ∫|∇f|² and T = ∫|∇²f + (κ/3) f g|² ≥ 0. Adding Reilly's formula for
+the two sides cancels the curvature term and gives
+
+    λ = 1 + κ(1 − κ/3) B / (D − κB) + T / (2(D − κB)).
+
+The standard step is to drop T. What remains is large only if D/B is *small*. The gap says that D/B is
+*large*: if ∫f = 0 over M, then D/B ≥ 168.
+
+**Theorem [Lean, `reilly_cap`, `reilly_poincare`].** If D/B ≥ 168, the middle term is at most 0.0046 for every κ.
+
+So at least λ − 1.0046 comes from the Hessian defect T. For comparison, D/B = 3 is the best case and gives
+λ ≥ 2 in the limit κ → 3.
+
+The condition ∫f = 0 holds for the surfaces here **[paper]**: f averaged over the reflection group extends
+the average of u, which is 0 because the first eigenfunctions are not invariant (compare the lowest invariant
+eigenvalue 386 or more in the [main report](POINCARE_REPORT.md)). If ∫f ≠ 0, the gap gives only
+D/B ≥ 168 (1 − (∫f)²/(B·vol M)).
+
+## 2. Gap transfer
+
+A *coordinate-type section* is a map s: Σ̃ → ℝ⁴ on the lift with s(γp) = γ s(p). The position x is one. By
+Takahashi it has eigenvalue 2.
+
+**Theorem [Lean, `transfer`].** Let ν be a lower bound for the energy of the sections orthogonal to x and to Sx
+for all skew S. Then every nonzero eigenvalue of Σ/Γ satisfies λ ≥ ν − n (here n = 2).
+
+*Proof.* Take s = u x. Since |x| = 1, Σ xᵢ∇xᵢ = 0 and Σ|∇xᵢ|² = n, its energy is ∫|∇u|² + n∫u² = (λ + n)∫|s|².
+It is orthogonal to x because ∫u = 0, and to Sx because ⟨x, Sx⟩ = 0. ∎
+
+If Γ consists of left multiplications by quaternions that span ℍ (Q₈, 2T, 2I), the matrices that commute with
+Γ are the right multiplications, which have the form c + S. So the sections removed are four copies of the
+coordinates. The computation finds eigenvalue 2 exactly four times, so ν is the *next* eigenvalue.
+
+Multiplying an eigenfunction by coordinates is a classical device (Payne–Pólya–Weinberger, Yang). I did not
+check whether this use is new.
+
+## 3. Numbers [numerical]
+
+| Space | genus | ν | error estimate | bound ν − 2 | λ₁ | bound / λ₁ |
+| :-- | --: | --: | --: | --: | --: | --: |
+| S³/Q₈ | 3 | 8.49 | 0.01 | **6.49** | 13.45 | 48% |
+| S³/Q₈ | 6 | 9.41 | 0.01 | **7.41** | 12.14 | 61% |
+| S³/Q₈ | 8 | 8.96 | 0.01 | **6.96** | 14.31 | 49% |
+| S³/2T | 4 | 21.23 | 0.01 | **19.23** | 29.83 | 64% |
+| S³/2T | 5 | 20.96 | 0.05 | **18.96** | 24.30 | 78% |
+| S³/2T | 8 | 21.37 | 0.02 | **19.37** | 30.58 | 63% |
+| **S³/2I** | 6 | 82.15 | 0.10 | **80.15** | 92.51 | 87% |
+| **S³/2I** | 15 | 91.15 | 0.66 | **89.15** | 97.71 | 91% |
+| **S³/2I** | 20 | 92.87 | 0.06 | **90.87** | 104.08 | 87% |
+
+ν comes from 8 × 8 and 16 × 16 grids per patch with h² extrapolation. The error estimate is the size of the last
+correction. The lens-space surfaces are left out: a cyclic group does not span ℍ.
+
+## 4. What this means for Yau's conjecture
+
+* If a surface Σ̃ ⊂ S³ with such a symmetry group had λ₁(Σ̃/Γ) < 2, then ν < 4. So the invariant part of Yau's
+  conjecture follows from **ν ≥ 4**. This is a sufficient condition, not a proof.
+* In S³/2I itself the coordinate sector has the eigenvalues 3 and then 11·13 = 143, because degree 11 is the
+  next one that contains coordinate-type sections. There, ν ≥ 4 holds with a lot of room.
+* **Open step.** Pass from the ambient 143 to ν on Σ. A section on Σ must be extended to M, and controlling
+  that extension again needs information about Σ, such as its thickness or curvature.
+
+## 5. Reproduce
+
+```bash
+python3 numerics/poincare_gap.py            # about 1 minute, needs surfaces.json
+python3 numerics/poincare_figures.py gap
+python3 -m unittest tests.test_poincare
+bash scripts/verify_headline.sh
+```
+
+Lean: [`GapTransfer`](../YauFirstEigenvalue/Inequalities/GapTransfer.lean).

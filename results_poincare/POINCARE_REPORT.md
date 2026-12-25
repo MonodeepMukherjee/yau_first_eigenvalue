@@ -173,8 +173,9 @@ Two early results were wrong or looked wrong, and are explained:
   computed, not proved. Embeddedness of the patch follows from its form as a graph over two edges.
 * Not in Lean: the link from surfaces to eigenspace representations, the isomorphism 2I ≅ SL(2,5), and all
   spectra.
-* What would help: a lower bound for λ₁(Σ/2I) in the Poincaré sphere that uses the ambient gap 168.
-  Choi–Wang gives only 1 there. I have no such bound.
+* A lower bound for λ₁(Σ/2I) from the ambient gap 168 alone is not known here. The follow-up
+  [GAP_REPORT.md](GAP_REPORT.md) shows why Reilly's formula cannot give it, and proves λ₁ ≥ ν − 2 with
+  another gap ν.
 
 ## 8. Reproduce
 
