@@ -102,6 +102,9 @@ H = ∫|∇²G|² (off Σ):
 
 Unlike in §1, no condition such as ∫f = 0 is needed: the coordinate part drops out by itself.
 
+**Assumption.** The extension F exists if 3 is not a Dirichlet eigenvalue of either side of Σ for
+coordinate-type sections. This was not proved or checked here. If it fails, the reduction needs a separate argument.
+
 **The open inequality.** H ≥ 6D for sections whose normal derivative jumps across Σ. The factor 141 against 6
 looks generous, but the jump is where all the difficulty sits: the gap says nothing about it, and on each side
 of Σ alone there is no gap of 143. Since the reduction is an equivalence, this inequality is as hard as
