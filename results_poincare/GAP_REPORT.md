@@ -103,7 +103,8 @@ H = ∫|∇²G|² (off Σ):
 Unlike in §1, no condition such as ∫f = 0 is needed: the coordinate part drops out by itself.
 
 **Assumption.** The extension F exists if 3 is not a Dirichlet eigenvalue of either side of Σ for
-coordinate-type sections. This was not proved or checked here. If it fails, the reduction needs a separate argument.
+coordinate-type sections. This holds on the three computed surfaces **[numerical]**: the lowest Dirichlet
+eigenvalues are 112 to 964 (Section 6). In general it is not proved here.
 
 **The open inequality.** H ≥ 6D for sections whose normal derivative jumps across Σ. The factor 141 against 6
 looks generous, but the jump is where all the difficulty sits: the gap says nothing about it, and on each side
@@ -113,10 +114,37 @@ of Σ alone there is no gap of 143. Since the reduction is an equivalence, this 
 **Check [numerical].** `numerics/poincare_hessian.py` tests the identity on the equator of S³ for ν = 6, 12, 20
 and 56, with all Hessian terms integrated directly. Both sides agree to all printed digits.
 
-## 6. Reproduce
+## 6. H/D on the three surfaces [numerical]
+
+**Result: H/D is about 160, 179 and 181. The target is 6.** For these ν-eigensections the kink does not bring H/D
+anywhere near the target; it even lies above 141, the bound for sections without a kink.
+
+| genus | ν | D/B (gap: ≥ 143) | H/D from the identity | H/D fitted directly | difference | lowest Dirichlet eigenvalue, two sides |
+| --: | --: | --: | --: | --: | --: | --: |
+| 6 | 82.25 | 192.2 | **160.0** | 159.9 | 0.1% | 133, 323 |
+| 15 | 91.81 | 234.0 | **179.3** | 198.5 | 11% | 125, 964 |
+| 20 | 92.93 | 172.2 | **180.7** | 190.4 | 5% | 112, 827 |
+
+All values are from the 16 × 16 grid without extrapolation, for one eigensection of the lowest level per surface.
+
+* **From the identity:** H/D = 2(ν − 1) − (6ν − 9) B/D. Since B/D ≤ 1/143, H/D is within about 2% of 2(ν − 1) as
+  soon as ν is known. So this column carries almost the same information as ν.
+* **Fitted directly:** a test of the identity that does not use it. F is computed with tetrahedral elements, fitted
+  on each chamber and side by exact local solutions of −Δf = 3f (degree 12), and differentiated.
+* **How good the test is.** It confirms the identity well for genus 6. For genus 15 and 20 it is not converged:
+  degrees 8, 10, 12 give 222, 200, 198 and 199, 191, 190, all above the identity, and at n = 8 the fits of degree 10
+  and 12 are dominated by noise. The best values there (245 and 248, degree 8) are much further off than at n = 16.
+* Simpler methods failed. Averaged vertex gradients gave 174 to 197 at n = 16 for a smooth section whose exact value
+  is 141, so they were dropped.
+
+**What this does not show.** These are three surfaces with ν far above 4, and H/D is then large automatically. The
+numbers show no obstruction, but they are not a step towards a proof for every embedded surface.
+
+## 7. Reproduce
 
 ```bash
 python3 numerics/poincare_gap.py            # about 1 minute, needs surfaces.json
+python3 numerics/poincare_kink.py           # Section 6, several minutes
 python3 numerics/poincare_figures.py gap
 python3 -m unittest tests.test_poincare
 bash scripts/verify_headline.sh

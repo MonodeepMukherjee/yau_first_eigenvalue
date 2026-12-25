@@ -8,6 +8,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "numerics"))
 import poincare_gap as pg  # noqa: E402
 import poincare_hessian as ph  # noqa: E402
+import poincare_kink as pk  # noqa: E402
 import poincare_sphere as ps  # noqa: E402
 
 
@@ -80,6 +81,24 @@ class Gap(unittest.TestCase):
         for ell in (2, 5):
             _, lhs, rhs = ph.check(ell)
             self.assertAlmostEqual(lhs / rhs, 1, 6)
+
+
+    def test_kink(self):
+        rng = np.random.default_rng(0)
+        U = np.linalg.qr(rng.normal(size=(4, 4)))[0]
+        x = ps.unit(0.3 * rng.normal(size=(6, 4)) + U[3])
+        v, g, h = pk.local_solutions(x, U, 0.5, 8)
+        h = pk.sphere_hessian(x, U, g, h)
+        np.testing.assert_allclose(np.einsum("tiin->tn", h), -3 * v, atol=1e-9 * np.abs(v).max())
+        a = ps.saddles(ps.Patch("H4", ps.SPLITS[0], 16))[0][0]
+        sides, _ = pk.setup({"group": "H4", "split": ps.SPLITS[0], "angles16": a}, 4)
+        H = D = 0
+        for S in sides:
+            self.assertLess(S.err, 1e-12)
+            self.assertGreater(S.dirichlet(), 3)
+            H += S.hessian(S.X, (3,))[0]            # coordinates: Hess x = -x g, so H = D
+            D += (S.X * S.form(S.K, S.X)).sum()
+        self.assertAlmostEqual(H / D, 1, 2)
 
 
 class Ball(unittest.TestCase):

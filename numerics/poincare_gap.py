@@ -31,14 +31,14 @@ def translation(H):
     return lambda p, p0: right(ps.qmul(CONJ * p0, p))
 
 
-def sector(name, split, a, k=12):
+def sector(name, split, a, k=12, grids=(8, 16), vectors=False):
     W = ps.group(name)[0]
     H = ps.deck(name)
     rep, act = ps.cosets(name, H)
     move = translation(W[H])
     out = []
     a = np.reshape(a, (17, 17))
-    for n in (8, 16):
+    for n in grids:
         P, b = ps.Patch(name, split, n), a[:: 16 // n, :: 16 // n].ravel()
         x = P.frame(b)[0]
         K, M = P.fem(x)
@@ -63,9 +63,12 @@ def sector(name, split, a, k=12):
                       options={"SymmetricMode": True})
         inv = sla.LinearOperator(A.shape, lu.solve, dtype=float)
         v0 = np.random.default_rng(0).normal(size=A.shape[0])
-        w = np.sort(sla.eigsh(A, k, G, sigma=-0.5, OPinv=inv, ncv=48, v0=v0,
-                              return_eigenvectors=False))
+        w, U = sla.eigsh(A, k, G, sigma=-0.5, OPinv=inv, ncv=48, v0=v0)
+        U = U[:, np.argsort(w)]
+        w = np.sort(w)
         out.append({"n": P.n, "section_error": err, "eigenvalues": w.tolist()})
+        if vectors:                     # values at the vertices of all copies of the patch
+            out[-1]["sections"] = (Q @ U).reshape(c, m, 4, k)
     return out
 
 
