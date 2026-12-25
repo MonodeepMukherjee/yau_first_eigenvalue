@@ -90,3 +90,6 @@
 {"time": "2026-12-25T16:45:49", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 1.7, "first_error": ""}
 {"time": "2026-12-25T16:55:07", "module": "YauFirstEigenvalue.Inequalities.GapTransfer", "file": "YauFirstEigenvalue/Inequalities/GapTransfer.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 6.6, "first_error": ""}
 {"time": "2026-12-25T16:56:02", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 9.7, "first_error": ""}
+{"time": "2026-12-25T17:00:50", "module": "YauFirstEigenvalue.Inequalities.HessianGap", "file": "YauFirstEigenvalue/Inequalities/HessianGap.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 6.4, "first_error": ""}
+{"time": "2026-12-25T17:01:22", "module": "YauFirstEigenvalue.Inequalities.HessianGap", "file": "YauFirstEigenvalue/Inequalities/HessianGap.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 4.5, "first_error": ""}
+{"time": "2026-12-25T17:01:35", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 10.8, "first_error": ""}

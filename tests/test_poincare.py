@@ -7,6 +7,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "numerics"))
 import poincare_gap as pg  # noqa: E402
+import poincare_hessian as ph  # noqa: E402
 import poincare_sphere as ps  # noqa: E402
 
 
@@ -73,6 +74,12 @@ class Gap(unittest.TestCase):
         self.assertGreater(nu[4], 4)
         lam = ps.spectrum(P, a, ps.cosets("B4", ps.deck("B4"))[1])[0][1]
         self.assertGreater(lam, nu[4] - 2)
+
+
+    def test_resonant_reilly_identity(self):
+        for ell in (2, 5):
+            _, lhs, rhs = ph.check(ell)
+            self.assertAlmostEqual(lhs / rhs, 1, 6)
 
 
 class Ball(unittest.TestCase):

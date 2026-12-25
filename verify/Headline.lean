@@ -24,6 +24,7 @@ import YauFirstEigenvalue.Inequalities.PolyhedralNets
 import YauFirstEigenvalue.Inequalities.PoincareBall
 import YauFirstEigenvalue.Inequalities.PerfectSymmetry
 import YauFirstEigenvalue.Inequalities.GapTransfer
+import YauFirstEigenvalue.Inequalities.HessianGap
 
 open MeasureTheory Filter Topology Module
 
@@ -511,6 +512,12 @@ example {lam κ B D T : ℝ} (hB : 0 ≤ B) (hQ : 168 * B ≤ D) (hJ : 0 < D - �
     lam - 1.0046 ≤ T / (2 * (D - κ * B)) :=
   YauFirstEigenvalue.GapTransfer.reilly_poincare hB hQ hJ h
 
+/-- **What `ν ≥ 4` needs beyond the gap `143`**: exactly the Hessian bound `6 D - 15 B ≤ H`. Reilly's
+identity and the gap are hypotheses. -/
+example {ν B D H : ℝ} (hD : 0 < D) (gap : 143 * B ≤ D)
+    (reilly : 2 * (ν - 1) * (D - 3 * B) = H - 3 * B) : 4 ≤ ν ↔ 6 * D - 15 * B ≤ H :=
+  YauFirstEigenvalue.HessianGap.four_le_iff hD gap reilly
+
 end Poincare
 
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
@@ -554,3 +561,4 @@ end Poincare
 #print axioms YauFirstEigenvalue.PerfectSymmetry.commutator_SL_two_five
 #print axioms YauFirstEigenvalue.GapTransfer.transfer
 #print axioms YauFirstEigenvalue.GapTransfer.reilly_poincare
+#print axioms YauFirstEigenvalue.HessianGap.four_le_iff

@@ -73,10 +73,44 @@ correction. The lens-space surfaces are left out: a cyclic group does not span �
   conjecture follows from **ν ≥ 4**. This is a sufficient condition, not a proof.
 * In S³/2I itself the coordinate sector has the eigenvalues 3 and then 11·13 = 143, because degree 11 is the
   next one that contains coordinate-type sections. There, ν ≥ 4 holds with a lot of room.
-* **Open step.** Pass from the ambient 143 to ν on Σ. A section on Σ must be extended to M, and controlling
-  that extension again needs information about Σ, such as its thickness or curvature.
+* **Open step.** Pass from the ambient 143 to ν on Σ. Section 5 is an attempt.
 
-## 5. Reproduce
+## 5. Attempt: ν ≥ 4 from the gap 143
+
+**Result: not proved.** The gap 143 and minimality alone cannot give it, and for embedded surfaces the
+problem reduces to one inequality, which is open.
+
+**A counterexample without embeddedness [paper].** Project a great sphere S² ⊂ S³ to S³/2I. This is an immersed
+minimal surface in the same manifold, with the same gap 143. It is simply connected, so coordinate-type sections
+are just maps S² → ℝ⁴. The constant maps are orthogonal to all x and Sx and have energy 0, so ν = 0. Any proof
+must therefore use that Σ is embedded. (An embedded minimal Σ separates S³/2I, and by Frankel its fundamental
+group maps onto 2I, so constant sections do not exist.)
+
+**Exact reduction for embedded Σ.** Extend the section s by −ΔF = 3F on both sides and remove from F its
+projection to the ambient coordinate sections. Those satisfy ∇²x = −x g, so they contribute nothing to
+Reilly's identity **[paper]**. The rest, G, obeys the gap: ∫|∇G|² ≥ 143 ∫|G|². With B = ∫|G|², D = ∫|∇G|²,
+H = ∫|∇²G|² (off Σ):
+
+    2(ν − 1)(D − 3B) = H − 3B.
+
+| Statement [Lean, `HessianGap`; identity and gap are hypotheses] | |
+| :-- | :-- |
+| ν ≥ 4 ⇔ H ≥ 6D − 15B | `four_le_iff` |
+| H ≥ 6D is enough | `four_le_of_hessian` |
+| ν ≥ 4 forces H ≥ 5.89 D, so nothing much weaker works | `hessian_of_four_le` |
+| a section without a kink along Σ would satisfy H ≥ 141 D | `smooth_hessian` |
+
+Unlike in §1, no condition such as ∫f = 0 is needed: the coordinate part drops out by itself.
+
+**The open inequality.** H ≥ 6D for sections whose normal derivative jumps across Σ. The factor 141 against 6
+looks generous, but the jump is where all the difficulty sits: the gap says nothing about it, and on each side
+of Σ alone there is no gap of 143. Since the reduction is an equivalence, this inequality is as hard as
+ν ≥ 4 itself. The identity gives only ν ≥ 1 for free.
+
+**Check [numerical].** `numerics/poincare_hessian.py` tests the identity on the equator of S³ for ν = 6, 12, 20
+and 56, with all Hessian terms integrated directly. Both sides agree to all printed digits.
+
+## 6. Reproduce
 
 ```bash
 python3 numerics/poincare_gap.py            # about 1 minute, needs surfaces.json
@@ -85,4 +119,5 @@ python3 -m unittest tests.test_poincare
 bash scripts/verify_headline.sh
 ```
 
-Lean: [`GapTransfer`](../YauFirstEigenvalue/Inequalities/GapTransfer.lean).
+Lean: [`GapTransfer`](../YauFirstEigenvalue/Inequalities/GapTransfer.lean),
+[`HessianGap`](../YauFirstEigenvalue/Inequalities/HessianGap.lean).
