@@ -53,6 +53,8 @@ public import YauFirstEigenvalue.Categorical.SymmetryReduction
 public import YauFirstEigenvalue.Inequalities.PinchedProfile
 public import YauFirstEigenvalue.Inequalities.PolarBody
 public import YauFirstEigenvalue.Inequalities.PolyhedralNets
+public import YauFirstEigenvalue.Inequalities.PoincareBall
+public import YauFirstEigenvalue.Inequalities.PerfectSymmetry
 import YauFirstEigenvalue.Spectral.ReillySOEquivariant
 
 

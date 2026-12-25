@@ -21,6 +21,8 @@ import YauFirstEigenvalue.Inequalities.ThreeFactor
 import YauFirstEigenvalue.Categorical.SymmetryReduction
 import YauFirstEigenvalue.Inequalities.PolarBody
 import YauFirstEigenvalue.Inequalities.PolyhedralNets
+import YauFirstEigenvalue.Inequalities.PoincareBall
+import YauFirstEigenvalue.Inequalities.PerfectSymmetry
 
 open MeasureTheory Filter Topology Module
 
@@ -453,6 +455,42 @@ example (ω₁ ω₂ ω₃ : ℝ) (h₁ : 0 < ω₁) (h₂ : 0 ≤ ω₂) (h₃ 
 
 end Polyhedral
 
+/-! ### (15) The Poincaré ball and the Poincaré sphere -/
+
+section Poincare
+
+open scoped InnerProductSpace
+
+/-- **Balancing is optimization on the Poincaré ball.** A probability measure on the unit sphere has
+barycentre `0` iff the origin maximizes the mean of `log ((1 - |a|²) / |x - a|²)` over `|a| < 1`. -/
+example {E X : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace X]
+    (m : Measure X) (x : X → E) (h1 : IsProbabilityMeasure m) (h2 : AEStronglyMeasurable x m)
+    (h3 : ∀ᵐ p ∂m, ‖x p‖ = 1) :
+    (∀ v, ∫ p, ⟪x p, v⟫_ℝ ∂m = 0) ↔
+      ∀ a : E, ‖a‖ < 1 → ∫ p, Real.log ((1 - ‖a‖ ^ 2) / ‖x p - a‖ ^ 2) ∂m ≤ 0 :=
+  YauFirstEigenvalue.PoincareBall.SphereMeasure.balanced_iff_isMax ⟨h1, h2, h3⟩
+
+/-- **Uniqueness**: another maximum exists only for measures on two antipodal points. -/
+example {E X : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace X]
+    (m : Measure X) (x : X → E) (h1 : IsProbabilityMeasure m) (h2 : AEStronglyMeasurable x m)
+    (h3 : ∀ᵐ p ∂m, ‖x p‖ = 1) (hb : ∀ v, ∫ p, ⟪x p, v⟫_ℝ ∂m = 0) (a : E) (ha : ‖a‖ < 1)
+    (h0 : a ≠ 0) (heq : ∫ p, Real.log ((1 - ‖a‖ ^ 2) / ‖x p - a‖ ^ 2) ∂m = 0) :
+    ∀ᵐ p ∂m, x p = ‖a‖⁻¹ • a ∨ x p = -(‖a‖⁻¹ • a) :=
+  YauFirstEigenvalue.PoincareBall.SphereMeasure.ae_antipodal_of_eq ⟨h1, h2, h3⟩ hb ha h0 heq
+
+/-- **Perfect symmetry groups**: an orthogonal representation without invariant vectors has
+dimension at least `3`. -/
+example {Γ V : Type*} [Group Γ] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [FiniteDimensional ℝ V] [Nontrivial V] (hΓ : commutator Γ = ⊤) (ρ : Γ →* (V ≃ₗᵢ[ℝ] V))
+    (h0 : ∀ v, (∀ g, ρ g v = v) → v = 0) : 3 ≤ finrank ℝ V :=
+  YauFirstEigenvalue.PerfectSymmetry.three_le_finrank_of_no_invariant hΓ ρ h0
+
+/-- The binary icosahedral group `SL(2, 5)` is perfect. -/
+example : commutator (Matrix.SpecialLinearGroup (Fin 2) (ZMod 5)) = ⊤ :=
+  YauFirstEigenvalue.PerfectSymmetry.commutator_SL_two_five
+
+end Poincare
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -488,3 +526,7 @@ end Polyhedral
 #print axioms YauFirstEigenvalue.PolyhedralNets.duoprismNet_gap
 #print axioms YauFirstEigenvalue.PolyhedralNets.triangleNet_indexOne_iff
 #print axioms YauFirstEigenvalue.CohomogeneityOne.MinimalProfile.clifford_hypotheses
+#print axioms YauFirstEigenvalue.PoincareBall.SphereMeasure.balanced_iff_isMax
+#print axioms YauFirstEigenvalue.PoincareBall.SphereMeasure.ae_antipodal_of_eq
+#print axioms YauFirstEigenvalue.PerfectSymmetry.three_le_finrank_of_no_invariant
+#print axioms YauFirstEigenvalue.PerfectSymmetry.commutator_SL_two_five

@@ -4,8 +4,8 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in spectral geometry.**
 
-`57 core Lean modules` · `13,000+ lines` · `640+ theorems` · `0 sorry` · `0 axiom` ·
-`35 headline theorems axiom-audited in CI` · `273 commits in 12 days`
+`59 core Lean modules` · `13,000+ lines` · `640+ theorems` · `0 sorry` · `0 axiom` ·
+`39 headline theorems axiom-audited in CI` · `273 commits in 12 days`
 
 [![CI](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -35,7 +35,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read all 57 modules. These files carry the main results, about 500 lines in all:
+You don't need to read all 59 modules. These files carry the main results, about 500 lines in all:
 
 | # | File | Why read it |
 | :-: | :--- | :--- |
@@ -116,6 +116,8 @@ flowchart LR
 | M10 | **$O(k)\times O(k)\times O(k)$-invariant hypersurfaces, $S_3$ symmetry** | $\lambda_1 = n$ (conditional) | embedded closed profile curve with two mirror symmetries; existence checked numerically for $p \le 4$ | [`ThreeFactor`](YauFirstEigenvalue/Inequalities/ThreeFactor.lean) `ClosedProfile.isLeast_dim_of_permutations` |
 | M11 | **Pinching and two convex shadows** | $-c_2\le\kappa\le c_1$; both radii are concave in the height | $O(k_1)\times O(k_2)$-invariant arc that crosses the equator once | [`PinchedProfile`](YauFirstEigenvalue/Inequalities/PinchedProfile.lean) `pinched_of_arc`, [`PolarBody`](YauFirstEigenvalue/Inequalities/PolarBody.lean) `convex_shadows` |
 | M12 | **Polyhedral Clifford tori** | discrete $\lambda_1 = 1$ for every $N\times M$ grid | none ($N, M\ge 3$) | [`PolyhedralNets`](YauFirstEigenvalue/Inequalities/PolyhedralNets.lean) `duoprismNet_gap` |
+| M13 | **Balancing = optimization on the Poincaré ball** | barycentre $0$ iff the centre maximizes $\int\log\frac{1-\lvert a\rvert^2}{\lvert x-a\rvert^2}$ | probability measure on the unit sphere | [`PoincareBall`](YauFirstEigenvalue/Inequalities/PoincareBall.lean) `balanced_iff_isMax` |
+| M14 | **Perfect symmetry groups** | multiplicity $\ge 3$ or invariant functions; $SL(2,5)$ is perfect | orthogonal representation | [`PerfectSymmetry`](YauFirstEigenvalue/Inequalities/PerfectSymmetry.lean) `three_le_finrank_of_no_invariant` |
 
 **How to read the ladder at the top.** Each bar is what is known about $\lambda_1/n$ for a
 class of hypersurfaces. Blue is unconditional, amber depends on named hypotheses, and green is
@@ -239,6 +241,22 @@ Details: [results_polyhedral/POLYHEDRAL_REPORT.md](results_polyhedral/POLYHEDRAL
 <img src="visuals_polyhedral/v3_polar_bodies.png" width="410"> <img src="visuals_polyhedral/v2_duoprism_tori.png" width="410">
 </p>
 
+### Poincaré attack: minimal surfaces in the Poincaré homology sphere
+
+Riemannian optimization finds minimal surfaces of genus 6, 15 and 20 in the Poincaré sphere $S^3/2I$. Their
+first eigenvalues are about 92.5, 97.7 and 104.1, while Yau's conjecture for the lifts (genus 601, 1681, 2281
+in $S^3$) needs only 2. In Lean: a measure on the sphere is balanced exactly when the centre of the Poincaré
+ball maximizes a conformal functional, and perfect groups such as $2I$ act trivially on eigenspaces of
+dimension at most 2. The surfaces are numerical and very symmetric, so this **does not prove the
+conjecture**. Details: [results_poincare/POINCARE_REPORT.md](results_poincare/POINCARE_REPORT.md) ·
+8K figures: [`visuals_poincare/`](visuals_poincare) · 3D models: [`models_poincare/`](models_poincare).
+
+<p align="center">
+<a href="visuals_poincare/p1_poincare_cells.jpg"><img src="visuals_poincare/preview/p1_poincare_cells.jpg" width="820"></a><br>
+<a href="visuals_poincare/p2_genus_601.jpg"><img src="visuals_poincare/preview/p2_genus_601.jpg" width="410"></a>
+<a href="visuals_poincare/p4_poincare_ball.jpg"><img src="visuals_poincare/preview/p4_poincare_ball.jpg" width="410"></a>
+</p>
+
 ### Dip hunt: does the lowest symmetric eigenvalue ever fall below n?
 
 An embedded symmetric hypersurface with an invariant eigenvalue below $n$ would disprove Yau's
@@ -277,7 +295,7 @@ Lean: [`SymmetryReduction`](YauFirstEigenvalue/Categorical/SymmetryReduction.lea
 A proof is only as good as its statement. [`verify/Headline.lean`](verify/Headline.lean)
 restates the headline theorems with every hypothesis visible, and closes each restatement with
 the library theorem. [`scripts/verify_headline.sh`](scripts/verify_headline.sh) fails CI unless
-all 35 depend only on Lean's three standard axioms. Gaps are stated openly. For example, M5
+all 39 depend only on Lean's three standard axioms. Gaps are stated openly. For example, M5
 takes the integrated Reilly inequality as the field `h_reilly_selected`, and M8 assumes the
 Tang–Yan bound.
 
@@ -384,11 +402,15 @@ python3 scripts/render_readme_figures.py && python3 numerics/make_figures.py && 
 python3 numerics/polyhedral_yau.py && python3 -m unittest tests.test_polyhedral  # polyhedral attack
 ```
 
+```bash
+python3 numerics/poincare_sphere.py surfaces && python3 -m unittest tests.test_poincare  # Poincaré attack
+```
+
 ## Repository layout
 
 | Path | Contents |
 | :--- | :--- |
-| `YauFirstEigenvalue/` | the core Lean 4 library (57 modules, all built in CI) |
+| `YauFirstEigenvalue/` | the core Lean 4 library (59 modules, all built in CI) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, headline audit and README figure renderer |
 | `src/`, `tests/` | the AIDE² two-loop prover and its tests |
@@ -399,6 +421,7 @@ python3 numerics/polyhedral_yau.py && python3 -m unittest tests.test_polyhedral 
 | `results_cohom1/`, `results_three/` | the attack reports and JSON results ([cohomogeneity-one](results_cohom1/COHOMOGENEITY_ONE_REPORT.md), [three-factor](results_three/THREE_FACTOR_REPORT.md)) |
 | `results_dip/`, `visuals_dip/` | the dip hunt: [report](results_dip/DIP_HUNT_REPORT.md), data, certificates, figures and 3D explorer |
 | `results_polyhedral/`, `visuals_polyhedral/`, `models_polyhedral/` | the polyhedral attack: [report](results_polyhedral/POLYHEDRAL_REPORT.md), figures, explorer and printable 3D models |
+| `results_poincare/`, `visuals_poincare/`, `models_poincare/` | the Poincaré attack: [report](results_poincare/POINCARE_REPORT.md), 8K figures and 3D models |
 | `plans/` | the agent search trees and verified proof snapshots |
 | `docs/` | the [write-up](docs/WRITEUP.md) and figures |
 | `REPORT.md` | the full mathematical report, module by module |
