@@ -140,12 +140,53 @@ All values are from the 16 × 16 grid without extrapolation, for one eigensectio
 **What this does not show.** These are three surfaces with ν far above 4, and H/D is then large automatically. The
 numbers show no obstruction, but they are not a step towards a proof for every embedded surface.
 
-## 7. Reproduce
+## 7. Search for surfaces with small ν
+
+**Result.** No surface with ν < 4 was found. The smallest computed value is **ν ≈ 5.16**, on the Lawson surface of
+genus 361. So the large values in S³/2I are not typical, but the target 4 survived every case tried here.
+
+![Small ν](../visuals_poincare/preview/p8_small_nu.jpg)
+*8K: [p8_small_nu.png](../visuals_poincare/p8_small_nu.png)*
+
+**Shortcut [paper].** If −1 ∈ Γ, the components of a coordinate-type section are odd functions on the lift. Hence
+ν ≥ ν_odd, the next odd eigenvalue after the four coordinates. For Γ = Q₈ the two are equal: the characters give one
+section for each odd eigenfunction. Here Γ consists of left (or right) quaternions that span ℍ. Every such group
+that acts freely has even order and so contains −1. The shortcut reproduces the three Q₈ values of Section 3
+(8.49, 9.41, 8.96).
+
+**Lawson surfaces ξ(p−1, p−1) [numerical].** For even p a group Q₈ preserves them; the code finds it.
+
+| p | 2 | 4 | 6 | 8 | 12 | 16 | 20 |
+| :-- | --: | --: | --: | --: | --: | --: | --: |
+| genus | 1 | 9 | 25 | 49 | 121 | 225 | 361 |
+| ν | 10.00 | 5.71 | 5.56 | 5.42 | 5.27 | 5.20 | 5.16 |
+
+The grids are 6 × 6 and 12 × 12 per patch with h² extrapolation. For p = 12 the grids 12 and 24 give 5.25, so the
+error there is about 0.02. It is larger for p = 16 and 20, where the coordinate eigenvalue 2 comes out as 1.994 and
+1.986. The last values fit ν ≈ 5 + 3/p. That ν tends to 5 is an observed trend, not a theorem.
+
+**Unions of Clifford tori [numerical, for the union itself].** Clifford tori that contain the Hopf fibres lie over
+great circles in S², and a union of them is a natural limit of embedded surfaces with thin handles along the common
+circles. On such a union ν = 1 + μ², with μ from a quantum graph on the great circles. The scan covers 325
+Q₈-invariant unions of at most four tori. The minimum is **5**, attained for example by two tori that meet along two
+circles. Not every union in the scan is known to be a limit of embedded minimal surfaces.
+
+**Doublings [heuristic].** For two nearly touching copies of a minimal surface joined by many small necks, balancing
+suggests that functions of opposite sign on the two sheets see −Δ + |A|² + 2 in the limit. For the Clifford torus this
+gives ν → 2 + 4 = 6, so nearly touching sheets do not push ν below 4 there either. On the three Q₈ surfaces of
+Section 3 the same operator gives 15.8 or more. No doubled surface was computed.
+
+**What remains open.** These are families with a lot of symmetry. The search does not cover all embedded surfaces, and
+ν ≥ 4 is still unproved. It does show how strong an estimate can be: by these numbers, a universal bound much above 5 is false, so
+a proof cannot rely on the large values seen in the Poincaré sphere.
+
+## 8. Reproduce
 
 ```bash
 python3 numerics/poincare_gap.py            # about 1 minute, needs surfaces.json
 python3 numerics/poincare_kink.py           # Section 6, several minutes
-python3 numerics/poincare_figures.py gap
+python3 numerics/poincare_small_nu.py       # Section 7, about 30 s
+python3 numerics/poincare_figures.py gap small
 python3 -m unittest tests.test_poincare
 bash scripts/verify_headline.sh
 ```

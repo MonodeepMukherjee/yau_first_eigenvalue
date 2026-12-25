@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "numerics"))
 import poincare_gap as pg  # noqa: E402
 import poincare_hessian as ph  # noqa: E402
 import poincare_kink as pk  # noqa: E402
+import poincare_small_nu as pn  # noqa: E402
 import poincare_sphere as ps  # noqa: E402
 
 
@@ -99,6 +100,15 @@ class Gap(unittest.TestCase):
             H += S.hessian(S.X, (3,))[0]            # coordinates: Hess x = -x g, so H = D
             D += (S.X * S.form(S.K, S.X)).sum()
         self.assertAlmostEqual(H / D, 1, 2)
+
+
+    def test_small_nu(self):
+        r = pn.lawson([(2, 2, False), (3, 3, False), (4, 4, True)])[0]
+        self.assertTrue(r["Q8"])                        # so nu is the next odd eigenvalue
+        np.testing.assert_allclose(r["odd"][:4], 2, atol=2e-3)
+        self.assertTrue(5.6 < r["nu_odd"] < 5.8)
+        circles = [np.array([1.0, 0, 0]), np.array([0, 1.0, 0])]
+        np.testing.assert_allclose(pn.torus_union(circles)[:4], [2, 2, 5, 5], atol=5e-3)
 
 
 class Ball(unittest.TestCase):

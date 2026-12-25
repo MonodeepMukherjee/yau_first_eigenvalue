@@ -447,6 +447,30 @@ def gap():
     save(fig, "p7_gap_transfer")
 
 
+def small():
+    data = json.loads((ps.OUT / "small_nu.json").read_text())["lawson"]
+    fig = plt.figure(figsize=(16, 9))
+    text(fig, "On the Lawson surfaces ν falls with the genus, but levels off near 5",
+         "ν of the Q₈-invariant Lawson surfaces of genus (p − 1)², computed. Target: ν ≥ 4. "
+         "The approach to 5 is an observed trend, not a theorem.")
+    ax = fig.add_axes((0.07, 0.1, 0.87, 0.73))
+    d = [(r["p"], r["nu_odd"], r["genus"]) for r in data if r["Q8"]]
+    c = COLORS["H4"]
+    ax.plot([v[0] for v in d], [v[1] for v in d], "-o", color=c, lw=2, ms=11, mec=BG, mew=1.6)
+    for p, v, g in d:
+        ax.annotate(f"{v:.2f}\ngenus {g}", (p, v), (8, 10), textcoords="offset points", color=INK)
+    ax.axhline(4, color=INK, lw=1.6)
+    ax.text(20.9, 4.07, "target: 4", color=INK, ha="right")
+    ax.axhline(5, color=INK2, lw=1.2, ls=(0, (5, 5)))
+    ax.text(20.9, 4.78, "5: smallest value for unions of Clifford tori", color=INK2, ha="right")
+    ax.set_xlim(1.2, 21.4)
+    ax.set_ylim(3.5, 11)
+    ax.set_xticks([v[0] for v in d])
+    ax.set_xlabel("p")
+    ax.set_ylabel("ν")
+    save(fig, "p8_small_nu")
+
+
 # ---------------------------------------------------------------- models
 
 def models():
@@ -483,7 +507,7 @@ def models():
         export(S.mesh(keep, R), f"surface_{g}_genus{r['genus']}")
 
 
-ALL = {"cells": cells, "hero": hero, "gallery": gallery, "ball": ball, "charts": charts, "gap": gap,
+ALL = {"cells": cells, "hero": hero, "gallery": gallery, "ball": ball, "charts": charts, "gap": gap, "small": small,
        "models": models}
 if __name__ == "__main__":
     names = [a for a in sys.argv[1:] if not a.startswith("--")] or list(ALL)
