@@ -50,6 +50,9 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import YauFirstEigenvalue.Categorical.SymmetryReduction
+public import YauFirstEigenvalue.Inequalities.PinchedProfile
+public import YauFirstEigenvalue.Inequalities.PolarBody
+public import YauFirstEigenvalue.Inequalities.PolyhedralNets
 import YauFirstEigenvalue.Spectral.ReillySOEquivariant
 
 

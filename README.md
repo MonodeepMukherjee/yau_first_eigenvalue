@@ -4,8 +4,8 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in spectral geometry.**
 
-`54 core Lean modules` · `10,700+ lines` · `590+ theorems` · `0 sorry` · `0 axiom` ·
-`26 headline theorems axiom-audited in CI` · `273 commits in 12 days`
+`57 core Lean modules` · `13,000+ lines` · `640+ theorems` · `0 sorry` · `0 axiom` ·
+`35 headline theorems axiom-audited in CI` · `273 commits in 12 days`
 
 [![CI](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -35,7 +35,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read 53 modules. These files carry the main results, about 500 lines in all:
+You don't need to read all 57 modules. These files carry the main results, about 500 lines in all:
 
 | # | File | Why read it |
 | :-: | :--- | :--- |
@@ -114,6 +114,8 @@ flowchart LR
 | M8 | Isoparametric reduction, $g\in\{1,2,3,4,6\}$ | Cartan–Münzner algebra; $\lambda_1=n$ conditional | Tang–Yan bound (a witness shows it can't be dropped) | [`Isoparametric`](YauFirstEigenvalue/Inequalities/Isoparametric.lean) |
 | M9 | **$O(k_1)\times O(k_2)$-invariant hypersurfaces** | $\lambda_1 = n$ (sharp) | equations on the profile curve; the curve crosses the equator once, or has the symmetries of the Carlotto–Schulz hypertori | [`CohomogeneityOne`](YauFirstEigenvalue/Inequalities/CohomogeneityOne.lean) `isLeast_dim_of_arc`, `isLeast_dim_of_exchange` |
 | M10 | **$O(k)\times O(k)\times O(k)$-invariant hypersurfaces, $S_3$ symmetry** | $\lambda_1 = n$ (conditional) | embedded closed profile curve with two mirror symmetries; existence checked numerically for $p \le 4$ | [`ThreeFactor`](YauFirstEigenvalue/Inequalities/ThreeFactor.lean) `ClosedProfile.isLeast_dim_of_permutations` |
+| M11 | **Pinching and two convex shadows** | $-c_2\le\kappa\le c_1$; both radii are concave in the height | $O(k_1)\times O(k_2)$-invariant arc that crosses the equator once | [`PinchedProfile`](YauFirstEigenvalue/Inequalities/PinchedProfile.lean) `pinched_of_arc`, [`PolarBody`](YauFirstEigenvalue/Inequalities/PolarBody.lean) `convex_shadows` |
+| M12 | **Polyhedral Clifford tori** | discrete $\lambda_1 = 1$ for every $N\times M$ grid | none ($N, M\ge 3$) | [`PolyhedralNets`](YauFirstEigenvalue/Inequalities/PolyhedralNets.lean) `duoprismNet_gap` |
 
 **How to read the ladder at the top.** Each bar is what is known about $\lambda_1/n$ for a
 class of hypersurfaces. Blue is unconditional, amber depends on named hypotheses, and green is
@@ -217,6 +219,26 @@ I have not established that the result is new.
 Details: [results_three/THREE_FACTOR_REPORT.md](results_three/THREE_FACTOR_REPORT.md) · Lean:
 [`ThreeFactor`](YauFirstEigenvalue/Inequalities/ThreeFactor.lean).
 
+### Polyhedral attack: Yau's bound as an Alexandrov–Fenchel inequality
+
+If a convex body has its mixed area measure on $\Sigma$ proportional to the metric, the
+Alexandrov–Fenchel inequality is exactly $\lambda_1(\Sigma)\ge n$. For $O(k_1)\times O(k_2)$-invariant
+arcs I construct that body. It is convex because of a pinching theorem, proved in Lean: the profile
+curvature stays between the two orbit curvatures. Reflection groups give balanced polyhedral surfaces of
+genus 6 to 601 whose edge nets satisfy the equality exactly. The method also has a proven limit (on
+paper): in $S^3$ a uniformly positive stress on $\Sigma$ exists only for the great sphere and the
+Clifford torus. So this does not prove the conjecture.
+Details: [results_polyhedral/POLYHEDRAL_REPORT.md](results_polyhedral/POLYHEDRAL_REPORT.md) ·
+[interactive explorer](visuals_polyhedral/explorer.html) (download and open) ·
+[3D models](models_polyhedral).
+
+<p align="center">
+<img src="visuals_polyhedral/v1_skew_polyhedra.png" width="820">
+</p>
+<p align="center">
+<img src="visuals_polyhedral/v3_polar_bodies.png" width="410"> <img src="visuals_polyhedral/v2_duoprism_tori.png" width="410">
+</p>
+
 ### Dip hunt: does the lowest symmetric eigenvalue ever fall below n?
 
 An embedded symmetric hypersurface with an invariant eigenvalue below $n$ would disprove Yau's
@@ -255,7 +277,7 @@ Lean: [`SymmetryReduction`](YauFirstEigenvalue/Categorical/SymmetryReduction.lea
 A proof is only as good as its statement. [`verify/Headline.lean`](verify/Headline.lean)
 restates the headline theorems with every hypothesis visible, and closes each restatement with
 the library theorem. [`scripts/verify_headline.sh`](scripts/verify_headline.sh) fails CI unless
-all 26 depend only on Lean's three standard axioms. Gaps are stated openly. For example, M5
+all 35 depend only on Lean's three standard axioms. Gaps are stated openly. For example, M5
 takes the integrated Reilly inequality as the field `h_reilly_selected`, and M8 assumes the
 Tang–Yan bound.
 
@@ -358,11 +380,15 @@ python3 numerics/dip_hunt.py && python3 numerics/dip_rigorous.py && python3 nume
 python3 scripts/render_readme_figures.py && python3 numerics/make_figures.py && python3 -m unittest tests.test_aide2
 ```
 
+```bash
+python3 numerics/polyhedral_yau.py && python3 -m unittest tests.test_polyhedral  # polyhedral attack
+```
+
 ## Repository layout
 
 | Path | Contents |
 | :--- | :--- |
-| `YauFirstEigenvalue/` | the core Lean 4 library (54 modules, all built in CI) |
+| `YauFirstEigenvalue/` | the core Lean 4 library (57 modules, all built in CI) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, headline audit and README figure renderer |
 | `src/`, `tests/` | the AIDE² two-loop prover and its tests |
@@ -372,6 +398,7 @@ python3 scripts/render_readme_figures.py && python3 numerics/make_figures.py && 
 | `benchmarks/`, `results/` | the kernel-verification log and numerical results (JSON) |
 | `results_cohom1/`, `results_three/` | the attack reports and JSON results ([cohomogeneity-one](results_cohom1/COHOMOGENEITY_ONE_REPORT.md), [three-factor](results_three/THREE_FACTOR_REPORT.md)) |
 | `results_dip/`, `visuals_dip/` | the dip hunt: [report](results_dip/DIP_HUNT_REPORT.md), data, certificates, figures and 3D explorer |
+| `results_polyhedral/`, `visuals_polyhedral/`, `models_polyhedral/` | the polyhedral attack: [report](results_polyhedral/POLYHEDRAL_REPORT.md), figures, explorer and printable 3D models |
 | `plans/` | the agent search trees and verified proof snapshots |
 | `docs/` | the [write-up](docs/WRITEUP.md) and figures |
 | `REPORT.md` | the full mathematical report, module by module |
@@ -386,6 +413,8 @@ The conjecture **is not proved** here in general. This repository contains:
   statement about the equations into which their Laplacian separates (not peer reviewed);
 - a conditional extension to three factors with no invariant coordinate: $\lambda_1 = n$ for embedded
   closed curves with two mirror symmetries, whose existence is checked numerically for $p \le 4$;
+- for the arcs in the first family, a curvature pinching theorem and two convex shadows; and exact
+  polyhedral versions of the equality for torus grids and type-A root polytopes;
 - both ends of the window $n/2 \le \lambda_1 \le n$, with their inputs named;
 - structural constraints on any counterexample;
 - a record of which routes cannot work.

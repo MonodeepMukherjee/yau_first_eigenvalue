@@ -19,6 +19,8 @@ import YauFirstEigenvalue.Inequalities.SectionCriterion
 import YauFirstEigenvalue.Inequalities.CohomogeneityOne
 import YauFirstEigenvalue.Inequalities.ThreeFactor
 import YauFirstEigenvalue.Categorical.SymmetryReduction
+import YauFirstEigenvalue.Inequalities.PolarBody
+import YauFirstEigenvalue.Inequalities.PolyhedralNets
 
 open MeasureTheory Filter Topology Module
 
@@ -380,6 +382,77 @@ example {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 end Categorical
 
+/-! ### Polyhedral layer: pinching, convex shadows, polar body, nets
+
+`Σⁿ ⊂ Sⁿ⁺¹` minimal with symmetry `O(p+1) × O(q+1)`, `p, q ≥ 1`. The profile curve is an arc that
+meets the axes transversally at both ends (`ends`) and crosses the equator once (`hcross`; true for
+embedded arcs by the two-piece property). -/
+section Polyhedral
+
+open Set YauFirstEigenvalue.PolyhedralNets
+
+/-- **Pinching.** The curvature `κ` of the profile curve lies between the orbit curvatures
+`-ν₀/γ₀` and `-ν₁/γ₁`. -/
+example
+    (p q : ℕ) (hp : p ≠ 0) (hq : q ≠ 0) (L : ℝ) (γ T ν : Fin 3 → ℝ → ℝ) (L_pos : 0 < L)
+    (γ_cont : ∀ i, ContinuousOn (γ i) (Icc 0 L)) (T_cont : ∀ i, ContinuousOn (T i) (Icc 0 L))
+    (pos : ∀ i, ![p, q, 0] i ≠ 0 → ∀ s ∈ Ioo 0 L, 0 < γ i s)
+    (frame : ∀ s ∈ Ioo 0 L, ∀ i j,
+      γ i s * γ j s + T i s * T j s + ν i s * ν j s = if i = j then 1 else 0)
+    (γ_deriv : ∀ i, ∀ s ∈ Ioo 0 L, HasDerivAt (γ i) (T i s) s)
+    (T_deriv : ∀ i, ∀ s ∈ Ioo 0 L, HasDerivAt (T i)
+      (-γ i s + (∑ j, (![p, q, 0] j : ℕ) * ν j s / γ j s) * ν i s) s)
+    (ends : ∀ e ∈ ({0, L} : Set ℝ), γ 2 e ≠ 0 ∧
+      ((γ 0 e = 0 ∧ T 0 e ≠ 0 ∧ γ 1 e ≠ 0) ∨ (γ 1 e = 0 ∧ T 1 e ≠ 0 ∧ γ 0 e ≠ 0)))
+    (c : ℝ) (hc : c ∈ Ioo 0 L) (hcross : ∀ s ∈ Ioo 0 c, ∀ t ∈ Ioo c L, γ 2 s * γ 2 t < 0) :
+    ∀ s ∈ Ioo 0 L,
+      ((∑ j, (![p, q, 0] j : ℕ) * ν j s / γ j s) - -ν 0 s / γ 0 s) *
+        ((∑ j, (![p, q, 0] j : ℕ) * ν j s / γ j s) - -ν 1 s / γ 1 s) ≤ 0 := by
+  let C : YauFirstEigenvalue.CohomogeneityOne.MinimalProfile ![p, q, 0] L :=
+    ⟨γ, T, ν, L_pos, γ_cont, T_cont, pos, frame, γ_deriv, T_deriv⟩
+  exact C.pinched_of_arc hp hq (ends 0 (by simp)) (ends L (by simp)) ⟨c, hc, hcross⟩
+
+/-- **Two convex shadows.** Both radii are concave functions of the height. -/
+example
+    (p q : ℕ) (hp : p ≠ 0) (hq : q ≠ 0) (L : ℝ) (γ T ν : Fin 3 → ℝ → ℝ) (L_pos : 0 < L)
+    (γ_cont : ∀ i, ContinuousOn (γ i) (Icc 0 L)) (T_cont : ∀ i, ContinuousOn (T i) (Icc 0 L))
+    (pos : ∀ i, ![p, q, 0] i ≠ 0 → ∀ s ∈ Ioo 0 L, 0 < γ i s)
+    (frame : ∀ s ∈ Ioo 0 L, ∀ i j,
+      γ i s * γ j s + T i s * T j s + ν i s * ν j s = if i = j then 1 else 0)
+    (γ_deriv : ∀ i, ∀ s ∈ Ioo 0 L, HasDerivAt (γ i) (T i s) s)
+    (T_deriv : ∀ i, ∀ s ∈ Ioo 0 L, HasDerivAt (T i)
+      (-γ i s + (∑ j, (![p, q, 0] j : ℕ) * ν j s / γ j s) * ν i s) s)
+    (ends : ∀ e ∈ ({0, L} : Set ℝ), γ 2 e ≠ 0 ∧
+      ((γ 0 e = 0 ∧ T 0 e ≠ 0 ∧ γ 1 e ≠ 0) ∨ (γ 1 e = 0 ∧ T 1 e ≠ 0 ∧ γ 0 e ≠ 0)))
+    (c : ℝ) (hc : c ∈ Ioo 0 L) (hcross : ∀ s ∈ Ioo 0 c, ∀ t ∈ Ioo c L, γ 2 s * γ 2 t < 0) :
+    ∃ f g : ℝ → ℝ, ConcaveOn ℝ (γ 2 '' Icc 0 L) f ∧ ConcaveOn ℝ (γ 2 '' Icc 0 L) g ∧
+      ∀ s ∈ Icc 0 L, γ 0 s = f (γ 2 s) ∧ γ 1 s = g (γ 2 s) := by
+  let C : YauFirstEigenvalue.CohomogeneityOne.MinimalProfile ![p, q, 0] L :=
+    ⟨γ, T, ν, L_pos, γ_cont, T_cont, pos, frame, γ_deriv, T_deriv⟩
+  exact C.convex_shadows hp hq (ends 0 (by simp)) (ends L (by simp)) ⟨c, hc, hcross⟩
+
+/-- **Root polytopes**, in every dimension: vertices `(eᵢ - eⱼ)/√2`, arcs of length `π/3`. The
+vertex form is nonnegative on functions of mean zero, and zero exactly on the coordinates. -/
+example (N : ℕ) (f : {v : Fin N × Fin N // v.1 ≠ v.2} → ℝ) (hf : ∑ v, f v = 0) :
+    0 ≤ (rootNet N).form f ∧
+      ((rootNet N).form f = 0 ↔ ∃ a : Fin N → ℝ, ∀ v, f v = a ⬝ᵥ (rootNet N).X v) :=
+  rootNet_gap f hf
+
+/-- **Polyhedral Clifford tori**: the `N × M` grid on a torus of radii `x, y` in `S³`. -/
+example (N M : ℕ) [NeZero N] [NeZero M] (hN : 3 ≤ N) (hM : 3 ≤ M) (x y : ℝ)
+    (h : x ^ 2 + y ^ 2 = 1) : (duoprismNet N M h).Stationary ∧
+      ∀ f : ZMod N × ZMod M → ℝ, ∑ v, f v = 0 → 0 ≤ (duoprismNet N M h).form f :=
+  ⟨duoprismNet_stationary h hN hM, duoprismNet_gap h hN hM⟩
+
+/-- **Countermodel**: two triangles in orthogonal planes with all 15 arcs. Stationary for all
+weights; one negative direction iff `ω₁ ω₂ ≤ ω₃²`. -/
+example (ω₁ ω₂ ω₃ : ℝ) (h₁ : 0 < ω₁) (h₂ : 0 ≤ ω₂) (h₃ : 0 ≤ ω₃) :
+    (triangleNet h₁.le h₂ h₃).Stationary ∧
+      ((triangleNet h₁.le h₂ h₃).IndexOne ↔ ω₁ * ω₂ ≤ ω₃ ^ 2) :=
+  ⟨triangleNet_stationary h₁.le h₂ h₃, triangleNet_indexOne_iff h₁.le h₂ h₃ h₁⟩
+
+end Polyhedral
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -408,3 +481,10 @@ end Categorical
 #print axioms YauFirstEigenvalue.CohomogeneityOne.ClosedProfile.isLeast_dim_of_permutations
 #print axioms YauFirstEigenvalue.Categorical.gap_iff_sectors
 #print axioms YauFirstEigenvalue.Categorical.gap_iff_gap_invariant
+#print axioms YauFirstEigenvalue.CohomogeneityOne.MinimalProfile.pinched_of_arc
+#print axioms YauFirstEigenvalue.CohomogeneityOne.MinimalProfile.convex_shadows
+#print axioms YauFirstEigenvalue.CohomogeneityOne.MinimalProfile.exists_polar_body
+#print axioms YauFirstEigenvalue.PolyhedralNets.rootNet_gap
+#print axioms YauFirstEigenvalue.PolyhedralNets.duoprismNet_gap
+#print axioms YauFirstEigenvalue.PolyhedralNets.triangleNet_indexOne_iff
+#print axioms YauFirstEigenvalue.CohomogeneityOne.MinimalProfile.clifford_hypotheses
