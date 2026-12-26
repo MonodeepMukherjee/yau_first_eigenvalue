@@ -9,6 +9,7 @@ from scipy.sparse.linalg import eigsh
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "numerics"))
+import doubling_yau as dy  # noqa: E402
 import gluing_yau as gy  # noqa: E402
 
 DATA = json.loads((ROOT / "results_gluing" / "gluing.json").read_text())
@@ -74,6 +75,22 @@ class Gluing(unittest.TestCase):
             five = [r["lam"][5] for r in D["surfaces"] if r["k"] == k]
             self.assertTrue(all(a > b > 4 for a, b in zip(five, five[1:])))
             self.assertLess(five[-1], 4.02)
+
+    def test_stacks(self):
+        """Ordered balanced heights: 4 is the smallest nonzero coupling eigenvalue.  Unordered: it is not."""
+        rng = np.random.default_rng(1)
+        for n in range(2, 9):
+            h = np.cumsum(rng.uniform(0.1, 1, n))
+            c, e = dy.couplings(h - h.mean())
+            self.assertGreater(c.min(), 0)
+            np.testing.assert_allclose(e[:2], [0, 4], atol=1e-9)
+        np.testing.assert_allclose(dy.couplings(np.array([1.0, -2, 1]))[1], [0, 4 / 3, 4], atol=1e-9)
+
+    def test_doubling(self):
+        r = dy.doubling((5, 12))
+        self.assertTrue(r["embedded"])
+        np.testing.assert_allclose(r["lam"][:5], [0, 2, 2, 2, 2], atol=5e-3)
+        self.assertGreater(r["odd"], 4)
 
     def test_saved_results(self):
         self.assertEqual(len(DATA["surfaces"]), 16)

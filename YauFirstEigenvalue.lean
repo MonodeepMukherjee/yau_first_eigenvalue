@@ -60,6 +60,7 @@ public import YauFirstEigenvalue.Inequalities.GapTransfer
 public import YauFirstEigenvalue.Inequalities.HessianGap
 public import YauFirstEigenvalue.Inequalities.GluingGap
 public import YauFirstEigenvalue.Inequalities.HalfTorusPencil
+public import YauFirstEigenvalue.Inequalities.StackGap
 public import YauFirstEigenvalue.Inequalities.LawsonTau
 public import YauFirstEigenvalue.Inequalities.LawsonTauCone
 public import YauFirstEigenvalue.Inequalities.LawsonTauExistence

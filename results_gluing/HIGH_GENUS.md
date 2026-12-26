@@ -84,7 +84,8 @@ Hence λ₁ = 2, with the coordinates as its eigenspace. ∎
   multiplicity 4. Gluing counterexamples in the limit of many tunnels would need a limit W with λ₁ < 2, or with more than
   four eigenvalues ≤ 2. By Theorem 1 of the [gluing report](GLUING_REPORT.md), balanced half-tori rule out the first.
 * **Embeddedness enters only through multiplicity one.** For doublings the sheets converge with multiplicity two, a fifth low
-  function appears (+1 on one sheet, −1 on the other), and the neck size decides. That case needs a different argument.
+  function appears (+1 on one sheet, −1 on the other), and the neck size decides. That case needs a different
+  argument: see [STACKS.md](STACKS.md).
 * **It is not effective.** l₀ is not computed. The numerics suggest that l₀ = 1.
 
 | l **[numerics]** | 1 | 2 | 3 | 4 | 5 | 6 | limit |

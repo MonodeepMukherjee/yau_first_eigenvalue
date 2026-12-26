@@ -153,3 +153,5 @@
 {"time": "2026-12-26T14:36:17", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 7.8, "first_error": ""}
 {"time": "2026-12-26T15:50:21", "module": "YauFirstEigenvalue.Inequalities.GluingGap", "file": "YauFirstEigenvalue/Inequalities/GluingGap.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 8.2, "first_error": ""}
 {"time": "2026-12-26T15:50:32", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 11.1, "first_error": ""}
+{"time": "2026-12-26T16:13:51", "module": "YauFirstEigenvalue.Inequalities.StackGap", "file": "YauFirstEigenvalue/Inequalities/StackGap.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 8.9, "first_error": ""}
+{"time": "2026-12-26T16:14:03", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 11.5, "first_error": ""}

@@ -4,8 +4,8 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in spectral geometry.**
 
-`72 core Lean modules` · `17,500+ lines` · `850+ theorems` · `0 sorry` · `0 axiom` ·
-`76 headline theorems axiom-audited in CI` · `273 commits in 12 days`
+`73 core Lean modules` · `17,500+ lines` · `850+ theorems` · `0 sorry` · `0 axiom` ·
+`79 headline theorems axiom-audited in CI` · `273 commits in 12 days`
 
 [![CI](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -39,7 +39,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read all 72 modules. These files carry the main results, about 500 lines in all:
+You don't need to read all 73 modules. These files carry the main results, about 500 lines in all:
 
 | # | File | Why read it |
 | :-: | :--- | :--- |
@@ -346,6 +346,9 @@ surfaces would be candidates for counterexamples.
 - **High genus is safe (limit in Lean, passage to the limit on paper).** The crossing tori have no eigenvalue between 2 and 4.
   So glued surfaces with enough tunnels have $\lambda_1 = 2$, under stated assumptions on how they converge:
   [HIGH_GENUS.md](results_gluing/HIGH_GENUS.md).
+- **Stacked sheets are safe because they are ordered (limit in Lean).** For any number of stacked Clifford tori, balance and
+  the order of the sheets exclude eigenvalues in $(0, 2)$. Without the order there is a counterexample in the limit, with
+  $4/3 < 2$: [STACKS.md](results_gluing/STACKS.md).
 - **Thin necks are safe too (matched asymptotics).** Balance gives a doubled Clifford torus necks of radius
   $\tau \approx e^{-m^2/4\pi}/m$, far above the size at which $\lambda_1$ would drop below 2.
 
@@ -513,7 +516,7 @@ python3 numerics/index_yau.py && python3 -m unittest tests.test_index_yau  # ind
 
 | Path | Contents |
 | :--- | :--- |
-| `YauFirstEigenvalue/` | the core Lean 4 library (72 modules, all built in CI) |
+| `YauFirstEigenvalue/` | the core Lean 4 library (73 modules, all built in CI) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, headline audit and README figure renderer |
 | `src/`, `tests/` | the AIDE² two-loop prover and its tests |

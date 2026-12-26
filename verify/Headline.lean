@@ -28,6 +28,7 @@ import YauFirstEigenvalue.Inequalities.GapTransfer
 import YauFirstEigenvalue.Inequalities.HessianGap
 import YauFirstEigenvalue.Inequalities.GluingGap
 import YauFirstEigenvalue.Inequalities.HalfTorusPencil
+import YauFirstEigenvalue.Inequalities.StackGap
 import YauFirstEigenvalue.Inequalities.LawsonTau
 import YauFirstEigenvalue.Inequalities.LawsonTauImmersion
 import YauFirstEigenvalue.Inequalities.LawsonTauSharp
@@ -700,6 +701,17 @@ example (k : ℕ) (hk : 0 < k) (j : ℤ) (lam : ℝ) (u v : Fin (2 * k) → ℝ 
     (hne : ∃ a y, u a y ≠ 0) (h0 : 0 < lam) (hlt : lam < 4) : lam = 2 ∧ (j = 1 ∨ j = -1) :=
   YauFirstEigenvalue.Pencil.clifford_gap k hk ⟨h1, h2, h3, h4, h5, h6⟩ hne h0 hlt
 
+/-- **Spectral gap of stacked Clifford tori.** `N + 1` ordered sheets with couplings `c`, balanced by
+`L h = 4 h`: on the Fourier mode `(p, q)` an eigenvalue below `4` is `0` or `2`. -/
+example (N : ℕ) (c h : ℕ → ℝ) (h0 : c 0 = 0) (hN : c (N + 1) = 0) (hc : ∀ i < N, 0 < c (i + 1))
+    (hh : ∀ i < N, h i < h (i + 1))
+    (hbal : ∀ i ≤ N, c i * (h i - h (i - 1)) + c (i + 1) * (h i - h (i + 1)) = 4 * h i)
+    (p q : ℤ) (lam : ℝ) (u : ℕ → ℝ)
+    (hmode : ∀ i ≤ N, 2 * ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) * u i
+      + (c i * (u i - u (i - 1)) + c (i + 1) * (u i - u (i + 1))) = lam * u i)
+    (hne : ∃ i ≤ N, u i ≠ 0) (hlt : lam < 4) : (lam = 0 ∨ lam = 2) ∧ ∀ i ≤ N, u i = u 0 :=
+  YauFirstEigenvalue.Stack.stack_clifford h0 hN hc hh hbal hmode hne hlt
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -776,3 +788,6 @@ example (k : ℕ) (hk : 0 < k) (j : ℤ) (lam : ℝ) (u v : Fin (2 * k) → ℝ 
 #print axioms YauFirstEigenvalue.Pencil.clifford_gap
 #print axioms YauFirstEigenvalue.Pencil.Mode.eq_coordinates
 #print axioms YauFirstEigenvalue.Pencil.eventually_first_eigenvalue_eq_two
+#print axioms YauFirstEigenvalue.Stack.chain_gap
+#print axioms YauFirstEigenvalue.Stack.stack_clifford
+#print axioms YauFirstEigenvalue.Stack.unordered_stack

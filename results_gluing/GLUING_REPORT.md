@@ -170,7 +170,8 @@ solution m²/log(1/(mτ)) is 14.16 at m = 10 and 12.92 at m = 20, on the way to 
 **What this means for Yau.** The dangerous function on a doubling is +1 on one sheet and −1 on the other. The thinner
 the necks, the smaller its eigenvalue. In the same model, the eigenvalue at the balanced waist is |A|² + 2 = 4. It would
 drop to 2 only at τ ≈ m·τ<sub>balanced</sub>². For m = 10 that is 3.0·10⁻⁸, while balance gives 8.6·10⁻⁵. So balance
-protects doublings too. This agrees with the theorem of Kapouleas and McGrath.
+protects doublings too. This agrees with the theorem of Kapouleas and McGrath. Computed doublings and any number of sheets
+are treated in [STACKS.md](STACKS.md).
 
 ## 6. What was learned
 
