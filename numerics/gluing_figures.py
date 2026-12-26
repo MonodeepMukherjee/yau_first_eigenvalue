@@ -166,7 +166,7 @@ def canvas(title, sub):
 def board(items, ncol, title, sub, name):
     """A grid of (view, title, subtitle), 7680 x 4320 pixels."""
     nrow = len(items) // ncol
-    w, top, text = W8 // ncol, 430, 160
+    w, top, text = W8 // ncol, 430, 210
     h = (H8 - top) // nrow - text
     fig = canvas(title, sub)
     for n, (im, (_, t, st)) in enumerate(zip(shots([i[0] for i in items], w - 60, h), items)):
@@ -174,8 +174,8 @@ def board(items, ncol, title, sub, name):
         a = fig.add_axes([x / W8, y / H8, (w - 60) / W8, h / H8])
         a.imshow(im, interpolation="none")
         a.axis("off")
-        fig.text((x + 60) / W8, (y + h + 105) / H8, t, fontsize=36, va="center")
-        fig.text((x + 60) / W8, (y + h + 35) / H8, st, fontsize=25, va="center", color=DIM)
+        fig.text((x + 60) / W8, (y + h + 145) / H8, t, fontsize=36, va="center")
+        fig.text((x + 60) / W8, (y + h + 50) / H8, st, fontsize=25, va="center", color=DIM)
     save(fig, name)
 
 

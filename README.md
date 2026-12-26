@@ -4,8 +4,8 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in spectral geometry.**
 
-`69 core Lean modules` · `16,500+ lines` · `830+ theorems` · `0 sorry` · `0 axiom` ·
-`66 headline theorems axiom-audited in CI` · `273 commits in 12 days`
+`70 core Lean modules` · `17,000+ lines` · `840+ theorems` · `0 sorry` · `0 axiom` ·
+`69 headline theorems axiom-audited in CI` · `273 commits in 12 days`
 
 [![CI](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -25,7 +25,9 @@
 >   counterexample. A three-factor family with no invariant coordinate gives $\lambda_1 = n$ under two
 >   mirror symmetries, checked numerically for small $p$. On
 >   [Lawson's surfaces $\tau_{m,k}$](#ruled-surface-attack-lawsons-minimal-tori-and-klein-bottles),
->   $\lambda_1 = 2$ exactly for the embedded member. The conjecture itself remains open.
+>   $\lambda_1 = 2$ exactly for the embedded member. For
+>   [glued half-tori](#gluing-attack-desingularized-clifford-tori), $\lambda_1 = 2$ exactly when the forces
+>   balance. The conjecture itself remains open.
 > - **Trust:** every headline theorem is restated in full in [`verify/Headline.lean`](verify/Headline.lean)
 >   and `#print axioms`-audited in CI. Its dependencies are only `propext`,
 >   `Classical.choice` and `Quot.sound`.
@@ -37,7 +39,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read all 69 modules. These files carry the main results, about 500 lines in all:
+You don't need to read all 70 modules. These files carry the main results, about 500 lines in all:
 
 | # | File | Why read it |
 | :-: | :--- | :--- |
@@ -328,6 +330,35 @@ and [27 models](models_lawson_tau), nine of them printable.
 <a href="visuals_lawson_tau/t3_inside_the_sphere.jpg"><img src="visuals_lawson_tau/preview/t3_inside_the_sphere.jpg" width="820"></a>
 </p>
 
+### Gluing attack: desingularized Clifford tori
+
+Gluing constructions turn crossing minimal surfaces into embedded ones of high genus. Those of Choe–Soret and
+Kapouleas–Wiygul start from $k$ Clifford tori through two common great circles and have no mirror symmetry, so the
+usual reflection proof of $\lambda_1 = 2$ does not apply. If the crossing tori had $\lambda_1 < 2$, the glued
+surfaces would be candidates for counterexamples.
+
+- **Force balance is Yau's equality (Lean).** Half-tori glued along both circles, with mean force $S$, have
+  $\lambda_1 = 1 + \left(\tfrac{2}{\pi}\arccos|S|\right)^2$. This fills the whole window $[1, 2]$, and it equals 2
+  **if and only if** $S = 0$. But $S = 0$ is what a gluing construction needs. The unions that violate Yau's equality
+  are exactly those that cannot be glued.
+- **Sixteen embedded surfaces, genus 9 to 81 (numerics).** Each has $\lambda_1 = 2$ with multiplicity 4, and the
+  next eigenvalue is above 4.
+- **Thin necks are safe too (matched asymptotics).** Balance gives a doubled Clifford torus necks of radius
+  $\tau \approx e^{-m^2/4\pi}/m$, far above the size at which $\lambda_1$ would drop below 2.
+
+This **neither proves nor disproves the conjecture**. Separation of variables and the passage to the limit are not
+formalized. Details: [results_gluing/GLUING_REPORT.md](results_gluing/GLUING_REPORT.md) · Lean:
+[`HalfTorusPencil`](YauFirstEigenvalue/Inequalities/HalfTorusPencil.lean) · 3D:
+[`visuals_gluing/explorer.html`](visuals_gluing/explorer.html) (download and open in a browser) and
+[16 models](models_gluing). Click a picture for 8K.
+
+<p align="center">
+<a href="visuals_gluing/01_genus81_8k.jpg"><img src="visuals_gluing/previews/01_genus81.jpg" width="820"></a><br>
+<a href="visuals_gluing/04_tori_to_surfaces_8k.jpg"><img src="visuals_gluing/previews/04_tori_to_surfaces.jpg" width="820"></a><br>
+<img src="visuals_gluing/gluing.gif" width="380">
+<a href="visuals_gluing/07_force_balance_8k.png"><img src="visuals_gluing/previews/07_force_balance.jpg" width="432"></a>
+</p>
+
 ### Statement fidelity
 
 A proof is only as good as its statement. [`verify/Headline.lean`](verify/Headline.lean)
@@ -448,11 +479,15 @@ python3 numerics/poincare_sphere.py surfaces && python3 -m unittest tests.test_p
 python3 numerics/lawson_tau.py && python3 -m unittest tests.test_lawson_tau  # ruled-surface attack
 ```
 
+```bash
+python3 numerics/gluing_yau.py && python3 -m unittest tests.test_gluing_yau  # gluing attack
+```
+
 ## Repository layout
 
 | Path | Contents |
 | :--- | :--- |
-| `YauFirstEigenvalue/` | the core Lean 4 library (69 modules, all built in CI) |
+| `YauFirstEigenvalue/` | the core Lean 4 library (70 modules, all built in CI) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, headline audit and README figure renderer |
 | `src/`, `tests/` | the AIDE² two-loop prover and its tests |
@@ -465,6 +500,7 @@ python3 numerics/lawson_tau.py && python3 -m unittest tests.test_lawson_tau  # r
 | `results_polyhedral/`, `visuals_polyhedral/`, `models_polyhedral/` | the polyhedral attack: [report](results_polyhedral/POLYHEDRAL_REPORT.md), figures, explorer and printable 3D models |
 | `results_poincare/`, `visuals_poincare/`, `models_poincare/` | the Poincaré attack: [report](results_poincare/POINCARE_REPORT.md), 8K figures and 3D models |
 | `results_lawson_tau/`, `visuals_lawson_tau/`, `models_lawson_tau/` | the ruled-surface attack: [report](results_lawson_tau/LAWSON_TAU_REPORT.md), figures, animation, explorer and 3D models |
+| `results_gluing/`, `visuals_gluing/`, `models_gluing/` | the gluing attack: [report](results_gluing/GLUING_REPORT.md), 8K figures, animation, explorer and 3D models |
 | `plans/` | the agent search trees and verified proof snapshots |
 | `docs/` | the [write-up](docs/WRITEUP.md) and figures |
 | `REPORT.md` | the full mathematical report, module by module |
@@ -484,6 +520,8 @@ The conjecture **is not proved** here in general. This repository contains:
 - on Lawson's family $\tau_{m,k}$, $\lambda_1 = 2$ exactly for the embedded member and $\lambda_1 < 1$
   otherwise; and $\lambda_1 \ge 2$ for embedded minimal tori in cone spheres exactly up to cone angle
   $2\pi$ (not peer reviewed);
+- for half-tori glued along two great circles, $\lambda_1 = 2$ exactly when the forces balance, as a statement
+  about the separated equations (not peer reviewed);
 - both ends of the window $n/2 \le \lambda_1 \le n$, with their inputs named;
 - structural constraints on any counterexample;
 - a record of which routes cannot work.

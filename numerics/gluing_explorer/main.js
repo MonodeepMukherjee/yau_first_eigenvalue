@@ -118,8 +118,10 @@ function place() {
       pts.push(project(...q, new THREE.Vector3()));
     }
     const far = state.open && pts.some(q => q.length() > 5);       // the circle through the pole is a line
-    const curve = far ? new THREE.LineCurve3(...[-1, 1].map(s => pts.reduce((a, b) => a.length() < b.length() ? a : b).clone()
-      .add(pts.reduce((a, b) => a.length() > b.length() ? a : b).clone().normalize().multiplyScalar(s * CLIP * 1.06))))
+    const len = q => q.length(), ok = pts.filter(q => len(q) < 20);
+    const near = ok.reduce((a, b) => len(a) < len(b) ? a : b), out = ok.reduce((a, b) => len(a) > len(b) ? a : b);
+    const dir = out.clone().sub(near).normalize().multiplyScalar(CLIP * 1.06);
+    const curve = far ? new THREE.LineCurve3(near.clone().sub(dir), near.clone().add(dir))
       : new THREE.CatmullRomCurve3(pts, true);
     const t = new THREE.Mesh(new THREE.TubeGeometry(curve, 600, 0.011, 10, !far),
       new THREE.MeshBasicMaterial({ color: c, toneMapped: false }));
