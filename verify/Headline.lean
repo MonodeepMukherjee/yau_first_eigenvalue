@@ -25,6 +25,7 @@ import YauFirstEigenvalue.Inequalities.PoincareBall
 import YauFirstEigenvalue.Inequalities.PerfectSymmetry
 import YauFirstEigenvalue.Inequalities.GapTransfer
 import YauFirstEigenvalue.Inequalities.HessianGap
+import YauFirstEigenvalue.Inequalities.HalfTorusPencil
 import YauFirstEigenvalue.Inequalities.LawsonTau
 import YauFirstEigenvalue.Inequalities.LawsonTauImmersion
 import YauFirstEigenvalue.Inequalities.LawsonTauSharp
@@ -630,6 +631,35 @@ example {m k : ℝ} (hk : 0 < k) (hkm : k < m) (y : ℝ) :
 
 end LawsonTau
 
+/-- **Force balance decides Yau's equality on pencils of half-tori** `{θ₂ = θ₁ + φ a}`, `w a > 0`
+times each, glued along two great circles. `lam` is an eigenvalue if for some sector `j` there are
+functions `u a ≠ 0` with `-u'' + j² u = lam u`, continuous and with balanced derivatives at both
+circles. The least positive one is `1 + ((2 / π) arccos (|S| / W))²` with `S = ∑ w a e^{i φ a}`. -/
+example {ι : Type} [Fintype ι] [Nonempty ι] (w φ : ι → ℝ) (hw : ∀ a, 0 < w a) :
+    IsLeast {lam : ℝ | 0 < lam ∧ ∃ (j : ℤ) (u v : ι → ℝ → ℂ),
+        ((∀ a y, HasDerivAt (u a) (v a y) y) ∧
+          (∀ a y, HasDerivAt (v a) (((j ^ 2 - lam : ℝ) : ℂ) * u a y) y) ∧
+          (∃ A, ∀ a, u a 0 = A) ∧
+          (∃ B, ∀ a, u a (Real.pi / 2) = B * Complex.exp (j * φ a * Complex.I)) ∧
+          ∑ a, w a * v a 0 = 0 ∧
+          ∑ a, w a * Complex.exp (-(j * φ a * Complex.I)) * v a (Real.pi / 2) = 0) ∧
+        ∃ a y, u a y ≠ 0}
+      (1 + (2 / Real.pi * Real.arccos
+        (‖∑ a, w a * Complex.exp (((1 : ℤ) : ℂ) * φ a * Complex.I)‖ / ∑ a, w a)) ^ 2) := by
+  have h := YauFirstEigenvalue.Pencil.isLeast_pencil (φ := φ) hw
+  refine ⟨⟨h.1.1, ?_⟩, fun lam ⟨h0, j, u, v, ⟨h1, h2, h3, h4, h5, h6⟩, hne⟩ =>
+    h.2 ⟨h0, j, u, v, ⟨h1, h2, h3, h4, h5, h6⟩, hne⟩⟩
+  obtain ⟨j, u, v, hm, hne⟩ := h.1.2
+  exact ⟨j, u, v, ⟨hm.deriv, hm.deriv₂, hm.left, hm.right, hm.kirchhoff_left,
+    hm.kirchhoff_right⟩, hne⟩
+
+/-- It is Yau's value `2` iff the force `∑ w a e^{i φ a}` vanishes. -/
+example {ι : Type} [Fintype ι] [Nonempty ι] (w φ : ι → ℝ) (hw : ∀ a, 0 < w a) :
+    1 + (2 / Real.pi * Real.arccos
+        (‖∑ a, w a * Complex.exp (((1 : ℤ) : ℂ) * φ a * Complex.I)‖ / ∑ a, w a)) ^ 2 = 2 ↔
+      ∑ a, w a * Complex.exp (φ a * Complex.I) = 0 :=
+  YauFirstEigenvalue.Pencil.pencil_eq_two_iff hw
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -696,3 +726,6 @@ end LawsonTau
 #print axioms YauFirstEigenvalue.LawsonTau.firstEigenvalue_cone_eq_two_iff
 #print axioms YauFirstEigenvalue.LawsonTau.le_firstEigenvalue_cone
 #print axioms YauFirstEigenvalue.LawsonTau.Eigenfunction.two_le_of_invariant
+#print axioms YauFirstEigenvalue.Pencil.isLeast_pencil
+#print axioms YauFirstEigenvalue.Pencil.pencil_eq_two_iff
+#print axioms YauFirstEigenvalue.Pencil.lamOne_clifford
