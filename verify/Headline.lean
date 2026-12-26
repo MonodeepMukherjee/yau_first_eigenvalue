@@ -551,9 +551,9 @@ example {m k : ℝ} {σ : ℝ → ℝ} :
   ⟨fun _ _ => ⟨fun ⟨h1, h2, h3, h4, h5, h6⟩ => ⟨h1, h2, h3, h4, h5, h6⟩,
     fun ⟨h1, h2, h3, h4, h5, h6⟩ => ⟨h1, h2, h3, h4, h5, h6⟩⟩, rfl⟩
 
-/-- `σ y` is `-y` for `m` even, `π - y` for `k` even and `y + π` if both are odd. The induced metric
-is `w² dx² + dy²`, and for `gcd(m, k) = 1` two points with `sin y cos y ≠ 0` have the same image
-exactly if a power of `(x, y) ↦ (x + π, σ y)` identifies them. -/
+/-- `σ y` is `-y` for `m` even, `π - y` for `k` even and `y + π` if both are odd. The induced
+metric is `w² dx² + dy²`, and for `gcd(m, k) = 1` two points with `sin y cos y ≠ 0` have the same
+image exactly if a power of `(x, y) ↦ (x + π, σ y)` identifies them. -/
 example {m k : ℕ} (hmk : m.Coprime k) :
     (∀ y, sigma m k y = if Even m then -y else if Even k then Real.pi - y else y + Real.pi) ∧
       (∀ x y, tau m k (x + Real.pi) (sigma m k y) = tau m k x y) ∧
@@ -576,22 +576,29 @@ example {m k : ℕ} (hk : 0 < k) (hkm : k ≤ m) (hmk : m.Coprime k) :
       (k < m → firstEigenvalue m k (sigma m k) < 1) :=
   ⟨firstEigenvalue_tau_eq_two_iff hk hkm hmk, firstEigenvalue_tau_lt_one hk⟩
 
-/-- **Two-sided bounds.** With `cosh F = m / k`, `a = ∫₀^{π/2} 1 / w = K / m` and
-`b = ∫₀^{π/2} w = m E`: `min (4 / m²) (tanh F / F) ≤ λ₁ ≤ 4 a / b`, and for `m ≥ 7` also
-`(4 a / b) / (1 + 4 a²) ≤ λ₁`. -/
-example {m k : ℕ} (hk : 0 < k) (hkm : k < m) {a b : ℝ}
-    (ha : a = ∫ y in 0..Real.pi / 2,
-      1 / √((m : ℝ) ^ 2 * Real.cos y ^ 2 + (k : ℝ) ^ 2 * Real.sin y ^ 2))
-    (hb : b = ∫ y in 0..Real.pi / 2,
-      √((m : ℝ) ^ 2 * Real.cos y ^ 2 + (k : ℝ) ^ 2 * Real.sin y ^ 2)) :
+/-- **Two-sided bounds** for all `m > k`. With `cosh F = m / k`, `a = ∫₀^{π/2} 1 / w = K / m`,
+`b = ∫₀^{π/2} w = m E` and `c = 4 a / b`: `λ₁` is at least
+`min (max (4 / m²) (c / (1 + 4 a²))) (tanh F / F)`, for `m ≥ 7` even at least `c / (1 + 4 a²)`. It
+is at most `c` and at most the Rayleigh quotient of `e^{iεx} cos y`, `ε = m % 2`. -/
+example {m k : ℕ} (hk : 0 < k) (hkm : k < m) {w : ℝ → ℝ} {a b c : ℝ}
+    (hw : ∀ y, w y = √((m : ℝ) ^ 2 * Real.cos y ^ 2 + (k : ℝ) ^ 2 * Real.sin y ^ 2))
+    (ha : a = ∫ y in 0..Real.pi / 2, 1 / w y) (hb : b = ∫ y in 0..Real.pi / 2, w y)
+    (hc : c = 4 * a / b) :
     (∃ F : ℝ, 0 < F ∧ Real.cosh F = m / k ∧
-      min (4 / (m : ℝ) ^ 2) (Real.tanh F / F) ≤ firstEigenvalue m k (sigma m k)) ∧
-      firstEigenvalue m k (sigma m k) ≤ 4 * a / b ∧
-      (7 ≤ m → 4 * a / b / (1 + 4 * a ^ 2) ≤ firstEigenvalue m k (sigma m k)) := by
-  subst ha hb
+      min (max (4 / (m : ℝ) ^ 2) (c / (1 + 4 * a ^ 2))) (Real.tanh F / F) ≤
+        firstEigenvalue m k (sigma m k)) ∧
+      (7 ≤ m → c / (1 + 4 * a ^ 2) ≤ firstEigenvalue m k (sigma m k)) ∧
+      firstEigenvalue m k (sigma m k) ≤ c ∧
+      firstEigenvalue m k (sigma m k) ≤
+        (∫ y in 0..2 * Real.pi,
+          w y * Real.sin y ^ 2 + ((m % 2 : ℕ) : ℝ) ^ 2 * Real.cos y ^ 2 / w y) /
+          ∫ y in 0..2 * Real.pi, w y * Real.cos y ^ 2 := by
+  obtain rfl : w = YauFirstEigenvalue.LawsonTau.w m k := funext hw
+  subst hc ha hb
   exact ⟨⟨_, angleMax_pos (Nat.cast_pos.2 hk) (Nat.cast_lt.2 hkm),
-    cosh_angleMax (Nat.cast_pos.2 hk) (Nat.cast_lt.2 hkm), le_firstEigenvalue_tau hk hkm⟩,
-    firstEigenvalue_tau_le hk hkm.le, sharp_le_firstEigenvalue_tau hk hkm⟩
+    cosh_angleMax (Nat.cast_pos.2 hk) (Nat.cast_lt.2 hkm), max_le_firstEigenvalue_tau hk hkm⟩,
+    sharp_le_firstEigenvalue_tau hk hkm, firstEigenvalue_tau_le hk hkm.le,
+    by simpa only [rayleigh, neg_sq] using firstEigenvalue_tau_le_rayleigh hk hkm⟩
 
 /-- **The cone-angle threshold.** `T_{α,β}` is the torus `(x, y) ~ (x + π, y + π)` with the metric
 `w² dx² + dy²`, `w² = α² cos² y + β² sin² y`: an embedded minimal torus in the sphere with constant
@@ -602,8 +609,16 @@ example {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) :
       (firstEigenvalue α β (fun y => y + Real.pi) = 2 ↔ max α β = 1) :=
   ⟨two_le_firstEigenvalue_cone_iff hα hβ, firstEigenvalue_cone_eq_two_iff hα hβ⟩
 
-/-- `f = arsinh (ρ cos y)`, `ρ = √(m² - k²) / k`, solves `-Δ f = tanh f` on `τ_{m,k}`:
-`w f' = -k ρ sin y` and `(w f')' = -w tanh f`. -/
+/-- **The small eigenvalues break a symmetry.** `x ↦ x + 2π / m` is the rotation
+`(z₁, z₂) ↦ (z₁, e^{2πik/m} z₂)` of order `m`, and `τ_{m,k}` is invariant under it. On the immersed
+tori (`m`, `k` odd) every eigenvalue `lam > 0` with an invariant eigenfunction is at least `2`. -/
+example {m k : ℕ} (hm : Odd m) (hk : Odd k) (hkm : k ≤ m) {lam : ℝ} {φ : ℝ → ℝ → ℝ}
+    (h : Eigenfunction m k (sigma m k) lam φ)
+    (hinv : ∀ x y, φ (x + 2 * Real.pi / m) y = φ x y) (hlam : 0 < lam) : 2 ≤ lam :=
+  h.two_le_of_invariant hm hk hkm hinv hlam
+
+/-- `f = arsinh (ρ cos y)`, `ρ = √(m² - k²) / k`, solves `-Δ f = tanh f` for the metric of
+`τ_{m,k}`: `w f' = -k ρ sin y` and `(w f')' = -w tanh f`. -/
 example {m k : ℝ} (hk : 0 < k) (hkm : k < m) (y : ℝ) :
     HasDerivAt (fun y => Real.arsinh (√(m ^ 2 - k ^ 2) / k * Real.cos y))
         (-(k * rho m k * Real.sin y) /
@@ -672,9 +687,12 @@ end LawsonTau
 #print axioms YauFirstEigenvalue.LawsonTau.firstEigenvalue_tau_eq_two_iff
 #print axioms YauFirstEigenvalue.LawsonTau.firstEigenvalue_tau_lt_one
 #print axioms YauFirstEigenvalue.LawsonTau.le_firstEigenvalue_tau
+#print axioms YauFirstEigenvalue.LawsonTau.max_le_firstEigenvalue_tau
 #print axioms YauFirstEigenvalue.LawsonTau.firstEigenvalue_tau_le
+#print axioms YauFirstEigenvalue.LawsonTau.firstEigenvalue_tau_le_rayleigh
 #print axioms YauFirstEigenvalue.LawsonTau.sharp_le_firstEigenvalue_tau
 #print axioms YauFirstEigenvalue.LawsonTau.quarterInv_le
 #print axioms YauFirstEigenvalue.LawsonTau.two_le_firstEigenvalue_cone_iff
 #print axioms YauFirstEigenvalue.LawsonTau.firstEigenvalue_cone_eq_two_iff
 #print axioms YauFirstEigenvalue.LawsonTau.le_firstEigenvalue_cone
+#print axioms YauFirstEigenvalue.LawsonTau.Eigenfunction.two_le_of_invariant

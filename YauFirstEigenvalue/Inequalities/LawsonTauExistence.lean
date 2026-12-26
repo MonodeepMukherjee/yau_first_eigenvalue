@@ -48,7 +48,7 @@ theorem exists_global_solution {E : Type*} [NormedAddCommGroup E] [NormedSpace �
       ‖(W t)⁻¹ • ∫ s in 0..t, g s‖ ≤ B / 2 := fun g B hB hg t => by
     have hi : Continuous fun s => M * (W s * B) := by fun_prop
     have h1 : ∫ s in 0..t, M * (W s * B) = B / 2 * sinh (2 * M * t) := by
-      have hd : ∀ s, HasDerivAt (fun s => B / 2 * sinh (2 * M * s)) (M * (W s * B)) s := fun s => by
+      have hd (s : ℝ) : HasDerivAt (fun s => B / 2 * sinh (2 * M * s)) (M * (W s * B)) s := by
         refine ((((hasDerivAt_id s).const_mul (2 * M)).sinh).const_mul (B / 2)).congr_deriv ?_
         simp only [id_eq, hW]
         ring

@@ -20,8 +20,12 @@ under `(x, y) ↦ (x + π, σ y)`, not zero, and `-Δ φ = lam φ` for the metri
 * `le_firstEigenvalue_tau`, `firstEigenvalue_tau_le`, `sharp_le_firstEigenvalue_tau`: with
   `a = ∫₀^{π/2} 1/w`, `b = ∫₀^{π/2} w`, `c = 4 a / b` and `cosh F = m / k`,
   `min (4 / m²) (tanh F / F) ≤ λ₁ ≤ c`, and `c / (1 + 4 a²) ≤ λ₁` for `m ≥ 7`.
+  `max_le_firstEigenvalue_tau` combines the lower bounds for all `m > k`, and
+  `firstEigenvalue_tau_le_rayleigh` is a second upper bound, the better one for small `m`.
 * `two_le_firstEigenvalue_cone_iff`: `λ₁(T_{α,β}) ≥ 2` if and only if `α ≤ 1` and `β ≤ 1`.
 * `firstEigenvalue_cone_eq_two_iff`: `λ₁(T_{α,β}) = 2` if and only if `max α β = 1`.
+* `Eigenfunction.two_le_of_invariant`: on the immersed tori `τ_{m,k}`, `m ≥ k` odd, eigenfunctions
+  with the rotational symmetry of order `m` satisfy Yau's bound `lam ≥ 2`.
 -/
 
 @[expose] public section
@@ -379,8 +383,8 @@ variable {m k : ℕ}
 /-- **Upper bound**: `λ₁(τ_{m,k}) ≤ 4 a / b = 4 K / (m² E)`. -/
 theorem firstEigenvalue_tau_le (hk : 0 < k) (hkm : k ≤ m) :
     firstEigenvalue m k (sigma m k) ≤ 4 * quarterInv m k / quarterLength m k := by
-  obtain ⟨lam, h1, h2, φ, h3⟩ := exists_eigenfunction_sharp (m := m) (k := k) (by exact_mod_cast hk)
-    (by exact_mod_cast hkm) (sigma_invariant m k)
+  obtain ⟨lam, h1, h2, φ, h3⟩ := exists_eigenfunction_sharp (m := m) (k := k)
+    (by exact_mod_cast hk) (by exact_mod_cast hkm) (sigma_invariant m k)
   exact (firstEigenvalue_le h2 h3).trans h1
 
 /-- **Lower bound**, for all `m > k`. -/
@@ -396,13 +400,29 @@ theorem sharp_le_firstEigenvalue_tau (hk : 0 < k) (hkm : k < m) (hm : 7 ≤ m) :
   le_firstEigenvalue (by exact_mod_cast hk) (by exact_mod_cast hkm.le) (sigma_invariant m k)
     fun _ _ _ _ h h1 h2 hlam => h.sharp_lower_bound hk hkm hm (deck_iff_sigma.2 ⟨h1, h2⟩) hlam
 
-/-- **`λ₁(τ_{m,k}) < 1 = n / 2` for `m > k`.** -/
-theorem firstEigenvalue_tau_lt_one (hk : 0 < k) (hkm : k < m) :
-    firstEigenvalue m k (sigma m k) < 1 := by
+/-- Both lower bounds in one, for all `m > k`: `tanh F / F` belongs to the sectors `j ≤ 1`, the
+maximum to the sectors `j ≥ 2`. -/
+theorem max_le_firstEigenvalue_tau (hk : 0 < k) (hkm : k < m) :
+    min (max (4 / (m : ℝ) ^ 2)
+      (4 * quarterInv m k / quarterLength m k / (1 + 4 * quarterInv m k ^ 2))) (neckConst m k)
+      ≤ firstEigenvalue m k (sigma m k) := by
+  have hk' : (0 : ℝ) < k := by exact_mod_cast hk
+  have hkm' : (k : ℝ) ≤ m := by exact_mod_cast hkm.le
+  refine le_firstEigenvalue hk' hkm' (sigma_invariant m k) fun j lam u v h h1 h2 hlam => ?_
+  rcases lt_or_ge j 2 with hj | hj
+  · exact (min_le_right _ _).trans (h.neck_le hk hkm (deck_iff_sigma.2 ⟨h1, h2⟩) hlam hj)
+  · refine (min_le_left _ _).trans (max_le ?_ (h.sharp_sector_le hk' hkm' h1 hj))
+    have : (2 : ℝ) ≤ j := by exact_mod_cast hj
+    exact (div_le_div_of_nonneg_right (by nlinarith) (by positivity)).trans
+      (h.sector_le hk' hkm' h1)
+
+/-- **Second upper bound**: the Rayleigh quotient of `e^{iεx} cos y`, `ε = m % 2`. -/
+theorem firstEigenvalue_tau_le_rayleigh (hk : 0 < k) (hkm : k < m) :
+    firstEigenvalue m k (sigma m k) ≤ rayleigh m k (m % 2) cos fun y => -sin y := by
   have hk' : (0 : ℝ) < k := by exact_mod_cast hk
   have hkm' : (k : ℝ) < m := by exact_mod_cast hkm
-  obtain ⟨lam, hlam, u, v, h, h0, h1⟩ :=
-    exists_mode_of_rayleigh hk' hkm'.le (m % 2) (rayleigh_cos_lt_one hk hkm)
+  refine le_of_forall_gt_imp_ge_of_dense fun L hL => ?_
+  obtain ⟨lam, hlam, u, v, h, h0, h1⟩ := exists_mode_of_rayleigh hk' hkm'.le (m % 2) hL
   have ha := h.antiperiodic hk' hkm'.le h0 h1
   have he := (h.even_of_flux hk' hkm'.le h0).1
   have hpos : 0 < lam := by
@@ -412,12 +432,17 @@ theorem firstEigenvalue_tau_lt_one (hk : 0 < k) (hkm : k < m) :
     have h4 : 0 ≤ ((m % 2 : ℕ) : ℝ) ^ 2 / (m : ℝ) ^ 2 := by positivity
     linarith
   refine (firstEigenvalue_le hpos (h.eigenfunction hk' hkm'.le
-    (fun y => by rw [two_mul, ← add_assoc, ha, ha, neg_neg]) fun y => ?_)).trans_lt hlam
+    (fun y => by rw [two_mul, ← add_assoc, ha, ha, neg_neg]) fun y => ?_)).trans hlam.le
   unfold sigma
   split_ifs with hm hk
   · rw [he, Nat.even_iff.1 hm, pow_zero, one_mul]
   · rw [show π - y = -y + π by ring, ha, he, Nat.not_even_iff.1 hm, pow_one, neg_one_mul]
   · rw [ha, Nat.not_even_iff.1 hm, pow_one, neg_one_mul]
+
+/-- **`λ₁(τ_{m,k}) < 1 = n / 2` for `m > k`.** -/
+theorem firstEigenvalue_tau_lt_one (hk : 0 < k) (hkm : k < m) :
+    firstEigenvalue m k (sigma m k) < 1 :=
+  (firstEigenvalue_tau_le_rayleigh hk hkm).trans_lt (rayleigh_cos_lt_one hk hkm)
 
 end tau
 
@@ -526,6 +551,66 @@ theorem firstEigenvalue_cone_eq_two_iff {α β : ℝ} (hα : 0 < α) (hβ : 0 < 
   · rintro rfl
     refine le_antisymm (firstEigenvalue_le two_pos ((mode_cos_one hβ h).eigenfunction hβ h
       cos_add_two_pi fun y => by simp [cos_add_pi])) (two_le_firstEigenvalue_cone hα hβ le_rfl h)
+
+/-! ### The immersed tori `τ_{m,k}`: functions with rotational symmetry -/
+
+theorem w_eq_mul (hm : 0 < m) (y : ℝ) : w m k y = m * w 1 (k / m) y := by
+  rw [w, w, ← sqrt_sq hm.le, ← sqrt_mul (sq_nonneg m), sqrt_sq hm.le]
+  congr 1
+  field_simp
+
+/-- **Descent.** `x ↦ x + 2π / m` is the rotation `(z₁, z₂) ↦ (z₁, e^{2πik/m} z₂)` of order `m`.
+For odd `m`, `k` an eigenfunction of `τ_{m,k}` invariant under it is an eigenfunction of
+`T_{1,k/m}`. -/
+theorem Eigenfunction.descend {m k : ℕ} (hm : Odd m) (hk : Odd k)
+    (h : Eigenfunction m k (sigma m k) lam φ) (hinv : ∀ x y, φ (x + 2 * π / m) y = φ x y) :
+    Eigenfunction 1 (k / m) (· + π) lam fun x y => φ ((m : ℝ)⁻¹ * x) y := by
+  have hm0 : (0 : ℝ) < m := by exact_mod_cast hm.pos
+  have hσ : sigma m k = (· + π) := funext fun y => by
+    simp [sigma, Nat.not_even_iff_odd.2 hm, Nat.not_even_iff_odd.2 hk]
+  refine ⟨h.contDiff.comp ((contDiff_const.mul contDiff_fst).prodMk contDiff_snd), fun x y => ?_,
+    fun x y => h.periodic_y _ y, fun x y => ?_, fun x y => ?_, ?_⟩
+  · rw [← hinv ((m : ℝ)⁻¹ * x) y]
+    congr 1
+    field_simp
+  · -- `π / m = π - ((m - 1) / 2) (2π / m)`
+    obtain ⟨a, ha⟩ := hm
+    have hp : Function.Periodic (fun x => φ x (y + π)) (2 * π / m) := fun x => hinv x _
+    rw [← h.deck _ y, hσ]
+    refine (hp.nat_mul a ((m : ℝ)⁻¹ * (x + π))).symm.trans ?_
+    congr 1
+    have : (m : ℝ) = 2 * a + 1 := by exact_mod_cast ha
+    field_simp
+    rw [this]
+    ring
+  · have h1 := h.eqn ((m : ℝ)⁻¹ * x) y
+    rw [laplacian] at h1 ⊢
+    have e1 : (fun x => deriv (fun x => φ ((m : ℝ)⁻¹ * x) y) x)
+        = fun x => (m : ℝ)⁻¹ * deriv (fun x => φ x y) ((m : ℝ)⁻¹ * x) := by
+      ext x
+      rw [deriv_comp_mul_left (m : ℝ)⁻¹ (fun x => φ x y), smul_eq_mul]
+    have e2 : (fun y => w 1 (k / m) y * deriv (fun y => φ ((m : ℝ)⁻¹ * x) y) y)
+        = fun y => (m : ℝ)⁻¹ * (w m k y * deriv (fun y => φ ((m : ℝ)⁻¹ * x) y) y) := by
+      ext y
+      rw [w_eq_mul hm0]
+      field_simp
+    rw [e1, e2, deriv_const_mul_field, deriv_const_mul_field,
+      deriv_comp_mul_left (m : ℝ)⁻¹ (deriv fun x => φ x y), smul_eq_mul, ← h1, w_eq_mul hm0]
+    field_simp
+  · obtain ⟨x, y, hy⟩ := h.ne_zero
+    exact ⟨m * x, y, by rwa [inv_mul_cancel_left₀ hm0.ne']⟩
+
+/-- **Yau's bound for symmetric functions on the immersed tori.** For odd `m ≥ k` every eigenvalue
+`lam > 0` of `τ_{m,k}` with an eigenfunction invariant under the rotation of order `m` has
+`2 ≤ lam`. -/
+theorem Eigenfunction.two_le_of_invariant {m k : ℕ} (hm : Odd m) (hk : Odd k) (hkm : k ≤ m)
+    (h : Eigenfunction m k (sigma m k) lam φ) (hinv : ∀ x y, φ (x + 2 * π / m) y = φ x y)
+    (hlam : 0 < lam) : 2 ≤ lam := by
+  have hm0 : (0 : ℝ) < m := by exact_mod_cast hm.pos
+  have hk0 : (0 : ℝ) < k := by exact_mod_cast hk.pos
+  exact (two_le_firstEigenvalue_cone one_pos (div_pos hk0 hm0) le_rfl
+    ((div_le_one hm0).2 (by exact_mod_cast hkm))).trans
+    (firstEigenvalue_le hlam (h.descend hm hk hinv))
 
 /-! ### Yau's equality on Lawson's family -/
 

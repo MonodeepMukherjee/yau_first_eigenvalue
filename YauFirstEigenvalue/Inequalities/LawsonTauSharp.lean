@@ -412,8 +412,8 @@ theorem angleMax_sq_lt {m k : ℕ} (hk : 0 < k) (hkm : k < m) (hm : 7 ≤ m) :
   rw [← hS2]
   nlinarith
 
-/-- **Lower bound for every mode of `τ_{m,k}`, `m ≥ 7`**, matching the test function `e^{2ix}` up to
-the factor `1 + 4 a²`. -/
+/-- **Lower bound for every mode of `τ_{m,k}`, `m ≥ 7`**, matching the test function `e^{2ix}` up
+to the factor `1 + 4 a²`. -/
 theorem Mode.sharp_lower_bound {m k : ℕ} (hk : 0 < k) (hkm : k < m) (hm : 7 ≤ m)
     (h : Mode m k j lam u v) (hD : Deck m k j u) (hlam : 0 < lam) :
     4 * quarterInv m k / quarterLength m k / (1 + 4 * quarterInv m k ^ 2) ≤ lam := by

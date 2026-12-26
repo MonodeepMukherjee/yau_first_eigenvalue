@@ -125,8 +125,8 @@ theorem Mode.jac_le (hk : 0 < k) (hkm : k ≤ m) (h : Mode m k 0 lam u v) (h0 : 
   rw [Nat.cast_zero, zero_pow two_ne_zero, zero_div, zero_sub]
   linarith
 
-/-- Rotation invariant modes that are critical on both circles. Here the flux `v = w u'` vanishes at
-`0` and `π / 2`, solves `(v' / w)' = -lam v / w`, and is compared with `sin y cos y`. -/
+/-- Rotation invariant modes that are critical on both circles. Here the flux `v = w u'` vanishes
+at `0` and `π / 2`, solves `(v' / w)' = -lam v / w`, and is compared with `sin y cos y`. -/
 theorem Mode.dual_le (hk : 0 < k) (hkm : k ≤ m) (h : Mode m k 0 lam u v) (hlam : 0 < lam)
     (h0 : v 0 = 0) (h1 : v (π / 2) = 0) : 3 + k ^ 2 / m ^ 2 ≤ lam := by
   have hπ := pi_pos
