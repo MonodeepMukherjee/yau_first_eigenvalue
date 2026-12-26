@@ -194,7 +194,7 @@ def crossing(X, base, T, perms, mirror, ka, kb):
     return form, float(np.sum(wts) * len(perms) / 2)
 
 
-def sampled_T(X, T, phi, points=1500, delta=(0.03, 0.05)):
+def sampled_T(X, T, phi, points=1500, delta=(0.03, 0.05), raw=False):
     """int |trace-free Hess S_3 phi|^2 by differentiating the kernel at random points of S^3, without the identity.
 
     Points closer than delta to the surface are left out; the density of T there is taken from the next layer."""
@@ -216,6 +216,8 @@ def sampled_T(X, T, phi, points=1500, delta=(0.03, 0.05)):
         w = wq * np.interp(np.arccos(c), r, k)
         H = (e * w[:, None]).T @ e - w.sum() / 3 * (np.eye(4) - np.outer(x[i], x[i]))
         v[i] = (H * H).sum()
+    if raw:
+        return d, v
     vol, out = 2 * np.pi ** 2, []
     for lo in delta:
         far, near = d > lo, (d > lo) & (d < 2 * lo)

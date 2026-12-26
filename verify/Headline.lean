@@ -28,6 +28,7 @@ import YauFirstEigenvalue.Inequalities.GapTransfer
 import YauFirstEigenvalue.Inequalities.HessianGap
 import YauFirstEigenvalue.Inequalities.GluingGap
 import YauFirstEigenvalue.Inequalities.CrossingTerm
+import YauFirstEigenvalue.Inequalities.EvenGap
 import YauFirstEigenvalue.Inequalities.HalfTorusPencil
 import YauFirstEigenvalue.Inequalities.SheetNetwork
 import YauFirstEigenvalue.Inequalities.StackGap
@@ -738,6 +739,31 @@ example (n lam W T X : ℝ) (hW : 0 < W) (hT : 0 ≤ T) (hid : (2 * lam - n) * W
     n / 2 + X / W ≤ lam :=
   YauFirstEigenvalue.Crossing.half_add_le hW hT hid
 
+/-- **When two eigenfunctions break the gap.** Two eigenfunctions with `a = λᵢ - n`, `b = λⱼ - n` and
+correlation `ρ` satisfy `T ≥ n W` on their span iff `((a + b) ρ)² ≤ 4 a b`. -/
+example (a b ρ : ℝ) (ha : 0 < a) :
+    (∀ α β : ℝ, 0 ≤ 2 * a * α ^ 2 + 2 * ((a + b) * ρ) * α * β + 2 * b * β ^ 2) ↔
+      ((a + b) * ρ) ^ 2 ≤ 4 * a * b :=
+  YauFirstEigenvalue.EvenGap.two_mode_iff ha
+
+open MeasureTheory YauFirstEigenvalue.NodalBalance in
+/-- **The Hessian criterion for mirror-symmetric surfaces.** The gap `hgap` is assumed, but only for
+densities that are even under the mirrors `s i`; `hinj` is embeddedness. -/
+example {E X ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [TopologicalSpace X]
+    [MeasurableSpace X] [OpensMeasurableSpace X] {A : Measure X} [A.IsOpenPosMeasure] {x : X → E}
+    {n lam : ℝ} {u : X → ℝ} (V D : Submodule ℝ (X → ℝ)) (hVD : V ≤ D) (hx : Continuous x)
+    (hinj : Function.Injective x)
+    (hnodal : ∀ w ∈ V, w ≠ 0 → ∃ N, NodalDomain A x n lam w N ∨
+      NodalDomain A x n lam (fun p => -w p) N)
+    (v : ι → E) (hv : ∀ i, v i ≠ 0) (s : ι → X → X) (hinv : ∀ i p, s i (s i p) = p)
+    (hs : ∀ i p, x (s i p) = x p - (2 * inner ℝ (x p) (v i) / inner ℝ (v i) (v i)) • v i)
+    (hV : ∀ i, ∀ w ∈ V, w ∘ s i ∈ V) (W T : (X → ℝ) → ℝ)
+    (hW : ∀ w ∈ V, w ≠ 0 → 0 < W w) (hid : ∀ w ∈ V, (2 * lam - n) * W w = T w)
+    (hgap : ∀ w ∈ D, (∀ i, w ∘ s i = w) → n * W w ≤ T w) (hu : u ∈ V) (hu0 : u ≠ 0) :
+    n ≤ lam :=
+  YauFirstEigenvalue.EvenGap.dim_le_of_even_gap V D hVD hx hinj hnodal v hv s hinv hs hV W T hW hid
+    hgap hu hu0
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -820,3 +846,5 @@ example (n lam W T X : ℝ) (hW : 0 < W) (hT : 0 ≤ T) (hid : (2 * lam - n) * W
 #print axioms YauFirstEigenvalue.Network.network_gap
 #print axioms YauFirstEigenvalue.Crossing.half_add_le
 #print axioms YauFirstEigenvalue.Crossing.reilly_crossing
+#print axioms YauFirstEigenvalue.EvenGap.two_mode_iff
+#print axioms YauFirstEigenvalue.EvenGap.dim_le_of_even_gap

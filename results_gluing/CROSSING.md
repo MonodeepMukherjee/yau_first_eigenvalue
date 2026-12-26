@@ -113,6 +113,7 @@ with the coefficient 2 and not with 4, which would need T ≈ 1.07.
 A proof along this line has to show T ≥ 2W for eigenfunctions of embedded surfaces. The out-of-order surfaces do not stand in the
 way, because there the missing piece is X and not T. The obstacle is the known one: for *general* densities T ≥ 2W is false on
 ξ<sub>1,k</sub> with large k, although λ₁ = 2 there. The next idea has to use that u is an eigenfunction.
+[EVEN_GAP.md](../results_hessian/EVEN_GAP.md) does this for surfaces with mirrors.
 
 ```bash
 python3 numerics/crossing_yau.py

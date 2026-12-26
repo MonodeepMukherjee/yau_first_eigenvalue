@@ -90,7 +90,8 @@ These are floating-point results without rigorous error bounds.
 ## 5. Where this leaves the attack
 
 Any proof through T ≥ nW must use that u is an *eigenfunction*; the inequality is false for general
-densities. Possible next steps: restrict to one symmetry type, or use an extra term that penalises
+densities. For surfaces with a mirror symmetry it is enough to look at mirror-even densities, and there the inequality
+holds on every embedded surface tested: [EVEN_GAP.md](EVEN_GAP.md). Possible next steps: restrict to one symmetry type, or use an extra term that penalises
 the high modes in the critical density of ξ₁,ₖ.
 
 ## Reproduce

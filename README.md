@@ -4,8 +4,8 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in spectral geometry.**
 
-`75 core Lean modules` · `17,500+ lines` · `850+ theorems` · `0 sorry` · `0 axiom` ·
-`82 headline theorems axiom-audited in CI` · `273 commits in 12 days`
+`76 core Lean modules` · `17,500+ lines` · `850+ theorems` · `0 sorry` · `0 axiom` ·
+`84 headline theorems axiom-audited in CI` · `273 commits in 12 days`
 
 [![CI](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -39,7 +39,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read all 75 modules. These files carry the main results, about 500 lines in all:
+You don't need to read all 76 modules. These files carry the main results, about 500 lines in all:
 
 | # | File | Why read it |
 | :-: | :--- | :--- |
@@ -358,6 +358,10 @@ surfaces would be candidates for counterexamples.
 - **Where embeddedness enters Reilly's formula (derived on paper, algebra in Lean).** A crossing adds one explicit term. For an
   eigenfunction $u$ of an immersed minimal surface, $\lambda \ge 1 + X/W$ with $X = \int_\gamma u_A u_B \sin\theta$ along the crossing
   curve. On the surfaces out of order this term alone pushes $\lambda_1$ below 2: [CROSSING.md](results_gluing/CROSSING.md).
+- **One mirror repairs the Hessian criterion (numerics; reduction in Lean).** Below $\lambda = 2$ an eigenfunction of an embedded
+  surface is even in every mirror, so the Hessian gap is needed for even densities only. All its known failures disappear:
+  on $\xi_{1,24}$ the constant rises from 1.87 to 9.68 with a single mirror. Surfaces without mirrors stay open:
+  [EVEN_GAP.md](results_hessian/EVEN_GAP.md).
 - **Thin necks are safe too (matched asymptotics).** Balance gives a doubled Clifford torus necks of radius
   $\tau \approx e^{-m^2/4\pi}/m$, far above the size at which $\lambda_1$ would drop below 2.
 
@@ -525,7 +529,7 @@ python3 numerics/index_yau.py && python3 -m unittest tests.test_index_yau  # ind
 
 | Path | Contents |
 | :--- | :--- |
-| `YauFirstEigenvalue/` | the core Lean 4 library (75 modules, all built in CI) |
+| `YauFirstEigenvalue/` | the core Lean 4 library (76 modules, all built in CI) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, headline audit and README figure renderer |
 | `src/`, `tests/` | the AIDE² two-loop prover and its tests |

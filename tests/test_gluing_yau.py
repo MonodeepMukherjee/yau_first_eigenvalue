@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "numerics"))
 import crossing_yau as cy  # noqa: E402
 import doubling_yau as dy  # noqa: E402
+import even_gap as eg  # noqa: E402
 import gluing_yau as gy  # noqa: E402
 import two_piece as tp
 import unordered_yau as uy  # noqa: E402
@@ -155,6 +156,22 @@ class Gluing(unittest.TestCase):
             self.assertLess(r["kappa_res"], 2)
             self.assertLess(r["c_star"], 0)
             self.assertGreater(r["min_T_over_W"], 2)
+
+    def test_even_gap(self):
+        """Mirror-even densities: a quick surface, the crossing control and the saved table."""
+        r = eg.study(("xi", 1, 5, 6, 80))
+        self.assertLess(r["all"]["kappa"], 3)
+        self.assertGreater(max(r["one"].values()), 9)
+        self.assertGreater(r["even"]["kappa"], 10)
+        S = json.loads((ROOT / "results_hessian" / "even_gap.json").read_text())["surfaces"]
+        for r in S:
+            self.assertGreater(r["even"]["kappa"], 5)
+            self.assertGreater(max(r["one"].values()), 2)
+            if r["kind"] == "crossed":
+                self.assertLess(r["first_parity"]["a swap"], -0.99)
+            else:                                                       # the modes used are resolved
+                high = r["even"]["high"][5:r["even"]["modes"]]
+                self.assertLess(max(abs(h - 1) for h in high), 0.15)
 
     def test_saved_results(self):
         self.assertEqual(len(DATA["surfaces"]), 16)
