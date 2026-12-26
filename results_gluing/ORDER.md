@@ -65,7 +65,7 @@ spheres, together with minimality and balance. These surfaces are a cheap test f
 What does tell them apart is that their two crossing sheets lie on no boundary: M does not bound a region on each side. Proofs
 that use the regions themselves, such as Reilly's formula in Choi and Wang's proof, are not excluded by this test. The
 attempts here in that direction ([Hessian](../results_hessian/HESSIAN_ATTACK_REPORT.md),
-[Dirichlet-to-Neumann](../results_dtn/DTN_ATTACK_REPORT.md)) reach other obstacles.
+[Dirichlet-to-Neumann](../results_dtn/DTN_ATTACK_REPORT.md)) reach other obstacles. [CROSSING.md](CROSSING.md) runs them on these surfaces.
 
 ```bash
 python3 numerics/two_piece.py

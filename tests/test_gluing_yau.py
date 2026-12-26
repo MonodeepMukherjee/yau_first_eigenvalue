@@ -9,6 +9,7 @@ from scipy.sparse.linalg import eigsh
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "numerics"))
+import crossing_yau as cy  # noqa: E402
 import doubling_yau as dy  # noqa: E402
 import gluing_yau as gy  # noqa: E402
 import two_piece as tp
@@ -138,6 +139,17 @@ class Gluing(unittest.TestCase):
                 h = H[:, q]
                 changes = sum(h[i] * h[par[i]] < 0 for i in range(1, n))
                 self.assertEqual(changes == 1, q == 1)
+
+    def test_crossing_term(self):
+        """The two-sided Reilly identity with the crossing term, exactly on two great spheres."""
+        for a in (np.pi / 2, 1.0, 0.4):
+            r = cy.two_spheres(a)
+            self.assertLess(abs(r["residual"]), 1e-6)
+            self.assertGreater(r["T"], 0.1)
+        for r in json.loads((ROOT / "results_gluing" / "crossing.json").read_text())["surfaces"]:
+            self.assertLess(r["kappa_res"], 2)
+            self.assertLess(r["c_star"], 0)
+            self.assertGreater(r["min_T_over_W"], 2)
 
     def test_saved_results(self):
         self.assertEqual(len(DATA["surfaces"]), 16)

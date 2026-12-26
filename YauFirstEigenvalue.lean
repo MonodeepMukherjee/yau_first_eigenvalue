@@ -59,6 +59,7 @@ public import YauFirstEigenvalue.Inequalities.PerfectSymmetry
 public import YauFirstEigenvalue.Inequalities.GapTransfer
 public import YauFirstEigenvalue.Inequalities.HessianGap
 public import YauFirstEigenvalue.Inequalities.GluingGap
+public import YauFirstEigenvalue.Inequalities.CrossingTerm
 public import YauFirstEigenvalue.Inequalities.HalfTorusPencil
 public import YauFirstEigenvalue.Inequalities.SheetNetwork
 public import YauFirstEigenvalue.Inequalities.StackGap

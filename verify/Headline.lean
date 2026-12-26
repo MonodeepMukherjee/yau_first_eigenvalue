@@ -27,6 +27,7 @@ import YauFirstEigenvalue.Inequalities.PerfectSymmetry
 import YauFirstEigenvalue.Inequalities.GapTransfer
 import YauFirstEigenvalue.Inequalities.HessianGap
 import YauFirstEigenvalue.Inequalities.GluingGap
+import YauFirstEigenvalue.Inequalities.CrossingTerm
 import YauFirstEigenvalue.Inequalities.HalfTorusPencil
 import YauFirstEigenvalue.Inequalities.SheetNetwork
 import YauFirstEigenvalue.Inequalities.StackGap
@@ -723,6 +724,12 @@ example {V : Type*} [Fintype V] (c : V → V → ℝ) (h : V → ℝ) (κ : ℝ)
     κ * ∑ i, u i ^ 2 ≤ (∑ i, ∑ j, c i j * (u i - u j) ^ 2) / 2 :=
   YauFirstEigenvalue.Network.network_gap hsymm hc hκ h0 hbal a b hone hu
 
+/-- **Choi-Wang with crossings.** The hypothesis `hid` is the two-sided Reilly identity, in which `X`
+is the crossing term of a self-intersecting surface; `X = 0` if it is embedded. -/
+example (n lam W T X : ℝ) (hW : 0 < W) (hT : 0 ≤ T) (hid : (2 * lam - n) * W = T + 2 * X) :
+    n / 2 + X / W ≤ lam :=
+  YauFirstEigenvalue.Crossing.half_add_le hW hT hid
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -803,3 +810,4 @@ example {V : Type*} [Fintype V] (c : V → V → ℝ) (h : V → ℝ) (κ : ℝ)
 #print axioms YauFirstEigenvalue.Stack.stack_clifford
 #print axioms YauFirstEigenvalue.Stack.unordered_stack
 #print axioms YauFirstEigenvalue.Network.network_gap
+#print axioms YauFirstEigenvalue.Crossing.half_add_le
