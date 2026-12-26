@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": { "bundle": "esbuild main.js --bundle --minify --format=iife --outfile=bundle.js" },
-  "dependencies": { "three": "^0.180.0" },
-  "devDependencies": { "esbuild": "^0.25.0" }
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
 }
