@@ -28,6 +28,7 @@ import YauFirstEigenvalue.Inequalities.HessianGap
 import YauFirstEigenvalue.Inequalities.LawsonTau
 import YauFirstEigenvalue.Inequalities.LawsonTauImmersion
 import YauFirstEigenvalue.Inequalities.LawsonTauSharp
+import YauFirstEigenvalue.Inequalities.LawsonTauSpectrum
 
 open MeasureTheory Filter Topology Module
 
@@ -523,75 +524,96 @@ example {ν B D H : ℝ} (hD : 0 < D) (gap : 143 * B ≤ D)
 
 end Poincare
 
-/-! ### Lawson's ruled surfaces `τ_{m,k}`: the first eigenvalue without embeddedness
+/-! ### Lawson's ruled surfaces `τ_{m,k}`: Yau's equality with and without embeddedness
 
-`tau m k x y = (cos mx cos y, sin mx cos y, cos kx sin y, sin kx sin y)`. A `Mode m k j lam u v` is
-a solution `u ≠ 0` of `(w u')' = (j² / w - lam w) u`, with `v = w u'` and
-`w² = m² cos² y + k² sin² y`. `Deck` says that `e^{ijx} u(y)` is a function on the surface.
-Separation of variables and the variational principle for `λ₁` are not formalized. -/
+`tau m k x y = (cos mx cos y, sin mx cos y, cos kx sin y, sin kx sin y)`, a minimal torus or Klein
+bottle in `S³`, and `w² = m² cos² y + k² sin² y`. `firstEigenvalue m k σ` is `λ₁` of the closed
+surface `ℝ² / ⟨(x, y) ↦ (x + π, σ y), (x, y) ↦ (x, y + 2π)⟩` with the metric `w² dx² + dy²`. The
+next two examples show the definitions in full. -/
 
-/-- The induced metric is `w² dx² + dy²`; the fibres over points with `sin y cos y ≠ 0` are the
-orbits of `(x, y) ↦ (x + π, σ y)`; for `m ≥ 2` the points `(0, 0)` and `(π / m, π)` of the surface
-are different and have the same image. -/
+section LawsonTau
+
+open YauFirstEigenvalue.LawsonTau
+
+/-- `Eigenfunction m k σ lam φ` is `-Δ φ = lam φ` on the closed surface, `Δ φ = φ_xx / w² +
+(w φ_y)_y / w`, and `firstEigenvalue` is the infimum of the positive eigenvalues. -/
+example {m k : ℝ} {σ : ℝ → ℝ} :
+    (∀ (lam : ℝ) (φ : ℝ → ℝ → ℝ), Eigenfunction m k σ lam φ ↔
+      ContDiff ℝ 2 (fun p : ℝ × ℝ => φ p.1 p.2) ∧
+      (∀ x y, φ (x + 2 * Real.pi) y = φ x y) ∧ (∀ x y, φ x (y + 2 * Real.pi) = φ x y) ∧
+      (∀ x y, φ (x + Real.pi) (σ y) = φ x y) ∧
+      (∀ x y, deriv (fun x => deriv (fun x => φ x y) x) x /
+          √(m ^ 2 * Real.cos y ^ 2 + k ^ 2 * Real.sin y ^ 2) ^ 2 +
+        deriv (fun y => √(m ^ 2 * Real.cos y ^ 2 + k ^ 2 * Real.sin y ^ 2) *
+          deriv (fun y => φ x y) y) y / √(m ^ 2 * Real.cos y ^ 2 + k ^ 2 * Real.sin y ^ 2)
+        = -(lam * φ x y)) ∧ ∃ x y, φ x y ≠ 0) ∧
+    firstEigenvalue m k σ = sInf {lam | 0 < lam ∧ ∃ φ, Eigenfunction m k σ lam φ} :=
+  ⟨fun _ _ => ⟨fun ⟨h1, h2, h3, h4, h5, h6⟩ => ⟨h1, h2, h3, h4, h5, h6⟩,
+    fun ⟨h1, h2, h3, h4, h5, h6⟩ => ⟨h1, h2, h3, h4, h5, h6⟩⟩, rfl⟩
+
+/-- `σ y` is `-y` for `m` even, `π - y` for `k` even and `y + π` if both are odd. The induced metric
+is `w² dx² + dy²`, and for `gcd(m, k) = 1` two points with `sin y cos y ≠ 0` have the same image
+exactly if a power of `(x, y) ↦ (x + π, σ y)` identifies them. -/
 example {m k : ℕ} (hmk : m.Coprime k) :
-    (∀ x y : ℝ, ∑ i, YauFirstEigenvalue.LawsonTau.tauX m k x y i ^ 2 =
-        √((m : ℝ) ^ 2 * Real.cos y ^ 2 + (k : ℝ) ^ 2 * Real.sin y ^ 2) ^ 2) ∧
-      (∀ x y x' y' : ℝ, Real.cos y ≠ 0 → Real.sin y ≠ 0 →
-        (YauFirstEigenvalue.LawsonTau.tau m k x' y' = YauFirstEigenvalue.LawsonTau.tau m k x y ↔
+    (∀ y, sigma m k y = if Even m then -y else if Even k then Real.pi - y else y + Real.pi) ∧
+      (∀ x y, tau m k (x + Real.pi) (sigma m k y) = tau m k x y) ∧
+      (∀ x y : ℝ, ∑ i, tauX m k x y i ^ 2 =
+          √((m : ℝ) ^ 2 * Real.cos y ^ 2 + (k : ℝ) ^ 2 * Real.sin y ^ 2) ^ 2 ∧
+        ∑ i, tauX m k x y i * tauY m k x y i = 0 ∧ ∑ i, tauY m k x y i ^ 2 = 1) ∧
+      ∀ x y x' y' : ℝ, Real.cos y ≠ 0 → Real.sin y ≠ 0 →
+        (tau m k x' y' = tau m k x y ↔
           ∃ a : ℤ, x' = x + a * Real.pi ∧ Real.cos y' = (-1) ^ (m * a) * Real.cos y ∧
-            Real.sin y' = (-1) ^ (k * a) * Real.sin y)) ∧
-      (2 ≤ m → YauFirstEigenvalue.LawsonTau.tau m k (Real.pi / m) Real.pi =
-          YauFirstEigenvalue.LawsonTau.tau m k 0 0 ∧
-        ∀ a : ℤ, Real.pi / m ≠ 0 + a * Real.pi) :=
-  ⟨fun x y => (YauFirstEigenvalue.LawsonTau.tau_metric m k x y).1,
-    fun _ _ _ _ hc hs => YauFirstEigenvalue.LawsonTau.tau_eq_iff hmk hc hs,
-    YauFirstEigenvalue.LawsonTau.tau_double_point⟩
+            Real.sin y' = (-1) ^ (k * a) * Real.sin y) :=
+  ⟨fun _ => rfl, tau_sigma hmk, tau_metric m k, fun _ _ _ _ hc hs => tau_eq_iff hmk hc hs⟩
 
-/-- `f = arsinh (ρ cos y)` solves `-Δ f = tanh f` on `τ_{m,k}`: `w f' = -k ρ sin y` and
-`(w f')' = -w tanh f`. -/
-example {m k : ℝ} (hk : 0 < k) (hkm : k < m) (y : ℝ) :
-    HasDerivAt (fun y => Real.arsinh (√(m ^ 2 - k ^ 2) / k * Real.cos y))
-        (-(k * YauFirstEigenvalue.LawsonTau.rho m k * Real.sin y) /
-          √(m ^ 2 * Real.cos y ^ 2 + k ^ 2 * Real.sin y ^ 2)) y ∧
-      HasDerivAt (fun y => -(k * YauFirstEigenvalue.LawsonTau.rho m k * Real.sin y))
-        (-(√(m ^ 2 * Real.cos y ^ 2 + k ^ 2 * Real.sin y ^ 2) *
-          Real.tanh (Real.arsinh (√(m ^ 2 - k ^ 2) / k * Real.cos y)))) y :=
-  ⟨YauFirstEigenvalue.LawsonTau.hasDerivAt_coshAngle hk hkm y,
-    YauFirstEigenvalue.LawsonTau.hasDerivAt_flux_coshAngle hk hkm y⟩
+/-- **On Lawson's family, `λ₁ = 2` exactly for the embedded surface; otherwise `λ₁ < 1`.**
+`2 = n` is the value in Yau's conjecture and `1 = n / 2` the Choi–Wang bound for embedded surfaces.
+Embedded means that only identified points have the same image. -/
+example {m k : ℕ} (hk : 0 < k) (hkm : k ≤ m) (hmk : m.Coprime k) :
+    (firstEigenvalue m k (sigma m k) = 2 ↔
+      ∀ x y x' y', tau m k x' y' = tau m k x y → ∃ a : ℤ, x' = x + a * Real.pi ∧
+        Real.cos y' = (-1) ^ (m * a) * Real.cos y ∧ Real.sin y' = (-1) ^ (k * a) * Real.sin y) ∧
+      (k < m → firstEigenvalue m k (sigma m k) < 1) :=
+  ⟨firstEigenvalue_tau_eq_two_iff hk hkm hmk, firstEigenvalue_tau_lt_one hk⟩
 
-/-- Every nonzero eigenvalue is at least `min (4 / m²) (tanh F / F)`, where `cosh F = m / k`. -/
-example {m k j : ℕ} (hk : 0 < k) (hkm : k < m) {lam : ℝ} {u v : ℝ → ℝ}
-    (h : YauFirstEigenvalue.LawsonTau.Mode m k j lam u v)
-    (hD : YauFirstEigenvalue.LawsonTau.Deck m k j u) (hlam : 0 < lam) :
-    ∃ F : ℝ, 0 < F ∧ Real.cosh F = m / k ∧ min (4 / (m : ℝ) ^ 2) (Real.tanh F / F) ≤ lam :=
-  ⟨_, YauFirstEigenvalue.LawsonTau.angleMax_pos (Nat.cast_pos.2 hk) (Nat.cast_lt.2 hkm),
-    YauFirstEigenvalue.LawsonTau.cosh_angleMax (Nat.cast_pos.2 hk) (Nat.cast_lt.2 hkm),
-    h.lower_bound hk hkm hD hlam⟩
-
-/-- The test function `e^{ijx} cos y`, `j = m mod 2`, lives on `τ_{m,k}`, has mean zero and
-Rayleigh quotient `< 1 = n / 2`, for every `m > k ≥ 1`. -/
-example {m k : ℕ} (hk : 0 < k) (hkm : k < m) :
-    YauFirstEigenvalue.LawsonTau.Deck m k (m % 2) Real.cos ∧
-      ∫ y in 0..2 * Real.pi, YauFirstEigenvalue.LawsonTau.w m k y * Real.cos y = 0 ∧
-      YauFirstEigenvalue.LawsonTau.rayleigh m k (m % 2) Real.cos (fun y => -Real.sin y) < 1 :=
-  ⟨YauFirstEigenvalue.LawsonTau.deck_cos m k, YauFirstEigenvalue.LawsonTau.integral_w_mul_cos,
-    YauFirstEigenvalue.LawsonTau.rayleigh_cos_lt_one hk hkm⟩
-
-/-- **Sharp two-sided bound for `m ≥ 7`.** With `a = ∫₀^{π/2} 1 / w = K / m` and
-`b = ∫₀^{π/2} w = m E`, every nonzero eigenvalue is at least `(4 a / b) / (1 + 4 a²)`, and `e^{2ix}`
-has Rayleigh quotient `4 a / b`. -/
-example {m k j : ℕ} (hk : 0 < k) (hkm : k < m) (hm : 7 ≤ m) {lam : ℝ} {u v : ℝ → ℝ}
-    (h : YauFirstEigenvalue.LawsonTau.Mode m k j lam u v)
-    (hD : YauFirstEigenvalue.LawsonTau.Deck m k j u) (hlam : 0 < lam) {a b : ℝ}
+/-- **Two-sided bounds.** With `cosh F = m / k`, `a = ∫₀^{π/2} 1 / w = K / m` and
+`b = ∫₀^{π/2} w = m E`: `min (4 / m²) (tanh F / F) ≤ λ₁ ≤ 4 a / b`, and for `m ≥ 7` also
+`(4 a / b) / (1 + 4 a²) ≤ λ₁`. -/
+example {m k : ℕ} (hk : 0 < k) (hkm : k < m) {a b : ℝ}
     (ha : a = ∫ y in 0..Real.pi / 2,
       1 / √((m : ℝ) ^ 2 * Real.cos y ^ 2 + (k : ℝ) ^ 2 * Real.sin y ^ 2))
     (hb : b = ∫ y in 0..Real.pi / 2,
       √((m : ℝ) ^ 2 * Real.cos y ^ 2 + (k : ℝ) ^ 2 * Real.sin y ^ 2)) :
-    4 * a / b / (1 + 4 * a ^ 2) ≤ lam ∧ YauFirstEigenvalue.LawsonTau.Deck m k 2 (fun _ => 1) ∧
-      YauFirstEigenvalue.LawsonTau.rayleigh m k 2 (fun _ => 1) (fun _ => 0) = 4 * a / b := by
+    (∃ F : ℝ, 0 < F ∧ Real.cosh F = m / k ∧
+      min (4 / (m : ℝ) ^ 2) (Real.tanh F / F) ≤ firstEigenvalue m k (sigma m k)) ∧
+      firstEigenvalue m k (sigma m k) ≤ 4 * a / b ∧
+      (7 ≤ m → 4 * a / b / (1 + 4 * a ^ 2) ≤ firstEigenvalue m k (sigma m k)) := by
   subst ha hb
-  exact ⟨h.sharp_lower_bound hk hkm hm hD hlam, YauFirstEigenvalue.LawsonTau.deck_one m k,
-    YauFirstEigenvalue.LawsonTau.rayleigh_one (Nat.cast_pos.2 hk) (Nat.cast_le.2 hkm.le)⟩
+  exact ⟨⟨_, angleMax_pos (Nat.cast_pos.2 hk) (Nat.cast_lt.2 hkm),
+    cosh_angleMax (Nat.cast_pos.2 hk) (Nat.cast_lt.2 hkm), le_firstEigenvalue_tau hk hkm⟩,
+    firstEigenvalue_tau_le hk hkm.le, sharp_le_firstEigenvalue_tau hk hkm⟩
+
+/-- **The cone-angle threshold.** `T_{α,β}` is the torus `(x, y) ~ (x + π, y + π)` with the metric
+`w² dx² + dy²`, `w² = α² cos² y + β² sin² y`: an embedded minimal torus in the sphere with constant
+curvature `1` and cone angles `2πα`, `2πβ` along two circles. It has `λ₁ ≥ 2` exactly if both cone
+angles are at most `2π`, and `λ₁ = 2` exactly if the larger one is `2π`. -/
+example {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) :
+    (2 ≤ firstEigenvalue α β (fun y => y + Real.pi) ↔ α ≤ 1 ∧ β ≤ 1) ∧
+      (firstEigenvalue α β (fun y => y + Real.pi) = 2 ↔ max α β = 1) :=
+  ⟨two_le_firstEigenvalue_cone_iff hα hβ, firstEigenvalue_cone_eq_two_iff hα hβ⟩
+
+/-- `f = arsinh (ρ cos y)`, `ρ = √(m² - k²) / k`, solves `-Δ f = tanh f` on `τ_{m,k}`:
+`w f' = -k ρ sin y` and `(w f')' = -w tanh f`. -/
+example {m k : ℝ} (hk : 0 < k) (hkm : k < m) (y : ℝ) :
+    HasDerivAt (fun y => Real.arsinh (√(m ^ 2 - k ^ 2) / k * Real.cos y))
+        (-(k * rho m k * Real.sin y) /
+          √(m ^ 2 * Real.cos y ^ 2 + k ^ 2 * Real.sin y ^ 2)) y ∧
+      HasDerivAt (fun y => -(k * rho m k * Real.sin y))
+        (-(√(m ^ 2 * Real.cos y ^ 2 + k ^ 2 * Real.sin y ^ 2) *
+          Real.tanh (Real.arsinh (√(m ^ 2 - k ^ 2) / k * Real.cos y)))) y :=
+  ⟨hasDerivAt_coshAngle hk hkm y, hasDerivAt_flux_coshAngle hk hkm y⟩
+
+end LawsonTau
 
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
@@ -637,13 +659,22 @@ example {m k j : ℕ} (hk : 0 < k) (hkm : k < m) (hm : 7 ≤ m) {lam : ℝ} {u v
 #print axioms YauFirstEigenvalue.HessianGap.four_le_iff
 #print axioms YauFirstEigenvalue.LawsonTau.hasDerivAt_flux_coshAngle
 #print axioms YauFirstEigenvalue.LawsonTau.hasDerivAt_flux_sinAngle
-#print axioms YauFirstEigenvalue.LawsonTau.Mode.lower_bound
-#print axioms YauFirstEigenvalue.LawsonTau.rayleigh_cos_lt_one
-#print axioms YauFirstEigenvalue.LawsonTau.rayleigh_one
-#print axioms YauFirstEigenvalue.LawsonTau.Mode.sharp_lower_bound
-#print axioms YauFirstEigenvalue.LawsonTau.quarterInv_le
+#print axioms YauFirstEigenvalue.LawsonTau.hasDerivAt_jacFlux
+#print axioms YauFirstEigenvalue.LawsonTau.tau_metric
 #print axioms YauFirstEigenvalue.LawsonTau.tau_eq_iff
-#print axioms YauFirstEigenvalue.LawsonTau.tau_double_point
-#print axioms YauFirstEigenvalue.LawsonTau.deck_iff
+#print axioms YauFirstEigenvalue.LawsonTau.tauEmbedded_iff
 #print axioms YauFirstEigenvalue.LawsonTau.mode_cos
 #print axioms YauFirstEigenvalue.LawsonTau.mode_sin
+#print axioms YauFirstEigenvalue.LawsonTau.Eigenfunction.exists_mode
+#print axioms YauFirstEigenvalue.LawsonTau.Mode.eigenfunction
+#print axioms YauFirstEigenvalue.LawsonTau.exists_mode_of_rayleigh
+#print axioms YauFirstEigenvalue.LawsonTau.exists_mode_sharp
+#print axioms YauFirstEigenvalue.LawsonTau.firstEigenvalue_tau_eq_two_iff
+#print axioms YauFirstEigenvalue.LawsonTau.firstEigenvalue_tau_lt_one
+#print axioms YauFirstEigenvalue.LawsonTau.le_firstEigenvalue_tau
+#print axioms YauFirstEigenvalue.LawsonTau.firstEigenvalue_tau_le
+#print axioms YauFirstEigenvalue.LawsonTau.sharp_le_firstEigenvalue_tau
+#print axioms YauFirstEigenvalue.LawsonTau.quarterInv_le
+#print axioms YauFirstEigenvalue.LawsonTau.two_le_firstEigenvalue_cone_iff
+#print axioms YauFirstEigenvalue.LawsonTau.firstEigenvalue_cone_eq_two_iff
+#print axioms YauFirstEigenvalue.LawsonTau.le_firstEigenvalue_cone

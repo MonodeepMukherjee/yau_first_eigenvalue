@@ -11,15 +11,15 @@ With `a = ∫₀^{π/2} dy / w = K(κ) / m` and `b = ∫₀^{π/2} w dy = m E(κ
 of modulus `κ = √(1 - k² / m²)`) and `c = 4 a / b = 4 K(κ) / (m² E(κ))`:
 
 * `rayleigh_one`: the test function `e^{2ix}`, which lives on every `τ_{m,k}`, has Rayleigh
-  quotient `c`. So `λ₁ ≤ c`.
+  quotient `c`.
 * `Mode.sharp_sector_le`: every mode of a sector `j ≥ 2` has `c / (1 + 4 a²) ≤ λ`.
 * `Mode.sharp_lower_bound`: for `m ≥ 7` this holds for every mode with `λ > 0`, because the sectors
   `j = 0, 1` start above `tanh F / F > c`.
 * `quarterInv_le`: `a ≤ (π / 2) F / √(m² - k²)`, `cosh F = m / k`, so `4 a² = O(log² m / m²)`.
 
 Hence `c / (1 + 4 a²) ≤ λ₁ ≤ c` for `m ≥ 7`: the first eigenvalue is `4 K / (m² E)` up to a
-factor that tends to `1`, uniformly in `k`. The steps from modes and test functions to `λ₁` are the
-standard ones named in `LawsonTau`.
+factor that tends to `1`, uniformly in `k` (`firstEigenvalue_tau_le` and
+`sharp_le_firstEigenvalue_tau` in `LawsonTauSpectrum`).
 -/
 
 @[expose] public section

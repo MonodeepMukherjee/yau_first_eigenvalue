@@ -25,12 +25,12 @@ solution of this equation, `Deck` the parity rule. Results for `k < m`:
 * `Mode.lower_bound`: every mode with `λ > 0` has `λ ≥ min (4 / m²) (tanh F / F)`,
   `F = arsinh ρ = arcosh (m / k)`.
 * `rayleigh_cos_lt_one`: the test function `e^{ijx} cos y`, `j = m mod 2`, lives on the surface and
-  has Rayleigh quotient `< 1`. So `λ₁ < 1 = n / 2` for every `τ_{m,k}` except the Clifford torus.
+  has Rayleigh quotient `< 1`.
 
-`LawsonTauSharp` finds `λ₁` up to a factor `1 + O(log² m / m²)`.
-
-Separation of variables and the variational principle for `λ₁` are standard and not formalized.
-The surfaces with `m > 1` are immersed, so they do not contradict Yau's conjecture.
+`LawsonTauSharp` has a lower bound that is sharp as `m → ∞`. `LawsonTauSpectrum` proves separation
+of variables and turns these bounds into statements about `λ₁`: `λ₁ = 2` for the Clifford torus and
+`λ₁ < 1 = n / 2` for all other `τ_{m,k}`. The surfaces with `m > 1` are immersed and not embedded,
+so they do not contradict Yau's conjecture.
 -/
 
 @[expose] public section
@@ -318,18 +318,18 @@ end Mode
 /-! ### Barta's comparison -/
 
 theorem deriv_nonpos_right {a b d : ℝ} (hab : a < b) (hd : HasDerivAt u d b)
-    (hpos : ∀ y ∈ Ioo a b, 0 < u y) (hb : u b = 0) : d ≤ 0 := by
+    (hpos : ∀ y ∈ Ioo a b, 0 ≤ u y) (hb : u b = 0) : d ≤ 0 := by
   by_contra! hlt
   have h1 := (hasDerivAt_iff_tendsto_slope.1 hd).eventually (lt_mem_nhds hlt)
   have h2 : ∀ᶠ y in 𝓝[<] b, 0 < slope u b y :=
     h1.filter_mono (nhdsWithin_mono _ fun y hy => ne_of_lt hy)
   obtain ⟨y, hy, hyI⟩ := (h2.and (Ioo_mem_nhdsLT hab)).exists
   rw [slope_def_field, hb, sub_zero] at hy
-  exact absurd hy (not_lt.2 (div_nonpos_of_nonneg_of_nonpos (hpos y hyI).le
+  exact absurd hy (not_lt.2 (div_nonpos_of_nonneg_of_nonpos (hpos y hyI)
     (by linarith [hyI.2])))
 
 theorem deriv_nonneg_left {a b d : ℝ} (hab : a < b) (hd : HasDerivAt u d a)
-    (hpos : ∀ y ∈ Ioo a b, 0 < u y) (ha : u a = 0) : 0 ≤ d := by
+    (hpos : ∀ y ∈ Ioo a b, 0 ≤ u y) (ha : u a = 0) : 0 ≤ d := by
   have h1 : HasDerivAt (fun y => u (-y)) (-d) (-a) := by
     have h0 : HasDerivAt u d (-(-a)) := by simpa using hd
     have h2 := h0.comp (-a) (hasDerivAt_neg (-a))
@@ -340,14 +340,13 @@ theorem deriv_nonneg_left {a b d : ℝ} (hab : a < b) (hd : HasDerivAt u d a)
   linarith
 
 /-- **Barta's comparison.** `u > 0` on the nodal interval `(a, b)`. If `φ ≥ 0`, positive inside,
-satisfies `-Δ φ ≥ c φ` there (flux `ψ = w φ'`), then `c + j² / m² ≤ lam`. -/
-theorem Mode.barta (hk : 0 < k) (hkm : k ≤ m) (h : Mode m k j lam u v) {a b c : ℝ} (hab : a < b)
-    (hua : u a = 0) (hub : u b = 0) (hu : ∀ y ∈ Ioo a b, 0 < u y) {φ ψ ψ' : ℝ → ℝ}
+satisfies `-(w φ')' + j² φ / w ≥ c w φ` there (flux `ψ = w φ'`), then `c ≤ lam`. -/
+theorem Mode.barta_nodal (hk : 0 < k) (hkm : k ≤ m) (h : Mode m k j lam u v) {a b c : ℝ}
+    (hab : a < b) (hua : u a = 0) (hub : u b = 0) (hu : ∀ y ∈ Ioo a b, 0 < u y) {φ ψ ψ' : ℝ → ℝ}
     (hφ : ∀ y, HasDerivAt φ (ψ y / w m k y) y) (hψ : ∀ y, HasDerivAt ψ (ψ' y) y)
-    (hsup : ∀ y ∈ Ioo a b, ψ' y ≤ -(c * w m k y * φ y)) (hpos : ∀ y ∈ Ioo a b, 0 < φ y)
-    (hφa : 0 ≤ φ a) (hφb : 0 ≤ φ b) : c + (j : ℝ) ^ 2 / m ^ 2 ≤ lam := by
+    (hsup : ∀ y ∈ Ioo a b, ψ' y ≤ ((j : ℝ) ^ 2 / w m k y - c * w m k y) * φ y)
+    (hpos : ∀ y ∈ Ioo a b, 0 < φ y) (hφa : 0 ≤ φ a) (hφb : 0 ≤ φ b) : c ≤ lam := by
   by_contra! hlt
-  have hm := hk.trans_le hkm
   have hd : ∀ y, HasDerivAt (fun y => v y * φ y - u y * ψ y)
       (((j : ℝ) ^ 2 / w m k y - lam * w m k y) * u y * φ y - u y * ψ' y) y := fun y =>
     (((h.flux y).mul (hφ y)).sub ((h.deriv y).mul (hψ y))).congr_deriv (by ring)
@@ -356,24 +355,30 @@ theorem Mode.barta (hk : 0 < k) (hkm : k ≤ m) (h : Mode m k j lam u v) {a b c 
       (fun y _ => (hd y).continuousAt.continuousWithinAt) fun y hy => ?_
     rw [interior_Icc] at hy
     rw [(hd y).deriv]
-    have hw := w_pos hk hkm y
-    have hj := sector_potential_le hk hkm j y
     have h1 := mul_le_mul_of_nonneg_left (hsup y hy) (hu y hy).le
-    have h2 : 0 < u y * φ y := mul_pos (hu y hy) (hpos y hy)
-    have h3 : 0 < (c + (j : ℝ) ^ 2 / m ^ 2 - lam) * w m k y := mul_pos (sub_pos.2 hlt) hw
-    have h4 : 0 < ((j : ℝ) ^ 2 / w m k y - lam * w m k y + c * w m k y) * (u y * φ y) :=
-      mul_pos (by linarith) h2
+    have h2 : 0 < (c - lam) * w m k y * (u y * φ y) := mul_pos
+      (mul_pos (sub_pos.2 hlt) (w_pos hk hkm y)) (mul_pos (hu y hy) (hpos y hy))
     linarith
   have h1 := hmono (left_mem_Icc.2 hab.le) (right_mem_Icc.2 hab.le) hab
   simp only [hua, hub, zero_mul, sub_zero] at h1
   have hva : 0 ≤ v a := by
-    have := deriv_nonneg_left hab (h.deriv a) hu hua
+    have := deriv_nonneg_left hab (h.deriv a) (fun y hy => (hu y hy).le) hua
     simpa [div_mul_cancel₀ _ (w_pos hk hkm a).ne'] using mul_nonneg this (w_pos hk hkm a).le
   have hvb : v b ≤ 0 := by
-    have := deriv_nonpos_right hab (h.deriv b) hu hub
+    have := deriv_nonpos_right hab (h.deriv b) (fun y hy => (hu y hy).le) hub
     simpa [div_mul_cancel₀ _ (w_pos hk hkm b).ne'] using
       mul_nonpos_of_nonpos_of_nonneg this (w_pos hk hkm b).le
   linarith [mul_nonneg hva hφa, mul_nonpos_of_nonpos_of_nonneg hvb hφb]
+
+/-- The same with `-Δ φ ≥ c φ`: then `c + j² / m² ≤ lam`. -/
+theorem Mode.barta (hk : 0 < k) (hkm : k ≤ m) (h : Mode m k j lam u v) {a b c : ℝ} (hab : a < b)
+    (hua : u a = 0) (hub : u b = 0) (hu : ∀ y ∈ Ioo a b, 0 < u y) {φ ψ ψ' : ℝ → ℝ}
+    (hφ : ∀ y, HasDerivAt φ (ψ y / w m k y) y) (hψ : ∀ y, HasDerivAt ψ (ψ' y) y)
+    (hsup : ∀ y ∈ Ioo a b, ψ' y ≤ -(c * w m k y * φ y)) (hpos : ∀ y ∈ Ioo a b, 0 < φ y)
+    (hφa : 0 ≤ φ a) (hφb : 0 ≤ φ b) : c + (j : ℝ) ^ 2 / m ^ 2 ≤ lam :=
+  h.barta_nodal hk hkm hab hua hub hu hφ hψ (fun y hy => by
+    linarith [hsup y hy, mul_le_mul_of_nonneg_right (sector_potential_le hk hkm j y)
+      (hpos y hy).le]) hpos hφa hφb
 
 /-- Two zeros enclose a nodal interval of `u` or of `-u`. -/
 theorem Mode.exists_nodal (hk : 0 < k) (hkm : k ≤ m) (h : Mode m k j lam u v) {p q : ℝ}
@@ -715,6 +720,52 @@ theorem hasDerivAt_w (hk : 0 < k) (hkm : k ≤ m) (y : ℝ) :
   simp
   ring
 
+/-- `e^{imx} cos y` has eigenvalue `2`, for real `m`, `k`: the flux is `-w sin y`. -/
+theorem hasDerivAt_flux_cos (hk : 0 < k) (hkm : k ≤ m) (y : ℝ) :
+    HasDerivAt (fun y => -(w m k y * sin y)) ((m ^ 2 / w m k y - 2 * w m k y) * cos y) y := by
+  have h0 := (w_pos hk hkm y).ne'
+  refine ((hasDerivAt_w hk hkm y).mul (hasDerivAt_sin y)).neg.congr_deriv ?_
+  have h4 : m ^ 2 / w m k y = w m k y + (m ^ 2 - k ^ 2) * sin y ^ 2 / w m k y := by
+    rw [div_eq_iff h0, add_mul, div_mul_cancel₀ _ h0, ← sq, w_sq]
+    linear_combination -m ^ 2 * sin_sq_add_cos_sq y
+  rw [h4]
+  ring
+
+/-- `e^{ikx} sin y` has eigenvalue `2`: the flux is `w cos y`. -/
+theorem hasDerivAt_flux_sin (hk : 0 < k) (hkm : k ≤ m) (y : ℝ) :
+    HasDerivAt (fun y => w m k y * cos y) ((k ^ 2 / w m k y - 2 * w m k y) * sin y) y := by
+  have h0 := (w_pos hk hkm y).ne'
+  refine ((hasDerivAt_w hk hkm y).mul (hasDerivAt_cos y)).congr_deriv ?_
+  have h4 : k ^ 2 / w m k y = w m k y - (m ^ 2 - k ^ 2) * cos y ^ 2 / w m k y := by
+    rw [div_eq_iff h0, sub_mul, div_mul_cancel₀ _ h0, ← sq, w_sq]
+    linear_combination -k ^ 2 * sin_sq_add_cos_sq y
+  rw [h4]
+  ring
+
+/-- Numerator of the Rayleigh quotient of `e^{ijx} cos y`. -/
+theorem rayleigh_cos_num (hk : 0 < k) (hkm : k ≤ m) (j : ℕ) :
+    ∫ y in 0..2 * π, (w m k y * (-sin y) ^ 2 + (j : ℝ) ^ 2 * cos y ^ 2 / w m k y)
+      = 2 * (∫ y in 0..2 * π, w m k y * cos y ^ 2)
+        - (m ^ 2 - (j : ℝ) ^ 2) * ∫ y in 0..2 * π, cos y ^ 2 / w m k y := by
+  have hw0 : ∀ y, w m k y ≠ 0 := fun y => (w_pos hk hkm y).ne'
+  have hcw : Continuous (w m k) := continuous_w
+  have hF : ∀ y, HasDerivAt (fun y => -(w m k y * sin y) * cos y)
+      ((m ^ 2 / w m k y - 2 * w m k y) * cos y * cos y + -(w m k y * sin y) * -sin y) y := fun y =>
+    (hasDerivAt_flux_cos hk hkm y).mul (hasDerivAt_cos y)
+  have hI : ∀ {g : ℝ → ℝ}, Continuous g → IntervalIntegrable g MeasureTheory.volume 0 (2 * π) :=
+    fun hg => hg.intervalIntegrable _ _
+  have hexact := intervalIntegral.integral_eq_sub_of_hasDerivAt (a := 0) (b := 2 * π)
+    (fun y _ => hF y) (hI (by fun_prop (disch := assumption)))
+  simp only [sin_two_pi, sin_zero, mul_zero, neg_zero, zero_mul, sub_self] at hexact
+  refine sub_eq_zero.1 (Eq.trans ?_ hexact)
+  rw [← intervalIntegral.integral_const_mul,
+    ← intervalIntegral.integral_const_mul,
+    ← intervalIntegral.integral_sub (hI (by fun_prop)) (hI (by fun_prop (disch := assumption))),
+    ← intervalIntegral.integral_sub (hI (by fun_prop (disch := assumption)))
+      (hI (by fun_prop (disch := assumption)))]
+  refine intervalIntegral.integral_congr fun y _ => ?_
+  ring
+
 /-- **`λ₁ < 1` on every `τ_{m,k}` with `m > k ≥ 1`**: the mean zero function `e^{ijx} cos y`,
 `j = m mod 2`, has Rayleigh quotient below `1 = n / 2`. -/
 theorem rayleigh_cos_lt_one {m k : ℕ} (hk : 0 < k) (hkm : k < m) :
@@ -751,22 +802,6 @@ theorem rayleigh_cos_lt_one {m k : ℕ} (hk : 0 < k) (hkm : k < m) :
     refine intervalIntegral.integral_pos (by positivity)
       (by fun_prop) (fun y _ => mul_nonneg (hw y).le (sq_nonneg _))
       ⟨0, ⟨le_rfl, by positivity⟩, by simpa using hw 0⟩
-  -- the numerator minus the denominator, after removing an exact derivative
-  have hF : ∀ y, HasDerivAt (fun y => w (m : ℝ) k y * sin y * cos y)
-      (cos y ^ 2 * (2 * w m k y - (m : ℝ) ^ 2 / w m k y) - w m k y * sin y ^ 2) y := fun y => by
-    refine (((hasDerivAt_w hk' hkm' y).mul (hasDerivAt_sin y)).mul
-      (hasDerivAt_cos y)).congr_deriv ?_
-    have h4 : (m : ℝ) ^ 2 / w m k y
-        = w m k y + ((m : ℝ) ^ 2 - (k : ℝ) ^ 2) * sin y ^ 2 / w m k y := by
-      rw [div_eq_iff (hw0 y), add_mul, div_mul_cancel₀ _ (hw0 y), ← sq, w_sq]
-      linear_combination -(m : ℝ) ^ 2 * sin_sq_add_cos_sq y
-    rw [h4, Pi.mul_apply]
-    ring
-  have hexact : ∫ y in 0..2 * π,
-      (cos y ^ 2 * (2 * w m k y - (m : ℝ) ^ 2 / w m k y) - w m k y * sin y ^ 2) = 0 := by
-    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun y _ => hF y)
-      (Continuous.intervalIntegrable (by fun_prop (disch := assumption)) _ _)]
-    simp
   -- a trigonometric integral that vanishes: `∫ cos² (w² - r²) = 0`
   have htrig : ∫ y in 0..2 * π, cos y ^ 2 * (w m k y ^ 2 - r ^ 2) = 0 := by
     have hG : ∀ y, HasDerivAt
@@ -785,20 +820,16 @@ theorem rayleigh_cos_lt_one {m k : ℕ} (hk : 0 < k) (hkm : k < m) :
       (Continuous.intervalIntegrable (by fun_prop) _ _)]
     simp
   set c : ℝ := (M / r ^ 3 + 1 / r) / 2
-  have hpt : ∀ y, w (m : ℝ) k y * (-sin y) ^ 2 + J ^ 2 * cos y ^ 2 / w m k y
-      ≤ w m k y * cos y ^ 2 - (M - r ^ 2) / r * cos y ^ 2
-        + c * (cos y ^ 2 * (w m k y ^ 2 - r ^ 2))
-        - (cos y ^ 2 * (2 * w m k y - (m : ℝ) ^ 2 / w m k y) - w m k y * sin y ^ 2) := fun y => by
+  have hpt : ∀ y, w (m : ℝ) k y * cos y ^ 2 + (M - r ^ 2) / r * cos y ^ 2
+      - c * (cos y ^ 2 * (w m k y ^ 2 - r ^ 2)) ≤ M * (cos y ^ 2 / w m k y) := fun y => by
     have hy := hw y
     have hy0 := hw0 y
     have hr0' := hr0.ne'
-    have e : w m k y * cos y ^ 2 - (M - r ^ 2) / r * cos y ^ 2
-          + c * (cos y ^ 2 * (w m k y ^ 2 - r ^ 2))
-          - (cos y ^ 2 * (2 * w m k y - (m : ℝ) ^ 2 / w m k y) - w m k y * sin y ^ 2)
-          - (w (m : ℝ) k y * (-sin y) ^ 2 + J ^ 2 * cos y ^ 2 / w m k y)
+    have e : M * (cos y ^ 2 / w m k y) - (w (m : ℝ) k y * cos y ^ 2 + (M - r ^ 2) / r * cos y ^ 2
+          - c * (cos y ^ 2 * (w m k y ^ 2 - r ^ 2)))
         = cos y ^ 2 * (M * (w m k y - r) ^ 2 * (w m k y + 2 * r) / (2 * r ^ 3 * w m k y)
           + (w m k y - r) ^ 2 / (2 * r)) := by
-      simp only [c, M]
+      simp only [c]
       field_simp
       ring
     have h0 : 0 ≤ cos y ^ 2 * (M * (w m k y - r) ^ 2 * (w m k y + 2 * r) /
@@ -810,20 +841,17 @@ theorem rayleigh_cos_lt_one {m k : ℕ} (hk : 0 < k) (hkm : k < m) :
   have c1 : Continuous fun y => w (m : ℝ) k y * cos y ^ 2 := by fun_prop
   have c2 : Continuous fun y => (M - r ^ 2) / r * cos y ^ 2 := by fun_prop
   have c3 : Continuous fun y => c * (cos y ^ 2 * (w (m : ℝ) k y ^ 2 - r ^ 2)) := by fun_prop
-  have c4 : Continuous fun y => cos y ^ 2 * (2 * w (m : ℝ) k y - (m : ℝ) ^ 2 / w m k y)
-      - w m k y * sin y ^ 2 := by fun_prop (disch := assumption)
-  have c5 : Continuous fun y => w (m : ℝ) k y * (-sin y) ^ 2 + J ^ 2 * cos y ^ 2 / w m k y := by
+  have c4 : Continuous fun y => M * (cos y ^ 2 / w (m : ℝ) k y) := by
     fun_prop (disch := assumption)
-  have hle := intervalIntegral.integral_mono (a := 0) (b := 2 * π) (by positivity) (hI c5)
-    (hI (((c1.sub c2).add c3).sub c4)) hpt
-  have e1 := intervalIntegral.integral_sub (hI ((c1.sub c2).add c3)) (hI c4)
-  have e2 := intervalIntegral.integral_add (hI (c1.sub c2)) (hI c3)
-  have e3 := intervalIntegral.integral_sub (hI c1) (hI c2)
-  simp only [Pi.sub_apply, Pi.add_apply] at hle e1 e2
-  rw [e1, e2, e3, hexact, intervalIntegral.integral_const_mul,
+  have hle := intervalIntegral.integral_mono (a := 0) (b := 2 * π) (by positivity)
+    (hI ((c1.add c2).sub c3)) (hI c4) hpt
+  have e1 := intervalIntegral.integral_sub (hI (c1.add c2)) (hI c3)
+  have e2 := intervalIntegral.integral_add (hI c1) (hI c2)
+  simp only [Pi.sub_apply, Pi.add_apply] at hle e1
+  rw [e1, e2, intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
     intervalIntegral.integral_const_mul, htrig, integral_cos_sq] at hle
-  simp only [sin_two_pi, cos_two_pi, sin_zero, mul_zero, sub_zero, add_zero, zero_add] at hle
-  rw [rayleigh, div_lt_one hB]
+  simp only [sin_two_pi, cos_two_pi, sin_zero, mul_zero, sub_zero, zero_add] at hle
+  rw [rayleigh, div_lt_one hB, rayleigh_cos_num hk' hkm']
   have := mul_pos hδ (show 0 < 2 * π / 2 by positivity)
   linarith
 
