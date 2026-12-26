@@ -145,3 +145,7 @@
 {"time": "2026-12-26T12:49:14", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 8.7, "first_error": ""}
 {"time": "2026-12-26T12:49:34", "module": "YauFirstEigenvalue.Inequalities.LawsonTauSpectrum", "file": "YauFirstEigenvalue/Inequalities/LawsonTauSpectrum.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 5.7, "first_error": ""}
 {"time": "2026-12-26T12:49:37", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 2.4, "first_error": ""}
+{"time": "2026-12-26T13:54:10", "module": "YauFirstEigenvalue.Inequalities.HalfTorusPencil", "file": "YauFirstEigenvalue/Inequalities/HalfTorusPencil.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 6.6, "first_error": ""}
+{"time": "2026-12-26T13:54:32", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 21.4, "first_error": ""}
+{"time": "2026-12-26T13:55:21", "module": "YauFirstEigenvalue.Inequalities.HalfTorusPencil", "file": "YauFirstEigenvalue/Inequalities/HalfTorusPencil.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 5.2, "first_error": ""}
+{"time": "2026-12-26T13:55:24", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 2.6, "first_error": ""}

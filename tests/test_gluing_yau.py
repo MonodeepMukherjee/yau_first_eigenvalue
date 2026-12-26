@@ -1,0 +1,78 @@
+"""Checks of the results on desingularized Clifford tori: python -m unittest tests.test_gluing_yau"""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+from scipy.sparse.linalg import eigsh
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "numerics"))
+import gluing_yau as gy  # noqa: E402
+
+DATA = json.loads((ROOT / "results_gluing" / "gluing.json").read_text())
+
+
+class Gluing(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.surf = {}
+        for k, l, kind in ((2, 1, 1), (2, 1, -1), (3, 1, 1)):
+            X, T, idx, G = gy.build(k, l, kind, 10).closed()
+            cls.surf[k, l, kind] = X, gy.oriented(T)
+
+    def test_force_formula(self):
+        """Theorem 1 against a discretization that knows nothing about it."""
+        rng = np.random.default_rng(11)
+        for n in (2, 3, 6):
+            f, w = rng.uniform(0, 2 * np.pi, n), rng.uniform(0.3, 2, n)
+            num = gy.low(lambda j: gy.pencil(f, j, w))[1][0]
+            self.assertAlmostEqual(num, gy.pencil_exact(f, w), delta=1e-6)
+
+    def test_balance_and_window(self):
+        for k in range(1, 7):
+            self.assertAlmostEqual(gy.pencil_exact(np.pi * np.arange(2 * k) / k, np.ones(2 * k)), 2, delta=1e-12)
+        self.assertAlmostEqual(gy.pencil_exact([0.3, 0.3], [1, 2]), 1, delta=1e-6)
+
+    def test_closed_oriented_genus(self):
+        for (k, l, kind), (X, T) in self.surf.items():
+            self.assertEqual(gy.genus(X, T), 1 + 4 * k * (k - 1) * l)
+            np.testing.assert_allclose(np.linalg.norm(X, axis=1), 1, atol=1e-9)
+
+    def test_minimal_and_first_eigenvalue(self):
+        """The coordinates satisfy K x = 2 M x up to the mesh error, and nothing lies below them."""
+        for X, T in self.surf.values():
+            K, M, _ = gy.fem(X, T)
+            for x in X.T:
+                self.assertAlmostEqual(x @ (K @ x) / (x @ (M @ x)), 2, delta=0.02)
+            lam = np.sort(eigsh(K.tocsc(), 6, M.tocsc(), sigma=-0.1, return_eigenvectors=False))
+            self.assertLess(abs(lam[0]), 1e-8)
+            np.testing.assert_allclose(lam[1:5], 2, atol=0.02)
+            self.assertGreater(lam[5], 4)
+
+    def test_no_mirror_symmetry_needed(self):
+        """The two surfaces of a pair are different: their areas differ."""
+        a = [gy.fem(*self.surf[2, 1, e])[1].sum() for e in (1, -1)]
+        self.assertGreater(abs(a[0] - a[1]), 0.3)
+
+    def test_neck_law(self):
+        """Balance gives log(1/(m tau)) ~ m^2 / 4 pi, not tau log(1/tau) ~ 1/m^2."""
+        r = [r["m"] ** 2 / np.log(1 / (r["m"] * r["balanced"])) / (4 * np.pi) for r in DATA["necks"] if r["m"] >= 10]
+        self.assertTrue(all(a > b > 1 for a, b in zip(r, r[1:])))
+        self.assertLess(r[-1], 1.04)
+        for n in DATA["necks"]:
+            self.assertLess(n["critical"], n["balanced"])
+
+    def test_saved_results(self):
+        self.assertEqual(len(DATA["surfaces"]), 16)
+        for r in DATA["surfaces"]:
+            self.assertEqual(r["genus"], r["expected"])
+            np.testing.assert_allclose(r["lam"][1:5], 2, atol=0.0015)
+            self.assertGreater(r["lam"][5], 4)
+        for u in DATA["unions"]:
+            np.testing.assert_allclose([x for x, _ in u["lam"][1:5]], 2, atol=1e-3)
+
+
+if __name__ == "__main__":
+    unittest.main()
