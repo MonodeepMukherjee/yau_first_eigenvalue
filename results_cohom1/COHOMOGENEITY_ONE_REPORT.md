@@ -110,13 +110,17 @@ Standard axioms only.
 | `isLeast_dim_clifford` | A for S^p × S^(q+1): its hypotheses can be satisfied |
 | `SectionCriterion.dim_le_of_one_orbit`, `dim_le_of_exchange` | the version on Σ itself |
 
-Files: `YauFirstEigenvalue/Inequalities/CohomogeneityOne.lean`, `SectionCriterion.lean`.
+| `isLeast_rayleigh_of_arc`, `isLeast_rayleigh_of_exchange` | A and B over all test functions of mean zero, not only separated ones |
+| `dim_mul_noninvariant_le_energy` | on every profile curve, functions without invariant part have Rayleigh quotient ≥ n |
+| `isLeast_rayleigh_cert12`, `cert13`, `cert25` | λ₁ = n for S¹×S²×S¹, S¹×S³×S¹, S²×S⁵×S¹, from interval bounds on the curve |
+
+Files: `YauFirstEigenvalue/Inequalities/CohomogeneityOne.lean`, `SectionCriterion.lean`,
+`OrbitRayleigh.lean`, `RayleighCertificate.lean`, `ProfileCertificates.lean`.
 
 Not formalized:
 
-* that the Laplacian of Σ separates into these equations (standard). In Lean, "λ₁" is the least
-  positive eigenvalue of the separated equations. The version on Σ avoids this step and takes
-  Green's identity and the existence of nodal domains as named hypotheses instead;
+* the formula |∇u|² = u_s² + Σᵢ |∇ᵢu|²/rᵢ² for the metric of Σ, and the first eigenvalue of the round
+  spheres (fields of `OrbitForm`);
 * the two-piece property for arcs without a mirror symmetry;
 * the existence, embeddedness and symmetry of the Carlotto–Schulz curves, which are cited.
 
@@ -142,7 +146,9 @@ search found no proof of A, B or C; that is not a claim of novelty.
 ## 7. What is missing
 
 A general Σ has no section on which the symmetries act transitively, so nothing here transfers to
-it directly. Next steps, in order of difficulty: show that h has two zeros on *every* embedded closed
+it directly. An eigenvalue below n must have an invariant eigenfunction, and on a curve with a mirror
+symmetry an even one, so for closed curves only a one-dimensional inequality is open. Next steps, in
+order of difficulty: show that h has two zeros on *every* embedded closed
 profile curve; replace O(k₁) × O(k₂) by other groups with a two-dimensional orbit space; and use the
 fact that u takes both signs on every section when there is no symmetry at all.
 

@@ -37,7 +37,8 @@ proof. There were three rules:
 | Zeng (arXiv:2508.06123) §8.2 inference is false; on the equator it "proves" a wrong value | kernel-checked, unconditional |
 | $\lambda_1 = n$ for every Clifford hypersurface | kernel-checked, unconditional given the sphere spectrum formula |
 | $\lambda_1 \le n$ with Mathlib integrals | kernel-checked; per-coordinate integrability assumed |
-| Choi–Wang $\lambda_1 \ge n/2$ | kernel-checked; integrated Reilly inequality is a named field |
+| Choi–Wang $\lambda_1 \ge n/2$, and $\lambda_1 > n/2$ | kernel-checked from Stokes' theorem and harmonic extension; an earlier version was vacuous, see [HEADLINE_GAPS](HEADLINE_GAPS.md) |
+| $\lambda_1 = n$ over all test functions for $O(k_1)\times O(k_2)$ arcs and the Carlotto–Schulz hypertori | kernel-checked; metric formula, sphere eigenvalues and existence of the curves are inputs |
 | Counterexample ⇒ Morse index $\ge 6$ | kernel-checked (abstract Jacobi form) |
 | Simons gap $\lvert A\rvert^2 \in \{0,n\}$ | kernel-checked from the integrated identity |
 | 52 Lawson/KPS meshes: $\lambda_1$ within 0.15% of 2 | numerical evidence only |
@@ -86,8 +87,8 @@ implication from named hypotheses.
 
 ## 7. Next steps
 
-- Build the minimal Riemannian-submanifold API that Reilly and Stokes need, so the named fields
-  become theorems, and upstream it to Mathlib.
+- Build the minimal Riemannian-submanifold API that Stokes' theorem needs, so the remaining named
+  fields of `HarmonicFilling` become theorems, and upstream it to Mathlib.
 - Evaluate AIDE² on a public benchmark (miniF2F / PutnamBench) against the symbolic baseline,
   reporting pass@k together with its compute budget.
 - Replace mesh evidence with interval-arithmetic certified eigenvalue enclosures.

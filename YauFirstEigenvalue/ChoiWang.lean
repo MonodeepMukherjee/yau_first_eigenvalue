@@ -10,47 +10,48 @@ Complete verified assembly of `λ₁(Σ) ≥ n / 2` for embedded minimal hypersu
 
 namespace YauFirstEigenvalue
 
-/-- Bundled spectral and geometric data for an embedded minimal hypersurface in `S^{n+1}`. -/
+/-- Spectral and geometric data of an embedded minimal hypersurface in `S^{n+1}` and of the harmonic
+extensions of a first eigenfunction to the two domains it bounds. -/
 public structure EmbeddedMinimalHypersurface (n : ℕ) where
   /-- First nonzero Laplace eigenvalue `λ₁(Σ)`. -/
   lambda1 : ℝ
-  /-- Dirichlet energy of the harmonic extension. -/
-  energy : ℝ
-  /-- Squared `L²` norm on the boundary hypersurface `Σ`. -/
-  boundary_norm_sq : ℝ
+  /-- Dirichlet energy of the harmonic extension to `Ω₁`. -/
+  energy1 : ℝ
+  /-- Dirichlet energy of the harmonic extension to `Ω₂`. -/
+  energy2 : ℝ
   /-- Second fundamental form boundary integral on `Ω₁`. -/
   II_omega1 : ℝ
   /-- Second fundamental form boundary integral on `Ω₂`. -/
   II_omega2 : ℝ
-  /-- Dimension bound `n ≥ 2`. -/
-  hn : 2 ≤ n
-  /-- Positivity of Dirichlet energy. -/
-  h_energy_pos : 0 < energy
-  /-- Positivity of first eigenvalue. -/
-  h_lambda_pos : 0 < lambda1
+  /-- Positivity of the Dirichlet energy on `Ω₁`. -/
+  h_energy1_pos : 0 < energy1
+  /-- Positivity of the Dirichlet energy on `Ω₂`. -/
+  h_energy2_pos : 0 < energy2
   /-- Opposite unit normal contributions across `Σ`. -/
   h_opposite_normals : II_omega1 + II_omega2 = 0
-  /-- Integrated Reilly inequality on a component whose boundary term is nonnegative
-  (`n * ∫|∇f|² + II ≤ 2 * λ₁ * ∫|∇f|²`, `II ≥ 0`). -/
-  h_reilly_selected :
-    ∀ II_sel : ℝ, 0 ≤ II_sel → (n : ℝ) * energy + II_sel ≤ 2 * lambda1 * energy
+  /-- Integrated Reilly inequality on `Ω₁`. -/
+  h_reilly1 : (n : ℝ) * energy1 + II_omega1 ≤ 2 * lambda1 * energy1
+  /-- Integrated Reilly inequality on `Ω₂`. -/
+  h_reilly2 : (n : ℝ) * energy2 + II_omega2 ≤ 2 * lambda1 * energy2
 
-/-- Complete verified Choi–Wang Lower Bound (λ₁ ≥ n / 2) from Reilly + Frankel separation. -/
+/-- The fields of `EmbeddedMinimalHypersurface` are consistent, also with `λ₁ = n/2`: the bound
+below is the best these inequalities can give. -/
+public theorem exists_embeddedMinimalHypersurface (n : ℕ) :
+    ∃ M : EmbeddedMinimalHypersurface n, M.lambda1 = n / 2 :=
+  ⟨⟨n / 2, 1, 1, 0, 0, one_pos, one_pos, by simp, by linarith, by linarith⟩, rfl⟩
+
+/-- Choi–Wang lower bound `λ₁ ≥ n / 2`: on one of the two sides the boundary term is
+nonnegative, and Reilly's inequality there gives the bound. -/
 public theorem choi_wang_lower_bound (n : ℕ) (M : EmbeddedMinimalHypersurface n) :
     (n : ℝ) / 2 ≤ M.lambda1 := by
-  have hsel : 0 ≤ M.II_omega1 ∨ 0 ≤ M.II_omega2 := by
-    by_cases h : 0 ≤ M.II_omega1
-    · exact Or.inl h
-    · right; linarith [M.h_opposite_normals]
-  rcases hsel with h1 | h2
-  · have hr := M.h_reilly_selected M.II_omega1 h1
-    have h_dom : (n : ℝ) * M.energy ≤ 2 * M.lambda1 * M.energy := by linarith
-    exact ChoiWang.harmonic_extension_rayleigh_bound
-      n M.hn M.lambda1 M.energy M.boundary_norm_sq 0 M.h_energy_pos M.h_lambda_pos h_dom
-  · have hr := M.h_reilly_selected M.II_omega2 h2
-    have h_dom : (n : ℝ) * M.energy ≤ 2 * M.lambda1 * M.energy := by linarith
-    exact ChoiWang.harmonic_extension_rayleigh_bound
-      n M.hn M.lambda1 M.energy M.boundary_norm_sq 0 M.h_energy_pos M.h_lambda_pos h_dom
+  rcases le_total 0 M.II_omega1 with h | h
+  · have h1 := M.h_reilly1
+    linarith [le_of_mul_le_mul_right (show (n : ℝ) * M.energy1 ≤ 2 * M.lambda1 * M.energy1 by
+      linarith) M.h_energy1_pos]
+  · have h1 := M.h_reilly2
+    have h2 := M.h_opposite_normals
+    linarith [le_of_mul_le_mul_right (show (n : ℝ) * M.energy2 ≤ 2 * M.lambda1 * M.energy2 by
+      linarith) M.h_energy2_pos]
 
 /-- Yau Conjecture Bridge: λ₁ = n once the sharp gap [n/2, n] is closed. -/
 public theorem yau_conjecture_bridge (n : ℕ) (M : EmbeddedMinimalHypersurface n)

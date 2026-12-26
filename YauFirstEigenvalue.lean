@@ -57,6 +57,13 @@ public import YauFirstEigenvalue.Inequalities.PoincareBall
 public import YauFirstEigenvalue.Inequalities.PerfectSymmetry
 public import YauFirstEigenvalue.Inequalities.GapTransfer
 public import YauFirstEigenvalue.Inequalities.HessianGap
+public import YauFirstEigenvalue.ChoiWang.ReillyIdentity
+public import YauFirstEigenvalue.Inequalities.OrbitRayleigh
+public import YauFirstEigenvalue.Inequalities.RayleighGuard
+public import YauFirstEigenvalue.Inequalities.SecondVariationDefect
+public import YauFirstEigenvalue.Inequalities.RayleighCertificate
+public import YauFirstEigenvalue.Inequalities.ProfileCertificates
+public import YauFirstEigenvalue.Inequalities.LowDimWindow
 import YauFirstEigenvalue.Spectral.ReillySOEquivariant
 
 

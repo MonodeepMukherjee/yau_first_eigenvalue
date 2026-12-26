@@ -1,0 +1,126 @@
+{
+ "version": 1,
+ "problems": [
+  {
+   "id": "harmonic_orthogonality",
+   "topic": "spherical harmonics",
+   "imports": [
+    "Mathlib.Analysis.InnerProductSpace.Orthonormal",
+    "Mathlib.Tactic"
+   ],
+   "opens": "",
+   "statement": "theorem harmonic_orthogonality {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (T : E →ₗ[ℝ] E) (hT : ∀ x y, inner ℝ (T x) y = inner ℝ x (T y)) {a b : ℝ} {v w : E}\n    (hv : T v = a • v) (hw : T w = b • w) (hab : a ≠ b) : inner ℝ v w = 0"
+  },
+  {
+   "id": "sphere_eigenvalue_strictMono",
+   "topic": "spherical harmonics",
+   "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Tactic"
+   ],
+   "opens": "",
+   "statement": "theorem sphere_eigenvalue_strictMono (n j k : ℕ) (hn : 1 ≤ n) (hjk : j < k) :\n    (j : ℝ) * (j + n - 1) < k * (k + n - 1)"
+  },
+  {
+   "id": "sphere_eigenvalue_eq_dim",
+   "topic": "spherical harmonics",
+   "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Tactic"
+   ],
+   "opens": "",
+   "statement": "theorem sphere_eigenvalue_eq_dim (n j : ℕ) (hn : 1 ≤ n) :\n    (j : ℝ) * (j + n - 1) = n ↔ j = 1"
+  },
+  {
+   "id": "bessel_finite",
+   "topic": "spherical harmonics",
+   "imports": [
+    "Mathlib.Analysis.InnerProductSpace.Orthonormal",
+    "Mathlib.Tactic"
+   ],
+   "opens": "",
+   "statement": "theorem bessel_finite {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {k : ℕ}\n    (e : Fin k → E) (he : Orthonormal ℝ e) (x : E) : ∑ i, (inner ℝ (e i) x) ^ 2 ≤ ‖x‖ ^ 2"
+  },
+  {
+   "id": "reilly_half_dim",
+   "topic": "Reilly",
+   "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Tactic"
+   ],
+   "opens": "",
+   "statement": "theorem reilly_half_dim (n lam E H II : ℝ) (hE : 0 < E) (hH : 0 ≤ H) (hII : 0 ≤ II)\n    (h : 2 * lam * E = n * E + H + II) : n / 2 ≤ lam"
+  },
+  {
+   "id": "two_sides",
+   "topic": "Reilly",
+   "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Tactic"
+   ],
+   "opens": "",
+   "statement": "theorem two_sides (a b : ℝ) (h : a + b = 0) : 0 ≤ a ∨ 0 ≤ b"
+  },
+  {
+   "id": "trace_sq_le",
+   "topic": "Reilly",
+   "imports": [
+    "Mathlib.Algebra.Order.Chebyshev",
+    "Mathlib.Tactic",
+    "Mathlib.Basic.Real.Basic"
+   ],
+   "opens": "",
+   "statement": "theorem trace_sq_le (n : ℕ) (d : Fin n → ℝ) : (∑ i, d i) ^ 2 ≤ n * ∑ i, d i ^ 2"
+  },
+  {
+   "id": "integration_by_parts",
+   "topic": "Reilly",
+   "imports": [
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+    "Mathlib.Tactic"
+   ],
+   "opens": "",
+   "statement": "theorem integration_by_parts {a b : ℝ} {u v du dv : ℝ → ℝ}\n    (hu : ∀ x, HasDerivAt u (du x) x) (hv : ∀ x, HasDerivAt v (dv x) x) (cu : Continuous du)\n    (cv : Continuous dv) (hper : u a * v a = u b * v b) :\n    ∫ x in a..b, u x * dv x = -∫ x in a..b, du x * v x"
+  },
+  {
+   "id": "form_nonneg",
+   "topic": "quadratic forms",
+   "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Tactic"
+   ],
+   "opens": "",
+   "statement": "theorem form_nonneg (a b c x y : ℝ) (ha : 0 < a) (h : b ^ 2 ≤ a * c) :\n    0 ≤ a * x ^ 2 + 2 * b * x * y + c * y ^ 2"
+  },
+  {
+   "id": "weighted_square",
+   "topic": "quadratic forms",
+   "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Tactic"
+   ],
+   "opens": "",
+   "statement": "theorem weighted_square (p q t : ℝ) (ht : 0 < t) :\n    (p + q) ^ 2 ≤ (1 + t) * p ^ 2 + (1 + 1 / t) * q ^ 2"
+  },
+  {
+   "id": "schur_test",
+   "topic": "quadratic forms",
+   "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Tactic"
+   ],
+   "opens": "",
+   "statement": "theorem schur_test (n : ℕ) (K : Fin n → Fin n → ℝ) (c : ℝ) (x : Fin n → ℝ)\n    (h0 : ∀ i j, 0 ≤ K i j) (hs : ∀ i j, K i j = K j i) (hr : ∀ i, ∑ j, K i j ≤ c) :\n    ∑ i, ∑ j, K i j * (x i * x j) ≤ c * ∑ i, x i ^ 2"
+  },
+  {
+   "id": "picone_pointwise",
+   "topic": "quadratic forms",
+   "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Tactic"
+   ],
+   "opens": "",
+   "statement": "theorem picone_pointwise (V w dw h dh : ℝ) (hV : 0 ≤ V) (hh : h ≠ 0) :\n    2 * V * (dh / h) * w * dw - V * (dh / h) ^ 2 * w ^ 2 ≤ V * dw ^ 2"
+  }
+ ]
+}

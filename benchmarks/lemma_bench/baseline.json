@@ -1,0 +1,116 @@
+{
+ "prover": "baseline",
+ "problems_sha256": "8f11800441e94ca61ae8f87a907f3036cadae3ea02b03ef92ef1a17d0c6296de",
+ "solved": 2,
+ "total": 12,
+ "results": [
+  {
+   "id": "harmonic_orthogonality",
+   "topic": "spherical harmonics",
+   "solved": false,
+   "attempts": 10,
+   "first_success": null,
+   "tactics": null,
+   "last_message": "/tmp/tmpf26zpl22/Candidate.lean:7:10: error: `grind` failed"
+  },
+  {
+   "id": "sphere_eigenvalue_strictMono",
+   "topic": "spherical harmonics",
+   "solved": false,
+   "attempts": 10,
+   "first_success": null,
+   "tactics": null,
+   "last_message": "/tmp/tmpb3_wanf5/Candidate.lean:6:10: error: `grind` failed"
+  },
+  {
+   "id": "sphere_eigenvalue_eq_dim",
+   "topic": "spherical harmonics",
+   "solved": false,
+   "attempts": 10,
+   "first_success": null,
+   "tactics": null,
+   "last_message": "/tmp/tmpsafkueoq/Candidate.lean:6:10: error: `grind` failed"
+  },
+  {
+   "id": "bessel_finite",
+   "topic": "spherical harmonics",
+   "solved": false,
+   "attempts": 10,
+   "first_success": null,
+   "tactics": null,
+   "last_message": "/tmp/tmp6okkz0r9/Candidate.lean:6:10: error: `grind` failed"
+  },
+  {
+   "id": "reilly_half_dim",
+   "topic": "Reilly",
+   "solved": true,
+   "attempts": 10,
+   "first_success": 2,
+   "tactics": "intros; nlinarith",
+   "last_message": "/tmp/tmpnp1r2wq2/Candidate.lean:6:10: error: `grind` failed"
+  },
+  {
+   "id": "two_sides",
+   "topic": "Reilly",
+   "solved": true,
+   "attempts": 10,
+   "first_success": 10,
+   "tactics": "intros; grind",
+   "last_message": "ok"
+  },
+  {
+   "id": "trace_sq_le",
+   "topic": "Reilly",
+   "solved": false,
+   "attempts": 10,
+   "first_success": null,
+   "tactics": null,
+   "last_message": "/tmp/tmp7qd7i9nx/Candidate.lean:6:10: error: `grind` failed"
+  },
+  {
+   "id": "integration_by_parts",
+   "topic": "Reilly",
+   "solved": false,
+   "attempts": 10,
+   "first_success": null,
+   "tactics": null,
+   "last_message": "/tmp/tmpiu7wdqgb/Candidate.lean:8:10: error: `grind` failed"
+  },
+  {
+   "id": "form_nonneg",
+   "topic": "quadratic forms",
+   "solved": false,
+   "attempts": 10,
+   "first_success": null,
+   "tactics": null,
+   "last_message": "/tmp/tmpn75g3cxh/Candidate.lean:6:10: error: `grind` failed"
+  },
+  {
+   "id": "weighted_square",
+   "topic": "quadratic forms",
+   "solved": false,
+   "attempts": 10,
+   "first_success": null,
+   "tactics": null,
+   "last_message": "/tmp/tmp788r7z4y/Candidate.lean:6:10: error: `grind` failed"
+  },
+  {
+   "id": "schur_test",
+   "topic": "quadratic forms",
+   "solved": false,
+   "attempts": 10,
+   "first_success": null,
+   "tactics": null,
+   "last_message": "/tmp/tmpnsrpc0bu/Candidate.lean:7:10: error: `grind` failed"
+  },
+  {
+   "id": "picone_pointwise",
+   "topic": "quadratic forms",
+   "solved": false,
+   "attempts": 10,
+   "first_success": null,
+   "tactics": null,
+   "last_message": "/tmp/tmphcnuhe1p/Candidate.lean:6:10: error: `grind` failed"
+  }
+ ]
+}

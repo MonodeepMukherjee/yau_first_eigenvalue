@@ -4,8 +4,8 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in spectral geometry.**
 
-`61 core Lean modules` · `13,000+ lines` · `640+ theorems` · `0 sorry` · `0 axiom` ·
-`42 headline theorems axiom-audited in CI` · `273 commits in 12 days`
+`71 core Lean modules` · `15,000+ lines` · `800+ theorems` · `0 sorry` · `0 axiom` ·
+`59 headline theorems axiom-audited in CI` · `273 commits in 12 days`
 
 [![CI](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -35,14 +35,14 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read all 61 modules. These files carry the main results, about 500 lines in all:
+You don't need to read all 71 modules. These files carry the main results, about 500 lines in all:
 
 | # | File | Why read it |
 | :-: | :--- | :--- |
 | 1 | [`verify/Headline.lean`](verify/Headline.lean) | Every headline theorem restated with all hypotheses visible, plus the `#print axioms` audit. Start here. |
 | 2 | [`ZengAudit`](YauFirstEigenvalue/Inequalities/ZengAudit.lean) (96 lines) | **The audit.** The claimed proof concludes $\lambda_1 = n$ from "$R[u_\beta]\to n$ and $u_\beta\to x_i$". A two-point counterexample refutes that inference. Run on the equator, the same steps would "prove" $\lambda_1 = 2(n+1)$. |
 | 3 | [`CliffordSpectrum`](YauFirstEigenvalue/CliffordSpectrum.lean) | **Yau for Clifford hypersurfaces.** Exact minimization (`IsLeast`) of $\tfrac nk j(j+k-1)+\tfrac n{n-k}\ell(\ell+n-k-1)$ over all $(j,\ell)\ne(0,0)$. |
-| 4 | [`CoordinateIntegral`](YauFirstEigenvalue/Inequalities/CoordinateIntegral.lean) → [`ChoiWang`](YauFirstEigenvalue/ChoiWang.lean) | **Both ends of the window.** $\lambda_1 \le n$ with Mathlib integrals, and $\lambda_1 \ge n/2$ with the Reilly inequality as a named field. |
+| 4 | [`CoordinateIntegral`](YauFirstEigenvalue/Inequalities/CoordinateIntegral.lean) → [`ChoiWang`](YauFirstEigenvalue/ChoiWang.lean) | **Both ends of the window.** $\lambda_1 \le n$ with Mathlib integrals, and $\lambda_1 \ge n/2$ from the Reilly inequalities, which [`ReillyIdentity`](YauFirstEigenvalue/ChoiWang/ReillyIdentity.lean) proves from Stokes' theorem. |
 | 5 | [`JacobiIndexCount`](YauFirstEigenvalue/Inequalities/JacobiIndexCount.lean) | **Structure of a counterexample.** It must have Morse index of at least 6. |
 
 Then read [docs/WRITEUP.md](docs/WRITEUP.md) for the engineering side and the agent data.
@@ -108,11 +108,11 @@ flowchart LR
 | M2 | The argument over-claims on the equator | would "prove" $2(n+1)$, truth is $n$ | none | [`ZengAudit`](YauFirstEigenvalue/Inequalities/ZengAudit.lean) `zeng_argument_overclaims_on_equator` |
 | M3 | **Yau for Clifford hypersurfaces** | $\lambda_1 = n$ (sharp) | classical sphere spectrum formula | [`CliffordSpectrum`](YauFirstEigenvalue/CliffordSpectrum.lean) `yau_clifford` |
 | M4 | Coordinate upper bound | $\lambda_1 \le n$ | per-coordinate Rayleigh + integrability | [`CoordinateIntegral`](YauFirstEigenvalue/Inequalities/CoordinateIntegral.lean) `coordinate_upper_bound_integral` |
-| M5 | Choi–Wang lower bound | $\lambda_1 \ge n/2$ | integrated Reilly on the Frankel-selected side (named field) | [`ChoiWang`](YauFirstEigenvalue/ChoiWang.lean) `choi_wang_lower_bound` |
+| M5 | Choi–Wang lower bound | $\lambda_1 \ge n/2$, strict $\lambda_1>n/2$ | Stokes' theorem, the harmonic extension and its regularity, `Σ` bounds two sides | [`ReillyIdentity`](YauFirstEigenvalue/ChoiWang/ReillyIdentity.lean) `half_dim_lt_of_fillings`, [`ChoiWang`](YauFirstEigenvalue/ChoiWang.lean) `choi_wang_lower_bound` |
 | M6 | Index of a counterexample | Morse index $\ge 6$ | abstract Jacobi form | [`JacobiIndexCount`](YauFirstEigenvalue/Inequalities/JacobiIndexCount.lean) `six_le_index_of_counterexample` |
 | M7 | Simons gap | $\lvert A\rvert^2 \in \{0, n\}$ | integrated Simons identity | [`SimonsIdentity`](YauFirstEigenvalue/Inequalities/SimonsIdentity.lean) `simons_gap_dichotomy` |
 | M8 | Isoparametric reduction, $g\in\{1,2,3,4,6\}$ | Cartan–Münzner algebra; $\lambda_1=n$ conditional | Tang–Yan bound (a witness shows it can't be dropped) | [`Isoparametric`](YauFirstEigenvalue/Inequalities/Isoparametric.lean) |
-| M9 | **$O(k_1)\times O(k_2)$-invariant hypersurfaces** | $\lambda_1 = n$ (sharp) | equations on the profile curve; the curve crosses the equator once, or has the symmetries of the Carlotto–Schulz hypertori | [`CohomogeneityOne`](YauFirstEigenvalue/Inequalities/CohomogeneityOne.lean) `isLeast_dim_of_arc`, `isLeast_dim_of_exchange` |
+| M9 | **$O(k_1)\times O(k_2)$-invariant hypersurfaces** | $\lambda_1 = n$ (sharp) | equations on the profile curve; the curve crosses the equator once, or has the symmetries of the Carlotto–Schulz hypertori | [`CohomogeneityOne`](YauFirstEigenvalue/Inequalities/CohomogeneityOne.lean) `isLeast_dim_of_arc`, `isLeast_dim_of_exchange`; over all test functions: [`OrbitRayleigh`](YauFirstEigenvalue/Inequalities/OrbitRayleigh.lean) `isLeast_rayleigh_of_arc`, `isLeast_rayleigh_of_exchange` |
 | M10 | **$O(k)\times O(k)\times O(k)$-invariant hypersurfaces, $S_3$ symmetry** | $\lambda_1 = n$ (conditional) | embedded closed profile curve with two mirror symmetries; existence checked numerically for $p \le 4$ | [`ThreeFactor`](YauFirstEigenvalue/Inequalities/ThreeFactor.lean) `ClosedProfile.isLeast_dim_of_permutations` |
 | M11 | **Pinching and two convex shadows** | $-c_2\le\kappa\le c_1$; both radii are concave in the height | $O(k_1)\times O(k_2)$-invariant arc that crosses the equator once | [`PinchedProfile`](YauFirstEigenvalue/Inequalities/PinchedProfile.lean) `pinched_of_arc`, [`PolarBody`](YauFirstEigenvalue/Inequalities/PolarBody.lean) `convex_shadows` |
 | M12 | **Polyhedral Clifford tori** | discrete $\lambda_1 = 1$ for every $N\times M$ grid | none ($N, M\ge 3$) | [`PolyhedralNets`](YauFirstEigenvalue/Inequalities/PolyhedralNets.lean) `duoprismNet_gap` |
@@ -201,8 +201,11 @@ $O(k_1)\times O(k_2)$-invariant $\Sigma$ this says that the profile curve crosse
 which holds for every embedded arc. For closed curves, $r_1-r_2$ is a supersolution that settles the
 Carlotto–Schulz hypertori for every $k$. Earlier work that I found has numerics for $k\le 260$ and a
 computer-assisted proof stated as conditional. Immersed curves have $\lambda_1$ down to $10^{-5}n$,
-so embeddedness is used. Separation of variables (standard) and the two-piece property (Ros,
-Choe–Soret) are used but not formalized, and nothing here applies to a $\Sigma$ without symmetry.
+so embeddedness is used. [`OrbitRayleigh`](YauFirstEigenvalue/Inequalities/OrbitRayleigh.lean) proves
+the same equalities over all test functions of mean zero, so separation of variables is no longer an
+input. The formula for the metric of $\Sigma$, the first eigenvalue of round spheres, the existence of
+the curves and the two-piece property (Ros, Choe–Soret) are used but not formalized, and nothing here
+applies to a $\Sigma$ without symmetry.
 Details:
 [results_cohom1/COHOMOGENEITY_ONE_REPORT.md](results_cohom1/COHOMOGENEITY_ONE_REPORT.md) · Lean:
 [`CohomogeneityOne`](YauFirstEigenvalue/Inequalities/CohomogeneityOne.lean),
@@ -299,9 +302,14 @@ Lean: [`SymmetryReduction`](YauFirstEigenvalue/Categorical/SymmetryReduction.lea
 A proof is only as good as its statement. [`verify/Headline.lean`](verify/Headline.lean)
 restates the headline theorems with every hypothesis visible, and closes each restatement with
 the library theorem. [`scripts/verify_headline.sh`](scripts/verify_headline.sh) fails CI unless
-all 42 depend only on Lean's three standard axioms. Gaps are stated openly. For example, M5
-takes the integrated Reilly inequality as the field `h_reilly_selected`, and M8 assumes the
-Tang–Yan bound.
+all 59 depend only on Lean's three standard axioms. Gaps are stated openly. For example, M5
+takes Stokes' theorem as a hypothesis, and M8 assumes the Tang–Yan bound.
+
+An axiom audit does not detect contradictory hypotheses. Until this was corrected, M5 was such a
+case: its field `h_reilly_selected` was required for every real number, no hypersurface could satisfy
+it, and `choi_wang_lower_bound` was vacuous. The structure now has one Reilly inequality per side,
+and `exists_embeddedMinimalHypersurface` and `Reilly.exists_fillings` show that the hypotheses are
+consistent. Details: [docs/HEADLINE_GAPS.md](docs/HEADLINE_GAPS.md).
 
 ## 4. How the prover fails and recovers
 
@@ -414,7 +422,7 @@ python3 numerics/poincare_sphere.py surfaces && python3 -m unittest tests.test_p
 
 | Path | Contents |
 | :--- | :--- |
-| `YauFirstEigenvalue/` | the core Lean 4 library (61 modules, all built in CI) |
+| `YauFirstEigenvalue/` | the core Lean 4 library (71 modules, all built in CI) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, headline audit and README figure renderer |
 | `src/`, `tests/` | the AIDE² two-loop prover and its tests |
