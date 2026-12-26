@@ -89,7 +89,8 @@ theorem weight_sin {M a : ℝ} (hM : 0 ≤ M) (ha : 0 < a) (ha1 : a ≤ 1) (hMa 
       have hy2 : a * y ∈ Icc 0 Real.pi :=
         ⟨mul_nonneg ha.le hy.1, by linarith [mul_le_mul ha1 hy.2 hy.1 zero_le_one]⟩
       have hc := strictConcaveOn_sin_Icc.concaveOn.2 (left_mem_Icc.2 Real.pi_pos.le) hy2
-        (sub_nonneg.2 (div_le_one_of_le₀ hxy hy.1)) (div_nonneg hx.1 hy.1) (sub_add_cancel 1 (x / y))
+        (sub_nonneg.2 (div_le_one_of_le₀ hxy hy.1)) (div_nonneg hx.1 hy.1)
+        (sub_add_cancel 1 (x / y))
       have h2 : (1 - x / y) • (0 : ℝ) + (x / y) • (a * y) = a * x := by
         simp only [smul_eq_mul]; field_simp; ring
       rw [h2] at hc
