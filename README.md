@@ -4,8 +4,8 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in spectral geometry.**
 
-`70 core Lean modules` · `17,000+ lines` · `840+ theorems` · `0 sorry` · `0 axiom` ·
-`69 headline theorems axiom-audited in CI` · `273 commits in 12 days`
+`71 core Lean modules` · `17,500+ lines` · `850+ theorems` · `0 sorry` · `0 axiom` ·
+`73 headline theorems axiom-audited in CI` · `273 commits in 12 days`
 
 [![CI](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -39,7 +39,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read all 70 modules. These files carry the main results, about 500 lines in all:
+You don't need to read all 71 modules. These files carry the main results, about 500 lines in all:
 
 | # | File | Why read it |
 | :-: | :--- | :--- |
@@ -333,8 +333,8 @@ and [27 models](models_lawson_tau), nine of them printable.
 ### Gluing attack: desingularized Clifford tori
 
 Gluing constructions turn crossing minimal surfaces into embedded ones of high genus. Those of Choe–Soret and
-Kapouleas–Wiygul start from $k$ Clifford tori through two common great circles and have no mirror symmetry, so the
-usual reflection proof of $\lambda_1 = 2$ does not apply. If the crossing tori had $\lambda_1 < 2$, the glued
+Kapouleas–Wiygul start from $k$ Clifford tori through two common great circles. In general they do not come with the
+reflections that the usual proof of $\lambda_1 = 2$ needs. If the crossing tori had $\lambda_1 < 2$, the glued
 surfaces would be candidates for counterexamples.
 
 - **Force balance is Yau's equality (Lean).** Half-tori glued along both circles, with mean force $S$, have
@@ -357,6 +357,25 @@ formalized. Details: [results_gluing/GLUING_REPORT.md](results_gluing/GLUING_REP
 <a href="visuals_gluing/04_tori_to_surfaces_8k.jpg"><img src="visuals_gluing/previews/04_tori_to_surfaces.jpg" width="820"></a><br>
 <img src="visuals_gluing/gluing.gif" width="380">
 <a href="visuals_gluing/07_force_balance_8k.png"><img src="visuals_gluing/previews/07_force_balance.jpg" width="432"></a>
+</p>
+
+### Index attack: Morse index and nullity
+
+- **Exact formula (Lean).** Move from the Laplacian to the Jacobi operator along $-\Delta - 2 - s|A|^2$. Then
+  index $= 5 + N + F$, where $N$ counts the eigenvalues of $-\Delta$ in $(0, 2)$ and $F$ the zero crossings. Yau's
+  conjecture holds for a surface **if and only if** its index is $5 + F$.
+- **Symmetry types (Lean, numerics).** The same count holds in every symmetry type. On Lawson's genus-2 surface the index
+  leaves 1 of 15 types in which a low eigenvalue could hide; the Laplacian then clears it.
+- **Limits.** That surface has index 7 and nullity 6, the least values possible for a counterexample, yet $\lambda_1 = 2$.
+  So lower bounds for index and nullity cannot settle the conjecture; embeddedness has to enter elsewhere.
+
+This **neither proves nor disproves the conjecture**. Details: [results_index/INDEX_REPORT.md](results_index/INDEX_REPORT.md) ·
+Lean: [`JacobiIndexFlow`](YauFirstEigenvalue/Inequalities/JacobiIndexFlow.lean). Click a picture for 8K.
+
+<p align="center">
+<a href="visuals_index/01_spectral_flow_8k.png"><img src="visuals_index/previews/01_spectral_flow.jpg" width="820"></a><br>
+<a href="visuals_index/02_index_budget_8k.png"><img src="visuals_index/previews/02_index_budget.jpg" width="408"></a>
+<a href="visuals_index/03_jacobi_modes_8k.jpg"><img src="visuals_index/previews/03_jacobi_modes.jpg" width="408"></a>
 </p>
 
 ### Statement fidelity
@@ -483,11 +502,15 @@ python3 numerics/lawson_tau.py && python3 -m unittest tests.test_lawson_tau  # r
 python3 numerics/gluing_yau.py && python3 -m unittest tests.test_gluing_yau  # gluing attack
 ```
 
+```bash
+python3 numerics/index_yau.py && python3 -m unittest tests.test_index_yau  # index attack
+```
+
 ## Repository layout
 
 | Path | Contents |
 | :--- | :--- |
-| `YauFirstEigenvalue/` | the core Lean 4 library (70 modules, all built in CI) |
+| `YauFirstEigenvalue/` | the core Lean 4 library (71 modules, all built in CI) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, headline audit and README figure renderer |
 | `src/`, `tests/` | the AIDE² two-loop prover and its tests |
@@ -501,6 +524,7 @@ python3 numerics/gluing_yau.py && python3 -m unittest tests.test_gluing_yau  # g
 | `results_poincare/`, `visuals_poincare/`, `models_poincare/` | the Poincaré attack: [report](results_poincare/POINCARE_REPORT.md), 8K figures and 3D models |
 | `results_lawson_tau/`, `visuals_lawson_tau/`, `models_lawson_tau/` | the ruled-surface attack: [report](results_lawson_tau/LAWSON_TAU_REPORT.md), figures, animation, explorer and 3D models |
 | `results_gluing/`, `visuals_gluing/`, `models_gluing/` | the gluing attack: [report](results_gluing/GLUING_REPORT.md), 8K figures, animation, explorer and 3D models |
+| `results_index/`, `visuals_index/` | the index attack: [report](results_index/INDEX_REPORT.md) and 8K figures |
 | `plans/` | the agent search trees and verified proof snapshots |
 | `docs/` | the [write-up](docs/WRITEUP.md) and figures |
 | `REPORT.md` | the full mathematical report, module by module |
@@ -522,6 +546,7 @@ The conjecture **is not proved** here in general. This repository contains:
   $2\pi$ (not peer reviewed);
 - for half-tori glued along two great circles, $\lambda_1 = 2$ exactly when the forces balance, as a statement
   about the separated equations (not peer reviewed);
+- the identity index $= 5 + N + F$, with the spectral decompositions as hypotheses (not peer reviewed);
 - both ends of the window $n/2 \le \lambda_1 \le n$, with their inputs named;
 - structural constraints on any counterexample;
 - a record of which routes cannot work.
