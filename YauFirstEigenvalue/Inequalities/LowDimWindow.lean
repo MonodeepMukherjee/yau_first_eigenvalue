@@ -11,9 +11,9 @@ public import YauFirstEigenvalue.Inequalities.YangYauGap
 * **Curvature pinching does not** (`normSq_ae_zero_of_pinching_helps`). The Lichnerowicz bound for
   `|A|² ≤ κ` beats `n/2` only for `κ < (n-1)/2`, and then Simons' gap makes `Σ` totally geodesic. So
   for every `n ≥ 2` this route has content only for the equator.
-* **Area and genus bound `λ₁` from above only**, for `n = 2` (`lam_lt_two_of_area`). With the theorem
-  of Yang and Yau this is a falsification test: an embedded minimal surface in `S³` of genus `g` with
-  area above `4π(g + 1)` would be a counterexample. The strict Choi–Wang bound of `ReillyIdentity`
+* **Area and genus bound `λ₁` from above only**, for `n = 2` (`lam_lt_two_of_area`). With the
+  theorem of Yang and Yau this is a falsification test: an embedded minimal surface in `S³` of genus
+  `g` with   area above `4π(g + 1)` would be a counterexample. The strict Choi–Wang bound of `ReillyIdentity`
   gives the strict area bound `area_lt_of_one_lt`.
 * **Symmetry closes it**: `isLeast_rayleigh_hypertorus_S4` is `λ₁ = 3` for the minimal `T³ ⊂ S⁴` of
   Carlotto and Schulz, over all test functions.
@@ -57,8 +57,8 @@ theorem area_lt_of_one_lt {lam area genus : ℝ} (hA : 0 < area)
   nlinarith
 
 open CohomogeneityOne CohomogeneityOne.MinimalProfile in
-/-- **`λ₁ = 3` for the minimal hypertorus `T³ ⊂ S⁴`** of Carlotto and Schulz, over all test functions
-of mean zero. -/
+/-- **`λ₁ = 3` for the minimal hypertorus `T³ ⊂ S⁴`** of Carlotto and Schulz, over all test
+functions of mean zero. -/
 theorem isLeast_rayleigh_hypertorus_S4 {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {L : ℝ} (C : MinimalProfile ![1, 1, 0] L) (O : OrbitForm ![1, 1, 0] H) (hC : C.IsHalfCurve 2)
     (hinj : InjOn (fun s i => C.γ i s) (Icc 0 L))

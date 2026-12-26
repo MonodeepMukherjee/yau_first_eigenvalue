@@ -25,8 +25,8 @@ test function.
 **What sequences give.** `lambda1_le_of_tendsto`: an upper bound, nothing else.
 `not_rayleigh_limit_implies_eigenvalue`: if some test function has a quotient below `c`, no sequence
 with quotients tending to `c` makes `lambda1 = c`. `lambda1_eq_iff`: a value that is attained is
-`lambda1` exactly if there is a lower certificate. `weak_limit_mass_zero`: under weak convergence the
-limit may have mass zero, so that it is not a test function at all.
+`lambda1` exactly if there is a lower certificate. `weak_limit_mass_zero`: under weak convergence
+the limit may have mass zero, so that it is not a test function at all.
 -/
 
 @[expose] public section

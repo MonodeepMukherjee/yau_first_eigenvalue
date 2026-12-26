@@ -13,8 +13,25 @@ this type existed, and `choi_wang_lower_bound` said nothing. `#print axioms` can
 there is one Reilly inequality for each side of `Σ`, with its own energy.
 `exists_embeddedMinimalHypersurface` proves that the hypotheses can be satisfied.
 
-The other structures were only searched for the same pattern, a field that holds for every real number
-with nothing to bound it, and none has it. That is not a proof that each one can be satisfied.
+### All other structures
+
+`YauFirstEigenvalue/Consistency.lean` has a witness for each structure of the library, checked by the
+kernel. `tests/test_structure_witnesses.py` fails if a structure has none.
+
+* **`WhiteRegular` was also contradictory.** Its field `∀ (Θ A2 : ℝ), 1 ≤ Θ → Θ < 1 + ε₀ → A2 ≤ C`
+  bounded every real number. `curvature_bounded_of_low_entropy` and `smooth_regime_curvature` were
+  vacuous. The structure now refers to the density and the curvature of one flow. An earlier version
+  of this page said that no other structure had this defect; that was wrong.
+* **`SpectralTracking` and `TiledMinimalSurface` contain their conclusion.** They can be satisfied, but
+  only with `λ₁ = n` (`spectralTracking_forces`, `tiledMinimalSurface_forces`). Theorems that conclude
+  `λ₁ = n` from them prove nothing about the conjecture.
+* All others can be satisfied.
+
+What this does not show: that the fields hold for minimal hypersurfaces; that each theorem's further
+hypotheses are consistent with the structure. For the hypertori `S^p × S^p × S¹` and the three-factor
+curves, the witnesses are Clifford hypersurfaces of other multiplicities. The curves that satisfy all
+hypotheses of `isLeast_dim_of_exchange`, `isLeast_rayleigh_of_exchange` and
+`isLeast_dim_of_permutations` are known from the literature or numerically, not in Lean.
 
 ## 2. Reilly's identity (`ChoiWang/ReillyIdentity`)
 

@@ -22,4 +22,4 @@ Harness: `scripts/eval/lemma_bench.py`. It has 12 lemmas from this project (harm
 
 The reference proofs are in the repository, so an LLM that has seen it is not a fair entry.
 
-**A clean axiom audit does not mean that a theorem says something.** `choi_wang_lower_bound` passed `#print axioms` with contradictory hypotheses. Every structure of hypotheses should have a witness that it can be satisfied; this is not yet done for all structures in the library.
+**A clean axiom audit does not mean that a theorem says something.** `choi_wang_lower_bound` passed `#print axioms` with contradictory hypotheses. Every structure of hypotheses needs a witness that it can be satisfied. `YauFirstEigenvalue/Consistency.lean` has them, and `tests/test_structure_witnesses.py` fails if one is missing.

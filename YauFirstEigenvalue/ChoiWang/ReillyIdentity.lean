@@ -10,7 +10,8 @@ public import Mathlib.Tactic
 # Reilly's identity in the unit sphere, and Choi–Wang from Stokes' theorem
 
 `ChoiWang` takes the integrated Reilly inequalities as fields, `h_reilly1` and `h_reilly2`. Here
-they are proved (`toEmbedded`). Let `Ω ⊂ Sⁿ⁺¹` be a domain with boundary `Σ`, and `f` a function on `Ω`.
+they are proved (`toEmbedded`). Let `Ω ⊂ Sⁿ⁺¹` be a domain with boundary `Σ`, and `f` a
+function on `Ω`.
 
 **Interior** (`InteriorJet`). In an orthonormal frame, with `fᵢ`, `fᵢⱼ`, `fᵢⱼₖ` the covariant
 derivatives of `f`, the field `X = ∇_{∇f}∇f - (Δf)∇f` has divergence
@@ -192,8 +193,8 @@ end BoundaryJet
 variable {n : ℕ} {Ω S : Type*} [MeasurableSpace Ω] [MeasurableSpace S] {ω : Measure Ω}
   {σ : Measure S}
 
-/-- **Reilly's identity** in the unit sphere, from Stokes' theorem on `Ω` for the Reilly field and on
-`Σ` for `g ∇u`. No minimality, no equation for `f`. -/
+/-- **Reilly's identity** in the unit sphere, from Stokes' theorem on `Ω` for the Reilly field and
+on `Σ` for `g ∇u`. No minimality, no equation for `f`. -/
 theorem reilly_identity (J : Ω → InteriorJet n) (B : S → BoundaryJet n)
     (stokes_reilly : ∫ p, (J p).divReilly ∂ω = ∫ q, (B q).fluxReilly ∂σ)
     (stokes_boundary : ∫ q, ((B q).dot + (B q).g * (B q).lapU) ∂σ = 0)

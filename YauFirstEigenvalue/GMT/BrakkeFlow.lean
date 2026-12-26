@@ -103,24 +103,22 @@ theorem static_density_const (H : HuiskenMonotone) (hconst : ∀ s t, H.Θ s = H
 
 /-! ## 3. White's regularity: no density gap means smooth -/
 
-/-- White's local regularity theorem (interface): there is `ε₀ > 0` such that a
-Brakke flow point with Gaussian density `< 1 + ε₀` is a smooth point with
+/-- White's local regularity theorem (interface), for a flow with Gaussian density `Θ t` and squared
+curvature `A2 t`: there is `ε₀ > 0` such that a point with density `< 1 + ε₀` is a smooth point with
 curvature bounded by `C`. -/
-structure WhiteRegular where
+structure WhiteRegular (Θ A2 : ℝ → ℝ) where
   ε₀ : ℝ
   C : ℝ
   ε₀_pos : 0 < ε₀
-  curvature_bound : ∀ (Θ A2 : ℝ), 1 ≤ Θ → Θ < 1 + ε₀ → A2 ≤ C
+  curvature_bound : ∀ t, 1 ≤ Θ t → Θ t < 1 + ε₀ → A2 t ≤ C
 
 /-- If the initial Gaussian density is below `1 + ε₀` then by monotonicity it
 stays below at all later times, so White's theorem gives uniform curvature
 bounds: no neckpinch / tangent-cone singularity forms. -/
-theorem curvature_bounded_of_low_entropy (H : HuiskenMonotone) (W : WhiteRegular)
-    {s : ℝ} (hs : H.Θ s < 1 + W.ε₀) (A2 : ℝ → ℝ) :
-    ∀ t, s ≤ t → A2 t ≤ W.C := by
-  intro t hst
-  exact W.curvature_bound (H.Θ t) (A2 t) (H.density_ge_one t)
-    (lt_of_le_of_lt (H.monotone s t hst) hs)
+theorem curvature_bounded_of_low_entropy (H : HuiskenMonotone) {A2 : ℝ → ℝ}
+    (W : WhiteRegular H.Θ A2) {s : ℝ} (hs : H.Θ s < 1 + W.ε₀) :
+    ∀ t, s ≤ t → A2 t ≤ W.C := fun t hst =>
+  W.curvature_bound t (H.density_ge_one t) (lt_of_le_of_lt (H.monotone s t hst) hs)
 
 /-! ## 4. Spectral tracking along the flow -/
 

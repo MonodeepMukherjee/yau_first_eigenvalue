@@ -4,7 +4,7 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in spectral geometry.**
 
-`71 core Lean modules` · `15,000+ lines` · `800+ theorems` · `0 sorry` · `0 axiom` ·
+`72 core Lean modules` · `15,000+ lines` · `800+ theorems` · `0 sorry` · `0 axiom` ·
 `59 headline theorems axiom-audited in CI` · `273 commits in 12 days`
 
 [![CI](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml)
@@ -35,7 +35,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read all 71 modules. These files carry the main results, about 500 lines in all:
+You don't need to read all 72 modules. These files carry the main results, about 500 lines in all:
 
 | # | File | Why read it |
 | :-: | :--- | :--- |
@@ -305,8 +305,9 @@ the library theorem. [`scripts/verify_headline.sh`](scripts/verify_headline.sh) 
 all 59 depend only on Lean's three standard axioms. Gaps are stated openly. For example, M5
 takes Stokes' theorem as a hypothesis, and M8 assumes the Tang–Yan bound.
 
-An axiom audit does not detect contradictory hypotheses. Until this was corrected, M5 was such a
-case: its field `h_reilly_selected` was required for every real number, no hypersurface could satisfy
+An axiom audit does not detect contradictory hypotheses.
+[`Consistency`](YauFirstEigenvalue/Consistency.lean) therefore has a witness for every structure of
+the library. Until this was corrected, M5 was a contradictory case: its field `h_reilly_selected` was required for every real number, no hypersurface could satisfy
 it, and `choi_wang_lower_bound` was vacuous. The structure now has one Reilly inequality per side,
 and `exists_embeddedMinimalHypersurface` and `Reilly.exists_fillings` show that the hypotheses are
 consistent. Details: [docs/HEADLINE_GAPS.md](docs/HEADLINE_GAPS.md).
@@ -422,7 +423,7 @@ python3 numerics/poincare_sphere.py surfaces && python3 -m unittest tests.test_p
 
 | Path | Contents |
 | :--- | :--- |
-| `YauFirstEigenvalue/` | the core Lean 4 library (71 modules, all built in CI) |
+| `YauFirstEigenvalue/` | the core Lean 4 library (72 modules, all built in CI) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, headline audit and README figure renderer |
 | `src/`, `tests/` | the AIDE² two-loop prover and its tests |

@@ -15,8 +15,8 @@ part of a function that the mesh does not see. This module proves such a bound f
   of `a` to its linear interpolant is controlled by the part of the energy that the nodal values do
   not account for, with the constant `hi h² / (4 lo)`.
 * `edge_nonneg`, `discrete_bound`: a Riccati sequence certifies the discrete inequality.
-* `mass_le_energy`: `∫ V (a - a(xⱼ))² ≤ (1/lam + eps) ∫ V a'²`, where `lam` is the discrete bound and
-  `eps` the discretization error.
+* `mass_le_energy`: `∫ V (a - a(xⱼ))² ≤ (1/lam + eps) ∫ V a'²`, where `lam` is the discrete bound
+  and   `eps` the discretization error.
 * `Certificate`: the data, all rational; `Certificate.Valid` is decidable and is checked by the
   kernel. `Certificate.evenGap` and `isLeast_rayleigh_of_certificate` turn it into `λ₁ = n` for
   every closed profile curve whose length and orbit volume `V` lie within the stated bounds.
@@ -174,9 +174,11 @@ theorem element_bound {x y lo hi q κ eps t c : ℝ} (hxy : x < y) (hlo : 0 < lo
 /-! ### The discrete inequality -/
 
 /-- One edge: the `2 × 2` form is nonnegative up to a telescoping term. -/
-theorem edge_nonneg {κ r α β X Y : ℝ} (hP : 0 < κ - r - β) (hPQ : κ ^ 2 ≤ (κ - r - β) * (κ - r + α)) :
+theorem edge_nonneg {κ r α β X Y : ℝ} (hP : 0 < κ - r - β)
+    (hPQ : κ ^ 2 ≤ (κ - r - β) * (κ - r + α)) :
     β * Y ^ 2 - α * X ^ 2 ≤ κ * (Y - X) ^ 2 - r * (X ^ 2 + Y ^ 2) := by
-  have h1 : 0 ≤ (κ - r - β) * (κ * (Y - X) ^ 2 - r * (X ^ 2 + Y ^ 2) - (β * Y ^ 2 - α * X ^ 2)) := by
+  have h1 : 0 ≤ (κ - r - β) *
+      (κ * (Y - X) ^ 2 - r * (X ^ 2 + Y ^ 2) - (β * Y ^ 2 - α * X ^ 2)) := by
     have : (κ - r - β) * (κ * (Y - X) ^ 2 - r * (X ^ 2 + Y ^ 2) - (β * Y ^ 2 - α * X ^ 2))
         = ((κ - r - β) * Y - κ * X) ^ 2 + ((κ - r - β) * (κ - r + α) - κ ^ 2) * X ^ 2 := by ring
     rw [this]
@@ -198,7 +200,8 @@ theorem discrete_bound {N j : ℕ} (hj : j ≤ N) {κ r A B W : ℕ → ℝ} (hW
       (∀ i, p ≤ i → i < q → 0 < κ i - r i - F (i + 1) ∧
         κ i ^ 2 ≤ (κ i - r i - F (i + 1)) * (κ i - r i + F i)) →
       F q * W q ^ 2 - F p * W p ^ 2
-        ≤ ∑ i ∈ Finset.Ico p q, (κ i * (W (i + 1) - W i) ^ 2 - r i * (W i ^ 2 + W (i + 1) ^ 2)) := by
+        ≤ ∑ i ∈ Finset.Ico p q,
+          (κ i * (W (i + 1) - W i) ^ 2 - r i * (W i ^ 2 + W (i + 1) ^ 2)) := by
     intro F p q hpq h
     rw [← Finset.sum_Ico_sub (fun i => F i * W i ^ 2) hpq]
     refine Finset.sum_le_sum fun i hi => ?_

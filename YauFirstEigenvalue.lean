@@ -64,6 +64,7 @@ public import YauFirstEigenvalue.Inequalities.SecondVariationDefect
 public import YauFirstEigenvalue.Inequalities.RayleighCertificate
 public import YauFirstEigenvalue.Inequalities.ProfileCertificates
 public import YauFirstEigenvalue.Inequalities.LowDimWindow
+public import YauFirstEigenvalue.Consistency
 import YauFirstEigenvalue.Spectral.ReillySOEquivariant
 
 
