@@ -4,8 +4,8 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in spectral geometry.**
 
-`78 core Lean modules` · `17,500+ lines` · `850+ theorems` · `0 sorry` · `0 axiom` ·
-`87 headline theorems axiom-audited in CI` · `273 commits in 12 days`
+`79 core Lean modules` · `17,500+ lines` · `850+ theorems` · `0 sorry` · `0 axiom` ·
+`89 headline theorems axiom-audited in CI` · `273 commits in 12 days`
 
 [![CI](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -39,7 +39,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read all 78 modules. These files carry the main results, about 500 lines in all:
+You don't need to read all 79 modules. These files carry the main results, about 500 lines in all:
 
 | # | File | Why read it |
 | :-: | :--- | :--- |
@@ -368,6 +368,9 @@ surfaces would be candidates for counterexamples.
 - **A geometric bound (core in Lean, geometry on paper).** For embedded minimal surfaces in $S^3$ with principal curvatures at most
   $\Lambda$: $\lambda_1 \ge 1 + \frac{1}{6(1+\Lambda^2)}$. No argument that treats one side at a time can reach 2:
   [THICKNESS.md](results_hessian/THICKNESS.md).
+- **No universal constant on one side (Lean, surfaces from the literature).** Between the sheets of a doubled great sphere the
+  harmonic function $\tan s$ has $T/W \to 0$. A bound $\lambda_1 \ge 1 + c$ for all embedded surfaces has to use both sides together:
+  [ONE_SIDED.md](results_hessian/ONE_SIDED.md).
 - **Thin necks are safe too (matched asymptotics).** Balance gives a doubled Clifford torus necks of radius
   $\tau \approx e^{-m^2/4\pi}/m$, far above the size at which $\lambda_1$ would drop below 2.
 
@@ -535,7 +538,7 @@ python3 numerics/index_yau.py && python3 -m unittest tests.test_index_yau  # ind
 
 | Path | Contents |
 | :--- | :--- |
-| `YauFirstEigenvalue/` | the core Lean 4 library (78 modules, all built in CI) |
+| `YauFirstEigenvalue/` | the core Lean 4 library (79 modules, all built in CI) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, headline audit and README figure renderer |
 | `src/`, `tests/` | the AIDE² two-loop prover and its tests |

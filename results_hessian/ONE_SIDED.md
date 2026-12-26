@@ -1,0 +1,85 @@
+# No universal constant on one side
+
+**Status: a negative result.** [THICKNESS.md](THICKNESS.md) left open whether λ₁ ≥ 1 + c could be proved with one constant c > 0 for all embedded minimal
+surfaces by looking at each side separately. It cannot. **This says nothing against Yau's conjecture**: on the surfaces used here λ₁ = 2, computed.
+
+Notation: Ω is one side of Σ ⊂ S³, f is harmonic in Ω, T = ∫|∇²f|², W = ∫|∇f|².
+
+![The doubled great sphere](../visuals_gluing/previews/17_doubled_sphere.jpg)
+
+[8K version](../visuals_gluing/17_doubled_sphere_8k.png)
+
+## 1. The reason
+
+Let s be the signed distance to a great sphere S² ⊂ S³. The function
+
+> **f = tan s**
+
+is harmonic, and at every point |∇²f|² = 6 tan²s · |∇f|². So in every region Ω of the slab |s| ≤ ε
+
+> **T ≤ 6 tan²ε · W.**
+
+*Proof.* The level sets of s have principal curvatures ±tan s, both of the same sign. With f′ = 1/cos²s, the Hessian has the eigenvalues f″ = 2 tan s f′ and twice
+−tan s f′. Their sum is 0 and the sum of their squares is 6 tan²s f′². ∎ In Sⁿ⁺¹ take f′ = 1/cosⁿs; the factor is n(n + 1).
+**[Lean]** `hasDerivAt_profile`, `hessian_profile`, `thin_region`
+
+Kapouleas ([part I](https://arxiv.org/abs/1409.0226), [part II](https://arxiv.org/abs/1707.08526)) constructed closed embedded minimal surfaces that look like two copies of a great
+sphere joined by many small necks. They approach the great sphere, so the region between the two sheets lies in a slab with ε → 0. Hence:
+
+> **There is no c > 0 with T ≥ cW for all harmonic f on one side of every embedded minimal surface in S³.**
+
+**[Lean]** `no_universal_constant`, with the family of surfaces as a hypothesis. I read only summaries of the two papers, not the proofs.
+
+## 2. The surfaces, computed **[numerics]**
+
+I solved for these surfaces with Newton's method: m necks on a great circle and one at each pole, genus m + 1. In each case both sheets are graphs over the great sphere.
+
+| m | genus | largest height ε | thinnest neck | T/W of tan s | smallest T/W between the sheets | on the other side | both sides |
+| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| 4 | 5 | 0.331 | 0.170 | 0.184 | 0.170 | 1.53 | 1.97 |
+| 6 | 7 | 0.247 | 0.093 | 0.097 | 0.095 | 1.55 | 1.97 |
+| 8 | 9 | 0.199 | 0.058 | 0.060 | 0.062 | 1.60 | 1.98 |
+| 10 | 11 | | | | 0.055 | 1.65 | 1.95 |
+| 20 | 21 | 0.076 | 0.0091 | 0.0081 | | | |
+| 40 | 41 | 0.024 | 0.0015 | 0.00079 | | | |
+| 80 | 81 | 0.0046 | 0.00013 | 0.000027 | | | |
+
+* tan s is almost the worst function: for m = 4 and 6 the true minimum is only 2 to 7% lower. (For m = 8 the span of 60 functions, on a coarser mesh, does not quite reach it.)
+* **Both sides together the value stays near 2.** The necks pay for it: a function that is close to s between the sheets has to jump across every neck
+  on the other side, and that costs Hessian there.
+* The bound of THICKNESS.md is T/W ≥ 1/(3(1 + Λ²)). With Λ ≈ 1/(neck radius), the values here are 0.20 to 0.24 times (log Λ)⁴/Λ² for m from 20 to 80. **So, by these numbers, the power Λ⁻² cannot be improved
+  on one side**, at most the logarithms and the constant.
+
+## 3. Only great spheres are dangerous for thin regions
+
+On a thin slab over a minimal surface M, T/W → 0 forces ∇f to be nearly parallel along M. A parallel field V of S³ along M satisfies ⟨Y, V⟩X = ⟨X, V⟩Y for tangent X, Y (curvature 1), so V
+is normal to M, and then ∇V = 0 says that M is totally geodesic. This is a heuristic to leading order, not a theorem about all regions.
+
+For the doubled Clifford torus the limit can be computed: the smallest T/W on the thin slab is **6 − 3√2 = 1.757**. Computed on the surfaces: 1.53 for 4 × 4 necks and 1.61 for 5 × 5.
+
+## 4. The doubled great sphere is the tightest case so far
+
+The mode that is odd in x₃ and in x₄ has eigenvalue μ(m) = the first Dirichlet eigenvalue of {x₃ > 0, x₄ > 0} on Σ. It is **larger than 2** for every m, because {x₄ > 0} is
+larger and has first eigenvalue 2, with eigenfunction x₄. But the margin closes:
+
+| m | 4 | 8 | 12 | 20 | 40 | 80 |
+| :-- | :-: | :-: | :-: | :-: | :-: | :-: |
+| μ(m) | 3.90 | 3.21 | 2.98 | 2.77 | 2.56 | 2.41 |
+
+So an eigenvalue other than the coordinates' appears to tend to 2. If it does, a proof has very little room here: two different eigenvalues have to be told apart at 2.
+
+## 5. What this means for a proof
+
+* Reilly's formula side by side, with any geometric input that is uniform over embedded surfaces, gives λ₁ ≥ 1 and nothing better.
+* A universal gain has to couple the two sides through the continuity of f across Σ. The natural question is now: **is there c > 0 with T₁ + T₂ ≥ c (W₁ + W₂) for every f that is
+  continuous on S³ and harmonic off Σ?** All surfaces computed so far have about 2. I do not have an argument for any c > 0.
+
+## 6. Limits
+
+* The existence of the surfaces for m → ∞ is Kapouleas's theorem; the computed ones are numerical solutions without error bounds.
+* The minima are taken over spans of 60 eigenfunctions. The values for both sides move by up to 0.03 with the mesh.
+* I found no reference for this observation, but searched only briefly. It may be known.
+
+```bash
+python3 numerics/doubled_sphere.py && python3 numerics/doubled_figures.py
+```

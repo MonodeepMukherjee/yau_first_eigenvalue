@@ -137,7 +137,14 @@ def flux(X, T, area, N, U, base, perms):
 def side(job):
     m, k, n, K = job
     t0 = time.time()
-    X, T, base, perms = hr.lawson_mesh(m, k, n)
+    res = dict(m=m, k=k, n=n, K=K, **sides(*hr.lawson_mesh(m, k, n), K), genus=m * k, seconds=round(time.time() - t0, 1))
+    print(m, k, n, "V", res["V"], "max curvature %.3f" % res["curvature"], "one side", [round(o["kappa"], 3) for o in res["sides"]],
+          {q: round(v, 3) for q, v in res["sides"][0]["conv"].items()}, "both %.3f" % res["both"], res["seconds"], flush=True)
+    return res
+
+
+def sides(X, T, base, perms, K):
+    """Smallest T/W on each side and on both together, in the span of K eigenfunctions, for a mesh with its isometries."""
     T = gy.oriented(T)
     F = L.fem(X, T)
     N = gy.normals(X, T)
@@ -173,10 +180,7 @@ def side(job):
     S = V.T @ (M @ U)
     S = (S + S.T) / 2
     both = eigh((lam[:, None] + lam[None]) * S - 2 * S, S, eigvals_only=True)[0]
-    res = dict(m=m, k=k, n=n, K=K, V=len(X), genus=m * k, curvature=float(curv), sides=out, both=float(both), seconds=round(time.time() - t0, 1))
-    print(m, k, n, "V", len(X), "max curvature %.3f" % curv, "one side", [round(o["kappa"], 3) for o in out],
-          {q: round(v, 3) for q, v in out[0]["conv"].items()}, "both %.3f" % both, res["seconds"], flush=True)
-    return res
+    return dict(V=len(X), curvature=float(curv), sides=out, both=float(both), lam=[float(v) for v in lam[:12]])
 
 
 JOBS = [(1, 9, 12, 80), (1, 9, 8, 80), (1, 5, 12, 80), (3, 3, 12, 80), (2, 2, 16, 80), (1, 2, 16, 80), (1, 5, 8, 80), (1, 1, 24, 60), (1, 1, 12, 60),

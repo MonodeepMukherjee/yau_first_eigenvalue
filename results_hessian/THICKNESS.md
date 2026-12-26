@@ -86,8 +86,8 @@ I computed the true minimum of T/W over all harmonic functions on **one side** o
 
 * **One side is never enough.** An inequality T ≥ κW for all harmonic functions on one region has κ < 2 on each of these surfaces. No such inequality
   can prove λ₁ = 2, whatever geometry goes into it. Coordinates already show κ ≤ 2 in general (`one_sided_constant_le`).
-* **Thickness does not track T/W.** Along ξ<sub>1,k</sub> the bound falls like 1/Λ², but the true one-sided value stays near 0.6. So a bound that does
-  not depend on Λ may exist on one side: λ₁ ≥ 1 + c with a universal c > 0. That would be a real step, and these data do not exclude it. They cover only six surfaces.
+* **Thickness does not track T/W.** Along ξ<sub>1,k</sub> the bound falls like 1/Λ², but the true one-sided value stays near 0.6.
+* **Still, some dependence on Λ is unavoidable.** On doubled great spheres the one-sided value tends to 0, almost as fast as 1/Λ²: [ONE_SIDED.md](ONE_SIDED.md).
 
 ## 5. Limits
 

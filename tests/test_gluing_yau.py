@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "numerics"))
 import chiral_gap as cg  # noqa: E402
 import crossing_yau as cy  # noqa: E402
+import doubled_sphere as ds  # noqa: E402
 import doubling_yau as dy  # noqa: E402
 import even_gap as eg  # noqa: E402
 import gluing_yau as gy  # noqa: E402
@@ -197,6 +198,21 @@ class Gluing(unittest.TestCase):
         r = tb.side((1, 1, 8, 30))
         for s in r["sides"]:
             self.assertAlmostEqual(s["kappa"], 0.8116, delta=0.03)
+
+    def test_doubled_sphere(self):
+        """Embedded doubled great spheres: tan(s) has small T/W, close to the minimum on the thin side; both sides give about 2."""
+        r = [ds.thin((m, 16)) for m in (4, 8, 20, 40)]
+        for a, b in zip(r, r[1:]):
+            self.assertLess(b["ratio"], a["ratio"] / 2)
+        for q in r:
+            self.assertTrue(q["graph"] and q["lowest"] > 0)
+            self.assertLess(q["ratio"], q["pointwise"])
+            self.assertAlmostEqual(q["odd"]["x4"], 2, delta=0.01)
+            self.assertGreater(q["odd"]["x3x4"], 2.5)
+        s = ds.sides(("sphere", 4, 8, 40))
+        self.assertLess(min(v["kappa"] for v in s["sides"]), r[0]["ratio"])
+        self.assertAlmostEqual(s["both"], 2, delta=0.05)
+        self.assertAlmostEqual(ds.slab(np.diag([1.0, -1]), [(0, 0), (np.sqrt(2), 0), (0, np.sqrt(2)), (2, 0)]), 6 - 3 * np.sqrt(2), places=9)
 
     def test_saved_results(self):
         self.assertEqual(len(DATA["surfaces"]), 16)

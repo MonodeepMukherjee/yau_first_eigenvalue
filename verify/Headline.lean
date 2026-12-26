@@ -30,6 +30,7 @@ import YauFirstEigenvalue.Inequalities.GluingGap
 import YauFirstEigenvalue.Inequalities.CrossingTerm
 import YauFirstEigenvalue.Inequalities.EvenGap
 import YauFirstEigenvalue.Inequalities.MirrorObstruction
+import YauFirstEigenvalue.Inequalities.OneSidedLimit
 import YauFirstEigenvalue.Inequalities.ThicknessBound
 import YauFirstEigenvalue.Inequalities.HalfTorusPencil
 import YauFirstEigenvalue.Inequalities.SheetNetwork
@@ -793,6 +794,23 @@ example (lam L2 W₁ W₂ T₁ T₂ : ℝ) (hL : 0 < L2) (hW : 0 < W₁ + W₂)
     (h₂ : 1 / (3 * L2) * W₂ ≤ T₂) : 1 + 1 / (6 * L2) ≤ lam :=
   YauFirstEigenvalue.Thickness.one_add_le hL hW hid h₁ h₂
 
+/-- **Thin regions near a great sphere have small `T / W`.** `s` is the distance to `Sⁿ ⊂ Sⁿ⁺¹` and
+`g = |∇f|` for the harmonic `f` with `f' = 1 / cosⁿ s`; the left side is `T = ∫ |∇²f|²`. -/
+example {X : Type*} [MeasurableSpace X] (m : Measure X) (Ω : Set X) (hΩ : MeasurableSet Ω)
+    (s g : X → ℝ) (n : ℕ) {ε : ℝ} (hε : ε < Real.pi / 2) (hs : ∀ x ∈ Ω, |s x| ≤ ε)
+    (hT : IntegrableOn (fun x => n * (n + 1) * Real.tan (s x) ^ 2 * g x ^ 2) Ω m)
+    (hW : IntegrableOn (fun x => g x ^ 2) Ω m) :
+    ∫ x in Ω, n * (n + 1) * Real.tan (s x) ^ 2 * g x ^ 2 ∂m ≤
+      n * (n + 1) * Real.tan ε ^ 2 * ∫ x in Ω, g x ^ 2 ∂m :=
+  YauFirstEigenvalue.OneSidedLimit.thin_region m Ω hΩ s g n hε hs hT hW
+
+/-- **No universal constant on one side**: regions in slabs of width `ε i → 0` around a great sphere
+(the doubled great spheres of Kapouleas have such a side) exclude `T ≥ c W` with `c > 0`. -/
+example (n : ℕ) (T W ε : ℕ → ℝ) (hε : Filter.Tendsto ε Filter.atTop (nhds 0))
+    (hW : ∀ i, 0 < W i) (thin : ∀ i, T i ≤ n * (n + 1) * Real.tan (ε i) ^ 2 * W i) {c : ℝ}
+    (hc : ∀ i, c * W i ≤ T i) : c ≤ 0 :=
+  YauFirstEigenvalue.OneSidedLimit.no_universal_constant n T W ε hε hW thin hc
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -880,3 +898,5 @@ example (lam L2 W₁ W₂ T₁ T₂ : ℝ) (hL : 0 < L2) (hW : 0 < W₁ + W₂)
 #print axioms YauFirstEigenvalue.MirrorObstruction.left_mirror
 #print axioms YauFirstEigenvalue.Thickness.segment_bound
 #print axioms YauFirstEigenvalue.Thickness.one_add_le
+#print axioms YauFirstEigenvalue.OneSidedLimit.thin_region
+#print axioms YauFirstEigenvalue.OneSidedLimit.no_universal_constant
