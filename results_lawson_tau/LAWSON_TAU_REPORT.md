@@ -295,7 +295,8 @@ that they are new.
   18 (1983), 559–562; see the survey [arXiv:1307.6938](https://arxiv.org/pdf/1307.6938).
 * [3] S. Montiel, A. Ros, *Minimal immersions of surfaces by the first eigenfunctions and conformal area*,
   Invent. Math. 83 (1986), 153–166.
-* [4] *On branched minimal immersions of surfaces by first eigenfunctions*,
+* [4] D. Cianci, M. Karpukhin, V. Medvedev, *On branched minimal immersions of surfaces by first
+  eigenfunctions*, Ann. Global Anal. Geom. 56 (2019), 667–690,
   [arXiv:1711.05916](https://arxiv.org/pdf/1711.05916).
 * [5] D. Jakobson, N. Nadirashvili, I. Polterovich, *Extremal metric for the first eigenvalue on a Klein
   bottle*, [arXiv:math/0311484](https://arxiv.org/pdf/math/0311484).
