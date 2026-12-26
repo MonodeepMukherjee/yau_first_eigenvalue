@@ -1,0 +1,112 @@
+[
+ {
+  "name": "Lawson xi_2,1",
+  "embedded": true,
+  "lam": 2,
+  "spheres": 984,
+  "side": 1,
+  "torus": [
+   4,
+   1
+  ]
+ },
+ {
+  "name": "Lawson xi_2,2",
+  "embedded": true,
+  "lam": 2,
+  "spheres": 984,
+  "side": 1,
+  "torus": [
+   1,
+   6
+  ]
+ },
+ {
+  "name": "glued tori, genus 9",
+  "embedded": true,
+  "lam": 2,
+  "spheres": 984,
+  "side": 1,
+  "torus": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "doubling, genus 26",
+  "embedded": true,
+  "lam": 2,
+  "spheres": 984,
+  "side": 1,
+  "torus": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "doubling, genus 37",
+  "embedded": true,
+  "lam": 2,
+  "spheres": 984,
+  "side": 1,
+  "torus": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "out of order, genus 31",
+  "embedded": false,
+  "lam": 0.94,
+  "spheres": 984,
+  "side": 1,
+  "torus": [
+   1,
+   2
+  ]
+ },
+ {
+  "name": "out of order, genus 49",
+  "embedded": false,
+  "lam": 1.146,
+  "spheres": 984,
+  "side": 1,
+  "torus": [
+   1,
+   2
+  ]
+ },
+ {
+  "name": "out of order, genus 81",
+  "embedded": false,
+  "lam": 1.228,
+  "spheres": 984,
+  "side": 1,
+  "torus": [
+   1,
+   2
+  ]
+ },
+ {
+  "name": "Lawson tau_3,1",
+  "embedded": false,
+  "lam": 0.746,
+  "spheres": 984,
+  "side": 3,
+  "torus": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "Lawson tau_5,3",
+  "embedded": false,
+  "lam": 0.249,
+  "spheres": 984,
+  "side": 5,
+  "torus": [
+   1,
+   1
+  ]
+ }
+]

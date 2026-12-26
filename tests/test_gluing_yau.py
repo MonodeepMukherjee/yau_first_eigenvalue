@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "numerics"))
 import doubling_yau as dy  # noqa: E402
 import gluing_yau as gy  # noqa: E402
+import two_piece as tp
 import unordered_yau as uy  # noqa: E402
 
 DATA = json.loads((ROOT / "results_gluing" / "gluing.json").read_text())
@@ -107,6 +108,36 @@ class Gluing(unittest.TestCase):
             self.assertEqual((a["ka"], a["kb"]), (b["ka"], b["kb"]))
             self.assertAlmostEqual(a["first"], b["first"], delta=0.01)
             self.assertLess(b["first"], 1.3)
+
+    def test_two_piece(self):
+        """Great spheres: out-of-order surfaces stay in two pieces although lam_1 < 2; Lawson's tori do not."""
+        for r in json.loads((ROOT / "results_gluing" / "two_piece.json").read_text()):
+            self.assertEqual(r["side"] > 1, "tau" in r["name"])
+        X, T = tp.closed_unordered(4, 6)
+        self.assertEqual(gy.genus(X, T), 49)
+        E = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]])
+        for v in np.eye(4):
+            self.assertEqual(tp.pieces(E, X @ v, 3), (1, 1))
+        X, T = tp.closed_tau(3, 1)
+        E = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]])
+        self.assertEqual(max(tp.pieces(E, X[:, 0], 3)), 3)
+
+    def test_network(self):
+        """Random trees: one sign change of a balanced height makes its eigenvalue the first nonzero one."""
+        rng = np.random.default_rng(0)
+        for _ in range(50):
+            n = 7
+            L = np.zeros((n, n))
+            par = [0] + [int(rng.integers(i)) for i in range(1, n)]
+            for i in range(1, n):
+                c, j = rng.uniform(0.2, 2), par[i]
+                L[[i, j], [i, j]] += c
+                L[i, j] = L[j, i] = -c
+            H = np.linalg.eigh(L)[1]
+            for q in range(1, n):
+                h = H[:, q]
+                changes = sum(h[i] * h[par[i]] < 0 for i in range(1, n))
+                self.assertEqual(changes == 1, q == 1)
 
     def test_saved_results(self):
         self.assertEqual(len(DATA["surfaces"]), 16)

@@ -55,7 +55,7 @@ Minimality and balance alone do not protect the bound. In this family the order 
 guarantees it. A proof of Yau's conjecture has to use embeddedness in a way that excludes this construction.
 
 **What stays open:** a proof that these surfaces exist, which would need a gluing theorem or interval arithmetic, and a version
-of "order" for embedded surfaces that are not near a stack of sheets.
+of "order" for embedded surfaces that are not near a stack of sheets. [ORDER.md](ORDER.md) rules out two candidates.
 
 ```bash
 python3 numerics/unordered_yau.py

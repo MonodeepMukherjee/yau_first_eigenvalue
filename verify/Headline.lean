@@ -28,6 +28,7 @@ import YauFirstEigenvalue.Inequalities.GapTransfer
 import YauFirstEigenvalue.Inequalities.HessianGap
 import YauFirstEigenvalue.Inequalities.GluingGap
 import YauFirstEigenvalue.Inequalities.HalfTorusPencil
+import YauFirstEigenvalue.Inequalities.SheetNetwork
 import YauFirstEigenvalue.Inequalities.StackGap
 import YauFirstEigenvalue.Inequalities.LawsonTau
 import YauFirstEigenvalue.Inequalities.LawsonTauImmersion
@@ -712,6 +713,16 @@ example (N : ℕ) (c h : ℕ → ℝ) (h0 : c 0 = 0) (hN : c (N + 1) = 0) (hc : 
     (hne : ∃ i ≤ N, u i ≠ 0) (hlt : lam < 4) : (lam = 0 ∨ lam = 2) ∧ ∀ i ≤ N, u i = u 0 :=
   YauFirstEigenvalue.Stack.stack_clifford h0 hN hc hh hbal hmode hne hlt
 
+/-- **Networks of sheets.** If balanced heights change sign across at most one junction `{a, b}`,
+then `κ` is a lower bound for the energy on functions of mean zero. -/
+example {V : Type*} [Fintype V] (c : V → V → ℝ) (h : V → ℝ) (κ : ℝ) (hsymm : ∀ i j, c i j = c j i)
+    (hc : ∀ i j, 0 ≤ c i j) (hκ : 0 ≤ κ) (h0 : ∀ i, h i ≠ 0)
+    (hbal : ∀ i, ∑ j, c i j * (h i - h j) = κ * h i) (a b : V)
+    (hone : ∀ i j, c i j ≠ 0 → h i * h j < 0 → (i = a ∧ j = b) ∨ (i = b ∧ j = a))
+    (u : V → ℝ) (hu : ∑ i, u i = 0) :
+    κ * ∑ i, u i ^ 2 ≤ (∑ i, ∑ j, c i j * (u i - u j) ^ 2) / 2 :=
+  YauFirstEigenvalue.Network.network_gap hsymm hc hκ h0 hbal a b hone hu
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -791,3 +802,4 @@ example (N : ℕ) (c h : ℕ → ℝ) (h0 : c 0 = 0) (hN : c (N + 1) = 0) (hc : 
 #print axioms YauFirstEigenvalue.Stack.chain_gap
 #print axioms YauFirstEigenvalue.Stack.stack_clifford
 #print axioms YauFirstEigenvalue.Stack.unordered_stack
+#print axioms YauFirstEigenvalue.Network.network_gap

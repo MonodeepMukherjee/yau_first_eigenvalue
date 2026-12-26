@@ -57,6 +57,7 @@ No embedded surface with λ₁ < 2 is known, so λ < 2 is tested on immersed Law
 * **(2) fails on all four tori**, so embeddedness is really used. The lowest modes
   cos(jx + a)φ(y) vanish on great circles x = const, where the exact depth is 0 (the table shows
   mesh error), and a hemisphere that misses the circle cuts the torus into several pieces.
+* Later surfaces show that the two-piece property is not sufficient: [ORDER.md](../results_gluing/ORDER.md).
 * On embedded surfaces every one of 158 hemispheres per surface gave one piece. That is a sample.
 * Control: for λ > 2 nodal domains may lie in a hemisphere, and 93 of 312 on the embedded
   surfaces do.
