@@ -25,6 +25,13 @@ import YauFirstEigenvalue.Inequalities.PoincareBall
 import YauFirstEigenvalue.Inequalities.PerfectSymmetry
 import YauFirstEigenvalue.Inequalities.GapTransfer
 import YauFirstEigenvalue.Inequalities.HessianGap
+import YauFirstEigenvalue.ChoiWang.ReillyIdentity
+import YauFirstEigenvalue.Inequalities.OrbitRayleigh
+import YauFirstEigenvalue.Inequalities.RayleighGuard
+import YauFirstEigenvalue.Inequalities.SecondVariationDefect
+import YauFirstEigenvalue.Inequalities.RayleighCertificate
+import YauFirstEigenvalue.Inequalities.ProfileCertificates
+import YauFirstEigenvalue.Inequalities.LowDimWindow
 
 open MeasureTheory Filter Topology Module
 
@@ -87,11 +94,12 @@ example {X ι : Type*} [MeasurableSpace X] [Fintype ι] (μ : Measure X) [IsFini
 
 /-! ### (4) Choi–Wang `λ₁ ≥ n/2`
 
-`EmbeddedMinimalHypersurface n` bundles the integrated Reilly inequality on the Frankel-selected
-component as a *named field* (`h_reilly_selected`), not an axiom. -/
-example (n : ℕ) (M : YauFirstEigenvalue.EmbeddedMinimalHypersurface n) :
-    (n : ℝ) / 2 ≤ M.lambda1 :=
-  YauFirstEigenvalue.choi_wang_lower_bound n M
+`E₁`, `E₂` are the Dirichlet energies of the harmonic extensions to the two sides of `Σ`, and `B₁`,
+`B₂` the boundary integrals of the second fundamental form. The integrated Reilly inequalities `h₁`
+and `h₂` are hypotheses here; (16) proves them from Stokes' theorem. -/
+example (n : ℕ) (lam E₁ E₂ B₁ B₂ : ℝ) (hE₁ : 0 < E₁) (hE₂ : 0 < E₂) (hB : B₁ + B₂ = 0)
+    (h₁ : n * E₁ + B₁ ≤ 2 * lam * E₁) (h₂ : n * E₂ + B₂ ≤ 2 * lam * E₂) : (n : ℝ) / 2 ≤ lam :=
+  YauFirstEigenvalue.choi_wang_lower_bound n ⟨lam, E₁, E₂, B₁, B₂, hE₁, hE₂, hB, h₁, h₂⟩
 
 /-! ### (5) Any counterexample has Morse index `≥ 6` (abstract Jacobi form) -/
 example {E : Type*} [AddCommGroup E] [Module ℝ E] (D M P : LinearMap.BilinForm ℝ E)
@@ -520,6 +528,147 @@ example {ν B D H : ℝ} (hD : 0 < D) (gap : 143 * B ≤ D)
 
 end Poincare
 
+/-! ### (16) Reilly's identity and Choi–Wang from Stokes' theorem
+
+`InteriorJet`: derivatives of `f` up to order 3 at a point of the unit sphere `Sⁿ⁺¹`, with the Ricci
+commutation rule. `BoundaryJet`: `u = f|_Σ`, `g = ∂_N f`, with the Gauss and Weingarten formulas. -/
+section Reilly
+
+open YauFirstEigenvalue.Reilly
+
+variable {n : ℕ} {Ω Ω' S : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] [MeasurableSpace S]
+  {ω : Measure Ω} {ω' : Measure Ω'} {σ : Measure S}
+
+/-- Reilly's identity. The hypotheses are Stokes' theorem on `Ω` and on `Σ`, and integrability. -/
+example (J : Ω → InteriorJet n) (B : S → BoundaryJet n)
+    (stokes_reilly : ∫ p, (J p).divReilly ∂ω = ∫ q, (B q).fluxReilly ∂σ)
+    (stokes_boundary : ∫ q, ((B q).dot + (B q).g * (B q).lapU) ∂σ = 0)
+    (i₁ : Integrable (fun q => (B q).dot) σ) (i₂ : Integrable (fun q => (B q).II) σ)
+    (i₃ : Integrable (fun q => (B q).g * (B q).lapU) σ)
+    (i₄ : Integrable (fun q => (B q).H * (B q).g ^ 2) σ) :
+    ∫ p, ((J p).hessSq - (J p).lap ^ 2 + n * (J p).gradSq) ∂ω +
+      (∫ q, (B q).II ∂σ + 2 * ∫ q, (B q).g * (B q).lapU ∂σ + ∫ q, (B q).H * (B q).g ^ 2 ∂σ) = 0 := by
+  linarith [reilly_identity J B stokes_reilly stokes_boundary i₁ i₂ i₃ i₄]
+
+/-- Choi–Wang, with strict inequality. `HarmonicFilling` lists its inputs by name: harmonicity,
+minimality, the eigenvalue equation, Stokes' theorem and integrability. `opposite` is embeddedness,
+`reg`, `reg'` the continuity of the Hessian. -/
+example (hn : 1 ≤ n) {lam : ℝ} (F : HarmonicFilling n ω σ lam) (F' : HarmonicFilling n ω' σ lam)
+    (opposite : ∀ q, (F'.B q).II = -(F.B q).II)
+    (reg : (∀ᵐ p ∂ω, ∀ i j, (F.J p).d2 i j = 0) → ∀ᵐ p ∂ω, ∀ i j k, (F.J p).d3 i j k = 0)
+    (reg' : (∀ᵐ p ∂ω', ∀ i j, (F'.J p).d2 i j = 0) → ∀ᵐ p ∂ω', ∀ i j k, (F'.J p).d3 i j k = 0) :
+    (n : ℝ) / 2 < lam :=
+  half_dim_lt_of_fillings hn F F' opposite reg reg'
+
+end Reilly
+
+/-! ### (17) `λ₁ = n` over all test functions, not only separated solutions
+
+`MinimalProfile` is the profile curve, with the fields written out in (12). `OrbitForm m H` is what
+is used about the orbits, with `H = L²(orbit)`: the splitting of a function into its mean and parts
+of mean zero on each sphere, and the first eigenvalue of the round spheres. `IsTest`: `u` is `C¹` in
+the arclength, of finite energy, and constant on a sphere of radius zero. -/
+section Rayleigh
+
+open Set YauFirstEigenvalue.CohomogeneityOne
+open scoped InnerProductSpace
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {m : Fin 3 → ℕ} {L : ℝ}
+
+/-- **Arcs.** The least Rayleigh quotient of a test function of mean zero is `n = 1 + ∑ mᵢ`. -/
+example (C : MinimalProfile m L) (O : OrbitForm m H) (k : Fin 3) (hk : m k = 0)
+    (h0 : ∏ i, C.γ i 0 ^ m i = 0) (hL : ∏ i, C.γ i L ^ m i = 0)
+    (hcross : ∃ c ∈ Ioo 0 L, ∀ s ∈ Ioo 0 c, ∀ t ∈ Ioo c L, C.γ k s * C.γ k t < 0) :
+    IsLeast {R : ℝ | ∃ u du : ℝ → H, C.IsTest O u du ∧
+      ∫ s in 0..L, (∏ i, C.γ i s ^ m i) * ⟪O.one, u s⟫_ℝ = 0 ∧
+      0 < ∫ s in 0..L, (∏ i, C.γ i s ^ m i) * ‖u s‖ ^ 2 ∧
+      R = (∫ s in 0..L, (∏ i, C.γ i s ^ m i) * (‖du s‖ ^ 2 + ∑ i, O.D i (u s) / C.γ i s ^ 2)) /
+        ∫ s in 0..L, (∏ i, C.γ i s ^ m i) * ‖u s‖ ^ 2} ((1 + ∑ i, m i : ℕ) : ℝ) :=
+  C.isLeast_rayleigh_of_arc O hk h0 hL hcross
+
+/-- **The hypertori of Carlotto and Schulz**, `n = 2 p + 1`. `C` is the half `z ≥ 0` of the profile
+curve, and `u`, `v` are the test function on this half and on its mirror image. -/
+example (p : ℕ) (hp : p ≠ 0) (C : MinimalProfile ![p, p, 0] L) (O : OrbitForm ![p, p, 0] H)
+    (hC : C.IsHalfCurve 2) (embedded : InjOn (fun s i => C.γ i s) (Icc 0 L))
+    (swap : ∀ s ∈ Icc 0 L, C.γ 0 (L - s) = C.γ 1 s ∧ C.γ 2 (L - s) = C.γ 2 s) :
+    IsLeast {R : ℝ | ∃ u du v dv, C.IsTest O u du ∧ C.IsTest O v dv ∧ u 0 = v 0 ∧ u L = v L ∧
+      C.mean O u + C.mean O v = 0 ∧ 0 < C.mass u + C.mass v ∧
+      R = (C.energy O u du + C.energy O v dv) / (C.mass u + C.mass v)} (2 * p + 1) :=
+  C.isLeast_rayleigh_of_exchange hp O hC embedded swap
+
+/-- **From a rational certificate**: `S¹ × S² × S¹ ⊂ S⁵`, with no exchange symmetry. `Encloses`: the
+length and the orbit volume lie within the bounds listed in `cert12`. This hypothesis is checked by
+interval arithmetic in `scripts/rayleigh_certificate.py`, outside Lean. -/
+example (C : MinimalProfile ![1, 2, 0] L) (O : OrbitForm ![1, 2, 0] H) (hC : C.IsHalfCurve 2)
+    (hV : YauFirstEigenvalue.RayleighCertificate.cert12.Encloses C.V L) :
+    IsLeast {R : ℝ | ∃ u du v dv, C.IsTest O u du ∧ C.IsTest O v dv ∧ u 0 = v 0 ∧ u L = v L ∧
+      C.mean O u + C.mean O v = 0 ∧ 0 < C.mass u + C.mass v ∧
+      R = (C.energy O u du + C.energy O v dv) / (C.mass u + C.mass v)} 4 :=
+  YauFirstEigenvalue.RayleighCertificate.isLeast_rayleigh_cert12 C O hC hV
+
+end Rayleigh
+
+/-! ### (18) Rayleigh quotients with a guard
+
+`TestFunction A`: in the form domain, orthogonal to constants, of positive mass. `A.lambda1` is the
+infimum of the quotient `A.R` over them. -/
+section Guard
+
+open YauFirstEigenvalue.RayleighGuard
+
+variable {E : Type*} [AddCommGroup E] [Module ℝ E] {A : Problem E}
+
+/-- Quotients that tend to `c` do not make `c` the first eigenvalue. -/
+example (t₀ : TestFunction A) (c : ℝ) (h₀ : A.R t₀ < c) (t : ℕ → TestFunction A)
+    (h : Tendsto (fun k => A.R (t k)) atTop (𝓝 c)) : A.lambda1 ≠ c :=
+  Problem.not_rayleigh_limit_implies_eigenvalue t₀ h₀ t h
+
+/-- What is needed is a bound for every test function. -/
+example (t : TestFunction A) : A.lambda1 = A.R t ↔ ∀ s, A.R t ≤ A.R s :=
+  Problem.lambda1_eq_iff t
+
+end Guard
+
+/-! ### (19) The second variation of a counterexample -/
+section SecondVariation
+
+open YauFirstEigenvalue.SecondVariation
+
+/-- `Q` is the second variation of area, `ν` the normal, `u` an eigenfunction, `b` an orthonormal
+basis of the ambient space. Then `∑ₐ Q(⟨ν, bₐ⟩ u) = (λ - n) ∫ u²`, so `λ < n` if and only if this
+trace is negative. -/
+example {X E ι : Type*} [MeasurableSpace X] {μ : Measure X} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [Fintype ι] {n : ℕ} (F : Frame X E n) (b : OrthonormalBasis ι ℝ E)
+    {lam : ℝ} (eigen : ∫ p, ∑ i, F.du p i ^ 2 ∂μ = lam * ∫ p, F.u p ^ 2 ∂μ)
+    (i₁ : Integrable (fun p => ∑ i, F.du p i ^ 2) μ) (i₂ : Integrable (fun p => F.u p ^ 2) μ)
+    (iQ : ∀ a, Integrable (fun p => F.density p (inner ℝ (F.ν p) (b a) * F.u p)
+      (dNormal (F.h p) (F.ν p) (F.e p) (F.u p) (F.du p) (b a))) μ)
+    (hu : 0 < ∫ p, F.u p ^ 2 ∂μ) :
+    ∑ a, F.QNormal μ (b a) = (lam - n) * ∫ p, F.u p ^ 2 ∂μ ∧
+      (lam < n ↔ ∑ a, F.QNormal μ (b a) < 0) :=
+  ⟨F.trace_normal b eigen i₁ i₂ iQ, F.lam_lt_iff_trace_neg b eigen i₁ i₂ iQ hu⟩
+
+/-- **The count in (5) cannot prove the conjecture**: its hypotheses hold for forms on `ℝ⁶` with an
+eigenvalue `1 < 2` and index `6`. -/
+example : ∃ D M P : LinearMap.BilinForm ℝ (Fin 6 → ℝ),
+    (∃ u, u ≠ 0 ∧ ∀ v, D u v = 1 * M u v) ∧ (∀ u, u ≠ 0 → 0 < M u u) ∧
+    (∀ u, D u u ≤ 2 * M u u) ∧ (∀ u, u ≠ 0 → 0 < P u u) ∧
+    YauFirstEigenvalue.JacobiIndex.morseIndex (D - 2 • M - P) = 6 :=
+  index_constraints_consistent
+
+end SecondVariation
+
+/-! ### (20) Pinching does not raise the bound `n/2`
+
+If `|A|² ≤ κ` makes the Lichnerowicz bound better than `n/2`, then `A = 0`. `a = |A|²`,
+`g = |∇A|²`; `simons` is the integrated Simons identity. -/
+example {X : Type*} [MeasurableSpace X] {μ : Measure X} (n : ℕ) (hn : 2 ≤ n) (a g : X → ℝ) (κ : ℝ)
+    (hg : ∀ p, 0 ≤ g p) (ha0 : ∀ p, 0 ≤ a p) (haκ : ∀ p, a p ≤ κ)
+    (better : (n : ℝ) / 2 < (n : ℝ) / (n - 1) * (((n : ℝ) - 1) - κ)) (i₁ : Integrable g μ)
+    (i₂ : Integrable (fun p => ((n : ℝ) - a p) * a p) μ)
+    (simons : ∫ p, g p ∂μ + ∫ p, ((n : ℝ) - a p) * a p ∂μ = 0) : ∀ᵐ p ∂μ, a p = 0 :=
+  YauFirstEigenvalue.LowDimWindow.normSq_ae_zero_of_pinching_helps hn hg ha0 haκ better i₁ i₂ simons
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -562,3 +711,20 @@ end Poincare
 #print axioms YauFirstEigenvalue.GapTransfer.transfer
 #print axioms YauFirstEigenvalue.GapTransfer.reilly_poincare
 #print axioms YauFirstEigenvalue.HessianGap.four_le_iff
+#print axioms YauFirstEigenvalue.exists_embeddedMinimalHypersurface
+#print axioms YauFirstEigenvalue.Reilly.reilly_identity
+#print axioms YauFirstEigenvalue.Reilly.half_dim_lt_of_fillings
+#print axioms YauFirstEigenvalue.Reilly.exists_fillings
+#print axioms YauFirstEigenvalue.CohomogeneityOne.MinimalProfile.dim_mul_noninvariant_le_energy
+#print axioms YauFirstEigenvalue.CohomogeneityOne.MinimalProfile.isLeast_rayleigh_of_arc
+#print axioms YauFirstEigenvalue.CohomogeneityOne.MinimalProfile.isLeast_rayleigh_of_exchange
+#print axioms YauFirstEigenvalue.RayleighCertificate.isLeast_rayleigh_of_certificate
+#print axioms YauFirstEigenvalue.RayleighCertificate.isLeast_rayleigh_cert12
+#print axioms YauFirstEigenvalue.RayleighCertificate.isLeast_rayleigh_cert13
+#print axioms YauFirstEigenvalue.RayleighCertificate.isLeast_rayleigh_cert25
+#print axioms YauFirstEigenvalue.RayleighGuard.Problem.not_rayleigh_limit_implies_eigenvalue
+#print axioms YauFirstEigenvalue.RayleighGuard.Problem.lambda1_eq_iff
+#print axioms YauFirstEigenvalue.SecondVariation.Frame.trace_normal
+#print axioms YauFirstEigenvalue.SecondVariation.Frame.lam_lt_iff_trace_neg
+#print axioms YauFirstEigenvalue.SecondVariation.index_constraints_consistent
+#print axioms YauFirstEigenvalue.LowDimWindow.normSq_ae_zero_of_pinching_helps

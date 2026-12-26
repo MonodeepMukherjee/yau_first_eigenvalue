@@ -110,9 +110,9 @@ theorem singular_capacity_threshold (S : SingularSet n) : S.dimSing ≤ (n : ℝ
 /-- In the smooth regime the spherical-density hypothesis of White's theorem
 gives uniform curvature bounds (re-export of `GMT.Brakke`). -/
 theorem smooth_regime_curvature (H : YauFirstEigenvalue.GMT.Brakke.HuiskenMonotone)
-    (W : YauFirstEigenvalue.GMT.Brakke.WhiteRegular) {s : ℝ}
-    (hs : H.Θ s < 1 + W.ε₀) (A2 : ℝ → ℝ) : ∀ t, s ≤ t → A2 t ≤ W.C :=
-  YauFirstEigenvalue.GMT.Brakke.curvature_bounded_of_low_entropy H W hs A2
+    {A2 : ℝ → ℝ} (W : YauFirstEigenvalue.GMT.Brakke.WhiteRegular H.Θ A2) {s : ℝ}
+    (hs : H.Θ s < 1 + W.ε₀) : ∀ t, s ≤ t → A2 t ≤ W.C :=
+  YauFirstEigenvalue.GMT.Brakke.curvature_bounded_of_low_entropy H W hs
 
 /-! ## 3. Capacity invariance of the varifold Rayleigh quotient -/
 
