@@ -4,8 +4,8 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in spectral geometry.**
 
-`61 core Lean modules` · `13,000+ lines` · `640+ theorems` · `0 sorry` · `0 axiom` ·
-`42 headline theorems axiom-audited in CI` · `273 commits in 12 days`
+`69 core Lean modules` · `16,500+ lines` · `830+ theorems` · `0 sorry` · `0 axiom` ·
+`66 headline theorems axiom-audited in CI` · `273 commits in 12 days`
 
 [![CI](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -23,7 +23,9 @@
 >   [two families with $O(k_1)\times O(k_2)$ symmetry](#cohomogeneity-one-attack-one-section-decides);
 >   both ends of the window $n/2 \le \lambda_1 \le n$; and a Morse-index bound of at least 6 for any
 >   counterexample. A three-factor family with no invariant coordinate gives $\lambda_1 = n$ under two
->   mirror symmetries, checked numerically for small $p$. The conjecture itself remains open.
+>   mirror symmetries, checked numerically for small $p$. On
+>   [Lawson's surfaces $\tau_{m,k}$](#ruled-surface-attack-lawsons-minimal-tori-and-klein-bottles),
+>   $\lambda_1 = 2$ exactly for the embedded member. The conjecture itself remains open.
 > - **Trust:** every headline theorem is restated in full in [`verify/Headline.lean`](verify/Headline.lean)
 >   and `#print axioms`-audited in CI. Its dependencies are only `propext`,
 >   `Classical.choice` and `Quot.sound`.
@@ -35,7 +37,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read all 61 modules. These files carry the main results, about 500 lines in all:
+You don't need to read all 69 modules. These files carry the main results, about 500 lines in all:
 
 | # | File | Why read it |
 | :-: | :--- | :--- |
@@ -294,12 +296,44 @@ Lean: [`SymmetryReduction`](YauFirstEigenvalue/Categorical/SymmetryReduction.lea
 <img src="visuals_categorical/sector_gallery.png" width="820">
 </p>
 
+### Ruled-surface attack: Lawson's minimal tori and Klein bottles
+
+Lawson's surfaces $\tau_{m,k}(x,y) = (e^{imx}\cos y,\ e^{ikx}\sin y)$ are swept out by great circles of
+$\mathbb{S}^3$. Their coordinates always have eigenvalue 2, so the question is whether 2 comes first.
+Proved in Lean, for $\lambda_1$ of the closed surface:
+
+- **Yau's equality holds exactly for the embedded member.** The Clifford torus has $\lambda_1 = 2$. Every
+  other $\tau_{m,k}$ crosses itself and has $\lambda_1 < 1$, less than the Choi–Wang bound $n/2$ for
+  embedded surfaces.
+- **What decides is a cone angle.** Unrolled in a branched cover, the immersed tori become embedded, but
+  the total angle around a circle grows beyond $2\pi$. For the embedded minimal tori $T_{\alpha,\beta}$ in
+  the sphere with cone angles $2\pi\alpha$ and $2\pi\beta$, $\lambda_1 \ge 2$ holds **if and only if**
+  both angles are at most $2\pi$. In other words: as long as neither side of the torus has a reentrant
+  edge.
+- **Bounds and symmetry.** Upper and lower bounds with the common leading term $4K/(m^2E)$; and on the
+  immersed tori every eigenvalue between 0 and 2 breaks the rotational symmetry.
+
+This **does not prove the conjecture**: only one member of the family is embedded. It shows that a proof
+must see the total angle around every curve. The statements about $\lambda_1$ are in Lean; the geometry
+of the cone spheres is argued on paper. Details:
+[results_lawson_tau/LAWSON_TAU_REPORT.md](results_lawson_tau/LAWSON_TAU_REPORT.md) · Lean:
+[`LawsonTauSpectrum`](YauFirstEigenvalue/Inequalities/LawsonTauSpectrum.lean) and five more modules ·
+3D: [`visuals_lawson_tau/explorer.html`](visuals_lawson_tau/explorer.html) (download and open in a browser)
+and [27 models](models_lawson_tau), nine of them printable.
+
+<p align="center">
+<a href="visuals_lawson_tau/t1_gallery.jpg"><img src="visuals_lawson_tau/preview/t1_gallery.jpg" width="820"></a><br>
+<img src="visuals_lawson_tau/unroll.gif" width="400">
+<a href="visuals_lawson_tau/t6_cone_angle_threshold.png"><img src="visuals_lawson_tau/preview/t6_cone_angle_threshold.jpg" width="412"></a><br>
+<a href="visuals_lawson_tau/t3_inside_the_sphere.jpg"><img src="visuals_lawson_tau/preview/t3_inside_the_sphere.jpg" width="820"></a>
+</p>
+
 ### Statement fidelity
 
 A proof is only as good as its statement. [`verify/Headline.lean`](verify/Headline.lean)
 restates the headline theorems with every hypothesis visible, and closes each restatement with
 the library theorem. [`scripts/verify_headline.sh`](scripts/verify_headline.sh) fails CI unless
-all 42 depend only on Lean's three standard axioms. Gaps are stated openly. For example, M5
+all 66 depend only on Lean's three standard axioms. Gaps are stated openly. For example, M5
 takes the integrated Reilly inequality as the field `h_reilly_selected`, and M8 assumes the
 Tang–Yan bound.
 
@@ -410,11 +444,15 @@ python3 numerics/polyhedral_yau.py && python3 -m unittest tests.test_polyhedral 
 python3 numerics/poincare_sphere.py surfaces && python3 -m unittest tests.test_poincare  # Poincaré attack
 ```
 
+```bash
+python3 numerics/lawson_tau.py && python3 -m unittest tests.test_lawson_tau  # ruled-surface attack
+```
+
 ## Repository layout
 
 | Path | Contents |
 | :--- | :--- |
-| `YauFirstEigenvalue/` | the core Lean 4 library (61 modules, all built in CI) |
+| `YauFirstEigenvalue/` | the core Lean 4 library (69 modules, all built in CI) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, headline audit and README figure renderer |
 | `src/`, `tests/` | the AIDE² two-loop prover and its tests |
@@ -426,6 +464,7 @@ python3 numerics/poincare_sphere.py surfaces && python3 -m unittest tests.test_p
 | `results_dip/`, `visuals_dip/` | the dip hunt: [report](results_dip/DIP_HUNT_REPORT.md), data, certificates, figures and 3D explorer |
 | `results_polyhedral/`, `visuals_polyhedral/`, `models_polyhedral/` | the polyhedral attack: [report](results_polyhedral/POLYHEDRAL_REPORT.md), figures, explorer and printable 3D models |
 | `results_poincare/`, `visuals_poincare/`, `models_poincare/` | the Poincaré attack: [report](results_poincare/POINCARE_REPORT.md), 8K figures and 3D models |
+| `results_lawson_tau/`, `visuals_lawson_tau/`, `models_lawson_tau/` | the ruled-surface attack: [report](results_lawson_tau/LAWSON_TAU_REPORT.md), figures, animation, explorer and 3D models |
 | `plans/` | the agent search trees and verified proof snapshots |
 | `docs/` | the [write-up](docs/WRITEUP.md) and figures |
 | `REPORT.md` | the full mathematical report, module by module |
@@ -442,6 +481,9 @@ The conjecture **is not proved** here in general. This repository contains:
   closed curves with two mirror symmetries, whose existence is checked numerically for $p \le 4$;
 - for the arcs in the first family, a curvature pinching theorem and two convex shadows; and exact
   polyhedral versions of the equality for torus grids and type-A root polytopes;
+- on Lawson's family $\tau_{m,k}$, $\lambda_1 = 2$ exactly for the embedded member and $\lambda_1 < 1$
+  otherwise; and $\lambda_1 \ge 2$ for embedded minimal tori in cone spheres exactly up to cone angle
+  $2\pi$ (not peer reviewed);
 - both ends of the window $n/2 \le \lambda_1 \le n$, with their inputs named;
 - structural constraints on any counterexample;
 - a record of which routes cannot work.

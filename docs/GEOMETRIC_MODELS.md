@@ -14,7 +14,7 @@ nothing here is claimed to be new to the field, only new to this repository.
 | 5 | [Reilly ledger](../visuals_geometric/m05_reilly_budget.png) | Averaged over the coordinates, the Hessian term dropped by Choi–Wang is exactly n. **No-go:** keeping only a uniform Hessian bound cannot beat 0.703n (n = 2) or 0.623n (n = 12). | exact identities, verified to 5e-9 |
 | 6 | [Touching balls](../visuals_geometric/m06_touching_balls.png) | On ξ_{1,k} the ball curvature grows like k+1, so gains over n/2 that depend on max \|A\| vanish with genus. It diverges on an immersed control. | mesh measurement |
 | 7 | [Delaunay tori](../visuals_geometric/m07_delaunay_tori.png) | **Obstruction:** embedded CMC tori have H → 0 and λ₁ → 0. A proof must use H = 0 exactly, or a curvature bound. | numerical ODE family |
-| 8 | [Ruled tori τ_{m,k}](../visuals_geometric/m08_ruled_tori.png) | For m ≤ 12, only the embedded member has λ₁ = 2. The others also fall below n/2. | numerical; matches Penskoi's index formula on all 15 tori |
+| 8 | [Ruled tori τ_{m,k}](../visuals_geometric/m08_ruled_tori.png) | For m ≤ 12, only the embedded member has λ₁ = 2. The others also fall below n/2. | numerical; matches Penskoi's index formula on all 15 tori. Since then proved in Lean for all m and k: [report](../results_lawson_tau/LAWSON_TAU_REPORT.md) |
 | 9 | [Hypertori blocks](../visuals_geometric/m09_hypertori_blocks.png) | Carlotto–Schulz hypertori: λ₁ = N in every symmetry block, for 25 values of 2 ≤ n ≤ 60. | floating point, not certified |
 | 10 | [Berger spheres](../visuals_geometric/m10_berger_spheres.png) | The stronger guess λ₁ ≥ min Ric holds for the minimal torus and sphere, with equality only at the round metric. | exact (torus), numerical (sphere) |
 
