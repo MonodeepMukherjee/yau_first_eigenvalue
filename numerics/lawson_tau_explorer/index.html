@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lawson surfaces explorer</title>
+<style>
+:root { color-scheme: dark; --ink: #f3f1ff; --dim: #b3b0cf; --panel: rgba(17, 16, 38, .86); --line: #3a3764; --hot: #ffb52e; }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; overflow: hidden; background: #0b0b1a; color: var(--ink); font: 14px/1.45 system-ui, sans-serif; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.panel { position: fixed; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+#facts { left: 16px; top: 16px; width: 290px; }
+#ctl { right: 16px; top: 16px; width: 250px; max-height: calc(100vh - 32px); overflow: auto; }
+h1 { font-size: 30px; line-height: 1.1; margin: 0; font-weight: 600; }
+h2 { font-size: 13px; margin: 12px 0 6px; color: var(--dim); font-weight: 600; }
+h2:first-child { margin-top: 0; }
+p { margin: 4px 0; } .dim { color: var(--dim); }
+#lam { font-size: 26px; font-variant-numeric: tabular-nums; color: var(--hot); }
+button { font: inherit; color: var(--ink); background: #1e1b42; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; margin: 0 4px 4px 0; cursor: pointer; }
+button:hover { background: #2c2860; } button[aria-pressed=true] { background: var(--ink); color: #14122b; }
+button:disabled, input:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+label { display: block; padding: 3px 0; cursor: pointer; } input { accent-color: var(--hot); } input[type=range] { width: 100%; }
+.still .panel { display: none; }
+@media (max-width: 720px) {
+  #facts { left: 8px; right: 8px; top: 8px; width: auto; padding: 10px 12px; }
+  #facts .long { display: none; }
+  #ctl { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 38vh; padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Rotatable 3D model of the selected surface"></canvas>
+<section class="panel" id="facts">
+  <h1 id="name"></h1>
+  <p id="kind"></p>
+  <p>λ₁ = <span id="lam"></span></p>
+  <p id="bounds"></p>
+  <p id="idx" class="dim long"></p>
+  <p id="legend" class="dim long"></p>
+  <p id="where" class="dim long"></p>
+</section>
+<section class="panel" id="ctl">
+  <h2>Surface</h2><div id="surfaces"></div>
+  <h2>View</h2>
+  <div><button data-p="ring">solid torus</button><button data-p="ball">ball</button><button data-p="stereo">stereographic</button></div>
+  <h2>Colour</h2>
+  <div><button data-c="first">first eigenfunction</button><button data-c="coord">coordinate</button><button data-c="f">f (tanh)</button><button data-c="g">g (tan)</button><button data-c="x">angle x</button></div>
+  <h2>Model</h2>
+  <label><input type="checkbox" id="ribbons"> cut into ribbons</label>
+  <label><input type="checkbox" id="curves"> special curves</label>
+  <label><input type="checkbox" id="cover"> unroll in the branched cover</label>
+  <label><input type="checkbox" id="spin"> spin</label>
+  <label><input type="checkbox" id="roll"> rotate inside S³</label>
+  <label>open the outer shell <input type="range" id="trim" min="0" max="0.5" step="0.01" value="0"></label>
+  <button id="unroll">reset S³ rotation</button>
+</section>
+<script>window.TAU = /*DATA*/null;</script>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
