@@ -349,6 +349,9 @@ surfaces would be candidates for counterexamples.
 - **Stacked sheets are safe because they are ordered (limit in Lean).** For any number of stacked Clifford tori, balance and
   the order of the sheets exclude eigenvalues in $(0, 2)$. Without the order there is a counterexample in the limit, with
   $4/3 < 2$: [STACKS.md](results_gluing/STACKS.md).
+- **Out of order, the bound breaks (numerics).** Computed immersed minimal surfaces of genus 25 to 101 with three sheets out of
+  order have $\lambda_1$ between 0.90 and 1.23. They are not embedded, so they do not contradict the conjecture; they show
+  that minimality and balance alone cannot prove it: [UNORDERED.md](results_gluing/UNORDERED.md).
 - **Thin necks are safe too (matched asymptotics).** Balance gives a doubled Clifford torus necks of radius
   $\tau \approx e^{-m^2/4\pi}/m$, far above the size at which $\lambda_1$ would drop below 2.
 

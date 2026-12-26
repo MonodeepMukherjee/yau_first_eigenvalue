@@ -39,8 +39,8 @@ The proof is Barta's method on the partial sums H<sub>i</sub> = h<sub>0</sub> + 
 as a positive test function. The necks may differ in number and size from level to level, and N is arbitrary.
 
 **This is where embeddedness enters.** Embedded sheets over a torus can be ordered by height. In the limit, that order is
-exactly what separates λ₁ = 2 from a counterexample. (The unordered example is a statement about the limit; I did not construct
-an immersed surface that realizes it.)
+exactly what separates λ₁ = 2 from a counterexample. The unordered example is a statement about the limit;
+[UNORDERED.md](UNORDERED.md) computes immersed surfaces that realize it.
 
 ## Actual doublings **[numerics]**
 

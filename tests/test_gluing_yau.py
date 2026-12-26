@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "numerics"))
 import doubling_yau as dy  # noqa: E402
 import gluing_yau as gy  # noqa: E402
+import unordered_yau as uy  # noqa: E402
 
 DATA = json.loads((ROOT / "results_gluing" / "gluing.json").read_text())
 
@@ -91,6 +92,21 @@ class Gluing(unittest.TestCase):
         self.assertTrue(r["embedded"])
         np.testing.assert_allclose(r["lam"][:5], [0, 2, 2, 2, 2], atol=5e-3)
         self.assertGreater(r["odd"], 4)
+
+    def test_unordered(self):
+        """Closed immersed minimal surfaces with three sheets out of order have lam_1 < 2, with the mode (1, 0, -1)."""
+        r = uy.surface((4, 6, 14))
+        self.assertEqual(r["genus"], 49)
+        np.testing.assert_allclose(r["lam"][2:6], [2] * 4, atol=5e-3)
+        self.assertAlmostEqual(r["lam"][1], 1.146, delta=3e-3)
+        self.assertLess(abs(r["mode"][1]), 1e-6)
+        self.assertAlmostEqual(r["mode"][0], -r["mode"][2], places=6)
+        self.assertAlmostEqual(uy.matched(20, 32), 4 / 3, delta=0.02)
+        D = json.loads((ROOT / "results_gluing" / "unordered.json").read_text())
+        for a, b in zip(D[::2], D[1::2]):                    # two meshes of the same surface
+            self.assertEqual((a["ka"], a["kb"]), (b["ka"], b["kb"]))
+            self.assertAlmostEqual(a["first"], b["first"], delta=0.01)
+            self.assertLess(b["first"], 1.3)
 
     def test_saved_results(self):
         self.assertEqual(len(DATA["surfaces"]), 16)
