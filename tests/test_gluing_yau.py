@@ -64,6 +64,17 @@ class Gluing(unittest.TestCase):
         for n in DATA["necks"]:
             self.assertLess(n["critical"], n["balanced"])
 
+    def test_gap_and_high_genus(self):
+        """The limit has the eigenvalues 0, 2 (four times), 4; the fifth eigenvalue of the surfaces decreases to 4."""
+        for k in (2, 3, 5):
+            lam = [x for x, _ in gy.low(lambda j: gy.pencil(np.pi * np.arange(2 * k) / k, j))]
+            np.testing.assert_allclose(lam[:6], [0, 2, 2, 2, 2, 4], atol=1e-5)
+        D = json.loads((ROOT / "results_gluing" / "high_genus.json").read_text())
+        for k in (2, 3):
+            five = [r["lam"][5] for r in D["surfaces"] if r["k"] == k]
+            self.assertTrue(all(a > b > 4 for a, b in zip(five, five[1:])))
+            self.assertLess(five[-1], 4.02)
+
     def test_saved_results(self):
         self.assertEqual(len(DATA["surfaces"]), 16)
         for r in DATA["surfaces"]:

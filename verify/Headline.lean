@@ -26,6 +26,7 @@ import YauFirstEigenvalue.Inequalities.PoincareBall
 import YauFirstEigenvalue.Inequalities.PerfectSymmetry
 import YauFirstEigenvalue.Inequalities.GapTransfer
 import YauFirstEigenvalue.Inequalities.HessianGap
+import YauFirstEigenvalue.Inequalities.GluingGap
 import YauFirstEigenvalue.Inequalities.HalfTorusPencil
 import YauFirstEigenvalue.Inequalities.LawsonTau
 import YauFirstEigenvalue.Inequalities.LawsonTauImmersion
@@ -685,6 +686,20 @@ example {E : Type*} [AddCommGroup E] [Module ℝ E] (D M P : LinearMap.BilinForm
     finrank ℝ Z ≤ finrank ℝ N :=
   YauFirstEigenvalue.JacobiIndex.finrank_nonpos_le_count D M P Z N H hP hZ hH hNH
 
+/-- **Spectral gap of `k` crossing Clifford tori.** An eigenvalue in `(0, 4)` of the `2k` half-tori
+at the angles `π a / k`, with continuity and Kirchhoff's law at both circles, is `2`. -/
+example (k : ℕ) (hk : 0 < k) (j : ℤ) (lam : ℝ) (u v : Fin (2 * k) → ℝ → ℂ)
+    (h1 : ∀ a y, HasDerivAt (u a) (v a y) y)
+    (h2 : ∀ a y, HasDerivAt (v a) (((j ^ 2 - lam : ℝ) : ℂ) * u a y) y)
+    (h3 : ∃ A, ∀ a, u a 0 = A)
+    (h4 : ∃ B, ∀ a, u a (Real.pi / 2)
+      = B * Complex.exp (j * ((Real.pi * (a : ℕ) / k : ℝ) : ℂ) * Complex.I))
+    (h5 : ∑ a, ((1 : ℝ) : ℂ) * v a 0 = 0)
+    (h6 : ∑ a : Fin (2 * k), ((1 : ℝ) : ℂ)
+      * Complex.exp (-(j * ((Real.pi * (a : ℕ) / k : ℝ) : ℂ) * Complex.I)) * v a (Real.pi / 2) = 0)
+    (hne : ∃ a y, u a y ≠ 0) (h0 : 0 < lam) (hlt : lam < 4) : lam = 2 ∧ (j = 1 ∨ j = -1) :=
+  YauFirstEigenvalue.Pencil.clifford_gap k hk ⟨h1, h2, h3, h4, h5, h6⟩ hne h0 hlt
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -758,3 +773,6 @@ example {E : Type*} [AddCommGroup E] [Module ℝ E] (D M P : LinearMap.BilinForm
 #print axioms YauFirstEigenvalue.JacobiIndex.finrank_low_le_index
 #print axioms YauFirstEigenvalue.JacobiIndex.eigenvalue_gt_of_jacobi
 #print axioms YauFirstEigenvalue.JacobiIndex.finrank_nonpos_le_count
+#print axioms YauFirstEigenvalue.Pencil.clifford_gap
+#print axioms YauFirstEigenvalue.Pencil.Mode.eq_coordinates
+#print axioms YauFirstEigenvalue.Pencil.eventually_first_eigenvalue_eq_two

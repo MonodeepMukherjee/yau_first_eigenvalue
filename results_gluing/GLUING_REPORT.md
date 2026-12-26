@@ -125,10 +125,9 @@ everything. Newton's method solves the minimal surface equation on it, with a re
 
 ![Gallery](../visuals_gluing/previews/05_gallery.jpg)
 
-**Why large l should be safe [heuristic].** W<sub>k</sub> has λ₁ = 2 with multiplicity 4, and then nothing until 4.
-If the spectra converge as l → ∞, exactly four eigenvalues lie near 2. The four coordinates already occupy them, so
-λ₁ = 2 for large l. The convergence is not proved here; a proof would settle the conjecture for these surfaces with
-l ≥ l₀(k).
+**Large l is safe [paper, partly Lean].** W<sub>k</sub> has λ₁ = 2 with multiplicity 4, and then nothing until 4. For
+sequences that converge to W<sub>k</sub> like Karcher–Scherk towers this forces λ₁ = 2 for all l ≥ l₀(k). The proof and its
+assumptions are in [HIGH_GENUS.md](HIGH_GENUS.md).
 
 ![Eigenfunctions](../visuals_gluing/previews/06_eigenfunctions.jpg)
 
