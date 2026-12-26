@@ -14,6 +14,7 @@ import crossing_yau as cy  # noqa: E402
 import doubling_yau as dy  # noqa: E402
 import even_gap as eg  # noqa: E402
 import gluing_yau as gy  # noqa: E402
+import thickness_bound as tb  # noqa: E402
 import two_piece as tp
 import unordered_yau as uy  # noqa: E402
 
@@ -185,6 +186,17 @@ class Gluing(unittest.TestCase):
             if r["kind"] == "glued" and r["p"][:3] != [2, 1, -1]:
                 self.assertGreater(max(abs(a - b) for a, b in zip(r["left"], r["right"])), 0.1)
                 self.assertGreater(r["kappa"], 6)
+
+    def test_thickness_bound(self):
+        """The cutoff inequality in closed form, the constant of the theorem, and the one-sided minimum on the Clifford torus."""
+        for a, b in ((0, 1), (1, 1), (2, 1)):
+            t, w, d = tb.clifford(a, b)
+            self.assertGreater(t, 1.5 * d)
+        for lam in (1.0, 2.0, 7.0, 30.0):
+            self.assertGreater(tb.proved(lam), 1 / 3)
+        r = tb.side((1, 1, 8, 30))
+        for s in r["sides"]:
+            self.assertAlmostEqual(s["kappa"], 0.8116, delta=0.03)
 
     def test_saved_results(self):
         self.assertEqual(len(DATA["surfaces"]), 16)

@@ -30,6 +30,7 @@ import YauFirstEigenvalue.Inequalities.GluingGap
 import YauFirstEigenvalue.Inequalities.CrossingTerm
 import YauFirstEigenvalue.Inequalities.EvenGap
 import YauFirstEigenvalue.Inequalities.MirrorObstruction
+import YauFirstEigenvalue.Inequalities.ThicknessBound
 import YauFirstEigenvalue.Inequalities.HalfTorusPencil
 import YauFirstEigenvalue.Inequalities.SheetNetwork
 import YauFirstEigenvalue.Inequalities.StackGap
@@ -773,6 +774,25 @@ example (q x N : Quaternion ℝ) (hq : star q * q = 1) (hN : inner ℝ x N = 0) 
       star (mirror q x) * mirror q N = -(star q * (N * star x) * q) :=
   ⟨mirror_eq hq, left_mirror hq hN⟩
 
+/-- **The core of the thickness bound**: `T ≥ W / (3 L²)` on one normal segment, `a = 1/L`,
+`ε = a²`, with the volume factor `1 - M sin²(a x)` of a minimal surface, `M ≤ L²`. -/
+example (M a : ℝ) (h g : ℝ → ℝ) (hM : 0 ≤ M) (ha : 0 < a) (ha2 : a ^ 2 ≤ 1 / 2)
+    (hMa : M * a ^ 2 ≤ 1) (hd : ∀ x, HasDerivAt h (g x) x) (hg : Continuous g) :
+    a ^ 2 / 3 * ∫ x in (0 : ℝ)..1, (1 - M * Real.sin (a * x) ^ 2) * h x ^ 2 ≤
+      ∫ x in (0 : ℝ)..1, (1 - M * Real.sin (a * x) ^ 2) * (3 / 2 * g x ^ 2 / a ^ 2
+        + 6 / 5 * (1 - x) * (h x * g x) + a ^ 2 * (6 / 5 * (2 * x - x ^ 2)) * h x ^ 2) :=
+  YauFirstEigenvalue.Thickness.segment_bound
+    (YauFirstEigenvalue.Thickness.weight_sin hM ha
+      (by by_contra! h1; linarith [mul_pos (sub_pos.2 h1) (sub_pos.2 h1)]) hMa) hd hg
+    (by positivity) ha2
+
+/-- **`λ₁ ≥ 1 + 1 / (6 (1 + Λ²))`** from the bounds `T ≥ W / (3 L²)`, `L² = 1 + Λ²`, on the two
+sides (hypotheses `h₁`, `h₂`) and the two-sided Reilly identity `hid`. -/
+example (lam L2 W₁ W₂ T₁ T₂ : ℝ) (hL : 0 < L2) (hW : 0 < W₁ + W₂)
+    (hid : (2 * lam - 2) * (W₁ + W₂) = T₁ + T₂) (h₁ : 1 / (3 * L2) * W₁ ≤ T₁)
+    (h₂ : 1 / (3 * L2) * W₂ ≤ T₂) : 1 + 1 / (6 * L2) ≤ lam :=
+  YauFirstEigenvalue.Thickness.one_add_le hL hW hid h₁ h₂
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -858,3 +878,5 @@ example (q x N : Quaternion ℝ) (hq : star q * q = 1) (hN : inner ℝ x N = 0) 
 #print axioms YauFirstEigenvalue.EvenGap.two_mode_iff
 #print axioms YauFirstEigenvalue.EvenGap.dim_le_of_even_gap
 #print axioms YauFirstEigenvalue.MirrorObstruction.left_mirror
+#print axioms YauFirstEigenvalue.Thickness.segment_bound
+#print axioms YauFirstEigenvalue.Thickness.one_add_le

@@ -336,5 +336,6 @@ so this argument alone cannot reach n.
 
 **Related work.** Duncan, Sire and Spruck ([arXiv:2308.12235](https://arxiv.org/abs/2308.12235)) proved the first explicit improvement,
 n/2 + aₙ/(Λ⁶ + bₙ); see also Yu ([arXiv:2606.10962](https://arxiv.org/abs/2606.10962)) and, for constant |A|, Zhao
-([arXiv:2603.20890](https://arxiv.org/abs/2603.20890)). Here the gain decays only like 1/(1 + Λ²). I compared with the abstracts of these papers, not
+([arXiv:2603.20890](https://arxiv.org/abs/2603.20890)). Here the gain decays only like 1/(1 + Λ²). For n = 2 a better constant,
+1/6 in place of 1/384, is in [THICKNESS.md](../results_hessian/THICKNESS.md). I compared with the abstracts of these papers, not
 their full texts, and nobody else has checked the proof yet.

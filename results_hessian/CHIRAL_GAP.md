@@ -72,7 +72,7 @@ and the allowed value is 0.49 to 0.91.
 would min T/W. The measurements show min T/W ≈ 2λ<sub>next</sub> − 2 with a small loss. So numerically **the criterion is almost the same statement
 as λ<sub>next</sub> > 2**, slightly stronger. That makes it a sharp test, but it is not an independent route: a bound for min T/W in terms of
 λ<sub>next</sub> would be circular. A proof needs a lower bound for T/W that does not start from the eigenvalues, for instance from the geometry of the
-two regions, and that uses X = 0.
+two regions, and that uses X = 0. [THICKNESS.md](THICKNESS.md) has a first bound of this kind.
 
 ```bash
 python3 numerics/chiral_gap.py && python3 numerics/chiral_figures.py
