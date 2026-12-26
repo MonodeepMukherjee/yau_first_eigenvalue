@@ -204,7 +204,7 @@ def renders():
     order = [0, 1, 2, 3, 4, 5, 6, 7]
     board([(dict(id=i, cam=(A, B, C)[n % 3], color=("torus", "angle")[n % 2]), f"genus {T[SURF[i][:3]]['genus']}",
             f"{SURF[i][0]} tori, λ₁ = {lam(i, 1)}, next {lam(i, 5)}") for n, i in enumerate(order)], 4,
-          "Eight embedded minimal surfaces without mirror symmetry",
+          "Eight embedded minimal surfaces from glued Clifford tori",
           "Stereographic projection from a point of the white circle, clipped by a ball. Computed eigenvalues.",
           "05_gallery_8k.jpg")
     board([(dict(id=i, cam=A, color=c), t, f"genus {T[SURF[i][:3]]['genus']}, eigenvalue {lam(i, n)}")

@@ -2,7 +2,8 @@
 
 W_k is the union of the k Clifford tori {theta_2 - theta_1 in (pi/k)Z}; all of them contain the two circles
 C = {z_2 = 0} and C' = {z_1 = 0}.  Choe and Soret (arXiv:1304.3184) replace both circles by Karcher-Scherk
-towers and get, for l >= 1, two embedded minimal surfaces of genus 1 + 4k(k-1)l without mirror symmetry.
+towers and get, for l >= 1, two embedded minimal surfaces of genus 1 + 4k(k-1)l.  For k = 2, l = 1, kind -1 it
+is Lawson's xi_{3,3}.
 
 This file builds them.  2kN geodesic arcs (N = 4kl) cut the surface into 2kN congruent quads.  One quad has two
 sides on arcs; each of its other two sides is mapped to itself by a half-turn of S^3 that exchanges the quad

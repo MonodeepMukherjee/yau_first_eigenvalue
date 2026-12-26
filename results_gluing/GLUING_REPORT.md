@@ -21,7 +21,7 @@ Every statement carries one of these marks. Nothing here is peer reviewed.
 | :-: | :-- | :-- |
 | 1 | Half-tori glued along two great circles have λ₁ = 1 + ((2/π) arccos \|S\|)², where S is the mean force | Lean for the separated equations |
 | 2 | So λ₁ = 2 if and only if the forces balance; otherwise 1 ≤ λ₁ < 2 | Lean |
-| 3 | 16 embedded minimal surfaces of genus 9 to 81 without mirror symmetry have λ₁ = 2, with multiplicity 4 | numerics |
+| 3 | 16 embedded minimal surfaces of genus 9 to 81 have λ₁ = 2, with multiplicity 4 | numerics |
 | 4 | 17 other balanced unions of tori and spheres also have λ₁ = 2 | numerics |
 | 5 | The necks of a doubled Clifford torus have radius τ ≈ e^(−m²/4π)/m, far above the size at which λ₁ would drop below 2 | paper, numerics |
 
@@ -34,10 +34,15 @@ For highly symmetric surfaces there is a standard argument: enough reflections f
 Kapouleas and McGrath proved the conjecture for doublings of the equator and of the Clifford torus from their gluing
 constructions. **[known]**
 
-The surfaces tested here escape the reflection argument. Take k Clifford tori that all contain the circles
+The surfaces tested here do not come with reflections built in. Take k Clifford tori that all contain the circles
 C = {z₂ = 0} and C′ = {z₁ = 0}. Choe–Soret and Kapouleas–Wiygul replace each circle of intersection by a ring of
-tunnels, a bent Karcher–Scherk tower. The result is embedded and minimal, has genus 1 + 4k(k−1)l, and comes in pairs
-without mirror symmetry. **[known]**
+tunnels, a bent Karcher–Scherk tower. The result is embedded and minimal, has genus 1 + 4k(k−1)l, and comes in pairs.
+**[known]**
+
+> **Correction.** An earlier version called all of them free of mirror symmetry. The genus-9 surface B is in fact Lawson's
+> ξ<sub>3,3</sub>, which has mirrors, so its λ₁ = 2 was already known
+> ([details](../results_index/INDEX_REPORT.md#6-correction-to-the-gluing-report)). On five others (genus 9 A, both of genus 17
+> and both with k = 3, l = 1) a search over the isometries that preserve the two circles found no mirror. The rest were not searched.
 
 As l grows, these surfaces converge to the crossing tori W<sub>k</sub>. If λ₁(W<sub>k</sub>) were below 2, then for
 large l the smooth surfaces would be expected to be counterexamples. So the first test is λ₁(W<sub>k</sub>).

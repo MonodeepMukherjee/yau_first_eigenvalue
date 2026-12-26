@@ -51,7 +51,7 @@ class Gluing(unittest.TestCase):
             np.testing.assert_allclose(lam[1:5], 2, atol=0.02)
             self.assertGreater(lam[5], 4)
 
-    def test_no_mirror_symmetry_needed(self):
+    def test_pair_is_different(self):
         """The two surfaces of a pair are different: their areas differ."""
         a = [gy.fem(*self.surf[2, 1, e])[1].sum() for e in (1, -1)]
         self.assertGreater(abs(a[0] - a[1]), 0.3)
