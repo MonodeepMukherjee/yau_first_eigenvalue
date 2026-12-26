@@ -10,6 +10,7 @@ import YauFirstEigenvalue.CliffordSpectrum
 import YauFirstEigenvalue.ChoiWang
 import YauFirstEigenvalue.Inequalities.CoordinateIntegral
 import YauFirstEigenvalue.Inequalities.JacobiIndexCount
+import YauFirstEigenvalue.Inequalities.JacobiIndexFlow
 import YauFirstEigenvalue.Inequalities.SimonsIdentity
 import YauFirstEigenvalue.Submanifold.Takahashi
 import YauFirstEigenvalue.Inequalities.HessianResonance
@@ -660,6 +661,30 @@ example {ι : Type} [Fintype ι] [Nonempty ι] (w φ : ι → ℝ) (hw : ∀ a, 
       ∑ a, w a * Complex.exp (φ a * Complex.I) = 0 :=
   YauFirstEigenvalue.Pencil.pencil_eq_two_iff hw
 
+/-- **Yau's conjecture as an index identity.** `D`, `M`, `P` are `∫ ∇u·∇v`, `∫ u v`, `∫ |A|² u v`.
+`L` (dimension `5 + N`) carries the eigenvalues `≤ 2`; `F` the solutions of `-Δu - 2u = s |A|² u`
+with `0 < s < 1`; `H` those with `s ≥ 1`. There is no eigenvalue in `(0, 2)` iff the Morse index,
+the largest dimension of a subspace on which `D - 2 M - P` is negative, is `5 + dim F`. -/
+example {E : Type*} [AddCommGroup E] [Module ℝ E] (D M P : LinearMap.BilinForm ℝ E)
+    (L F H : Submodule ℝ E) (N : ℕ) [FiniteDimensional ℝ L] [FiniteDimensional ℝ F]
+    (hL : ∀ u ∈ L, D u u ≤ 2 * M u u) (hP : ∀ u ∈ L, u ≠ 0 → 0 < P u u)
+    (hF : ∀ u ∈ F, u ≠ 0 → D u u - 2 * M u u < P u u)
+    (hH : ∀ u ∈ H, P u u ≤ D u u - 2 * M u u)
+    (horth : ∀ u ∈ L, ∀ v ∈ F, (D - 2 • M - P) u v = 0 ∧ (D - 2 • M - P) v u = 0)
+    (hdisj : Disjoint L F) (htop : L ⊔ F ⊔ H = ⊤) (hdim : finrank ℝ L = 5 + N) :
+    N = 0 ↔ (⨆ (W : Submodule ℝ E) (_ : ∀ w ∈ W, w ≠ 0 → (D - 2 • M - P) w w < 0),
+      (finrank ℝ W : ℕ∞)) = 5 + finrank ℝ F :=
+  YauFirstEigenvalue.JacobiIndex.yau_iff_flow D M P L F H N hL hP hF hH horth hdisj htop hdim
+
+/-- **Index plus nullity from above.** If `|A|² ≤ a`, at least `index + nullity` eigenvalues of
+`-Δ` are `≤ 2 + a`. -/
+example {E : Type*} [AddCommGroup E] [Module ℝ E] (D M P : LinearMap.BilinForm ℝ E)
+    (Z N H : Submodule ℝ E) [FiniteDimensional ℝ Z] [FiniteDimensional ℝ N] {a : ℝ}
+    (hP : ∀ u, P u u ≤ a * M u u) (hZ : ∀ u ∈ Z, (D - 2 • M - P) u u ≤ 0)
+    (hH : ∀ u ∈ H, u ≠ 0 → (2 + a) * M u u < D u u) (hNH : N ⊔ H = ⊤) :
+    finrank ℝ Z ≤ finrank ℝ N :=
+  YauFirstEigenvalue.JacobiIndex.finrank_nonpos_le_count D M P Z N H hP hZ hH hNH
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -729,3 +754,7 @@ example {ι : Type} [Fintype ι] [Nonempty ι] (w φ : ι → ℝ) (hw : ∀ a, 
 #print axioms YauFirstEigenvalue.Pencil.isLeast_pencil
 #print axioms YauFirstEigenvalue.Pencil.pencil_eq_two_iff
 #print axioms YauFirstEigenvalue.Pencil.lamOne_clifford
+#print axioms YauFirstEigenvalue.JacobiIndex.yau_iff_flow
+#print axioms YauFirstEigenvalue.JacobiIndex.finrank_low_le_index
+#print axioms YauFirstEigenvalue.JacobiIndex.eigenvalue_gt_of_jacobi
+#print axioms YauFirstEigenvalue.JacobiIndex.finrank_nonpos_le_count
