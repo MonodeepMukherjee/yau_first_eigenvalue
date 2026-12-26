@@ -5,7 +5,7 @@
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in spectral geometry.**
 
 `75 core Lean modules` · `17,500+ lines` · `850+ theorems` · `0 sorry` · `0 axiom` ·
-`81 headline theorems axiom-audited in CI` · `273 commits in 12 days`
+`82 headline theorems axiom-audited in CI` · `273 commits in 12 days`
 
 [![CI](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -355,9 +355,9 @@ surfaces would be candidates for counterexamples.
 - **The two-piece property is not enough (numerics).** The same surfaces stay in two pieces for all 984 great spheres tried, like
   embedded ones. If that holds for all, no proof can use embeddedness only through Ros' two-piece property. For stacks, a single
   sign change of the height suffices (Lean): [ORDER.md](results_gluing/ORDER.md).
-- **Where embeddedness enters Reilly's formula (numerics; consequences in Lean).** A crossing adds one explicit term, the
-  integral of $\varphi_A\varphi_B\sin\theta$ along the crossing curve. On the surfaces out of order this term alone pushes
-  $\lambda_1$ below 2: [CROSSING.md](results_gluing/CROSSING.md).
+- **Where embeddedness enters Reilly's formula (derived on paper, algebra in Lean).** A crossing adds one explicit term. For an
+  eigenfunction $u$ of an immersed minimal surface, $\lambda \ge 1 + X/W$ with $X = \int_\gamma u_A u_B \sin\theta$ along the crossing
+  curve. On the surfaces out of order this term alone pushes $\lambda_1$ below 2: [CROSSING.md](results_gluing/CROSSING.md).
 - **Thin necks are safe too (matched asymptotics).** Balance gives a doubled Clifford torus necks of radius
   $\tau \approx e^{-m^2/4\pi}/m$, far above the size at which $\lambda_1$ would drop below 2.
 

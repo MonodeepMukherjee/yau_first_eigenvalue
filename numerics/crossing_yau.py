@@ -4,9 +4,11 @@ Let f = S phi be the layer potential (-Lap - mu)^{-1}(phi dSigma) of hessian_res
 F = int f^2, T = int |trace-free Hess f|^2 off Sigma.  Where sheets A, B cross along a curve gamma at the angle theta,
 f has a kink on A along gamma, and the two-sided identity gets an extra term:
     2 <-Lap S phi, phi> - 2 W = T + 2 mu (1 - mu/3) F + 2 X,      X = int_gamma phi_A phi_B sin(theta).
-(The kinks give 4 X, the corners of the regions -2 X.)  Without crossings X = 0.  This is checked on two great spheres, and X is computed on the surfaces of unordered_yau.py.
+(The kinks give 4 X, the corners of the regions -2 X.)  Without crossings X = 0.  For an eigenfunction u the density phi = u gives (2 lam - 2) W = T + 2 X at mu = 0.
+This is checked on pairs of great spheres; X is computed on Lawson's tori and on the surfaces of unordered_yau.py.
 
-    python3 numerics/crossing_yau.py        writes results_gluing/crossing.json
+    python3 numerics/crossing_yau.py            writes results_gluing/crossing.json (four minutes)
+    python3 numerics/crossing_yau.py exact      only the exact tests and Lawson's tori (seconds)
 """
 import json
 import multiprocessing as mp
@@ -18,7 +20,7 @@ import gluing_yau as gy
 import hessian_resonance as hr
 import numpy as np
 import unordered_yau as uy
-from scipy.integrate import quad
+from scipy.integrate import quad, solve_ivp
 from scipy.linalg import eigh
 from scipy.spatial import cKDTree
 
@@ -55,6 +57,71 @@ def two_spheres(alpha, n=400):
         T += 2 * np.pi * ((aa + bb - 2 * ab) * S * ws[:, None] * ww[None]).sum()
     X = -2 * np.pi * np.sin(alpha)
     return dict(alpha=alpha, W=W, T=T, X=X, residual=-2 * W - T - 2 * X)
+
+
+def linear_density(alpha, c, mu=0.0):
+    """phi = x_3 on the great sphere {a.x = 0} and c x_3 on {b.x = 0}, at the angle alpha; -Lap phi = 2 phi on both.
+
+    f = G(|a.x|) x_3 + c G(|b.x|) x_3 with (1 - s^2) G'' - 5 s G' + (mu - 3) G = 0, G'(0+) = -1/2, regular at s = 1."""
+    e = 1e-6
+    rhs = lambda s, y: [y[1], (5 * s * y[1] + (3 - mu) * y[0]) / (1 - s * s)]
+    d1 = (mu - 3) / 5                                                   # G'(1) = (mu - 3) G(1) / 5
+    sol = solve_ivp(rhs, (1 - e, 0), [1 - e * d1, d1 - e * (7 * d1 * 0 + (mu - 8) * d1 / 7)], rtol=1e-12, atol=1e-13,
+                    dense_output=True, method="DOP853")
+    k = -0.5 / sol.y[1, -1]
+    G = lambda s: k * sol.sol(np.minimum(np.abs(s), 1 - e))[0]
+    G1 = lambda s: np.sign(s) * k * sol.sol(np.minimum(np.abs(s), 1 - e))[1]
+    G2 = lambda s: (5 * s * G1(s) + (3 - mu) * G(s)) / (1 - s * s)
+    # W: on B, a.x = sin(alpha) t with t uniform on [-1, 1] and the mean of x_3^2 given t equal to (1 - t^2) / 2
+    cross = quad(lambda t: G(np.sin(alpha) * t) * (1 - t * t), 0, 1, epsabs=1e-12)[0] * 2 * np.pi
+    W = (1 + c * c) * G(0.0) * 4 * np.pi / 3 + 2 * c * cross
+    X = c * np.sin(alpha) * np.pi                                       # int over the great circle of x_3^2 = pi
+    # x = (r cos w, r sin w, sqrt(1 - r^2) cos p, sqrt(1 - r^2) sin p), volume r dr dw dp
+    g, wg = np.polynomial.legendre.leggauss(80)
+    r, wr = (g + 1) / 2, wg / 2
+    cuts = np.sort(np.mod(np.r_[np.pi / 2, 3 * np.pi / 2, alpha + np.pi / 2, alpha + 3 * np.pi / 2], 2 * np.pi))
+    p, wp = 2 * np.pi * np.arange(8) / 8, 2 * np.pi / 8                 # exact for these trigonometric degrees
+    A, B, E = np.array([1.0, 0, 0, 0]), np.array([np.cos(alpha), np.sin(alpha), 0, 0]), np.array([0, 0, 1.0, 0])
+    T = F = 0
+    for lo, hi in zip(cuts, np.r_[cuts[1:], cuts[0] + 2 * np.pi]):
+        w, ww = lo + (hi - lo) * (g + 1) / 2, wg * (hi - lo) / 2
+        R, Om, Ph = [q.ravel() for q in np.meshgrid(r, w, p, indexing="ij")]
+        weight = (r[:, None, None] * wr[:, None, None] * ww[None, :, None] * np.full(8, wp)).ravel()
+        x = np.stack([R * np.cos(Om), R * np.sin(Om), np.sqrt(1 - R * R) * np.cos(Ph), np.sqrt(1 - R * R) * np.sin(Ph)], 1)
+        H, f, rad = np.zeros((len(x), 4, 4)), 0, 0
+        for v, m in ((A, 1), (B, c)):
+            s, z = x @ v, x[:, 2]
+            H += m * ((G2(s) * z)[:, None, None] * np.outer(v, v) + G1(s)[:, None, None] * (np.outer(v, E) + np.outer(E, v)))
+            f, rad = f + m * G(s) * z, rad + m * (G1(s) * s + G(s)) * z
+        I = np.eye(4) - x[:, :, None] * x[:, None, :]
+        H = I @ H @ I - rad[:, None, None] * I                          # Hessian on the sphere
+        tr = np.einsum("pii->p", H)
+        assert np.abs(tr + mu * f).max() < 1e-5
+        T += (weight * ((H * H).sum((1, 2)) - tr * tr / 3)).sum()
+        F += (weight * f * f).sum()
+    return dict(alpha=alpha, c=c, mu=mu, W=W, T=T, F=F, X=X, residual=2 * W - T - 2 * mu * (1 - mu / 3) * F - 2 * X)
+
+
+def lawson_torus(m, k, n=360):
+    """X_u = int u_A u_B sin(theta) for all eigenfunctions with 0 < lam < 1 of tau_{m,k}, m and k odd.
+
+    u = cos(jx) phi(y) on R^2 / <(pi, pi), (0, 2 pi)>.  Over the circle y = 0 lie m sheets x + 2 pi s / m, which cross at
+    the angles 2 pi k s / m; over y = pi / 2 lie k sheets."""
+    h = np.pi / n
+    y = np.arange(n) * h
+    w = lambda y: np.sqrt((m * np.cos(y)) ** 2 + (k * np.sin(y)) ** 2)
+    pairs = lambda M, K, j: sum(np.cos(2 * np.pi * j * d / M) * abs(np.sin(2 * np.pi * K * d / M)) for d in range(1, M))
+    out = []
+    for j in range(2 * m):
+        A, i, q = np.diag(j * j / w(y) * h), np.arange(n), (np.arange(n) + 1) % n
+        c = w(y + h / 2) / h
+        s = np.where(q == 0, (-1.0) ** j, 1) * c
+        np.add.at(A, (i, i), c), np.add.at(A, (q, q), c), np.add.at(A, (i, q), -s), np.add.at(A, (q, i), -s)
+        lam, V = eigh(A, np.diag(w(y) * h))
+        for r in np.flatnonzero((lam > 1e-6) & (lam < 0.999)):
+            X = np.pi / 2 * (V[0, r] ** 2 * m * pairs(m, k, j) + V[n // 2, r] ** 2 * k * pairs(k, m, j))
+            out.append(dict(m=m, k=k, j=j, lam=float(lam[r]), X=float(X * (2 if j == 0 else 1))))
+    return out
 
 
 # ------------------------------------------------------------------------------------- out-of-order surfaces
@@ -196,8 +263,20 @@ if __name__ == "__main__":
     ctl = [two_spheres(a) for a in (np.pi / 2, np.pi / 3, 0.5)]
     for c in ctl:
         print({k: round(float(v), 6) for k, v in c.items()}, flush=True)
+    lin = [linear_density(*a) for a in ((np.pi / 2, -1), (np.pi / 2, 1), (1.0, -1), (1.0, 0.5), (0.6, -2), (1.0, -1, -2.0),
+                                        (0.7, 0.4, 1.5))]
+    for c in lin:
+        print({k: round(float(v), 6) for k, v in c.items()}, flush=True)
+    tori = sum((lawson_torus(*a) for a in ((3, 1), (5, 1), (5, 3), (7, 1), (7, 3), (7, 5), (9, 1), (9, 7))), [])
+    print(len(tori), "eigenfunctions of Lawson's tori with lam < 1; largest X:", max(t["X"] for t in tori), flush=True)
+    path = gy.OUT / "crossing.json"
+    if sys.argv[1:] == ["exact"]:
+        old = json.loads(path.read_text())
+        old.update(spheres=ctl, linear=lin, tori=tori)
+        path.write_text(json.dumps(old, indent=1, default=float) + "\n")
+        sys.exit()
     jobs = [tuple(map(int, a.split(","))) for a in sys.argv[1:]] or [(4, 6, 10, 80), (3, 5, 12, 80), (3, 5, 8, 80), (4, 6, 8, 80)]
     with mp.Pool(min(4, len(jobs))) as pool:
         S = pool.map(study, jobs, chunksize=1)
     if len(sys.argv) == 1:
-        (gy.OUT / "crossing.json").write_text(json.dumps(dict(spheres=ctl, surfaces=S), indent=1, default=float) + "\n")
+        path.write_text(json.dumps(dict(spheres=ctl, linear=lin, tori=tori, surfaces=S), indent=1, default=float) + "\n")

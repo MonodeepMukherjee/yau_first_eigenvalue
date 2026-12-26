@@ -724,8 +724,16 @@ example {V : Type*} [Fintype V] (c : V → V → ℝ) (h : V → ℝ) (κ : ℝ)
     κ * ∑ i, u i ^ 2 ≤ (∑ i, ∑ j, c i j * (u i - u j) ^ 2) / 2 :=
   YauFirstEigenvalue.Network.network_gap hsymm hc hκ h0 hbal a b hone hu
 
-/-- **Choi-Wang with crossings.** The hypothesis `hid` is the two-sided Reilly identity, in which `X`
-is the crossing term of a self-intersecting surface; `X = 0` if it is embedded. -/
+/-- **Reilly's formula with crossings**, assembled from Reilly's formula on the regions with its edge
+terms `-2 X`, the kinks `2 X` along the crossing set, Green's formula and the trace. -/
+example (n μ D H E F P Pac W T X : ℝ) (hn : n + 1 ≠ 0) (reilly : D - H - n * E = -2 * Pac - 2 * X)
+    (kinks : P = Pac + 2 * X) (green : E = W + μ * F) (laplace : D = μ ^ 2 * F)
+    (trace : H = T + μ ^ 2 * F / (n + 1)) :
+    2 * P - n * W = T + n * μ * (1 - μ / (n + 1)) * F + 2 * X :=
+  YauFirstEigenvalue.Crossing.reilly_crossing hn reilly kinks green laplace trace
+
+/-- **Choi-Wang with crossings.** The hypothesis `hid` is the identity above for an eigenfunction as
+its own density and `μ = 0`; the crossing term `X` is `0` if the surface is embedded. -/
 example (n lam W T X : ℝ) (hW : 0 < W) (hT : 0 ≤ T) (hid : (2 * lam - n) * W = T + 2 * X) :
     n / 2 + X / W ≤ lam :=
   YauFirstEigenvalue.Crossing.half_add_le hW hT hid
@@ -811,3 +819,4 @@ example (n lam W T X : ℝ) (hW : 0 < W) (hT : 0 ≤ T) (hid : (2 * lam - n) * W
 #print axioms YauFirstEigenvalue.Stack.unordered_stack
 #print axioms YauFirstEigenvalue.Network.network_gap
 #print axioms YauFirstEigenvalue.Crossing.half_add_le
+#print axioms YauFirstEigenvalue.Crossing.reilly_crossing

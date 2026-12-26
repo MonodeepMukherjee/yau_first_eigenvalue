@@ -146,6 +146,11 @@ class Gluing(unittest.TestCase):
             r = cy.two_spheres(a)
             self.assertLess(abs(r["residual"]), 1e-6)
             self.assertGreater(r["T"], 0.1)
+        for a in ((1.0, -1), (0.8, 0.5), (0.7, 0.4, 1.5), (1.2, -2, -3.0)):
+            r = cy.linear_density(*a)
+            self.assertLess(abs(r["residual"]), 1e-5)
+        for t in cy.lawson_torus(3, 1) + cy.lawson_torus(5, 3):
+            self.assertLess(t["X"], 0)                       # lam < 1 needs a negative crossing term
         for r in json.loads((ROOT / "results_gluing" / "crossing.json").read_text())["surfaces"]:
             self.assertLess(r["kappa_res"], 2)
             self.assertLess(r["c_star"], 0)
