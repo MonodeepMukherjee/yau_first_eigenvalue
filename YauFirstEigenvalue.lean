@@ -61,6 +61,7 @@ public import YauFirstEigenvalue.Inequalities.HessianGap
 public import YauFirstEigenvalue.Inequalities.GluingGap
 public import YauFirstEigenvalue.Inequalities.CrossingTerm
 public import YauFirstEigenvalue.Inequalities.EvenGap
+public import YauFirstEigenvalue.Inequalities.MirrorObstruction
 public import YauFirstEigenvalue.Inequalities.HalfTorusPencil
 public import YauFirstEigenvalue.Inequalities.SheetNetwork
 public import YauFirstEigenvalue.Inequalities.StackGap

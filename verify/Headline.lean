@@ -29,6 +29,7 @@ import YauFirstEigenvalue.Inequalities.HessianGap
 import YauFirstEigenvalue.Inequalities.GluingGap
 import YauFirstEigenvalue.Inequalities.CrossingTerm
 import YauFirstEigenvalue.Inequalities.EvenGap
+import YauFirstEigenvalue.Inequalities.MirrorObstruction
 import YauFirstEigenvalue.Inequalities.HalfTorusPencil
 import YauFirstEigenvalue.Inequalities.SheetNetwork
 import YauFirstEigenvalue.Inequalities.StackGap
@@ -764,6 +765,14 @@ example {E X ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Topol
   YauFirstEigenvalue.EvenGap.dim_le_of_even_gap V D hVD hx hinj hnodal v hv s hinv hs hV W T hW hid
     hgap hu hu0
 
+open YauFirstEigenvalue.MirrorObstruction in
+/-- **A mirror exchanges the two Gauss maps** of a surface in `S³ ⊂ ℍ`: the reflection in `q^⊥` sends
+the left part `star x * N` to minus the rotated right part `N * star x`. -/
+example (q x N : Quaternion ℝ) (hq : star q * q = 1) (hN : inner ℝ x N = 0) :
+    (∀ y, mirror q y = y - (2 * inner ℝ y q) • q) ∧
+      star (mirror q x) * mirror q N = -(star q * (N * star x) * q) :=
+  ⟨mirror_eq hq, left_mirror hq hN⟩
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -848,3 +857,4 @@ example {E X ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Topol
 #print axioms YauFirstEigenvalue.Crossing.reilly_crossing
 #print axioms YauFirstEigenvalue.EvenGap.two_mode_iff
 #print axioms YauFirstEigenvalue.EvenGap.dim_le_of_even_gap
+#print axioms YauFirstEigenvalue.MirrorObstruction.left_mirror

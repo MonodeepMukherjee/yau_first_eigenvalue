@@ -82,6 +82,7 @@ injectivity. On the crossing curve it moves a point of one sheet to the other. S
   a cell with 81 vertices, and the layer potential is off by 10–28% from its known size 1/(2√λ). I therefore use at most one mode for every eight
   vertices of a cell. Below that limit the values hardly move (10.04, 10.01, 10.00 with 10, 15, 20 modes on ξ<sub>1,24</sub>).
 * **General surfaces.** A surface without mirrors has no even densities to restrict to. There the original criterion is all there is.
+  [CHIRAL_GAP.md](CHIRAL_GAP.md) tests it on 15 such surfaces.
 
 ## 6. Next question
 

@@ -9,6 +9,7 @@ from scipy.sparse.linalg import eigsh
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "numerics"))
+import chiral_gap as cg  # noqa: E402
 import crossing_yau as cy  # noqa: E402
 import doubling_yau as dy  # noqa: E402
 import even_gap as eg  # noqa: E402
@@ -172,6 +173,18 @@ class Gluing(unittest.TestCase):
             else:                                                       # the modes used are resolved
                 high = r["even"]["high"][5:r["even"]["modes"]]
                 self.assertLess(max(abs(h - 1) for h in high), 0.15)
+
+    def test_chiral_gap(self):
+        """No mirror: the left and right Gauss maps have different second moments; the criterion holds."""
+        for e, chiral in ((1, True), (-1, False)):
+            r = cg.study(("glued", 2, 1, e, 4, 40))
+            self.assertEqual(max(abs(a - b) for a, b in zip(r["left"], r["right"])) > 0.1, chiral)
+            self.assertGreater(r["kappa"], 6)
+        for r in json.loads((ROOT / "results_hessian" / "chiral_gap.json").read_text()):
+            self.assertLess(r["kappa"], 2 * r["lam"][0] - 2 + 1e-6)
+            if r["kind"] == "glued" and r["p"][:3] != [2, 1, -1]:
+                self.assertGreater(max(abs(a - b) for a, b in zip(r["left"], r["right"])), 0.1)
+                self.assertGreater(r["kappa"], 6)
 
     def test_saved_results(self):
         self.assertEqual(len(DATA["surfaces"]), 16)

@@ -4,8 +4,8 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in spectral geometry.**
 
-`76 core Lean modules` · `17,500+ lines` · `850+ theorems` · `0 sorry` · `0 axiom` ·
-`84 headline theorems axiom-audited in CI` · `273 commits in 12 days`
+`77 core Lean modules` · `17,500+ lines` · `850+ theorems` · `0 sorry` · `0 axiom` ·
+`85 headline theorems axiom-audited in CI` · `273 commits in 12 days`
 
 [![CI](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -39,7 +39,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read all 76 modules. These files carry the main results, about 500 lines in all:
+You don't need to read all 77 modules. These files carry the main results, about 500 lines in all:
 
 | # | File | Why read it |
 | :-: | :--- | :--- |
@@ -362,6 +362,9 @@ surfaces would be candidates for counterexamples.
   surface is even in every mirror, so the Hessian gap is needed for even densities only. All its known failures disappear:
   on $\xi_{1,24}$ the constant rises from 1.87 to 9.68 with a single mirror. Surfaces without mirrors stay open:
   [EVEN_GAP.md](results_hessian/EVEN_GAP.md).
+- **Surfaces without mirrors (numerics; mirror test in Lean).** The Hessian criterion holds on 15 embedded surfaces of genus 9 to 81
+  that have no mirror. It fails only where the next eigenvalue is close to 2:
+  [CHIRAL_GAP.md](results_hessian/CHIRAL_GAP.md).
 - **Thin necks are safe too (matched asymptotics).** Balance gives a doubled Clifford torus necks of radius
   $\tau \approx e^{-m^2/4\pi}/m$, far above the size at which $\lambda_1$ would drop below 2.
 
@@ -529,7 +532,7 @@ python3 numerics/index_yau.py && python3 -m unittest tests.test_index_yau  # ind
 
 | Path | Contents |
 | :--- | :--- |
-| `YauFirstEigenvalue/` | the core Lean 4 library (76 modules, all built in CI) |
+| `YauFirstEigenvalue/` | the core Lean 4 library (77 modules, all built in CI) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, headline audit and README figure renderer |
 | `src/`, `tests/` | the AIDE² two-loop prover and its tests |
