@@ -115,3 +115,19 @@ Section 7 said the decline with m was "not an artefact" because 12 and 16 necks 
 The value is still falling at K = 200, so the true minimum is lower than any value in Sections 7 and 8, and its size is unknown. The decline with m is not established, and the fits in Section 8 do not show a limit. The two-sided question is open, and the numbers in the table of Section 7 are only upper bounds that depend on K.
 
 **Heuristic that a converged computation should test.** The necks shrink like exp(−c·m), so their capacity goes to 0 and the two sheets should decouple. If so, the two-sided minimum should tend to the value for two separate doubled spheres, not to 0. This is a plausibility argument, not a proof, and it must be checked against converged numbers.
+
+## 9. Converged values, 24 to 40 necks
+
+Eigenfunction count K, with 8 points per radius:
+
+| necks m | 24 | 32 | 40 |
+| :-- | :-: | :-: | :-: |
+| K = 60 | 1.741 | 1.669 | 1.623 |
+| K = 200 | 1.681 | 1.534 | 1.443 |
+| K = 300 | 1.681 | fails | — |
+
+* At 24 necks the value is converged: K = 200 and K = 300 agree to 0.0007.
+* At 32 and 40 necks, K = 200 is the best available. The K = 300 run at 32 necks failed because the Gram matrix of the basis became numerically singular (not positive definite), so there is no check of convergence there. At 24 necks, K = 200 was already converged.
+* The value still falls with m: 1.681, 1.534, 1.443 at K = 200. The K = 60 values in Section 8 were badly off, so none of the earlier fits stand.
+
+So the two-sided minimum keeps decreasing across the range computed, and it is not yet clear whether it levels off. The question is open.
