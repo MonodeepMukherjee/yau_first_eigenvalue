@@ -95,3 +95,11 @@ Checks: 12 necks with 100 eigenfunctions and 12 points per radius gives 1.915 (1
 
 The value falls steadily, by about 0.03 per two extra necks. The computed values are upper bounds for the true minimum. Whether it tends to 0 or to a positive limit, the numbers
 here cannot say: the decline is too slow to extrapolate with confidence. So the two-sided route is **not** ruled out, and it is no longer obviously safe either.
+
+Continued to 40 necks (same method, 8 points per radius, 60 eigenfunctions; `numerics/doubled_both.py` for m ≤ 16, the rest by the same call):
+
+| necks m | 20 | 24 | 28 | 32 | 36 | 40 |
+| :-- | :-: | :-: | :-: | :-: | :-: | :-: |
+| both sides | 1.788 | 1.741 | 1.702 | 1.669 | 1.641 | 1.623 |
+
+The decrements shrink slowly: 0.044, 0.038, 0.033, 0.028, 0.018 per four necks, and the one-sided value on the other side of the sphere grows (0.85 at 40 necks), so the picture is not simply "one side goes to 0". A fit of a + b/m (a constant plus a term decaying like 1/m) to the m ≥ 20 values gives a limit near 1.4, but a fit that is linear in log m would give a limit at or below 0. The data do not choose between these, so the question stays open.
