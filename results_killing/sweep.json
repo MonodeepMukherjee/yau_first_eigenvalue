@@ -1,0 +1,42 @@
+[
+ {
+  "name": "out of order, genus 31",
+  "mode": "sphere",
+  "directions": 2250,
+  "max_pieces": 1,
+  "more_than_one": 0,
+  "lam1": 0.9399
+ },
+ {
+  "name": "out of order, genus 49",
+  "mode": "sphere",
+  "directions": 2250,
+  "max_pieces": 1,
+  "more_than_one": 0,
+  "lam1": 1.1453
+ },
+ {
+  "name": "out of order, genus 81",
+  "mode": "sphere",
+  "directions": 2250,
+  "max_pieces": 1,
+  "more_than_one": 0,
+  "lam1": 1.2288
+ },
+ {
+  "name": "glued tori, genus 9",
+  "mode": "rotation",
+  "directions": 4000,
+  "max_pieces": 3,
+  "more_than_one": 2,
+  "lam1": 2.0017
+ },
+ {
+  "name": "Lawson ξ(2,2)",
+  "mode": "rotation",
+  "directions": 4000,
+  "max_pieces": 2,
+  "more_than_one": 7,
+  "lam1": 2.0004
+ }
+]

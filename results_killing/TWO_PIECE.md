@@ -28,7 +28,7 @@ In all statements Green's identity is a named hypothesis. In Theorem D connected
 Ros' theorem is about great spheres. For rotations the same statement would close Theorem D, but **it fails on embedded surfaces**:
 
 - On the glued tori of genus 9 a rotation whose u is a coordinate of one Gauss map leaves two large pieces on one side. The second holds
-  24.7% of the area of the surface (24.6% and 24.7% on two meshes).
+  24.7% of the area of the surface (24.6% and 24.7% on two meshes). A denser sweep (section 5) finds up to three pieces.
 - On Lawson's ξ<sub>2,2</sub> a symmetric choice gives three pieces that touch only in points. The second holds 16%.
 
 So Theorem D gives the full conclusion only for rotations whose sides are connected. In the samples these are most of them.
@@ -80,3 +80,23 @@ python3 numerics/killing_two_piece.py && python3 -m unittest tests.test_killing_
 Figures: `python3 numerics/killing_figures.py cuts combined`. Lean:
 [`KillingTwoPiece`](../YauFirstEigenvalue/Inequalities/KillingTwoPiece.lean). Ros' theorem (*A two-piece property for compact minimal surfaces
 in a three-sphere*, 1995) is cited from memory.
+
+## 5. Denser sweep **[numerics]**
+
+`numerics/two_piece_sweep.py` ([sweep.json](sweep.json)). The out-of-order surfaces get 2250 great spheres: 1500 random, 750 aimed
+just above their highest points. The embedded surfaces get 4000 rotations from the span of the Killing fields.
+
+| Surface | embedded | λ₁ | directions | most pieces on one side | directions with more than one piece |
+| :-- | :-: | -: | -: | :-: | -: |
+| out of order, genus 31 | no | 0.940 | 2250 great spheres | 1 | 0 |
+| out of order, genus 49 | no | 1.145 | 2250 great spheres | 1 | 0 |
+| out of order, genus 81 | no | 1.229 | 2250 great spheres | 1 | 0 |
+| glued tori, genus 9 | yes | 2 | 4000 rotations | 3 | 2 |
+| Lawson ξ(2,2) | yes | 2 | 4000 rotations | 2 | 7 |
+
+- **Great spheres:** no extra piece in 6750 directions on the three crossing surfaces, so Ros' property holds in this sample.
+  It is still a sample, not a proof.
+- **Rotations:** on embedded surfaces, a few directions give two or three pieces on one side. This makes the
+  rotation version of Ros' property fail more often than section 2 suggested.
+- **Consequence:** nothing changes for the conclusion. The crossing surfaces stay consistent with every test, and the embedded
+  surfaces still have no failing case for λ₁ = 2.
