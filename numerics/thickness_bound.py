@@ -176,7 +176,10 @@ def sides(X, T, base, perms, K):
         lev[:, i] *= np.sign((lev[:, i] * (X[T[:, i]] - X[T[:, (i + 1) % 3]])).sum(1, keepdims=True))
     gV = np.einsum("fvd,fvk->fdk", lev, V[T])
     dN = np.einsum("fvd,fve->fde", lev, N[T])                           # dN[d, e]: derivative of N_e in direction d
-    a = np.einsum("f,fdk,fde,fel->kl", F["A"], gV, dN, gV, optimize=True)
+    a = np.zeros((gV.shape[2], gV.shape[2]))
+    for c in range(0, len(T), 20000):                                   # blocks of triangles keep the memory small
+        g, d, A = gV[c:c + 20000], dN[c:c + 20000], F["A"][c:c + 20000]
+        a += np.einsum("f,fdk,fde,fel->kl", A, g, d, g, optimize=True)
     a = (a + a.T) / 2
     curv = np.sqrt(np.maximum((dN ** 2).sum((1, 2)) / 2, 0)).max()
     out = []

@@ -151,3 +151,17 @@ The value is still falling with m across the range computed. Whether it levels o
 Retry: 40 necks with K = 400 and two workers was again killed for lack of memory. The dense matrices of size (vertices × K) and the boundary-integral arrays in `flux` and `single_layer` need several gigabytes at this size. Reaching K = 400 at 40 necks needs a memory-lean rewrite of those kernels, not just fewer workers.
 
 Kernel change: `flux` (in `numerics/thickness_bound.py`) and `rows_at` (in `numerics/hessian_resonance.py`) now process 8 base vertices per block instead of 64. The value at 24 necks, K = 60, is unchanged (1.7406). The K = 400 run at 40 necks was still killed for lack of memory after this change. The peak is then in the dense (vertices × K) arrays of `sides` and `flux`, which were not measured, so the next step is to measure that peak before changing anything else.
+
+## 11. Memory peak and the 40-neck run at K = 400
+
+Measured peak memory (resident, sampled every two seconds) for 40 necks:
+
+| K | 300 | 400 |
+| :-- | :-: | :-: |
+| peak, before the change | 10.6 GB | not run (killed) |
+| peak, after the change | 3.8 GB | 5.8 GB |
+| both sides | 1.4226 | 1.399 |
+
+The large peak came from one `einsum` over all triangles at once, which is now summed in blocks of 20 000 triangles (`numerics/thickness_bound.py`). The value is unchanged to 10⁻⁹ at 24 necks, K = 60.
+
+**The 40-neck values are not converged.** Going from K = 200 to 300 lowers the value by 0.020, and from 300 to 400 by 0.024. The decrement does not shrink, so more eigenfunctions keep lowering it. At 24 necks the value was converged (K = 200 and 300 agree to 0.0007). Whatever the converged value at 40 necks is, it is below 1.40.
