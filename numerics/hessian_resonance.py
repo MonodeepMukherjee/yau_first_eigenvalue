@@ -72,6 +72,9 @@ def _unit(Y):
     return Y / np.linalg.norm(Y, axis=-1, keepdims=True)
 
 
+CHUNK = 8  # base vertices per block: memory of rows_at scales with this
+
+
 def rows_at(base, X, T, area, mus):
     """Dense rows S_mu[base, :] in the P1 basis: 6-point rule, Duffy on incident triangles."""
     nv, nf = len(X), len(T)
@@ -85,8 +88,8 @@ def rows_at(base, X, T, area, mus):
     out = [np.zeros((len(base), nv)) for _ in mus]
     inc = np.concatenate([np.c_[pos[T[:, c]], np.arange(nf)] for c in range(3)])
     inc = inc[inc[:, 0] >= 0]
-    for i in range(0, len(base), 64):
-        j = min(len(base), i + 64)
+    for i in range(0, len(base), CHUNK):
+        j = min(len(base), i + CHUNK)
         rs = polar(np.maximum(2 - 2 * X[base[i:j]] @ Q.T, 1e-14))
         sel = inc[(inc[:, 0] >= i) & (inc[:, 0] < j)]
         for o, mu in zip(out, mus):

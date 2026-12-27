@@ -110,6 +110,9 @@ def universal(Lam):
 
 
 # ------------------------------------------------------------------------------ 3. the true value on one side
+CHUNK = 8  # base vertices per block: the memory of flux and single_layer scales with this
+
+
 def flux(X, T, area, N, U, base, perms):
     """K' U: normal derivative of the harmonic single layer, principal value, at all vertices."""
     Q = hr._unit(np.einsum("qa,fad->fqd", hr._B, X[T]))
@@ -117,13 +120,13 @@ def flux(X, T, area, N, U, base, perms):
     out = np.empty_like(U)
     x, nu = X[base], N[base]
     R = np.zeros((len(base), len(X)))
-    for a in range(0, len(base), 64):
-        c = np.clip(np.einsum("bd,fqd->bfq", x[a:a + 64], Q), -1, 1)
+    for a in range(0, len(base), CHUNK):
+        c = np.clip(np.einsum("bd,fqd->bfq", x[a:a + CHUNK], Q), -1, 1)
         rho, s = hr.polar(np.maximum(2 - 2 * c, 1e-14))
         g1 = (-np.cos(rho) * np.sin(rho) - (np.pi - rho)) / (4 * np.pi ** 2 * s ** 2)       # G'(rho), G = (pi - rho) cot(rho) / 4 pi^2
-        k = -g1 * np.einsum("bd,fqd->bfq", nu[a:a + 64], Q) / s * wU[None, ..., 0]          # d rho / d nu = -<nu, y> / sin(rho)
+        k = -g1 * np.einsum("bd,fqd->bfq", nu[a:a + CHUNK], Q) / s * wU[None, ..., 0]          # d rho / d nu = -<nu, y> / sin(rho)
         for v in range(3):
-            np.add.at(R[a:a + 64].T, T[:, v], np.einsum("bfq,q->bf", k, hr._B[:, v]).T)
+            np.add.at(R[a:a + CHUNK].T, T[:, v], np.einsum("bfq,q->bf", k, hr._B[:, v]).T)
     for pm in perms:
         sign = 1.0
         # an isometry that exchanges the sides reverses the normal
