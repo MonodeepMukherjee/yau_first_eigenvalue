@@ -69,6 +69,30 @@ class Killing(unittest.TestCase):
         self.assertLess(np.diff(t).max(), 0)
         self.assertGreater(np.diff([r["defect"][0] for r in DATA["necks"]]).min(), 0)
 
+    def test_combined_with_two_piece_property(self):
+        R = {r["name"]: r for r in json.loads((ROOT / "results_killing" / "two_piece.json").read_text())}
+        for r in R.values():
+            self.assertEqual(r["violations"], 0)              # the theorem
+            self.assertEqual(r["islands"], 0)
+            if r["embedded"]:
+                self.assertEqual(r["worst"]["x"], 1)          # Ros
+        for g in (31, 49, 81):                                # not sufficient
+            r = R[f"out of order, genus {g}"]
+            self.assertLess(r["lam1"], 1.5)
+            self.assertEqual(r["worst"]["x"], 1)
+            self.assertGreater(min(r["nodal_x"], r["nodal_wedge"], *r["nodal_gauss"]), 0)
+
+    def test_rotations_may_cut_embedded_surfaces_into_more_pieces(self):
+        import killing_two_piece as kt
+        s = ky.Surface(*kt.tp.gy.build(2, 1, 1, 16).closed()[:2])
+        m = np.asarray(s.M.sum(1)).ravel()
+        second = 0
+        for g in s.gauss:
+            for w in (g @ [-.09, -.32, -.94], g @ [.09, .32, .94]):
+                a = np.sort(np.bincount(kt.labels(kt.edges(s.T), w > 0)[w > 0], m[w > 0]))
+                second = max(second, a[-2] / m.sum() if len(a) > 1 else 0)
+        self.assertGreater(second, 0.2)
+
 
 if __name__ == "__main__":
     unittest.main()

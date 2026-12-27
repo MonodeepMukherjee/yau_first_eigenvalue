@@ -4,8 +4,8 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in spectral geometry.**
 
-`80 core Lean modules` · `17,500+ lines` · `850+ theorems` · `0 sorry` · `0 axiom` ·
-`95 headline theorems axiom-audited in CI` · `273 commits in 12 days`
+`81 core Lean modules` · `17,500+ lines` · `850+ theorems` · `0 sorry` · `0 axiom` ·
+`99 headline theorems axiom-audited in CI` · `273 commits in 12 days`
 
 [![CI](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -39,7 +39,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read all 80 modules. These files carry the main results, about 500 lines in all:
+You don't need to read all 81 modules. These files carry the main results, about 500 lines in all:
 
 | # | File | Why read it |
 | :-: | :--- | :--- |
@@ -418,6 +418,9 @@ Every rotation of $S^{n+1}$ gives a Jacobi function $u$ on $\Sigma$. I tested th
   torus they all hold with $\lambda=\tfrac12<2$. A proof has to use embeddedness.
 - **Approximate symmetry does not help (numerics).** On $\xi_{g,1}$ one rotation of six becomes tangent as $g$ grows, but its
   commutator with the Laplacian grows too.
+- **Combined with Ros' two-piece property: still not enough.** If $\lambda<n$, an eigenfunction takes both signs on the zero set of every
+  rotation (Lean). But the analogue of Ros' theorem for rotations fails on embedded surfaces, and surfaces with $\lambda_1\approx 0.94$ to
+  $1.23$ pass the whole combined test (numerics): [TWO_PIECE.md](results_killing/TWO_PIECE.md).
 
 This **does not prove the conjecture**. Green's identity is a named hypothesis in Lean. Details:
 [results_killing/KILLING_REPORT.md](results_killing/KILLING_REPORT.md) · Lean:
@@ -437,7 +440,7 @@ This **does not prove the conjecture**. Green's identity is a named hypothesis i
 A proof is only as good as its statement. [`verify/Headline.lean`](verify/Headline.lean)
 restates the headline theorems with every hypothesis visible, and closes each restatement with
 the library theorem. [`scripts/verify_headline.sh`](scripts/verify_headline.sh) fails CI unless
-all 95 depend only on Lean's three standard axioms. Gaps are stated openly. For example, M5
+all 99 depend only on Lean's three standard axioms. Gaps are stated openly. For example, M5
 takes the integrated Reilly inequality as the field `h_reilly_selected`, and M8 assumes the
 Tang–Yan bound.
 
@@ -561,14 +564,14 @@ python3 numerics/index_yau.py && python3 -m unittest tests.test_index_yau  # ind
 ```
 
 ```bash
-python3 numerics/killing_yau.py && python3 -m unittest tests.test_killing_yau  # Killing-field attack
+python3 numerics/killing_yau.py && python3 numerics/killing_two_piece.py && python3 -m unittest tests.test_killing_yau  # Killing-field attack
 ```
 
 ## Repository layout
 
 | Path | Contents |
 | :--- | :--- |
-| `YauFirstEigenvalue/` | the core Lean 4 library (80 modules, all built in CI) |
+| `YauFirstEigenvalue/` | the core Lean 4 library (81 modules, all built in CI) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, headline audit and README figure renderer |
 | `src/`, `tests/` | the AIDE² two-loop prover and its tests |

@@ -182,3 +182,6 @@
 {"time": "2026-12-27T05:23:44", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 11.0, "first_error": ""}
 {"time": "2026-12-27T05:34:24", "module": "YauFirstEigenvalue.Inequalities.KillingBalance", "file": "YauFirstEigenvalue/Inequalities/KillingBalance.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 3.5, "first_error": ""}
 {"time": "2026-12-27T05:34:26", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 1.8, "first_error": ""}
+{"time": "2026-12-27T05:50:44", "module": "YauFirstEigenvalue.Inequalities.KillingTwoPiece", "file": "YauFirstEigenvalue/Inequalities/KillingTwoPiece.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 146.9, "first_error": ""}
+{"time": "2026-12-27T05:52:44", "module": "YauFirstEigenvalue.Inequalities.KillingTwoPiece", "file": "YauFirstEigenvalue/Inequalities/KillingTwoPiece.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 2.9, "first_error": ""}
+{"time": "2026-12-27T05:52:54", "module": "YauFirstEigenvalue", "file": "YauFirstEigenvalue.lean", "agent": "claude-app", "status": "PASS", "sorry": false, "seconds": 9.5, "first_error": ""}

@@ -1,0 +1,338 @@
+[
+ {
+  "name": "Clifford torus",
+  "embedded": true,
+  "genus": 1,
+  "lam1": 2.001555958950857,
+  "rank": 4,
+  "worst": {
+   "x": 1,
+   "gauss": 1,
+   "general": 2,
+   "simple": 1
+  },
+  "share": {
+   "x": 1.0,
+   "gauss": 1.0,
+   "general": 0.9854368932038835,
+   "simple": 1.0
+  },
+  "nodal_x": 0.041015683722337555,
+  "nodal_gauss": [
+   null,
+   null
+  ],
+  "nodal_wedge": 0.010266231100039123,
+  "connected": 300,
+  "violations": 0,
+  "islands": 0
+ },
+ {
+  "name": "Lawson ξ(2,1)",
+  "embedded": true,
+  "genus": 2,
+  "lam1": 1.9894361006852164,
+  "rank": 6,
+  "worst": {
+   "x": 1,
+   "gauss": 1,
+   "general": 3,
+   "simple": 1
+  },
+  "share": {
+   "x": 1.0,
+   "gauss": 1.0,
+   "general": 0.9805825242718447,
+   "simple": 1.0
+  },
+  "nodal_x": 0.06305410549346573,
+  "nodal_gauss": [
+   0.6806344981196262,
+   0.6806344981196265
+  ],
+  "nodal_wedge": 0.16410506943193437,
+  "connected": 299,
+  "violations": 0,
+  "islands": 0
+ },
+ {
+  "name": "Lawson ξ(3,1)",
+  "embedded": true,
+  "genus": 3,
+  "lam1": 1.9690703388233406,
+  "rank": 6,
+  "worst": {
+   "x": 1,
+   "gauss": 1,
+   "general": 4,
+   "simple": 2
+  },
+  "share": {
+   "x": 1.0,
+   "gauss": 1.0,
+   "general": 0.9320388349514563,
+   "simple": 0.74
+  },
+  "nodal_x": 0.035385703956809005,
+  "nodal_gauss": [
+   0.34544323981595243,
+   0.3637623939609219
+  ],
+  "nodal_wedge": 0.028501692497415475,
+  "connected": 282,
+  "violations": 0,
+  "islands": 0
+ },
+ {
+  "name": "Lawson ξ(2,2)",
+  "embedded": true,
+  "genus": 4,
+  "lam1": 2.000426858904102,
+  "rank": 6,
+  "worst": {
+   "x": 1,
+   "gauss": 3,
+   "general": 4,
+   "simple": 2
+  },
+  "share": {
+   "x": 1.0,
+   "gauss": 0.9950738916256158,
+   "general": 0.970873786407767,
+   "simple": 0.995
+  },
+  "nodal_x": 0.048711723880683275,
+  "nodal_gauss": [
+   0.8640241454977208,
+   0.8640241454974265
+  ],
+  "nodal_wedge": 0.36836823919680756,
+  "connected": 299,
+  "violations": 0,
+  "islands": 0
+ },
+ {
+  "name": "Lawson ξ(3,2)",
+  "embedded": true,
+  "genus": 6,
+  "lam1": 1.9778211771284926,
+  "rank": 6,
+  "worst": {
+   "x": 1,
+   "gauss": 1,
+   "general": 4,
+   "simple": 2
+  },
+  "share": {
+   "x": 1.0,
+   "gauss": 1.0,
+   "general": 0.9805825242718447,
+   "simple": 0.995
+  },
+  "nodal_x": 0.056479698085408835,
+  "nodal_gauss": [
+   0.8782020850466413,
+   0.876041399631036
+  ],
+  "nodal_wedge": 0.03131894208141136,
+  "connected": 300,
+  "violations": 0,
+  "islands": 0
+ },
+ {
+  "name": "glued tori, genus 9",
+  "embedded": true,
+  "genus": 9,
+  "lam1": 2.0016934949792526,
+  "rank": 6,
+  "worst": {
+   "x": 1,
+   "gauss": 2,
+   "general": 1,
+   "simple": 1
+  },
+  "share": {
+   "x": 1.0,
+   "gauss": 0.9679802955665024,
+   "general": 1.0,
+   "simple": 1.0
+  },
+  "nodal_x": 0.0669938280061657,
+  "nodal_gauss": [
+   0.508093887171045,
+   0.6250399280203973
+  ],
+  "nodal_wedge": 0.14791824288294306,
+  "connected": 300,
+  "violations": 0,
+  "islands": 0
+ },
+ {
+  "name": "out of order, genus 31",
+  "embedded": false,
+  "genus": 31,
+  "lam1": 0.9398891824963534,
+  "rank": 6,
+  "worst": {
+   "x": 1,
+   "gauss": 6,
+   "general": 6,
+   "simple": 2
+  },
+  "share": {
+   "x": 1.0,
+   "gauss": 0.9901477832512315,
+   "general": 0.970873786407767,
+   "simple": 0.985
+  },
+  "nodal_x": 0.5241648903267793,
+  "nodal_gauss": [
+   0.042048987479377194,
+   0.0420512379313729
+  ],
+  "nodal_wedge": 0.1021957252698261,
+  "connected": 300,
+  "violations": 0,
+  "islands": 0
+ },
+ {
+  "name": "out of order, genus 49",
+  "embedded": false,
+  "genus": 49,
+  "lam1": 1.1452891414254174,
+  "rank": 6,
+  "worst": {
+   "x": 1,
+   "gauss": 56,
+   "general": 150,
+   "simple": 6
+  },
+  "share": {
+   "x": 1.0,
+   "gauss": 0.9753694581280788,
+   "general": 0.8009708737864077,
+   "simple": 0.76
+  },
+  "nodal_x": 0.6512593224334682,
+  "nodal_gauss": [
+   0.034864310106158335,
+   0.034811161452067106
+  ],
+  "nodal_wedge": 0.10075208893165878,
+  "connected": 280,
+  "violations": 0,
+  "islands": 0
+ },
+ {
+  "name": "out of order, genus 81",
+  "embedded": false,
+  "genus": 81,
+  "lam1": 1.2288081631452412,
+  "rank": 6,
+  "worst": {
+   "x": 1,
+   "gauss": 161,
+   "general": 568,
+   "simple": 4
+  },
+  "share": {
+   "x": 1.0,
+   "gauss": 0.9802955665024631,
+   "general": 0.883495145631068,
+   "simple": 0.83
+  },
+  "nodal_x": 0.7103431225621336,
+  "nodal_gauss": [
+   0.022080973977114275,
+   0.022081638270204963
+  ],
+  "nodal_wedge": 0.09099994268991238,
+  "connected": 273,
+  "violations": 0,
+  "islands": 0
+ },
+ {
+  "name": "Lawson τ(3,1)",
+  "embedded": false,
+  "genus": 1,
+  "lam1": 0.7452054739837379,
+  "rank": 5,
+  "worst": {
+   "x": 3,
+   "gauss": 4,
+   "general": 4,
+   "simple": 4
+  },
+  "share": {
+   "x": 0.9807692307692307,
+   "gauss": 0.5591133004926109,
+   "general": 0.36893203883495146,
+   "simple": 0.315
+  },
+  "nodal_x": 0.019773291692387614,
+  "nodal_gauss": [
+   0.27100670869470045,
+   0.7066112335618036
+  ],
+  "nodal_wedge": 0.38351415928529287,
+  "connected": 162,
+  "violations": 0,
+  "islands": 0
+ },
+ {
+  "name": "Lawson τ(5,3)",
+  "embedded": false,
+  "genus": 1,
+  "lam1": 0.2482370251669303,
+  "rank": 5,
+  "worst": {
+   "x": 5,
+   "gauss": 4,
+   "general": 6,
+   "simple": 6
+  },
+  "share": {
+   "x": 0.9615384615384616,
+   "gauss": 0.5147783251231527,
+   "general": 0.28640776699029125,
+   "simple": 0.255
+  },
+  "nodal_x": 0.7070734314663241,
+  "nodal_gauss": [
+   -0.9651479131325266,
+   0.004886204775058308
+  ],
+  "nodal_wedge": -0.6603396389526078,
+  "connected": 119,
+  "violations": 0,
+  "islands": 0
+ },
+ {
+  "name": "Otsuki 2/3",
+  "embedded": false,
+  "genus": 1,
+  "lam1": 0.36515976459978133,
+  "rank": 5,
+  "worst": {
+   "x": 2,
+   "gauss": 3,
+   "general": 3,
+   "simple": 3
+  },
+  "share": {
+   "x": 0.4326923076923077,
+   "gauss": 0.7980295566502463,
+   "general": 0.6780487804878049,
+   "simple": 0.48
+  },
+  "nodal_x": -0.6409044276675174,
+  "nodal_gauss": [
+   0.5932185004657176,
+   0.5934668627366148
+  ],
+  "nodal_wedge": 0.20750952296977218,
+  "connected": 187,
+  "violations": 0,
+  "islands": 0
+ }
+]

@@ -122,7 +122,8 @@ in the span of the computed eigenfunctions. On embedded surfaces the relations n
 <a href="../visuals_killing/05_immersed_8k.jpg"><img src="../visuals_killing/previews/05_immersed.jpg" width="820"></a></p>
 
 **What could still work.** Embeddedness has to enter through a global fact, such as the enclosed region (∫<sub>Σ</sub>u = 0 and Reilly's
-formula need it) or Ros' two-piece property. Combining Theorem B with one of these is open.
+formula need it). [TWO_PIECE.md](TWO_PIECE.md) combines Theorem B with the other obvious candidate, Ros' two-piece property, and finds
+that this is not enough.
 
 ## 7. What is proved where
 

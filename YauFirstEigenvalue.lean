@@ -20,6 +20,7 @@ public import YauFirstEigenvalue.Inequalities.TangYanIntegral
 public import YauFirstEigenvalue.Inequalities.JacobiIndexCount
 public import YauFirstEigenvalue.Inequalities.JacobiIndexFlow
 public import YauFirstEigenvalue.Inequalities.KillingBalance
+public import YauFirstEigenvalue.Inequalities.KillingTwoPiece
 public import YauFirstEigenvalue.Inequalities.CodimensionWitness
 public import YauFirstEigenvalue.Inequalities.TunedReilly
 public import YauFirstEigenvalue.Inequalities.HyperkahlerReduction

@@ -1,8 +1,8 @@
 """Explorer, 8K figures (7680 x 4320), animation and 3D models for the report on rotations of S^3.
 
     (cd numerics/killing_explorer && npm install && npm run bundle)
-    python3 numerics/killing_yau.py
-    python3 numerics/killing_figures.py [explorer hero jacobi gauss immersed necks sectors room checks
+    python3 numerics/killing_yau.py && python3 numerics/killing_two_piece.py
+    python3 numerics/killing_figures.py [explorer hero jacobi gauss immersed necks sectors room checks cuts combined
                                          animation models previews ...]
 
 Renders need Node with Playwright and Chromium.
@@ -317,8 +317,87 @@ def models():
         trimesh.Trimesh(P, s.T, process=False).export(MOD / f"{name}.stl")
 
 
+def side(s, w):
+    """w with the positive pieces told apart: the largest keeps its values, the others are scaled down (yellow)."""
+    import killing_two_piece as kt
+    w = w / np.abs(w).max()
+    w = np.where(np.abs(w) < 1e-7, 0, w)                           # pieces may touch in points where w = 0
+    E = kt.edges(s.T)
+    L = kt.labels(E, w > 0)
+    c = np.bincount(L[w > 0], minlength=L.max() + 1)
+    c[c <= 3] = 0
+    extra = (w > 0) & (L != c.argmax())
+    E = np.concatenate([E, E[:, ::-1]])
+    rim = np.zeros(len(w), bool)
+    rim[E[extra[E[:, 0]], 1]] = True                               # scale the rim too: keeps the zero line in place
+    return np.where(extra | (rim & (w <= 0)), 0.22 * w, w), int((c > 0).sum())
+
+
+def cuts():
+    """Great spheres cut into two pieces; rotations need not, even on embedded surfaces."""
+    import killing_two_piece as kt
+    out = ky.Surface(*kt.tp.closed_unordered(3, 5, 26))
+    lam, F = out.spectrum(4)
+    glued = ky.Surface(*ky.gy.build(2, 1, 1, 48).closed()[:2])
+    xi = ky.Surface(*ky.lawson(2, 2, 48))
+    v = np.array([.35, .55, -.45, .6])
+    b = np.array([-.09, -.32, -.94])
+    best = max(((side(glued, sg * glued.gauss[c] @ b)[1], c, sg) for c in (0, 1) for sg in (1, -1)))
+    A = np.array([.3, .5, -.35, .2, .55, -.45])
+    gb = max((side(xi, sg * xi.gauss[c] @ np.eye(3)[1])[1], c, sg) for c in (0, 1) for sg in (1, -1))
+    show = [(glued, glued.X @ v, "Great sphere, embedded surface", "glued tori, genus 9"),
+            (glued, best[2] * glued.gauss[best[1]] @ b, "Rotation, embedded surface", "glued tori, genus 9"),
+            (xi, gb[2] * xi.gauss[gb[1]] @ np.eye(3)[1], "Rotation, embedded surface", "Lawson ξ(2,2), genus 4"),
+            (out, out.X @ v, "Great sphere, crossing surface", "out of order, genus 31"),
+            (out, out.wedge @ A, "Rotation, crossing surface", "out of order, genus 31"),
+            (out, F[:, 1], "Its first eigenfunction", f"λ₁ = {lam[1]:.2f}, below 2")]
+    D, items = [], []
+    for i, (s, w, t, st) in enumerate(show):
+        q = pole(s.X)
+        r = np.linalg.norm(stereographic(s.X, q), axis=1).max()
+        w, n = side(s, w) if i < 5 else (w / np.abs(w).max(), 0)
+        D.append(dict(name="", info="", X=b64(s.X, "<f4"), N=b64(s.N, "<f4"), T=b64(s.T, "<u4"), pole=q.tolist(),
+                      scale=float(1.75 / r), fields=[dict(name="", v=b64(np.round(32767 * w), "<i2"))]))
+        items.append((dict(id=i, color=0, cut=i < 5, lines=False, cam=gf.A, fov=25), t,
+                      st + (f": positive side in {n} piece{'s' if n > 1 else ''}" if i < 5 else "")))
+        print(t, st, n)
+    board(still(D), items, 3, "Great spheres cut embedded surfaces in two. Rotations can cut off more.",
+          "Shown: the points that a great sphere has on one side, or that a rotation pushes to one side. Pale: extra pieces.",
+          "10_cuts_8k.jpg")
+
+
+def combined():
+    R = json.loads((ky.OUT / "two_piece.json").read_text())
+    fig = canvas("The combined test does not separate the surfaces with λ₁ < 2",
+                 "If λ₁ < 2 and the sides are connected, the zero set of the first eigenfunction must surround the centre. "
+                 "The surfaces out of order pass everything.")
+    y = np.arange(len(R))[::-1]
+    a = fig.add_axes([0.2, 0.13, 0.36, 0.69])
+    for k, c, n, d in (("x", BLUE, "great spheres (Ros)", 0.2), ("gauss", AQUA, "rotations, Gauss maps", 0), ("general", ORANGE, "all rotations", -0.2)):
+        a.plot([100 * r["share"][k] for r in R], y + d, "o", color=c, ms=20, mec=gf.BG, mew=3, label=n)
+    a.set(yticks=y, xlim=(20, 103), ylim=(-0.6, len(R) - 0.4))
+    a.set_yticklabels([r["name"] + ("" if r["embedded"] else " *") for r in R])
+    a.set_title("tested cuts with connected sides, %", fontsize=34, pad=28)
+    style(a, "", "")
+    fig.legend(*a.get_legend_handles_labels(), loc="lower left", ncol=3, fontsize=28, bbox_to_anchor=(0.13, 0.015))
+    a = fig.add_axes([0.62, 0.13, 0.35, 0.69])
+    a.axvline(0, color=INK, lw=3)
+    for r, h in zip(R, y):
+        c = BLUE if r["embedded"] else ORANGE
+        a.plot(r["nodal_x"], h + 0.13, "o", color=c, ms=20, mec=gf.BG, mew=3)
+        a.plot(r["nodal_wedge"], h - 0.13, "D", color=c, ms=16, mec=gf.BG, mew=3)
+    a.set(yticks=y, xlim=(-0.8, 0.8), ylim=(-0.6, len(R) - 0.4))
+    a.set_yticklabels([])
+    a.set_title("depth of the centre in the image of the zero set", fontsize=34, pad=28)
+    style(a, "", "")
+    L = [plt.Line2D([], [], marker=m, ls="", color=c, ms=18, label=t) for m, c, t in
+         (("o", DIM, "in S³"), ("D", DIM, "rotations x∧ν"), ("s", BLUE, "embedded"), ("s", ORANGE, "immersed (*)"))]
+    fig.legend(handles=L, loc="lower right", ncol=4, fontsize=28, bbox_to_anchor=(0.985, 0.015))
+    gf.save(fig, "11_combined_test_8k.png")
+
+
 previews = gf.previews
-STEPS = ["explorer", "hero", "jacobi", "gauss", "immersed", "necks", "sectors", "room", "checks", "animation", "models", "previews"]
+STEPS = ["explorer", "hero", "jacobi", "gauss", "immersed", "necks", "sectors", "room", "checks", "cuts", "combined", "animation", "models", "previews"]
 
 if __name__ == "__main__":
     (VIS / "previews").mkdir(parents=True, exist_ok=True)

@@ -40,6 +40,7 @@ import YauFirstEigenvalue.Inequalities.LawsonTauImmersion
 import YauFirstEigenvalue.Inequalities.LawsonTauSharp
 import YauFirstEigenvalue.Inequalities.LawsonTauSpectrum
 import YauFirstEigenvalue.Inequalities.KillingBalance
+import YauFirstEigenvalue.Inequalities.KillingTwoPiece
 
 open MeasureTheory Filter Topology Module
 
@@ -865,6 +866,37 @@ example (c₀ c₁ c₂ c₃ : ℝ) :
         cos (α / 2)) = 0 :=
   YauFirstEigenvalue.Killing.cover_no_go c₀ c₁ c₂ c₃
 
+/-- **One rotation decides.** `N₁`, `N₂`: nodal domains of `f` and `-f`, with Green's identity
+against the normal part `u` of one rotation. If `f` is constant on `{u = 0}`, then `n ≤ λ`. -/
+example {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    (μ σ₁ σ₂ : Measure X) [μ.IsOpenPosMeasure] (u f a : X → ℝ) (n lam : ℝ) (N₁ N₂ : Set X)
+    (hu : Continuous u) (ha : ∀ p, 0 ≤ a p) (o₁ : IsOpen N₁) (o₂ : IsOpen N₂)
+    (c₁ : IsPreconnected N₁) (c₂ : IsPreconnected N₂)
+    (p₁ : ∀ p ∈ N₁, 0 < f p) (p₂ : ∀ p ∈ N₂, 0 < -f p)
+    (i₁ : IntegrableOn (fun p => (a p + n - lam) * f p * u p) N₁ μ)
+    (i₂ : IntegrableOn (fun p => (a p + n - lam) * -f p * u p) N₂ μ)
+    (m₁ : ∃ p ∈ N₁, u p ≠ 0) (m₂ : ∃ p ∈ N₂, u p ≠ 0)
+    (s₁ : ∀ᵐ p ∂σ₁, p ∈ closure N₁) (s₂ : ∀ᵐ p ∂σ₂, p ∈ closure N₂)
+    (g₁ : ∫ p in N₁, (a p + n - lam) * f p * u p ∂μ + ∫ p, u p ∂σ₁ = 0)
+    (g₂ : ∫ p in N₂, (a p + n - lam) * -f p * u p ∂μ + ∫ p, u p ∂σ₂ = 0)
+    (hconst : ∀ p q, u p = 0 → u q = 0 → f p = f q) : n ≤ lam :=
+  YauFirstEigenvalue.Killing.dim_le_of_const_on_axis ⟨o₁, c₁, p₁, i₁, m₁, σ₁, s₁, g₁⟩
+    ⟨o₂, c₂, p₂, i₂, m₂, σ₂, s₂, g₂⟩ hu ha hconst
+
+/-- If also every rotation has connected sides (`hrot`, not a theorem for embedded surfaces), the
+Gauss bivector of the nodal *set* surrounds the origin. -/
+example {W X : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    [Nontrivial W] [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    (μ : Measure X) [μ.IsOpenPosMeasure] (G : X → W) (f a : X → ℝ) (n lam : ℝ) (N₁ N₂ : Set X)
+    (hG : Continuous G) (hf : Continuous f) (ha : ∀ p, 0 ≤ a p) (hlam : lam < n)
+    (h₁ : ∀ A : W, A ≠ 0 → YauFirstEigenvalue.Killing.RotationDomain μ a
+      (fun p => ⟪G p, A⟫_ℝ) n lam f N₁)
+    (h₂ : ∀ A : W, A ≠ 0 → YauFirstEigenvalue.Killing.RotationDomain μ a
+      (fun p => ⟪G p, A⟫_ℝ) n lam (fun p => -f p) N₂)
+    (hrot : ∀ A : W, A ≠ 0 → IsPreconnected {p | 0 < ⟪G p, A⟫_ℝ}) :
+    (0 : W) ∈ interior (convexHull ℝ (G '' {p | f p = 0})) :=
+  YauFirstEigenvalue.Killing.gauss_nodalSet_surrounds hG hf ha hlam h₁ h₂ hrot
+
 end Killing
 
 /-- **No universal constant on one side**: regions in slabs of width `ε i → 0` around a great sphere
@@ -969,3 +1001,7 @@ example (n : ℕ) (T W ε : ℕ → ℝ) (hε : Filter.Tendsto ε Filter.atTop (
 #print axioms YauFirstEigenvalue.Killing.commutator_pairing
 #print axioms YauFirstEigenvalue.Killing.sector_lower_bound
 #print axioms YauFirstEigenvalue.Killing.cover_no_go
+#print axioms YauFirstEigenvalue.Killing.dim_le_of_const_on_axis
+#print axioms YauFirstEigenvalue.Killing.zero_set_meets_side
+#print axioms YauFirstEigenvalue.Killing.zero_set_meets_both
+#print axioms YauFirstEigenvalue.Killing.gauss_nodalSet_surrounds
