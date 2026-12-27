@@ -147,3 +147,5 @@ It reproduces all earlier values; the K = 200 value at 32 necks is unchanged to 
 * The value still falls with m: 1.526 at 32 necks, 1.423 at 40, both with K = 300.
 
 The value is still falling with m across the range computed. Whether it levels off is open, and the remaining runs need more memory or fewer workers at once.
+
+Retry: 40 necks with K = 400 and two workers was again killed for lack of memory. The dense matrices of size (vertices × K) and the boundary-integral arrays in `flux` and `single_layer` need several gigabytes at this size. Reaching K = 400 at 40 necks needs a memory-lean rewrite of those kernels, not just fewer workers.
