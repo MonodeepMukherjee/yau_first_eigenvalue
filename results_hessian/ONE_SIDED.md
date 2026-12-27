@@ -103,3 +103,15 @@ Continued to 40 necks (same method, 8 points per radius, 60 eigenfunctions; `num
 | both sides | 1.788 | 1.741 | 1.702 | 1.669 | 1.641 | 1.623 |
 
 The decrements shrink slowly: 0.044, 0.038, 0.033, 0.028, 0.018 per four necks, and the one-sided value on the other side of the sphere grows (0.85 at 40 necks), so the picture is not simply "one side goes to 0". Least-squares fits to the m = 20 to 40 values: a + b/m gives a limit 1.46, a + b/m² gives 1.58, a + b/log m gives 0.90, and a + b log m gives a value that falls below 0 at m ≈ 10⁴ (its slope is −0.24 per unit of log m). Each form fits these six points about equally well, so the data cannot tell a positive limit from a limit at 0. The question stays open. This is the strongest evidence so far that a two-sided bound is not simply false, but it is not a proof either.
+
+## 8. Correction: the two-sided values are not converged
+
+Section 7 said the decline with m was "not an artefact" because 12 and 16 necks agreed at K = 60 and K = 100. That check was too weak. At 24 necks (8 points per radius):
+
+| eigenfunctions K | 60 | 120 | 200 |
+| :-- | :-: | :-: | :-: |
+| both sides | 1.741 | 1.720 | 1.681 |
+
+The value is still falling at K = 200, so the true minimum is lower than any value in Sections 7 and 8, and its size is unknown. The decline with m is not established, and the fits in Section 8 do not show a limit. The two-sided question is open, and the numbers in the table of Section 7 are only upper bounds that depend on K.
+
+**Heuristic that a converged computation should test.** The necks shrink like exp(−c·m), so their capacity goes to 0 and the two sheets should decouple. If so, the two-sided minimum should tend to the value for two separate doubled spheres, not to 0. This is a plausibility argument, not a proof, and it must be checked against converged numbers.
