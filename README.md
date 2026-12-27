@@ -219,6 +219,12 @@ two-piece maps, Reilly ledger, touching balls, Delaunay tori, ruled tori, hypert
 <p align="center"><img src="visuals_geometric/m01_scherk_entropy.png" width="49%">
 <img src="visuals_geometric/m07_delaunay_tori.png" width="49%"></p>
 
+**Jacobian attack** ([write-up](docs/JACOBIAN_ATTACK.md)): a counterexample search with exact sparse
+Jacobians. It found none; two apparent hits were mesh artifacts. The conjecture remains open.
+
+<p align="center"><img src="visuals_jacobian/modes_jacobian_eigenvectors_preview.jpg" width="49%">
+<img src="visuals_jacobian/flow_newton_to_lawson_preview.jpg" width="49%"></p>
+
 More: [`docs/figures/`](docs/figures), [`visuals/`](visuals), [`visualizations/`](visualizations).
 
 ## 7. Reproduce
