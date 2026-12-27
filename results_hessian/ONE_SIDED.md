@@ -83,3 +83,15 @@ So an eigenvalue other than the coordinates' appears to tend to 2. If it does, a
 ```bash
 python3 numerics/doubled_sphere.py && python3 numerics/doubled_figures.py
 ```
+
+## 7. Both sides together, more necks **[numerics]**
+
+`numerics/doubled_both.py` computes the smallest T₁ + T₂ over W₁ + W₂ on both sides together, with 60 eigenfunctions, on meshes with 8 points per neck radius.
+Checks: 12 necks with 100 eigenfunctions and 12 points per radius gives 1.915 (1.916 with 8 points); 16 necks gives 1.845 with 12 points and 1.844 with 100 eigenfunctions.
+
+| necks m | 4 | 6 | 8 | 10 | 12 | 14 | 16 |
+| :-- | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| both sides | 1.979 | 1.978 | 1.979 | 1.950 | 1.916 | 1.882 | 1.848 |
+
+The value falls steadily, by about 0.03 per two extra necks. The computed values are upper bounds for the true minimum. Whether it tends to 0 or to a positive limit, the numbers
+here cannot say: the decline is too slow to extrapolate with confidence. So the two-sided route is **not** ruled out, and it is no longer obviously safe either.
