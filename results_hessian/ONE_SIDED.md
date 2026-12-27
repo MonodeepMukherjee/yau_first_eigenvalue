@@ -131,3 +131,19 @@ Eigenfunction count K, with 8 points per radius:
 * The value still falls with m: 1.681, 1.534, 1.443 at K = 200. The K = 60 values in Section 8 were badly off, so none of the earlier fits stand.
 
 So the two-sided minimum keeps decreasing across the range computed, and it is not yet clear whether it levels off. The question is open.
+
+## 10. 32 and 40 necks, larger eigenfunction counts
+
+The generalised eigenproblem now drops numerically null directions of the Gram matrix (`geneig` in `numerics/thickness_bound.py`).
+It reproduces all earlier values; the K = 200 value at 32 necks is unchanged to 10⁻⁹.
+
+| necks m | K = 200 | K = 300 | K = 400 |
+| :-- | :-: | :-: | :-: |
+| 32 | 1.5341 | 1.5258 | — |
+| 40 | 1.4434 | 1.4226 | not finished |
+
+* At 32 necks the change from K = 200 to K = 300 is 0.008: the value is nearly converged, but not certified.
+* At 40 necks the change is 0.021, so K = 300 is not converged. The K = 400 run was killed by the machine running out of memory, which shares its limit with other jobs.
+* The value still falls with m: 1.526 at 32 necks, 1.423 at 40, both with K = 300.
+
+The value is still falling with m across the range computed. Whether it levels off is open, and the remaining runs need more memory or fewer workers at once.

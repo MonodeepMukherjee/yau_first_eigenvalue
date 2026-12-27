@@ -143,6 +143,14 @@ def side(job):
     return res
 
 
+def geneig(A, B, tol=1e-10, **kw):
+    """Smallest generalized eigenvalue of (A, B), dropping the directions where B is numerically singular."""
+    b, Q = np.linalg.eigh(B)
+    keep = b > tol * b.max()
+    Q = Q[:, keep] / np.sqrt(b[keep])
+    return eigh(Q.T @ A @ Q, **kw)
+
+
 def sides(X, T, base, perms, K):
     """Smallest T/W on each side and on both together, in the span of K eigenfunctions, for a mesh with its isometries."""
     T = gy.oriented(T)
@@ -174,12 +182,12 @@ def sides(X, T, base, perms, K):
         W = V.T @ (M @ g)
         H = 2 * V.T @ (F["K"] @ g)
         W, H = (W + W.T) / 2, (H + H.T) / 2
-        w, Y = eigh(H - 2 * W - sgn * a, W)
-        out.append(dict(kappa=float(w[0]), conv={int(q): float(eigh((H - 2 * W - sgn * a)[:q, :q], W[:q, :q], eigvals_only=True)[0])
+        w, Y = geneig(H - 2 * W - sgn * a, W)
+        out.append(dict(kappa=float(w[0]), conv={int(q): float(geneig((H - 2 * W - sgn * a)[:q, :q], W[:q, :q], eigvals_only=True)[0])
                                                  for q in (10, 20, 40, K)}))
     S = V.T @ (M @ U)
     S = (S + S.T) / 2
-    both = eigh((lam[:, None] + lam[None]) * S - 2 * S, S, eigvals_only=True)[0]
+    both = geneig((lam[:, None] + lam[None]) * S - 2 * S, S, eigvals_only=True)[0]
     return dict(V=len(X), curvature=float(curv), sides=out, both=float(both), lam=[float(v) for v in lam[:12]])
 
 
