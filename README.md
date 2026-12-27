@@ -4,8 +4,8 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in spectral geometry.**
 
-`79 core Lean modules` · `17,500+ lines` · `850+ theorems` · `0 sorry` · `0 axiom` ·
-`89 headline theorems axiom-audited in CI` · `273 commits in 12 days`
+`80 core Lean modules` · `17,500+ lines` · `850+ theorems` · `0 sorry` · `0 axiom` ·
+`95 headline theorems axiom-audited in CI` · `273 commits in 12 days`
 
 [![CI](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/yau_first_eigenvalue/actions/workflows/lean_action_ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -39,7 +39,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read all 79 modules. These files carry the main results, about 500 lines in all:
+You don't need to read all 80 modules. These files carry the main results, about 500 lines in all:
 
 | # | File | Why read it |
 | :-: | :--- | :--- |
@@ -406,12 +406,38 @@ Lean: [`JacobiIndexFlow`](YauFirstEigenvalue/Inequalities/JacobiIndexFlow.lean).
 <a href="visuals_index/03_jacobi_modes_8k.jpg"><img src="visuals_index/previews/03_jacobi_modes.jpg" width="408"></a>
 </p>
 
+### Killing-field attack: rotations of the sphere
+
+Every rotation of $S^{n+1}$ gives a Jacobi function $u$ on $\Sigma$. I tested three routes from there to $\lambda_1 = n$.
+
+- **Plane rotations protect every mode $k\ge1$ (Lean).** If $\Sigma$ is invariant under the rotation of one plane, mode $k$ has
+  $\lambda\ge n+k^2-1$. Only invariant functions can lie below $n$. Helical symmetries give no such protection.
+- **Slow nodal domains surround the centre under both Gauss maps (Lean).** If $\lambda<n$, every rotation pushes every nodal
+  domain to both sides.
+- **The orthogonality relations are not an obstruction (Lean).** They hold for every eigenvalue. On the double cover of the Clifford
+  torus they all hold with $\lambda=\tfrac12<2$. A proof has to use embeddedness.
+- **Approximate symmetry does not help (numerics).** On $\xi_{g,1}$ one rotation of six becomes tangent as $g$ grows, but its
+  commutator with the Laplacian grows too.
+
+This **does not prove the conjecture**. Green's identity is a named hypothesis in Lean. Details:
+[results_killing/KILLING_REPORT.md](results_killing/KILLING_REPORT.md) · Lean:
+[`KillingBalance`](YauFirstEigenvalue/Inequalities/KillingBalance.lean) · 3D:
+[`visuals_killing/explorer.html`](visuals_killing/explorer.html) (download and open in a browser) and
+[12 models](models_killing). Click a picture for 8K.
+
+<p align="center">
+<a href="visuals_killing/01_rotation_genus3_8k.jpg"><img src="visuals_killing/previews/01_rotation_genus3.jpg" width="820"></a><br>
+<a href="visuals_killing/04_gauss_images_8k.jpg"><img src="visuals_killing/previews/04_gauss_images.jpg" width="820"></a><br>
+<img src="visuals_killing/rotation.gif" width="400">
+<a href="visuals_killing/07_sectors_8k.png"><img src="visuals_killing/previews/07_sectors.jpg" width="412"></a>
+</p>
+
 ### Statement fidelity
 
 A proof is only as good as its statement. [`verify/Headline.lean`](verify/Headline.lean)
 restates the headline theorems with every hypothesis visible, and closes each restatement with
 the library theorem. [`scripts/verify_headline.sh`](scripts/verify_headline.sh) fails CI unless
-all 66 depend only on Lean's three standard axioms. Gaps are stated openly. For example, M5
+all 95 depend only on Lean's three standard axioms. Gaps are stated openly. For example, M5
 takes the integrated Reilly inequality as the field `h_reilly_selected`, and M8 assumes the
 Tang–Yan bound.
 
@@ -534,11 +560,15 @@ python3 numerics/gluing_yau.py && python3 -m unittest tests.test_gluing_yau  # g
 python3 numerics/index_yau.py && python3 -m unittest tests.test_index_yau  # index attack
 ```
 
+```bash
+python3 numerics/killing_yau.py && python3 -m unittest tests.test_killing_yau  # Killing-field attack
+```
+
 ## Repository layout
 
 | Path | Contents |
 | :--- | :--- |
-| `YauFirstEigenvalue/` | the core Lean 4 library (79 modules, all built in CI) |
+| `YauFirstEigenvalue/` | the core Lean 4 library (80 modules, all built in CI) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, headline audit and README figure renderer |
 | `src/`, `tests/` | the AIDE² two-loop prover and its tests |
@@ -553,6 +583,7 @@ python3 numerics/index_yau.py && python3 -m unittest tests.test_index_yau  # ind
 | `results_lawson_tau/`, `visuals_lawson_tau/`, `models_lawson_tau/` | the ruled-surface attack: [report](results_lawson_tau/LAWSON_TAU_REPORT.md), figures, animation, explorer and 3D models |
 | `results_gluing/`, `visuals_gluing/`, `models_gluing/` | the gluing attack: [report](results_gluing/GLUING_REPORT.md), 8K figures, animation, explorer and 3D models |
 | `results_index/`, `visuals_index/` | the index attack: [report](results_index/INDEX_REPORT.md) and 8K figures |
+| `results_killing/`, `visuals_killing/`, `models_killing/` | the Killing-field attack: [report](results_killing/KILLING_REPORT.md), 8K figures, animation, explorer and 3D models |
 | `plans/` | the agent search trees and verified proof snapshots |
 | `docs/` | the [write-up](docs/WRITEUP.md) and figures |
 | `REPORT.md` | the full mathematical report, module by module |

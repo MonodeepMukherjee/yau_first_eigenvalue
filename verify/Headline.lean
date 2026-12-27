@@ -39,6 +39,7 @@ import YauFirstEigenvalue.Inequalities.LawsonTau
 import YauFirstEigenvalue.Inequalities.LawsonTauImmersion
 import YauFirstEigenvalue.Inequalities.LawsonTauSharp
 import YauFirstEigenvalue.Inequalities.LawsonTauSpectrum
+import YauFirstEigenvalue.Inequalities.KillingBalance
 
 open MeasureTheory Filter Topology Module
 
@@ -804,6 +805,68 @@ example {X : Type*} [MeasurableSpace X] (m : Measure X) (Ω : Set X) (hΩ : Meas
       n * (n + 1) * Real.tan ε ^ 2 * ∫ x in Ω, g x ^ 2 ∂m :=
   YauFirstEigenvalue.OneSidedLimit.thin_region m Ω hΩ s g n hε hs hT hW
 
+/-! ### Rotations of the sphere: what Killing fields can and cannot show
+
+`u` is the normal part of a rotation, `a = |A|²`. Green's identity (`green`) and the divergence
+theorem (`weak`) on the hypersurface are hypotheses. -/
+section Killing
+
+open MeasureTheory Set Real
+open scoped InnerProductSpace
+
+/-- `∫ (|A|² + n - λ) u f = 0` for every eigenvalue: no hypothesis compares `λ` with `n`. -/
+example {X : Type*} [MeasurableSpace X] (μ : Measure X) (u f Lu Lf a : X → ℝ) (n lam : ℝ)
+    (jacobi : ∀ p, Lu p + (a p + n) * u p = 0) (eig : ∀ p, Lf p = -lam * f p)
+    (green : ∫ p, Lu p * f p ∂μ = ∫ p, u p * Lf p ∂μ)
+    (h₁ : Integrable (fun p => Lu p * f p) μ) (h₂ : Integrable (fun p => u p * Lf p) μ) :
+    ∫ p, (a p + n - lam) * (u p * f p) ∂μ = 0 :=
+  YauFirstEigenvalue.Killing.weighted_orthogonality jacobi eig green h₁ h₂
+
+/-- If `λ < n`, every rotation that moves the nodal domain `N` moves it to both sides. -/
+example {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    (μ σ : Measure X) [μ.IsOpenPosMeasure] (u f a : X → ℝ) (n lam : ℝ) (N : Set X)
+    (hu : Continuous u) (hopen : IsOpen N) (hf : ∀ p ∈ N, 0 < f p) (ha : ∀ p, 0 ≤ a p)
+    (hlam : lam < n) (hσ : ∀ᵐ p ∂σ, p ∈ closure N)
+    (hint : IntegrableOn (fun p => (a p + n - lam) * f p * u p) N μ) (hne : ∃ p ∈ N, u p ≠ 0)
+    (green : ∫ p in N, (a p + n - lam) * f p * u p ∂μ + ∫ p, u p ∂σ = 0) :
+    (∃ p ∈ N, u p < 0) ∧ ∃ p ∈ N, 0 < u p :=
+  YauFirstEigenvalue.Killing.killing_changes_sign hu hopen hf ha hlam hσ hint hne green
+
+/-- The Gauss bivector `G = x ∧ ν` of a nodal domain surrounds the origin if `λ < n`. -/
+example {W X : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    [Nontrivial W] [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    (μ σ : Measure X) [μ.IsOpenPosMeasure] (G : X → W) (f a : X → ℝ) (n lam : ℝ) (N : Set X)
+    (hG : Continuous G) (hopen : IsOpen N) (hconn : IsPreconnected N) (hf : ∀ p ∈ N, 0 < f p)
+    (ha : ∀ p, 0 ≤ a p) (hlam : lam < n) (hσ : ∀ᵐ p ∂σ, p ∈ closure N)
+    (hint : ∀ A, IntegrableOn (fun p => (a p + n - lam) * f p * ⟪G p, A⟫_ℝ) N μ)
+    (hfull : ∀ A : W, A ≠ 0 → ∃ p ∈ N, ⟪G p, A⟫_ℝ ≠ 0)
+    (green : ∀ A, ∫ p in N, (a p + n - lam) * f p * ⟪G p, A⟫_ℝ ∂μ + ∫ p, ⟪G p, A⟫_ℝ ∂σ = 0) :
+    (0 : W) ∈ interior (convexHull ℝ (G '' N)) :=
+  YauFirstEigenvalue.Killing.gauss_balanced hG hopen hconn hf ha hlam hσ hint hfull green
+
+/-- Fourier mode `k ≥ 1` of a plane rotation: `λ ≥ n + k² - 1`. -/
+example {E X : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace X]
+    (μ : Measure X) (φ r T : X → ℝ) (dφ dr : X → E) (n k : ℝ) (hT : ∀ᵐ p ∂μ, 1 ≤ T p)
+    (hk : 1 ≤ k ^ 2)
+    (weak : ∫ p, (2 * (φ p / r p) * ⟪dφ p, dr p⟫_ℝ - (φ p / r p) ^ 2 * ‖dr p‖ ^ 2) ∂μ =
+      ∫ p, (n - T p) * φ p ^ 2 ∂μ)
+    (h₀ : Integrable (fun p => φ p ^ 2) μ) (h₁ : Integrable (fun p => T p * φ p ^ 2) μ)
+    (h₂ : Integrable (fun p => ‖dφ p‖ ^ 2) μ)
+    (h₃ : Integrable (fun p => 2 * (φ p / r p) * ⟪dφ p, dr p⟫_ℝ -
+      (φ p / r p) ^ 2 * ‖dr p‖ ^ 2) μ) :
+    (n + k ^ 2 - 1) * ∫ p, φ p ^ 2 ∂μ ≤ ∫ p, (‖dφ p‖ ^ 2 + k ^ 2 * (T p * φ p ^ 2)) ∂μ :=
+  YauFirstEigenvalue.Killing.sector_lower_bound hT hk weak h₀ h₁ h₂ h₃
+
+/-- On the double cover of the Clifford torus, `cos (α / 2)` has eigenvalue `1/2` and satisfies
+every orthogonality relation. No hypotheses. -/
+example (c₀ c₁ c₂ c₃ : ℝ) :
+    ∫ β in (0 : ℝ)..(2 * π), ∫ α in (0 : ℝ)..(4 * π), (2 + 2 - 1 / 2) *
+      ((c₀ * cos α * cos β + c₁ * cos α * sin β + c₂ * sin α * cos β + c₃ * sin α * sin β) *
+        cos (α / 2)) = 0 :=
+  YauFirstEigenvalue.Killing.cover_no_go c₀ c₁ c₂ c₃
+
+end Killing
+
 /-- **No universal constant on one side**: regions in slabs of width `ε i → 0` around a great sphere
 (the doubled great spheres of Kapouleas have such a side) exclude `T ≥ c W` with `c > 0`. -/
 example (n : ℕ) (T W ε : ℕ → ℝ) (hε : Filter.Tendsto ε Filter.atTop (nhds 0))
@@ -900,3 +963,9 @@ example (n : ℕ) (T W ε : ℕ → ℝ) (hε : Filter.Tendsto ε Filter.atTop (
 #print axioms YauFirstEigenvalue.Thickness.one_add_le
 #print axioms YauFirstEigenvalue.OneSidedLimit.thin_region
 #print axioms YauFirstEigenvalue.OneSidedLimit.no_universal_constant
+#print axioms YauFirstEigenvalue.Killing.weighted_orthogonality
+#print axioms YauFirstEigenvalue.Killing.killing_changes_sign
+#print axioms YauFirstEigenvalue.Killing.gauss_balanced
+#print axioms YauFirstEigenvalue.Killing.commutator_pairing
+#print axioms YauFirstEigenvalue.Killing.sector_lower_bound
+#print axioms YauFirstEigenvalue.Killing.cover_no_go

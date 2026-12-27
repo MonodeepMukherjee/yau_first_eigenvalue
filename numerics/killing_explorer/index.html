@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotations and minimal surfaces</title>
+<style>
+:root { color-scheme: dark; --ink: #f3f1ff; --dim: #b3b0cf; --panel: rgba(17, 16, 38, .86); --line: #3a3764; }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; overflow: hidden; background: #0b0b1a; color: var(--ink); font: 14px/1.45 system-ui, sans-serif; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.panel { position: fixed; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+#facts { left: 16px; top: 16px; width: 290px; }
+#ctl { right: 16px; top: 16px; width: 270px; max-height: calc(100vh - 32px); overflow: auto; }
+h1 { font-size: 22px; line-height: 1.15; margin: 0 0 6px; font-weight: 600; }
+p { margin: 4px 0; color: var(--dim); }
+label { display: block; margin: 8px 0; } .row { display: flex; gap: 10px; align-items: center; margin: 3px 0; }
+.row span { width: 62px; } input[type=range] { flex: 1; min-width: 0; width: 100%; accent-color: #338ced; }
+select, button { width: 100%; font: inherit; color: var(--ink); background: #1d1b3a; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; margin-top: 3px; }
+:focus-visible { outline: 2px solid #ffb52e; }
+@media (max-width: 720px) { #facts { width: auto; right: 16px; padding: 10px 12px; } #facts p { display: none; }
+  #ctl { top: auto; bottom: 12px; left: 16px; width: auto; max-height: 42vh; } }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<section class="panel" id="facts"><h1 id="title"></h1><p id="info"></p>
+<p>A rotation of the 3-sphere pushes the surface. White lines: the part of the motion along the surface. Colour u: the part across it, blue to one side and magenta to the other. Black: u = 0.</p></section>
+<section class="panel" id="ctl">
+<label>Surface<select id="surface"></select></label>
+<label>Colour<select id="color"></select></label>
+<label>View<select id="view"><option value="s3">in the 3-sphere</option><option value="g+">Gauss map G+ (positive part)</option><option value="g-">Gauss map G− (positive part)</option></select></label>
+<label class="row"><input type="checkbox" id="lines" checked> flow lines</label>
+<label class="row"><input type="checkbox" id="cut"> show only the positive part</label>
+<label>Rotate by the flow<input type="range" id="turn" min="0" max="6.283" step="0.01" value="0"></label>
+<button id="play">Play</button>
+<div id="sliders" style="margin-top:12px"></div>
+</section>
+<script>window.DATA = /*DATA*/null;</script>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
