@@ -12,6 +12,7 @@ import YauFirstEigenvalue.Inequalities.CoordinateIntegral
 import YauFirstEigenvalue.Inequalities.JacobiIndexCount
 import YauFirstEigenvalue.Inequalities.SimonsIdentity
 import YauFirstEigenvalue.Submanifold.Takahashi
+import YauFirstEigenvalue.Spectral.PiconeOddSector
 
 open MeasureTheory Filter Topology Module
 
@@ -112,6 +113,23 @@ example {ι : Type*} [Fintype ι] (E N : ι → ℝ) (n lam1 : ℝ) (hpos : 0 < 
     (hsum : ∑ i, E i = n * ∑ i, N i) (hray : ∀ i, lam1 * N i ≤ E i) : lam1 ≤ n :=
   YauFirstEigenvalue.Takahashi.lambda1_le_of_rayleigh E N n lam1 hpos hsum hray
 
+/-! ### (9) Discrete Picone: odd eigenfunctions have eigenvalue `≥ c`
+
+Finite weighted graphs only, not smooth surfaces. `φ` is an odd ground state for the mirror `σ`;
+`hdom` controls edges crossing the mirror. Nothing is said about the mirror-even sector. -/
+example {V : Type*} [Fintype V] (w : V → V → ℝ) (m φ : V → ℝ) (c : ℝ) (σ : Equiv.Perm V)
+    (hw : ∀ x y, w x y = w y x) (hm : ∀ x, 0 < m x) (hσ : ∀ x, σ (σ x) = x)
+    (hwσ : ∀ x y, w (σ x) (σ y) = w x y) (hmσ : ∀ x, m (σ x) = m x)
+    (hφ : ∀ x, φ (σ x) = -φ x) (hzero : ∀ x, φ x = 0 → σ x = x)
+    (hdom : ∀ x y, x ≠ y → 0 < φ x * φ y → w x (σ y) ≤ w x y)
+    (hsuper : ∀ x, c * m x * φ x ^ 2 ≤ φ x * ∑ y, w x y * (φ x - φ y))
+    (f : V → ℝ) (lam : ℝ) (heig : ∀ x, ∑ y, w x y * (f x - f y) = lam * m x * f x) :
+    ((∀ x, f (σ x) = -f x) → (∃ x, f x ≠ 0) → c ≤ lam) ∧ (lam < c → ∀ x, f (σ x) = f x) :=
+  have h : YauFirstEigenvalue.Spectral.Picone.IsMirrorGroundState w m c σ φ :=
+    ⟨hσ, hwσ, hmσ, hφ, hzero, hdom, hsuper⟩
+  ⟨fun ho hne => YauFirstEigenvalue.Spectral.Picone.odd_eigenvalue_ge hw hm h f lam ho hne heig,
+    fun hlt => YauFirstEigenvalue.Spectral.Picone.eigenfunction_even hw hm h f lam hlt heig⟩
+
 #print axioms YauFirstEigenvalue.ZengAudit.not_zengInference
 #print axioms YauFirstEigenvalue.ZengAudit.rayleigh_limit_upper
 #print axioms YauFirstEigenvalue.ZengAudit.zeng_argument_overclaims_on_equator
@@ -124,3 +142,7 @@ example {ι : Type*} [Fintype ι] (E N : ι → ℝ) (n lam1 : ℝ) (hpos : 0 < 
 #print axioms YauFirstEigenvalue.Inequalities.simons_gap_dichotomy
 #print axioms YauFirstEigenvalue.Takahashi.eigenvalue_eq_dim
 #print axioms YauFirstEigenvalue.Takahashi.lambda1_le_of_rayleigh
+#print axioms YauFirstEigenvalue.Spectral.Picone.odd_eigenvalue_ge
+#print axioms YauFirstEigenvalue.Spectral.Picone.eigenfunction_even
+#print axioms YauFirstEigenvalue.Spectral.Picone.eigenfunction_constant
+#print axioms YauFirstEigenvalue.Spectral.Picone.path_isMirrorGroundState

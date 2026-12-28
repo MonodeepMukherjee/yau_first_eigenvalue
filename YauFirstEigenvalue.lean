@@ -5,6 +5,7 @@ public import YauFirstEigenvalue.GMT.AllardRegularity
 public import YauFirstEigenvalue.Inequalities.CartanMunznerHigherOrder
 public import YauFirstEigenvalue.Inequalities.SosSpectralCertificate
 public import YauFirstEigenvalue.CliffordSpectrum
+public import YauFirstEigenvalue.Spectral.PiconeOddSector
 public import YauFirstEigenvalue.ChoiWang
 public import YauFirstEigenvalue.Inequalities.SpectralSandwich
 public import YauFirstEigenvalue.Inequalities.BakryEmeryGamma2

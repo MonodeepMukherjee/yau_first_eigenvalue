@@ -1,5 +1,8 @@
 # Target: Yau's conjecture for the Carlotto–Schulz minimal hypertori
 
+**Update 2026-12-28:** [route 02](../novel/02_hypertori_asymptotics/NOTES.md) gives a hand proof of
+λ₁ = 2n−1 for all n ≥ 2 (not yet reviewed or formalized). The tables below predate it.
+
 Status: literature check of 2026-12-20. Sources: Perdomo, arXiv:2508.09104 (v2) and
 arXiv:2606.16980 (Part II); Chen, arXiv:2611.26893 (v2). Parts of 2508 §5 and of the
 second half of 2611 were read only through a summary. Those parts are marked *unverified*.
