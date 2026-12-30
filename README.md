@@ -506,6 +506,10 @@ Full write-up: [`REPORT.md`](REPORT.md) (module-by-module mathematics) and
 <td><img src="docs/figures/allard_epsilon_regularity.png"><br><sub><b>Allard ε-regularity</b>: the GMT route</sub></td>
 <td><img src="docs/figures/reilly_so_equivariant_spectral_bridge_4k.png"><br><sub><b>Reilly × SO(n+2)</b>: the equivariant spectral bridge</sub></td>
 </tr>
+<tr>
+<td><img src="docs/figures/regge_deficit_surfaces.png"><br><sub><b>Regge calculus</b>: minimal surfaces as flat triangles, coloured by deficit-angle curvature</sub></td>
+<td><img src="docs/figures/regge_yau_attack.png"><br><sub><b>Regge attack</b>: why the edge-length equations cannot see embeddedness (<a href="docs/REGGE_CALCULUS_ATTACK.md">notes</a>)</sub></td>
+</tr>
 </table>
 
 **Ten geometric models** ([write-up](docs/GEOMETRIC_MODELS.md)): Scherk wings, doublings, Crofton,
